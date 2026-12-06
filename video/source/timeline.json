@@ -1,0 +1,848 @@
+{
+ "duration": 50.8,
+ "audio": "davronbek_16k.wav",
+ "beats": [
+  {
+   "clause": 0,
+   "image": "clause_00_standing.jpg",
+   "words": [
+    {
+     "word": "Kun",
+     "start": 0.0,
+     "end": 0.179,
+     "clause": 0
+    },
+    {
+     "word": "bo‘yi",
+     "start": 0.179,
+     "end": 0.537,
+     "clause": 0
+    },
+    {
+     "word": "oyoqda",
+     "start": 0.537,
+     "end": 1.073,
+     "clause": 0
+    },
+    {
+     "word": "tik",
+     "start": 1.073,
+     "end": 1.252,
+     "clause": 0
+    },
+    {
+     "word": "turib,",
+     "start": 1.252,
+     "end": 1.61,
+     "clause": 0
+    }
+   ],
+   "start": 0.0,
+   "end": 1.61
+  },
+  {
+   "clause": 1,
+   "image": "clause_01_clients.jpg",
+   "words": [
+    {
+     "word": "o‘n-o‘n",
+     "start": 1.86,
+     "end": 2.225,
+     "clause": 1
+    },
+    {
+     "word": "beshta",
+     "start": 2.225,
+     "end": 2.589,
+     "clause": 1
+    },
+    {
+     "word": "mijozga",
+     "start": 2.589,
+     "end": 3.136,
+     "clause": 1
+    },
+    {
+     "word": "xizmat",
+     "start": 3.136,
+     "end": 3.501,
+     "clause": 1
+    },
+    {
+     "word": "ko‘rsatasiz.",
+     "start": 3.501,
+     "end": 4.23,
+     "clause": 1
+    }
+   ],
+   "start": 1.86,
+   "end": 4.23
+  },
+  {
+   "clause": 2,
+   "image": "clause_02_attention.jpg",
+   "words": [
+    {
+     "word": "Har",
+     "start": 4.7,
+     "end": 4.847,
+     "clause": 2
+    },
+    {
+     "word": "biriga",
+     "start": 4.847,
+     "end": 5.288,
+     "clause": 2
+    },
+    {
+     "word": "e’tibor",
+     "start": 5.288,
+     "end": 5.729,
+     "clause": 2
+    },
+    {
+     "word": "berasiz,",
+     "start": 5.729,
+     "end": 6.17,
+     "clause": 2
+    }
+   ],
+   "start": 4.7,
+   "end": 6.17
+  },
+  {
+   "clause": 3,
+   "image": "clause_03_fade.jpg",
+   "words": [
+    {
+     "word": "shaklini",
+     "start": 6.54,
+     "end": 6.993,
+     "clause": 3
+    },
+    {
+     "word": "chiroyli",
+     "start": 6.993,
+     "end": 7.446,
+     "clause": 3
+    },
+    {
+     "word": "chiqarasiz,",
+     "start": 7.446,
+     "end": 8.05,
+     "clause": 3
+    }
+   ],
+   "start": 6.54,
+   "end": 8.05
+  },
+  {
+   "clause": 4,
+   "image": "clause_04_tired.jpg",
+   "words": [
+    {
+     "word": "charchaysiz.",
+     "start": 8.36,
+     "end": 9.1,
+     "clause": 4
+    }
+   ],
+   "start": 8.36,
+   "end": 9.1
+  },
+  {
+   "clause": 5,
+   "image": "clause_05_afterhours.jpg",
+   "words": [
+    {
+     "word": "Lekin",
+     "start": 9.7,
+     "end": 10.055,
+     "clause": 5
+    },
+    {
+     "word": "eng",
+     "start": 10.055,
+     "end": 10.233,
+     "clause": 5
+    },
+    {
+     "word": "qiyin",
+     "start": 10.233,
+     "end": 10.588,
+     "clause": 5
+    },
+    {
+     "word": "qismi",
+     "start": 10.588,
+     "end": 10.943,
+     "clause": 5
+    }
+   ],
+   "start": 9.7,
+   "end": 10.943
+  },
+  {
+   "clause": 5,
+   "image": "clause_05_afterhours.jpg",
+   "words": [
+    {
+     "word": "ko‘pincha",
+     "start": 10.943,
+     "end": 11.476,
+     "clause": 5
+    },
+    {
+     "word": "ish",
+     "start": 11.476,
+     "end": 11.654,
+     "clause": 5
+    },
+    {
+     "word": "tugagandan",
+     "start": 11.654,
+     "end": 12.364,
+     "clause": 5
+    },
+    {
+     "word": "keyin",
+     "start": 12.364,
+     "end": 12.72,
+     "clause": 5
+    },
+    {
+     "word": "boshlanadi.",
+     "start": 12.72,
+     "end": 13.43,
+     "clause": 5
+    }
+   ],
+   "start": 10.943,
+   "end": 13.43
+  },
+  {
+   "clause": 6,
+   "image": "clause_06_closing.jpg",
+   "words": [
+    {
+     "word": "Smena",
+     "start": 13.97,
+     "end": 14.333,
+     "clause": 6
+    },
+    {
+     "word": "yopilganda",
+     "start": 14.333,
+     "end": 15.059,
+     "clause": 6
+    },
+    {
+     "word": "uyga",
+     "start": 15.059,
+     "end": 15.422,
+     "clause": 6
+    },
+    {
+     "word": "ketish",
+     "start": 15.422,
+     "end": 15.785,
+     "clause": 6
+    }
+   ],
+   "start": 13.97,
+   "end": 15.785
+  },
+  {
+   "clause": 6,
+   "image": "clause_06_closing.jpg",
+   "words": [
+    {
+     "word": "o‘rniga",
+     "start": 15.785,
+     "end": 16.33,
+     "clause": 6
+    },
+    {
+     "word": "daftarlarni",
+     "start": 16.33,
+     "end": 17.056,
+     "clause": 6
+    },
+    {
+     "word": "varaqlash,",
+     "start": 17.056,
+     "end": 17.6,
+     "clause": 6
+    }
+   ],
+   "start": 15.785,
+   "end": 17.6
+  },
+  {
+   "clause": 7,
+   "image": "clause_07_notebooks.jpg",
+   "words": [
+    {
+     "word": "kim",
+     "start": 18.03,
+     "end": 18.203,
+     "clause": 7
+    },
+    {
+     "word": "naqd",
+     "start": 18.203,
+     "end": 18.376,
+     "clause": 7
+    },
+    {
+     "word": "to‘laganini,",
+     "start": 18.376,
+     "end": 19.24,
+     "clause": 7
+    }
+   ],
+   "start": 18.03,
+   "end": 19.24
+  },
+  {
+   "clause": 8,
+   "image": "clause_08_cash.jpg",
+   "words": [
+    {
+     "word": "kim",
+     "start": 19.56,
+     "end": 19.719,
+     "clause": 8
+    },
+    {
+     "word": "karta",
+     "start": 19.719,
+     "end": 20.038,
+     "clause": 8
+    },
+    {
+     "word": "orqali",
+     "start": 20.038,
+     "end": 20.516,
+     "clause": 8
+    },
+    {
+     "word": "o‘tkazganini",
+     "start": 20.516,
+     "end": 21.312,
+     "clause": 8
+    }
+   ],
+   "start": 19.56,
+   "end": 21.312
+  },
+  {
+   "clause": 8,
+   "image": "clause_08_cash.jpg",
+   "words": [
+    {
+     "word": "eslash",
+     "start": 21.312,
+     "end": 21.63,
+     "clause": 8
+    },
+    {
+     "word": "va",
+     "start": 21.63,
+     "end": 22.13,
+     "clause": 8
+    },
+    {
+     "word": "qo‘lda",
+     "start": 22.13,
+     "end": 22.448,
+     "clause": 8
+    },
+    {
+     "word": "foiz",
+     "start": 22.448,
+     "end": 22.767,
+     "clause": 8
+    }
+   ],
+   "start": 21.312,
+   "end": 22.767
+  },
+  {
+   "clause": 8,
+   "image": "clause_08_cash.jpg",
+   "words": [
+    {
+     "word": "hisoblashga",
+     "start": 22.767,
+     "end": 23.404,
+     "clause": 8
+    },
+    {
+     "word": "to‘g‘ri",
+     "start": 23.404,
+     "end": 23.722,
+     "clause": 8
+    },
+    {
+     "word": "keladi.",
+     "start": 23.722,
+     "end": 24.2,
+     "clause": 8
+    }
+   ],
+   "start": 22.767,
+   "end": 24.2
+  },
+  {
+   "clause": 9,
+   "image": "clause_09_card.jpg",
+   "words": [
+    {
+     "word": "Ba’zida",
+     "start": 24.81,
+     "end": 25.253,
+     "clause": 9
+    },
+    {
+     "word": "qaysidir",
+     "start": 25.253,
+     "end": 25.696,
+     "clause": 9
+    },
+    {
+     "word": "yozuv",
+     "start": 25.696,
+     "end": 25.992,
+     "clause": 9
+    },
+    {
+     "word": "tushib",
+     "start": 25.992,
+     "end": 26.287,
+     "clause": 9
+    },
+    {
+     "word": "qoladi,",
+     "start": 26.287,
+     "end": 26.73,
+     "clause": 9
+    }
+   ],
+   "start": 24.81,
+   "end": 26.73
+  },
+  {
+   "clause": 10,
+   "image": "ui_10_percent.jpg",
+   "words": [
+    {
+     "word": "ba’zida",
+     "start": 27.13,
+     "end": 27.595,
+     "clause": 10
+    },
+    {
+     "word": "raqamlar",
+     "start": 27.595,
+     "end": 28.06,
+     "clause": 10
+    },
+    {
+     "word": "mos",
+     "start": 28.06,
+     "end": 28.215,
+     "clause": 10
+    },
+    {
+     "word": "kelmaydi,",
+     "start": 28.215,
+     "end": 28.68,
+     "clause": 10
+    }
+   ],
+   "start": 27.13,
+   "end": 28.68
+  },
+  {
+   "clause": 11,
+   "image": "ui_11_gap.jpg",
+   "words": [
+    {
+     "word": "bu",
+     "start": 29.16,
+     "end": 29.315,
+     "clause": 11
+    },
+    {
+     "word": "esa",
+     "start": 29.315,
+     "end": 29.624,
+     "clause": 11
+    },
+    {
+     "word": "ortiqcha",
+     "start": 29.624,
+     "end": 30.089,
+     "clause": 11
+    },
+    {
+     "word": "tortishuv",
+     "start": 30.089,
+     "end": 30.553,
+     "clause": 11
+    }
+   ],
+   "start": 29.16,
+   "end": 30.553
+  },
+  {
+   "clause": 11,
+   "image": "ui_11_gap.jpg",
+   "words": [
+    {
+     "word": "va",
+     "start": 30.553,
+     "end": 30.708,
+     "clause": 11
+    },
+    {
+     "word": "ishonchsizlik",
+     "start": 30.708,
+     "end": 31.577,
+     "clause": 11
+    },
+    {
+     "word": "keltirib",
+     "start": 31.577,
+     "end": 32.041,
+     "clause": 11
+    },
+    {
+     "word": "chiqaradi.",
+     "start": 32.041,
+     "end": 32.66,
+     "clause": 11
+    }
+   ],
+   "start": 30.553,
+   "end": 32.66
+  },
+  {
+   "clause": 12,
+   "image": "ui_12_diff.jpg",
+   "words": [
+    {
+     "word": "Aslida",
+     "start": 33.29,
+     "end": 33.82,
+     "clause": 12
+    },
+    {
+     "word": "esa",
+     "start": 33.82,
+     "end": 34.484,
+     "clause": 12
+    },
+    {
+     "word": "usta",
+     "start": 34.484,
+     "end": 34.838,
+     "clause": 12
+    },
+    {
+     "word": "o‘z",
+     "start": 34.838,
+     "end": 35.015,
+     "clause": 12
+    }
+   ],
+   "start": 33.29,
+   "end": 35.015
+  },
+  {
+   "clause": 12,
+   "image": "ui_12_diff.jpg",
+   "words": [
+    {
+     "word": "mehnati",
+     "start": 35.015,
+     "end": 35.545,
+     "clause": 12
+    },
+    {
+     "word": "va",
+     "start": 35.545,
+     "end": 35.722,
+     "clause": 12
+    },
+    {
+     "word": "kunlik",
+     "start": 35.722,
+     "end": 36.075,
+     "clause": 12
+    },
+    {
+     "word": "natijasini",
+     "start": 36.075,
+     "end": 36.96,
+     "clause": 12
+    }
+   ],
+   "start": 35.015,
+   "end": 36.96
+  },
+  {
+   "clause": 12,
+   "image": "ui_12_diff.jpg",
+   "words": [
+    {
+     "word": "bir",
+     "start": 36.96,
+     "end": 37.136,
+     "clause": 12
+    },
+    {
+     "word": "zumda,",
+     "start": 37.136,
+     "end": 37.49,
+     "clause": 12
+    }
+   ],
+   "start": 36.96,
+   "end": 37.49
+  },
+  {
+   "clause": 13,
+   "image": "ui_13_trust.jpg",
+   "words": [
+    {
+     "word": "aniq",
+     "start": 37.81,
+     "end": 38.057,
+     "clause": 13
+    },
+    {
+     "word": "ko‘rib",
+     "start": 38.057,
+     "end": 38.303,
+     "clause": 13
+    },
+    {
+     "word": "turishi",
+     "start": 38.303,
+     "end": 38.673,
+     "clause": 13
+    },
+    {
+     "word": "kerak.",
+     "start": 38.673,
+     "end": 38.92,
+     "clause": 13
+    }
+   ],
+   "start": 37.81,
+   "end": 38.92
+  },
+  {
+   "clause": 14,
+   "image": "ui_14_result.jpg",
+   "words": [
+    {
+     "word": "Jadval",
+     "start": 39.52,
+     "end": 40.013,
+     "clause": 14
+    },
+    {
+     "word": "ham,",
+     "start": 40.013,
+     "end": 40.26,
+     "clause": 14
+    }
+   ],
+   "start": 39.52,
+   "end": 40.26
+  },
+  {
+   "clause": 15,
+   "image": "ui_15_oneplace.jpg",
+   "words": [
+    {
+     "word": "hisob-kitob",
+     "start": 40.55,
+     "end": 41.219,
+     "clause": 15
+    },
+    {
+     "word": "ham",
+     "start": 41.219,
+     "end": 41.386,
+     "clause": 15
+    },
+    {
+     "word": "bitta",
+     "start": 41.386,
+     "end": 41.721,
+     "clause": 15
+    },
+    {
+     "word": "joyda",
+     "start": 41.721,
+     "end": 42.055,
+     "clause": 15
+    },
+    {
+     "word": "tursa,",
+     "start": 42.055,
+     "end": 42.39,
+     "clause": 15
+    }
+   ],
+   "start": 40.55,
+   "end": 42.39
+  },
+  {
+   "clause": 16,
+   "image": "ui_16_easy.jpg",
+   "words": [
+    {
+     "word": "ish",
+     "start": 42.66,
+     "end": 42.826,
+     "clause": 16
+    },
+    {
+     "word": "ancha",
+     "start": 42.826,
+     "end": 43.159,
+     "clause": 16
+    },
+    {
+     "word": "yengillashadi.",
+     "start": 43.159,
+     "end": 43.99,
+     "clause": 16
+    }
+   ],
+   "start": 42.66,
+   "end": 43.99
+  },
+  {
+   "clause": 17,
+   "image": "ui_17_map.jpg",
+   "words": [
+    {
+     "word": "Buni",
+     "start": 44.49,
+     "end": 45.109,
+     "clause": 17
+    },
+    {
+     "word": "Barbers",
+     "start": 45.109,
+     "end": 45.457,
+     "clause": 17
+    },
+    {
+     "word": "Map",
+     "start": 45.457,
+     "end": 45.632,
+     "clause": 17
+    },
+    {
+     "word": "orqali",
+     "start": 45.632,
+     "end": 46.155,
+     "clause": 17
+    }
+   ],
+   "start": 44.49,
+   "end": 46.155
+  },
+  {
+   "clause": 17,
+   "image": "ui_17_map.jpg",
+   "words": [
+    {
+     "word": "oson",
+     "start": 46.155,
+     "end": 46.504,
+     "clause": 17
+    },
+    {
+     "word": "yo‘lga",
+     "start": 46.504,
+     "end": 46.853,
+     "clause": 17
+    },
+    {
+     "word": "qo‘yish",
+     "start": 46.853,
+     "end": 47.201,
+     "clause": 17
+    },
+    {
+     "word": "mumkin.",
+     "start": 47.201,
+     "end": 47.55,
+     "clause": 17
+    }
+   ],
+   "start": 46.155,
+   "end": 47.55
+  },
+  {
+   "clause": 18,
+   "image": "ui_18_start.jpg",
+   "words": [
+    {
+     "word": "Barbers",
+     "start": 48.08,
+     "end": 48.418,
+     "clause": 18
+    },
+    {
+     "word": "Map",
+     "start": 48.418,
+     "end": 48.588,
+     "clause": 18
+    },
+    {
+     "word": "sahifasiga",
+     "start": 48.588,
+     "end": 49.434,
+     "clause": 18
+    },
+    {
+     "word": "o‘ting",
+     "start": 49.434,
+     "end": 50.022,
+     "clause": 18
+    }
+   ],
+   "start": 48.08,
+   "end": 50.022
+  },
+  {
+   "clause": 18,
+   "image": "ui_18_start.jpg",
+   "words": [
+    {
+     "word": "va",
+     "start": 50.022,
+     "end": 50.192,
+     "clause": 18
+    },
+    {
+     "word": "boshlang.",
+     "start": 50.192,
+     "end": 50.53,
+     "clause": 18
+    }
+   ],
+   "start": 50.022,
+   "end": 50.53
+  }
+ ]
+}
