@@ -375,6 +375,138 @@
             transition: all 0.15s;
         }
 
+        /* ── ULUTO GOOGLE LOGIN & BOOKSY STEPPER WIZARD ── */
+        .google-btn-uluto {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: #ffffff;
+            color: var(--navy);
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .google-btn-uluto:hover {
+            background: var(--soft);
+            border-color: var(--navy-line);
+        }
+
+        .auth-or-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0 12px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .auth-or-line::before,
+        .auth-or-line::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .onb-progress {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .onb-seg {
+            height: 4px;
+            border-radius: 99px;
+            background: var(--line);
+            transition: background 0.2s;
+        }
+
+        .onb-seg.done,
+        .onb-seg.active {
+            background: var(--burgundy);
+        }
+
+        .onb-step {
+            display: none;
+        }
+
+        .onb-step.active {
+            display: block;
+            animation: fadeIn 0.2s var(--ease);
+        }
+
+        .onb-heading {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--navy);
+            margin-bottom: 4px;
+            line-height: 1.22;
+        }
+
+        .onb-sub {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .onb-work-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px 14px;
+            border: 1.5px solid var(--line);
+            border-radius: 14px;
+            background: #ffffff;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .onb-work-card.selected {
+            border-color: var(--burgundy);
+            background: var(--burgundy-soft);
+        }
+
+        .onb-work-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 1.5px solid var(--navy-line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #ffffff;
+            background: #ffffff;
+        }
+
+        .onb-work-card.selected .onb-work-check {
+            background: var(--burgundy);
+            border-color: var(--burgundy);
+        }
+
+        .onb-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
         .close-btn:hover {
             background: var(--burgundy-soft);
             color: var(--burgundy);
@@ -583,6 +715,11 @@
 
             <!-- Блок входа по Email и паролю -->
             <div id="owner-email-pane">
+                <button type="button" class="google-btn-uluto" onclick="loginPartnerWithGoogle('owner')">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    <span>Войти через Google</span>
+                </button>
+                <div class="auth-or-line">или по почте</div>
                 <div class="form-group">
                     <label style="display:flex; justify-content:space-between; align-items:center;">
                         <span>Email (Gmail)</span>
@@ -660,6 +797,11 @@
 
             <!-- Блок входа по Email и паролю -->
             <div id="master-email-pane">
+                <button type="button" class="google-btn-uluto" onclick="loginPartnerWithGoogle('master')">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    <span>Войти через Google</span>
+                </button>
+                <div class="auth-or-line">или по почте</div>
                 <div class="form-group">
                     <label style="display:flex; justify-content:space-between; align-items:center;">
                         <span>Email (Gmail)</span>
@@ -722,63 +864,157 @@
         </div>
     </div>
 
-    <!-- ══════════ MODAL 3: РЕГИСТРАЦИЯ И ЗАПРОС ОДОБРЕНИЯ У ГЛАВНОГО АДМИНА ══════════ -->
+    <!-- ══════════ MODAL 3: ПОШАГОВАЯ РЕГИСТРАЦИЯ ПАРТНЁРА (BOOKSY / ULUTO WIZARD) ══════════ -->
     <div class="modal-overlay" id="request-access-modal">
         <div class="modal-box">
-            <div class="modal-top">
-                <h2 id="req-modal-title"><i data-lucide="key-round" style="width:22px;height:22px;"></i> <span data-i18n="req_modal_title">Регистрация и доступ</span></h2>
+            <div class="modal-top" style="border-bottom:none; padding-bottom:6px; margin-bottom:10px;">
+                <button type="button" id="onb-back-btn" class="close-btn" onclick="prevOnbStep()" style="visibility:hidden;" aria-label="Назад"><i data-lucide="arrow-left" style="width:17px;height:17px;"></i></button>
+                <h2 id="req-modal-title" style="font-size:15px;"><span data-i18n="req_modal_title">Регистрация</span></h2>
                 <button type="button" class="close-btn" onclick="closeRoleModals()"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
             </div>
 
-            <div style="background:linear-gradient(135deg, rgba(12,25,44,0.04) 0%, rgba(220,39,67,0.06) 100%); border:1.5px solid rgba(12,25,44,0.16); border-radius:14px; padding:12px 14px; margin-bottom:14px; font-size:12px; color:var(--navy); font-weight:600; line-height:1.45;">
-                🛡 <b>Регистрация с одобрением главного админа:</b><br>
-                Укажите ваш <b>Gmail</b>, придумайте пароль и выберите ваш барбершоп на карте (если он уже там есть). Как только админ нажмёт <b>«Одобрить»</b> в своей панели, здесь сразу появится кнопка входа в ваш кабинет!
+            <div class="onb-progress" id="req-progress-bar">
+                <div class="onb-seg active" data-seg="1"></div>
+                <div class="onb-seg" data-seg="2"></div>
+                <div class="onb-seg" data-seg="3"></div>
+                <div class="onb-seg" data-seg="4"></div>
             </div>
 
             <input type="hidden" id="req-role-input" value="owner">
             <input type="hidden" id="req-catalog-id-input" value="">
+            <input type="hidden" id="req-work-format" value="place">
 
-            <div class="form-group" id="req-shop-search-wrap">
-                <label data-i18n="req_search_lbl">Ваш салон на карте (если он уже есть в каталоге)</label>
-                <input type="text" id="req-catalog-search" class="inp" data-i18n-placeholder="req_search_ph" placeholder="Начните вводить название салона на карте..." oninput="searchCatalogForRequest(this.value)">
-                <div class="shop-search-results" id="req-catalog-results"></div>
+            <!-- STEP 1: NAME & PHONE -->
+            <div class="onb-step active" id="onb-step-1">
+                <div class="onb-heading" id="onb-step1-title">Как вас зовут?</div>
+                <div class="onb-sub">Клиенты увидят это название при онлайн-записи.</div>
+
+                <div class="form-group" id="req-shop-search-wrap">
+                    <label data-i18n="req_search_lbl">Ваш салон уже есть на карте? (необязательно)</label>
+                    <input type="text" id="req-catalog-search" class="inp" data-i18n-placeholder="req_search_ph" placeholder="Поиск салона на карте..." oninput="searchCatalogForRequest(this.value)">
+                    <div class="shop-search-results" id="req-catalog-results"></div>
+                </div>
+
+                <div class="form-group">
+                    <label id="req-name-label" data-i18n="req_name_lbl">Название барбершопа *</label>
+                    <input type="text" id="req-name-input" class="inp" placeholder="Например: Shine Barbershop">
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="req_phone_lbl">Телефон (WhatsApp) *</label>
+                    <input type="tel" id="req-phone-input" class="inp" placeholder="+996 555 00-00-00" oninput="checkExistingRequestStatus(this.value)">
+                </div>
+
+                <button type="button" class="btn-gold" onclick="nextOnbStep(2)">
+                    <span>Продолжить</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                </button>
             </div>
 
-            <div class="form-group">
-                <label>Ваш Gmail (Email для входа) *</label>
-                <input type="email" id="req-email-input" class="inp" placeholder="yourname@gmail.com" autocomplete="email" oninput="onReqEmailInputChange(this.value)">
+            <!-- STEP 2: WHERE DO YOU WORK & ADDRESS (BOOKSY STYLE) -->
+            <div class="onb-step" id="onb-step-2">
+                <div class="onb-heading">Где вы принимаете клиентов?</div>
+                <div class="onb-sub">Можно выбрать один или оба варианта.</div>
+
+                <div class="onb-work-card selected" id="onb-fmt-place" onclick="toggleOnbWorkFormat('place')">
+                    <div class="onb-work-check">✓</div>
+                    <div>
+                        <div style="font-size:14px; font-weight:700; color:var(--navy);">У себя / в салоне</div>
+                        <div style="font-size:12px; color:var(--muted); margin-top:2px;">Клиенты приходят к вам по адресу</div>
+                    </div>
+                </div>
+
+                <div class="onb-work-card" id="onb-fmt-mobile" onclick="toggleOnbWorkFormat('mobile')">
+                    <div class="onb-work-check">✓</div>
+                    <div>
+                        <div style="font-size:14px; font-weight:700; color:var(--navy);">На выезд к клиенту</div>
+                        <div style="font-size:12px; color:var(--muted); margin-top:2px;">Вы приезжаете по адресу клиента</div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top:12px;">
+                    <label data-i18n="req_addr_lbl">Город и улица</label>
+                    <input type="text" id="req-address-input" class="inp" placeholder="Бишкек, ул. Киевская 120">
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="req_insta_lbl">Instagram (необязательно)</label>
+                    <div style="position:relative;">
+                        <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); font-weight:700; color:var(--muted); font-size:13px;">@</span>
+                        <input type="text" id="req-insta-input" class="inp" placeholder="your_barbershop" style="padding-left:28px;">
+                    </div>
+                </div>
+
+                <button type="button" class="btn-gold" onclick="nextOnbStep(3)">
+                    <span>Продолжить</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                </button>
             </div>
 
-            <div class="form-group" id="req-password-wrap">
-                <label>Придумайте пароль для входа (мин. 6 символов) *</label>
-                <input type="password" id="req-password-input" class="inp" placeholder="Минимум 6 символов" autocomplete="new-password">
+            <!-- STEP 3: HOURS & FIRST SERVICE -->
+            <div class="onb-step" id="onb-step-3">
+                <div class="onb-heading">График и первая услуга</div>
+                <div class="onb-sub">Страница записи заработает сразу — всё можно изменить позже.</div>
+
+                <div class="onb-grid-2" style="margin-bottom:12px;">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Открытие</label>
+                        <input type="time" id="req-open-time" class="inp" value="10:00">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Закрытие</label>
+                        <input type="time" id="req-close-time" class="inp" value="21:00">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Базовая услуга</label>
+                    <input type="text" id="req-first-service-name" class="inp" value="Мужская стрижка" placeholder="Мужская стрижка">
+                </div>
+
+                <div class="onb-grid-2" style="margin-bottom:14px;">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Цена</label>
+                        <input type="number" id="req-first-service-price" class="inp" value="600" min="50" step="50">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Длительность</label>
+                        <select id="req-first-service-dur" class="inp">
+                            <option value="30">30 мин</option>
+                            <option value="45" selected>45 мин</option>
+                            <option value="60">60 мин</option>
+                            <option value="90">90 мин</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-gold" onclick="nextOnbStep(4)">
+                    <span>Продолжить</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                </button>
             </div>
 
-            <div class="form-group">
-                <label id="req-name-label" data-i18n="req_name_lbl">Название вашего барбершопа *</label>
-                <input type="text" id="req-name-input" class="inp" placeholder="Например: Shine Barbershop">
-            </div>
+            <!-- STEP 4: ACCOUNT & INSTANT LAUNCH -->
+            <div class="onb-step" id="onb-step-4">
+                <div class="onb-heading">Последний шаг — вход</div>
+                <div class="onb-sub">14 дней бесплатно, все функции открыты сразу.</div>
 
-            <div class="form-group">
-                <label data-i18n="req_phone_lbl">Ваш номер телефона (WhatsApp) *</label>
-                <input type="tel" id="req-phone-input" class="inp" placeholder="+996 555 00-00-00" oninput="checkExistingRequestStatus(this.value)">
-            </div>
+                <div class="form-group">
+                    <label>Ваш Gmail (Email для входа) *</label>
+                    <input type="email" id="req-email-input" class="inp" placeholder="yourname@gmail.com" autocomplete="email" oninput="onReqEmailInputChange(this.value)">
+                </div>
 
-            <div class="form-group">
-                <label data-i18n="req_addr_lbl">Город / Адрес (необязательно)</label>
-                <input type="text" id="req-address-input" class="inp" placeholder="Бишкек, ул. Киевская...">
-            </div>
+                <div class="form-group" id="req-password-wrap">
+                    <label>Пароль для входа (мин. 6 символов) *</label>
+                    <input type="password" id="req-password-input" class="inp" placeholder="Минимум 6 символов" autocomplete="new-password">
+                </div>
 
-            <div class="form-group">
-                <label data-i18n="req_insta_lbl">Instagram вашего салона / мастера (для сверки)</label>
-                <div style="position:relative;">
-                    <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); font-weight:700; color:var(--muted); font-size:13px;">@</span>
-                    <input type="text" id="req-insta-input" class="inp" placeholder="shine_barbershop" style="padding-left:28px;">
+                <div id="req-submit-actions">
+                    <button type="button" id="req-submit-btn" onclick="submitAccessRequestFromApp('instant')" class="btn-gold">
+                        <span>Создать и открыть кабинет</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                    </button>
                 </div>
             </div>
 
             <!-- Статус, если заявка одобрена админом (живое уведомление прямо в окне) -->
-            <div id="req-approved-box" style="display:none; background:var(--green-bg); border:1.5px solid rgba(0,135,61,0.35); border-radius:16px; padding:14px; margin-bottom:12px; text-align:center;">
+            <div id="req-approved-box" style="display:none; background:var(--green-bg); border:1.5px solid rgba(22,163,74,0.35); border-radius:16px; padding:14px; margin-top:12px; text-align:center;">
                 <div style="font-size:14px; font-weight:800; color:var(--green); margin-bottom:6px;">🎉 Администратор одобрил ваш запрос!</div>
                 <div style="font-size:13px; color:var(--navy); font-weight:700; margin-bottom:10px;" id="req-approved-creds">Кабинет привязан и готов к работе</div>
                 <button type="button" id="req-approved-login-btn" style="background:var(--green); color:#fff; border:none; width:100%; padding:11px 16px; border-radius:12px; font-size:13.5px; font-weight:800; cursor:pointer;">
@@ -786,40 +1022,21 @@
                 </button>
             </div>
 
-            <!-- Подтверждение после отправки заявки + живое ожидание одобрения -->
-            <div id="req-success-box" style="display:none; background:linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border:1.5px solid #f59e0b; border-radius:16px; padding:16px; margin-bottom:14px;">
-                <div id="req-live-wait-status" style="display:flex; align-items:flex-start; gap:8px; font-size:13.5px; font-weight:800; color:#78350f; margin-bottom:8px;">
-                    <span style="font-size:18px;">⏳</span>
-                    <span>Заявка отправлена администратору! Не закрывайте это окно — как только её одобрят, здесь сразу появится кнопка входа.</span>
+            <!-- Подтверждение после отправки заявки (если выбран уже занятый салон на карте) -->
+            <div id="req-success-box" style="display:none; background:#fffbeb; border:1px solid #fcd34d; border-radius:16px; padding:14px; margin-top:12px;">
+                <div id="req-live-wait-status" style="display:flex; align-items:flex-start; gap:8px; font-size:13px; font-weight:700; color:#78350f; margin-bottom:8px;">
+                    <span>⏳</span>
+                    <span>Этот салон уже есть на карте и привязан к владельцу. Заявка отправлена администратору для сверки.</span>
                 </div>
-                <div style="font-size:12px; color:#92400e; line-height:1.45; margin-bottom:10px;">
-                    Для быстрой сверки вашего салона можете также написать администратору <b>@tu1anow</b> в Instagram (готовый текст заявки скопирован):
-                </div>
-
-                <div style="position:relative; margin-bottom:12px;">
-                    <textarea id="req-preview-text" readonly style="width:100%; height:95px; background:#fff; border:1px solid #d5e2f0; border-radius:10px; padding:8px 10px; font-size:11.5px; font-family:monospace; line-height:1.4; color:#0c192c; resize:none;"></textarea>
-                    <button type="button" onclick="copyRequestTextAgain()" style="position:absolute; right:8px; bottom:8px; background:#0c192c; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-size:11px; font-weight:700; cursor:pointer;">
-                        📋 Скопировать текст
-                    </button>
-                </div>
-
+                <textarea id="req-preview-text" readonly style="width:100%; height:84px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:11.5px; font-family:monospace; color:var(--navy); resize:none; margin-bottom:10px;"></textarea>
                 <div style="display:flex; flex-direction:column; gap:8px;">
-                    <a id="req-ig-direct-btn" href="https://www.instagram.com/tu1anow/" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:11px 14px; border-radius:12px; background:linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color:#ffffff; font-size:13px; font-weight:800; text-decoration:none; box-shadow:0 4px 12px rgba(220,39,67,0.24);">
-                        <i data-lucide="instagram" style="width:17px;height:17px;"></i> Подтвердить в Direct @tu1anow
+                    <a id="req-ig-direct-btn" href="https://www.instagram.com/tu1anow/" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:10px 14px; border-radius:12px; background:var(--burgundy); color:#ffffff; font-size:13px; font-weight:700; text-decoration:none;">
+                        Подтвердить в Instagram @tu1anow
                     </a>
-                    <a id="req-wa-btn" href="#" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:10px 14px; border-radius:12px; background:#00873d; color:#ffffff; font-size:12.5px; font-weight:800; text-decoration:none;">
-                        💬 Или написать в WhatsApp
+                    <a id="req-wa-btn" href="#" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:10px 14px; border-radius:12px; background:var(--green); color:#ffffff; font-size:12.5px; font-weight:700; text-decoration:none;">
+                        Написать в WhatsApp
                     </a>
                 </div>
-            </div>
-
-            <div id="req-submit-actions">
-                <button type="button" id="req-submit-btn" onclick="submitAccessRequestFromApp('watch')" style="background:linear-gradient(135deg, #0c192c 0%, #1e3a5f 100%); color:#ffffff; width:100%; border:none; padding:13px 16px; border-radius:14px; font-weight:800; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 6px 18px rgba(12,25,44,0.22); transition:transform 0.15s ease;">
-                    📝 Зарегистрироваться и запросить одобрение
-                </button>
-                <button type="button" onclick="submitAccessRequestFromApp('ig')" style="background:transparent; border:1px solid #d5e2f0; color:#0c192c; width:100%; padding:10px 14px; border-radius:12px; font-weight:700; font-size:12.5px; cursor:pointer; margin-top:8px; display:flex; align-items:center; justify-content:center; gap:6px;">
-                    <i data-lucide="instagram" style="width:16px;height:16px;color:#dc2743;"></i> Отправить заявку и сразу открыть @tu1anow
-                </button>
             </div>
 
             <div class="err-msg" id="req-err" data-i18n="req_err_msg">Укажите Email, пароль, название и номер телефона</div>
@@ -1197,6 +1414,105 @@
             passWrap.style.display = (signedNorm && norm === signedNorm) ? 'none' : 'block';
         }
 
+        // 3B. BOOKSY/ULUTO 4-STEP ONBOARDING WIZARD & GOOGLE PARTNER LOGIN
+        let currentOnbStep = 1;
+        function goOnbStep(step) {
+            currentOnbStep = Math.max(1, Math.min(4, step));
+            for (let i = 1; i <= 4; i++) {
+                const el = document.getElementById('onb-step-' + i);
+                if (el) el.classList.toggle('active', i === currentOnbStep);
+                const seg = document.querySelector('#req-progress-bar .onb-seg[data-seg="' + i + '"]');
+                if (seg) {
+                    seg.classList.toggle('done', i < currentOnbStep);
+                    seg.classList.toggle('active', i === currentOnbStep);
+                }
+            }
+            const backBtn = document.getElementById('onb-back-btn');
+            if (backBtn) backBtn.style.visibility = currentOnbStep > 1 ? 'visible' : 'hidden';
+            const errEl = document.getElementById('req-err');
+            if (errEl) errEl.style.display = 'none';
+        }
+
+        function prevOnbStep() {
+            if (currentOnbStep > 1) goOnbStep(currentOnbStep - 1);
+        }
+
+        function nextOnbStep(targetStep) {
+            const errEl = document.getElementById('req-err');
+            if (errEl) errEl.style.display = 'none';
+            if (currentOnbStep === 1) {
+                const name = (document.getElementById('req-name-input').value || '').trim();
+                const phone = (document.getElementById('req-phone-input').value || '').trim();
+                if (!name || phone.replace(/\D/g, '').length < 7) {
+                    if (errEl) {
+                        errEl.textContent = 'Укажите название (или ваше имя) и номер телефона';
+                        errEl.style.display = 'block';
+                    }
+                    return;
+                }
+            }
+            goOnbStep(targetStep);
+        }
+
+        function toggleOnbWorkFormat(fmt) {
+            const placeCard = document.getElementById('onb-fmt-place');
+            const mobileCard = document.getElementById('onb-fmt-mobile');
+            const card = fmt === 'mobile' ? mobileCard : placeCard;
+            if (card) card.classList.toggle('selected');
+            const hasPlace = placeCard && placeCard.classList.contains('selected');
+            const hasMobile = mobileCard && mobileCard.classList.contains('selected');
+            if (!hasPlace && !hasMobile && placeCard) placeCard.classList.add('selected');
+            const finalPlace = placeCard && placeCard.classList.contains('selected');
+            const finalMobile = mobileCard && mobileCard.classList.contains('selected');
+            const hidden = document.getElementById('req-work-format');
+            if (hidden) hidden.value = finalPlace && finalMobile ? 'both' : (finalMobile ? 'mobile' : 'place');
+        }
+
+        async function loginPartnerWithGoogle(role) {
+            const r = role === 'master' ? 'master' : 'owner';
+            const statusBox = document.getElementById(r + '-email-status');
+            if (statusBox) {
+                statusBox.style.display = 'block';
+                statusBox.style.background = 'var(--burgundy-soft)';
+                statusBox.style.color = 'var(--navy)';
+                statusBox.textContent = 'Подключаем Google...';
+            }
+            try {
+                if (!window.appDB || !window.appDB.initPromise) throw new Error('Firebase Auth недоступен');
+                await window.appDB.initPromise;
+                const { getAuth, GoogleAuthProvider, signInWithPopup } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js');
+                const auth = getAuth(window.appDB.app);
+                const provider = new GoogleAuthProvider();
+                const res = await signInWithPopup(auth, provider);
+                const user = res && res.user ? res.user : null;
+                if (!user || !user.email) throw new Error('Не удалось получить Email из Google');
+
+                const tenants = await getVerifiedTenantsList();
+                const matched = window.appDB.resolvePartnerTenant(user, tenants, r);
+                if (matched) {
+                    if (statusBox) statusBox.style.display = 'none';
+                    await enterPartnerCabinet(r, matched, user);
+                    return;
+                }
+                // New user via Google -> open 4-step onboarding directly with pre-filled Gmail
+                if (statusBox) statusBox.style.display = 'none';
+                await openRequestAccessModal(r);
+                const nameInp = document.getElementById('req-name-input');
+                if (nameInp && !nameInp.value && user.displayName && r === 'master') {
+                    nameInp.value = user.displayName;
+                }
+            } catch (err) {
+                if (statusBox) {
+                    statusBox.style.display = 'block';
+                    statusBox.style.background = 'var(--red-bg)';
+                    statusBox.style.color = 'var(--red)';
+                    statusBox.textContent = (window.appDB && window.appDB.mapAuthError)
+                        ? window.appDB.mapAuthError(err)
+                        : (err && err.message ? err.message : 'Не удалось войти через Google');
+                }
+            }
+        }
+
         // 4. REQUEST ACCESS / REGISTER FROM SUPER ADMIN (FOR SALON OWNER OR SOLO MASTER)
         async function openRequestAccessModal(role) {
             closeRoleModals();
@@ -1252,6 +1568,9 @@
             checkExistingRequestStatus(savedPhone);
 
             document.getElementById('request-access-modal').classList.add('active');
+            const s1Title = document.getElementById('onb-step1-title');
+            if (s1Title) s1Title.textContent = r === 'master' ? 'Как вас зовут?' : 'Название вашего салона';
+            goOnbStep(1);
             lucide.createIcons();
         }
 
@@ -1624,20 +1943,125 @@
             localStorage.setItem('last_partner_email', normEmail);
 
             // Check if this email already owns an approved tenant of that role
+            let existingTenants = [];
             try {
-                const existingTenants = await getVerifiedTenantsList();
+                existingTenants = await getVerifiedTenantsList();
                 const alreadyOwned = authUser && window.appDB
                     ? window.appDB.resolvePartnerTenant(authUser, existingTenants, role)
                     : null;
                 if (alreadyOwned) {
                     if (submitBtn) {
                         submitBtn.disabled = false;
-                        submitBtn.innerHTML = submitBtn.dataset.prevText || '📝 Зарегистрироваться и запросить одобрение';
+                        submitBtn.innerHTML = submitBtn.dataset.prevText || 'Создать и открыть кабинет';
                     }
                     await enterPartnerCabinet(role, alreadyOwned, authUser);
                     return;
                 }
             } catch (_) {}
+
+            // Security check: if user selected an existing catalog shop that already has another owner, route to manual admin approval
+            const claimedShop = catalogId
+                ? existingTenants.find(t => String(t.id) === String(catalogId) && t.ownerEmail && window.appDB && window.appDB.normalizeEmail(t.ownerEmail) !== normEmail)
+                : null;
+
+            const workFormat = (document.getElementById('req-work-format') && document.getElementById('req-work-format').value) || 'place';
+            const openTime = (document.getElementById('req-open-time') && document.getElementById('req-open-time').value) || '10:00';
+            const closeTime = (document.getElementById('req-close-time') && document.getElementById('req-close-time').value) || '21:00';
+            const firstSrvName = (document.getElementById('req-first-service-name') && document.getElementById('req-first-service-name').value.trim()) || 'Мужская стрижка';
+            const firstSrvPrice = Math.max(50, parseInt((document.getElementById('req-first-service-price') && document.getElementById('req-first-service-price').value) || '600', 10) || 600);
+            const firstSrvDur = parseInt((document.getElementById('req-first-service-dur') && document.getElementById('req-first-service-dur').value) || '45', 10) || 45;
+
+            if (!claimedShop && mode === 'instant') {
+                // Allocate free numeric tenant ID (2000+ for solo master, 1000+ for salon, or selected free catalogId)
+                const usedIds = new Set(existingTenants.map(t => String(t.id)));
+                let newId = catalogId && !usedIds.has(String(catalogId)) ? String(catalogId) : '';
+                if (!newId) {
+                    let base = role === 'master' ? 2001 : 1001;
+                    while (usedIds.has(String(base))) base++;
+                    newId = String(base);
+                }
+
+                const trialEnd = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
+                const randPin = String(Math.floor(1000 + Math.random() * 9000));
+                const newTenant = {
+                    id: newId,
+                    name: name,
+                    role: role,
+                    isSoloMaster: role === 'master',
+                    phone: phone,
+                    address: address || 'Бишкек',
+                    instagram: shopInsta || '',
+                    workFormat: workFormat,
+                    ownerEmail: normEmail,
+                    ownerUid: authUser ? authUser.uid : '',
+                    pin: randPin,
+                    status: 'active',
+                    plan: 'trial',
+                    trialEndsAt: trialEnd,
+                    createdAt: new Date().toISOString()
+                };
+
+                const nextTenants = Array.isArray(existingTenants) ? [...existingTenants, newTenant] : [newTenant];
+                if (window.appDB && window.appDB.saveGlobalTenants) {
+                    await window.appDB.saveGlobalTenants(nextTenants);
+                } else {
+                    localStorage.setItem('global_saas_tenants', JSON.stringify(nextTenants));
+                }
+
+                const seedSettings = {
+                    shopName: name,
+                    soloMasterName: role === 'master' ? name : undefined,
+                    phone: phone,
+                    address: address || 'Бишкек',
+                    instagram: shopInsta || '',
+                    workFormat: workFormat,
+                    openTime: openTime,
+                    closeTime: closeTime,
+                    isSoloMaster: role === 'master',
+                    trialEndsAt: trialEnd
+                };
+                const seedServices = [
+                    { id: 'srv_' + Date.now(), name: firstSrvName, price: firstSrvPrice, duration: firstSrvDur }
+                ];
+                if (window.appDB && window.appDB.seedTenantSettings) {
+                    await window.appDB.seedTenantSettings(newId, seedSettings, seedServices);
+                }
+
+                // Log as auto-approved in access_requests so Super Admin has full audit trail
+                try {
+                    let reqsLog = window.appDB && window.appDB.getAccessRequests
+                        ? await window.appDB.getAccessRequests()
+                        : JSON.parse(localStorage.getItem('global_access_requests') || '[]');
+                    if (!Array.isArray(reqsLog)) reqsLog = [];
+                    reqsLog.unshift({
+                        reqId: 'req_' + Date.now(),
+                        role: role,
+                        email: normEmail,
+                        authUid: authUser ? authUser.uid : '',
+                        name: name,
+                        phone: phone,
+                        address: address || 'Бишкек',
+                        catalogId: newId,
+                        shopInsta: shopInsta || '',
+                        status: 'approved',
+                        assignedId: newId,
+                        autoProvisioned: true,
+                        createdAt: new Date().toLocaleString('ru-RU')
+                    });
+                    if (window.appDB && window.appDB.saveAccessRequests) {
+                        await window.appDB.saveAccessRequests(reqsLog);
+                    } else {
+                        localStorage.setItem('global_access_requests', JSON.stringify(reqsLog));
+                    }
+                } catch (_) {}
+
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = submitBtn.dataset.prevText || 'Создать и открыть кабинет';
+                }
+                await enterPartnerCabinet(role, newTenant, authUser);
+                return;
+            }
 
             const reqId = 'req_' + Date.now();
             const newReq = {
