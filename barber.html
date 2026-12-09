@@ -19,28 +19,28 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
         :root {
-            --navy: #0c192c;
-            --navy-light: #182b45;
-            --navy-soft: #f0f4f9;
-            --navy-line: #d5e2f0;
-            --burgundy: #7a1c2d;
-            --burgundy-dark: #5c1220;
-            --burgundy-soft: #fbf0f2;
-            --burgundy-line: #f0cdd3;
-            --bg-deep: #e9ecef;
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --navy-soft: #f1f5f9;
+            --navy-line: #dce4f0;
+            --burgundy: #2563eb;
+            --burgundy-dark: #1d4ed8;
+            --burgundy-soft: #eff6ff;
+            --burgundy-line: #bfdbfe;
+            --bg-deep: #f5f7fb;
             --bg-panel: #ffffff;
-            --bg-card: #f5f7fa;
-            --border-color: #e6ecf2;
-            --gold: #7a1c2d;
-            --gold-dark: #5c1220;
-            --text-main: #0c192c;
-            --text-muted: #6c7a8e;
-            --green: #00873d;
-            --green-bg: #ebf7f0;
-            --red: #c13515;
-            --red-bg: #fdf0ed;
-            --sh: 0 6px 24px rgba(12, 25, 44, 0.08), 0 1px 3px rgba(12, 25, 44, 0.05);
-            --sh-lg: 0 14px 44px rgba(12, 25, 44, 0.14), 0 2px 8px rgba(12, 25, 44, 0.06);
+            --bg-card: #f8fafc;
+            --border-color: #e5eaf2;
+            --gold: #2563eb;
+            --gold-dark: #1d4ed8;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --green: #16a34a;
+            --green-bg: #ecfdf5;
+            --red: #dc2626;
+            --red-bg: #fef2f2;
+            --sh: 0 2px 10px rgba(15, 23, 42, 0.04);
+            --sh-lg: 0 12px 36px rgba(15, 23, 42, 0.12);
         }
 
         * {
@@ -479,24 +479,155 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 4px;
+            gap: 3px;
             color: var(--text-muted);
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 600;
             background: none;
             border: none;
             cursor: pointer;
-            padding: 8px 0;
+            padding: 6px 0;
             transition: color 0.15s;
         }
 
         .nav-item.active {
             color: var(--burgundy);
-            font-weight: 800;
+            font-weight: 700;
         }
 
         .nav-item span.icon {
-            font-size: 19px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 28px;
+            border-radius: 999px;
+            transition: background 0.15s;
+        }
+
+        .nav-item.active span.icon {
+            background: var(--burgundy-soft);
+        }
+
+        /* Uluto Week Calendar Strip & Floating Add Button */
+        .uluto-week-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 12px 12px 10px;
+            margin-bottom: 12px;
+        }
+
+        .uluto-week-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
+
+        .uluto-month-label {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy);
+            text-transform: capitalize;
+        }
+
+        .uluto-week-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .uluto-week-btn {
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--navy);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .uluto-week-btn:hover {
+            background: var(--burgundy-soft);
+            color: var(--burgundy);
+            border-color: var(--burgundy-line);
+        }
+
+        .uluto-week-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .uluto-day-pill {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 7px 2px;
+            border-radius: 14px;
+            border: 1px solid transparent;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.14s;
+        }
+
+        .uluto-day-pill .wd {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: lowercase;
+        }
+
+        .uluto-day-pill .dn {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .uluto-day-pill.today:not(.active) {
+            background: var(--navy-soft);
+        }
+
+        .uluto-day-pill.active {
+            background: var(--burgundy);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+        }
+
+        .uluto-day-pill.active .wd,
+        .uluto-day-pill.active .dn {
+            color: #ffffff;
+        }
+
+        .uluto-fab {
+            position: fixed;
+            right: max(18px, calc(50% - 342px));
+            bottom: 84px;
+            z-index: 190;
+            background: var(--burgundy);
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 13px 18px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.34);
+            transition: transform 0.15s, background 0.15s;
+        }
+
+        .uluto-fab:hover {
+            background: var(--burgundy-dark);
+            transform: translateY(-1px);
         }
 
         /* Modal */
@@ -681,51 +812,48 @@
     </header>
 
     <main class="container">
-        <!-- Coworking / Chair Rental Banner for Masters -->
-        <div style="background: linear-gradient(135deg, #0c192c 0%, #1e3a5f 100%); color: #ffffff; border-radius: 18px; padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; box-shadow: 0 4px 16px rgba(12, 25, 44, 0.12);">
-            <div style="display: flex; align-items: center; gap: 12px; min-width: 240px; flex: 1;">
-                <div style="font-size: 24px; line-height: 1; background: rgba(255,255,255,0.12); width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">💺</div>
-                <div>
-                    <div style="font-size: 13.5px; font-weight: 800; color: #ffffff; margin-bottom: 2px;" data-i18n="cw_banner_t">Ищете кресло для работы со своими клиентами?</div>
-                    <div style="font-size: 11.5px; color: #cbd5e1;" data-i18n="cw_banner_d">Свободные оборудованные кресла в барбершопах города</div>
-                </div>
-            </div>
-            <a href="barbermap_kg.html?filter=coworking" target="_blank" style="background: #38bdf8; color: #0c192c; font-weight: 800; font-size: 12px; padding: 8px 14px; border-radius: 10px; text-decoration: none; white-space: nowrap; box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3); display: inline-flex; align-items: center; gap: 4px;" data-i18n="cw_banner_btn">
-                Найти кресло на карте →
-            </a>
-        </div>
-
-        <!-- Personal Earnings & Commission Stats (No access to other masters' cash) -->
-        <div class="stats-grid">
-            <div class="stat-card">
+        <!-- Compact Personal Stats Strip -->
+        <div class="stats-grid" style="margin-bottom:12px;">
+            <div class="stat-card" style="padding:10px 10px;">
                 <div class="stat-label" data-i18n="stat_t_lbl">Записей сегодня</div>
-                <div class="stat-val" id="stat-today-count">0</div>
+                <div class="stat-val" id="stat-today-count" style="font-size:17px;">0</div>
                 <div class="stat-sub" id="stat-completed-count">0 выполнено</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-label" data-i18n="stat_gross_lbl">Оборот по слотам</div>
-                <div class="stat-val" id="stat-gross-sum">0 с</div>
+            <div class="stat-card" style="padding:10px 10px;">
+                <div class="stat-label" data-i18n="stat_gross_lbl">Оборот</div>
+                <div class="stat-val" id="stat-gross-sum" style="font-size:17px;">0 с</div>
                 <div class="stat-sub" data-i18n="stat_gross_sub">Личные услуги</div>
             </div>
-            <div class="stat-card gold-highlight">
-                <div class="stat-label"><span data-i18n="stat_net_lbl">Мой заработок</span> (<span id="stat-commission-pct">60</span>%)</div>
-                <div class="stat-val" id="stat-net-earnings">0 с</div>
-                <div class="stat-sub" data-i18n="stat_net_sub">Чистыми на руки</div>
+            <div class="stat-card gold-highlight" style="padding:10px 10px;">
+                <div class="stat-label"><span data-i18n="stat_net_lbl">Заработок</span> (<span id="stat-commission-pct">60</span>%)</div>
+                <div class="stat-val" id="stat-net-earnings" style="font-size:17px;">0 с</div>
+                <div class="stat-sub" data-i18n="stat_net_sub">Чистыми</div>
             </div>
         </div>
 
-        <!-- TAB 1: SINGLE-COLUMN SCHEDULE FOR TODAY -->
+        <!-- TAB 1: SINGLE-COLUMN SCHEDULE FOR TODAY (ULUTO WEEK STRIP + TIMELINE) -->
         <section id="tab-schedule" class="tab-section active">
+            <div class="uluto-week-card">
+                <div class="uluto-week-top">
+                    <span class="uluto-month-label" id="uluto-month-label">Календарь</span>
+                    <div class="uluto-week-nav">
+                        <button type="button" class="uluto-week-btn" onclick="jumpSoloToday()">Сегодня</button>
+                        <button type="button" class="uluto-week-btn" onclick="shiftSoloWeek(-7)" aria-label="Предыдущая неделя">‹</button>
+                        <button type="button" class="uluto-week-btn" onclick="shiftSoloWeek(7)" aria-label="Следующая неделя">›</button>
+                    </div>
+                </div>
+                <div class="uluto-week-days" id="solo-week-strip"></div>
+                <div class="date-bar" style="display:none;">
+                    <button class="btn-outline" onclick="shiftScheduleDate(-1)" data-i18n="btn_yest">◀ Вчера</button>
+                    <input type="date" id="solo-schedule-date" onchange="renderSoloSchedule(); if(window.renderSoloWeekStrip)renderSoloWeekStrip();">
+                    <button class="btn-outline" onclick="shiftScheduleDate(1)" data-i18n="btn_tom">Завтра ▶</button>
+                </div>
+            </div>
+
             <div class="panel-card">
                 <div class="panel-head">
-                    <h2 data-i18n="sched_title">📅 Моя сетка записей (1 колонка)</h2>
-                    <button class="btn-gold" onclick="openAddBookingModal()" data-i18n="btn_add_bk">+ Записать</button>
-                </div>
-
-                <div class="date-bar">
-                    <button class="btn-outline" onclick="shiftScheduleDate(-1)" data-i18n="btn_yest">◀ Вчера</button>
-                    <input type="date" id="solo-schedule-date" onchange="renderSoloSchedule()">
-                    <button class="btn-outline" onclick="shiftScheduleDate(1)" data-i18n="btn_tom">Завтра ▶</button>
+                    <h2 data-i18n="sched_title">Расписание на день</h2>
+                    <button class="btn-gold" onclick="openAddBookingModal()" data-i18n="btn_add_bk">+ Запись</button>
                 </div>
 
                 <div id="solo-upcoming-banner" style="display:none; margin-bottom: 12px;"></div>
@@ -1218,23 +1346,37 @@
         </div>
     </div>
 
-    <!-- Bottom Navigation -->
+    <!-- Floating Quick Add Booking Button (Uluto Style) -->
+    <button type="button" class="uluto-fab" id="solo-fab-add" onclick="openAddBookingModal()" aria-label="Новая запись">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+        <span data-i18n="btn_add_bk">Запись</span>
+    </button>
+
+    <!-- Bottom Navigation (Clean Uluto 4-Tab Bar) -->
     <nav class="bottom-nav">
         <button class="nav-item active" data-tab="schedule" onclick="switchSoloTab('schedule', this)">
-            <span class="icon">📅</span>
-            <span data-i18n="nav_sched">Записи</span>
+            <span class="icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <span data-i18n="nav_sched">Календарь</span>
         </button>
         <button class="nav-item" data-tab="workdays" onclick="switchSoloTab('workdays', this)">
-            <span class="icon">🗓</span>
-            <span data-i18n="nav_work">График и %</span>
+            <span class="icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <span data-i18n="nav_work">График</span>
         </button>
         <button class="nav-item" data-tab="services" onclick="switchSoloTab('services', this)">
-            <span class="icon">💈</span>
+            <span class="icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+            </span>
             <span data-i18n="nav_srv">Услуги</span>
         </button>
         <button class="nav-item" data-tab="settings" onclick="switchSoloTab('settings', this)">
-            <span class="icon">📱</span>
-            <span data-i18n="nav_qr">QR и Профиль</span>
+            <span class="icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            </span>
+            <span data-i18n="nav_qr">Ещё</span>
         </button>
     </nav>
 
@@ -1249,39 +1391,122 @@
                 status_active: 'Активен', menu_btn: '← Меню',
                 cw_banner_t: 'Ищете кресло для работы со своими клиентами?', cw_banner_d: 'Свободные оборудованные кресла в барбершопах города', cw_banner_btn: 'Найти кресло на карте →',
                 stat_t_lbl: 'Записей сегодня', stat_gross_lbl: 'Оборот по слотам', stat_gross_sub: 'Личные услуги', stat_net_lbl: 'Мой заработок', stat_net_sub: 'Чистыми на руки',
-                sched_title: '📅 Моя сетка записей (1 колонка)', btn_add_bk: '+ Записать', btn_yest: '◀ Вчера', btn_tom: 'Завтра ▶',
-                nav_sched: 'Записи', nav_work: 'График и %', nav_srv: 'Услуги', nav_qr: 'QR и Профиль'
+                sched_title: 'Расписание на день', btn_add_bk: '+ Запись', btn_yest: '◀ Вчера', btn_tom: 'Завтра ▶',
+                nav_sched: 'Календарь', nav_work: 'График', nav_srv: 'Услуги', nav_qr: 'Ещё'
             },
             kg: {
                 status_active: 'Активдүү', menu_btn: '← Меню',
                 cw_banner_t: 'Өз кардарларыңыз менен иштөө үчүн кресло издеп жатасызбы?', cw_banner_d: 'Шаардагы барбершоптордо бош жабдылган креслолор', cw_banner_btn: 'Картадан кресло табуу →',
                 stat_t_lbl: 'Бүгүнкү жазуулар', stat_gross_lbl: 'Жалпы сумма', stat_gross_sub: 'Жеке кызматтар', stat_net_lbl: 'Менин кирешем', stat_net_sub: 'Таза киреше',
-                sched_title: '📅 Менин жазуу торчом (1 тилке)', btn_add_bk: '+ Жазуу кошуу', btn_yest: '◀ Кечээ', btn_tom: 'Эртең ▶',
-                nav_sched: 'Жазуулар', nav_work: 'График жана %', nav_srv: 'Кызматтар', nav_qr: 'QR жана Профиль'
+                sched_title: 'Күндүк график', btn_add_bk: '+ Жазуу', btn_yest: '◀ Кечээ', btn_tom: 'Эртең ▶',
+                nav_sched: 'Календарь', nav_work: 'График', nav_srv: 'Кызматтар', nav_qr: 'Дагы'
             },
             uz: {
                 status_active: 'Faol', menu_btn: '← Menyu',
                 cw_banner_t: 'O\'z mijozlaringiz bilan ishlash uchun kreslo qidiryapsizmi?', cw_banner_d: 'Shahar barbershoplarida bo\'sh jihozlangan kreslolar', cw_banner_btn: 'Xaritadan kreslo topish →',
                 stat_t_lbl: 'Bugungi yozuvlar', stat_gross_lbl: 'Umumiy aylanma', stat_gross_sub: 'Shaxsiy xizmatlar', stat_net_lbl: 'Mening daromadim', stat_net_sub: 'Sof daromad',
-                sched_title: '📅 Mening yozuvlar jadvalim (1 ustun)', btn_add_bk: '+ Yozish', btn_yest: '◀ Kecha', btn_tom: 'Ertaga ▶',
-                nav_sched: 'Yozuvlar', nav_work: 'Jadval va %', nav_srv: 'Xizmatlar', nav_qr: 'QR va Profil'
+                sched_title: 'Kunlik jadval', btn_add_bk: '+ Yozish', btn_yest: '◀ Kecha', btn_tom: 'Ertaga ▶',
+                nav_sched: 'Kalendar', nav_work: 'Jadval', nav_srv: 'Xizmatlar', nav_qr: 'Yana'
             },
             kz: {
                 status_active: 'Белсенді', menu_btn: '← Мәзір',
                 cw_banner_t: 'Өз клиенттеріңізбен жұмыс істеуге кресло іздеп жүрсіз бе?', cw_banner_d: 'Қала барбершоптарындағы бос жабдықталған креслолар', cw_banner_btn: 'Картадан кресло табу →',
                 stat_t_lbl: 'Бүгінгі жазылулар', stat_gross_lbl: 'Жалпы айналым', stat_gross_sub: 'Жеке қызметтер', stat_net_lbl: 'Менің табысым', stat_net_sub: 'Таза қолға',
-                sched_title: '📅 Менің жазылу кестем (1 баған)', btn_add_bk: '+ Жазу', btn_yest: '◀ Кеше', btn_tom: 'Ертең ▶',
-                nav_sched: 'Жазылулар', nav_work: 'Кесте және %', nav_srv: 'Қызметтер', nav_qr: 'QR және Профиль'
+                sched_title: 'Күндік кесте', btn_add_bk: '+ Жазу', btn_yest: '◀ Кеше', btn_tom: 'Ертең ▶',
+                nav_sched: 'Күнтізбе', nav_work: 'Кесте', nav_srv: 'Қызметтер', nav_qr: 'Тағы'
             },
             en: {
                 status_active: 'Active', menu_btn: '← Menu',
                 cw_banner_t: 'Looking for a chair to work with your clients?', cw_banner_d: 'Available equipped chairs in city barbershops', cw_banner_btn: 'Find a chair on the map →',
                 stat_t_lbl: 'Bookings today', stat_gross_lbl: 'Gross revenue', stat_gross_sub: 'Personal services', stat_net_lbl: 'My earnings', stat_net_sub: 'Net take-home',
-                sched_title: '📅 My Schedule Grid (1 column)', btn_add_bk: '+ Add Booking', btn_yest: '◀ Yesterday', btn_tom: 'Tomorrow ▶',
-                nav_sched: 'Bookings', nav_work: 'Hours & %', nav_srv: 'Services', nav_qr: 'QR & Profile'
+                sched_title: 'Day Schedule', btn_add_bk: '+ Booking', btn_yest: '◀ Yesterday', btn_tom: 'Tomorrow ▶',
+                nav_sched: 'Calendar', nav_work: 'Hours', nav_srv: 'Services', nav_qr: 'More'
             }
         };
         let currentBarberLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
+
+        function formatIsoLocal(d) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function renderSoloWeekStrip() {
+            const strip = document.getElementById('solo-week-strip');
+            const monthLbl = document.getElementById('uluto-month-label');
+            const dateInp = document.getElementById('solo-schedule-date');
+            if (!strip || !dateInp) return;
+
+            const today = new Date();
+            const todayIso = formatIsoLocal(today);
+            const activeIso = dateInp.value || todayIso;
+            if (!dateInp.value) dateInp.value = activeIso;
+
+            const parts = activeIso.split('-').map(Number);
+            const anchor = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+            const dow = anchor.getDay();
+            const diffToMon = dow === 0 ? -6 : 1 - dow;
+            const monday = new Date(anchor);
+            monday.setDate(anchor.getDate() + diffToMon);
+
+            const locMap = { ru: 'ru-RU', kg: 'ru-RU', uz: 'uz-UZ', kz: 'kk-KZ', en: 'en-US' };
+            const loc = locMap[currentBarberLang] || 'ru-RU';
+            if (monthLbl) {
+                monthLbl.textContent = anchor.toLocaleDateString(loc, { month: 'long', year: 'numeric' });
+            }
+
+            const wdNames = currentBarberLang === 'en'
+                ? ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
+                : ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
+
+            strip.innerHTML = '';
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(monday);
+                d.setDate(monday.getDate() + i);
+                const iso = formatIsoLocal(d);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'uluto-day-pill' + (iso === activeIso ? ' active' : '') + (iso === todayIso ? ' today' : '');
+                btn.innerHTML = `<span class="wd">${wdNames[i]}</span><span class="dn">${d.getDate()}</span>`;
+                btn.onclick = () => {
+                    dateInp.value = iso;
+                    if (typeof renderSoloSchedule === 'function') renderSoloSchedule();
+                    renderSoloWeekStrip();
+                };
+                strip.appendChild(btn);
+            }
+        }
+        window.renderSoloWeekStrip = renderSoloWeekStrip;
+
+        function jumpSoloToday() {
+            const dateInp = document.getElementById('solo-schedule-date');
+            if (!dateInp) return;
+            dateInp.value = formatIsoLocal(new Date());
+            if (typeof renderSoloSchedule === 'function') renderSoloSchedule();
+            renderSoloWeekStrip();
+        }
+
+        function shiftSoloWeek(days) {
+            const dateInp = document.getElementById('solo-schedule-date');
+            if (!dateInp) return;
+            const base = dateInp.value ? new Date(dateInp.value + 'T12:00:00') : new Date();
+            base.setDate(base.getDate() + days);
+            dateInp.value = formatIsoLocal(base);
+            if (typeof renderSoloSchedule === 'function') renderSoloSchedule();
+            renderSoloWeekStrip();
+        }
+
+        const _origSwitchSoloTab = window.switchSoloTab;
+        if (typeof _origSwitchSoloTab === 'function') {
+            window.switchSoloTab = function (tabName, btn) {
+                _origSwitchSoloTab(tabName, btn);
+                const fab = document.getElementById('solo-fab-add');
+                if (fab) fab.style.display = tabName === 'schedule' ? 'inline-flex' : 'none';
+                if (tabName === 'schedule') renderSoloWeekStrip();
+            };
+        }
+
         function changeBarberLang(lang) {
             if (!BARBER_I18N[lang]) lang = 'ru';
             currentBarberLang = lang;
@@ -1296,8 +1521,10 @@
             });
             if (typeof renderSoloSchedule === 'function') renderSoloSchedule();
             if (typeof renderSoloServices === 'function') renderSoloServices();
+            renderSoloWeekStrip();
         }
         changeBarberLang(currentBarberLang);
+        setTimeout(renderSoloWeekStrip, 300);
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(function () {});
         }
