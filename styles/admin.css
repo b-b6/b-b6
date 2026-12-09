@@ -1,29 +1,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root, [data-theme="dark"], [data-theme="light"] {
-    --navy: #0c192c;
-    --navy-light: #182b45;
-    --navy-soft: #f0f4f9;
-    --navy-line: #d5e2f0;
-    --burgundy: #7a1c2d;
-    --burgundy-dark: #5c1220;
-    --burgundy-soft: #fbf0f2;
-    --burgundy-line: #f0cdd3;
-    --bg-main: #f0f4f9;
-    --bg-dark: #e9ecef;
+    --navy: #0f172a;
+    --navy-light: #1e293b;
+    --navy-soft: #f1f5f9;
+    --navy-line: #dce4f0;
+    --burgundy: #2563eb;
+    --burgundy-dark: #1d4ed8;
+    --burgundy-soft: #eff6ff;
+    --burgundy-line: #bfdbfe;
+    --bg-main: #f5f7fb;
+    --bg-dark: #eef2f7;
     --surface: #ffffff;
     --surface-hover: #f5f7fa;
     --surface-active: #e6ecf2;
-    --text-main: #0c192c;
-    --text-secondary: #243348;
-    --text-muted: #6c7a8e;
-    --accent: #7a1c2d;
-    --accent-gold: #5c1220;
-    --accent-blue: #0a84ff;
+    --text-main: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent: #2563eb;
+    --accent-gold: #1d4ed8;
+    --accent-blue: #2563eb;
     --border: #e6ecf2;
     --border-strong: #d5e2f0;
-    --danger: #c13515;
-    --success: #00873d;
+    --danger: #dc2626;
+    --success: #16a34a;
     --warning: #b45309;
     --overlay-light: rgba(12, 25, 44, 0.04);
     --overlay-mid: rgba(12, 25, 44, 0.08);
@@ -135,7 +135,7 @@ html, body {
     background: var(--burgundy);
     color: #ffffff;
     font-weight: 800;
-    box-shadow: 0 4px 14px rgba(122, 28, 45, 0.25);
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.24);
 }
 
 /* ── MAIN CONTAINER ── */
@@ -264,20 +264,20 @@ h4 {
     color: #ffffff;
     font-family: var(--font-sans);
     font-size: 0.9rem;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     transition: var(--transition);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 4px 14px rgba(122, 28, 45, 0.25);
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.22);
 }
 
 .btn:hover {
     background: var(--burgundy-dark);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(122, 28, 45, 0.32);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.30);
 }
 
 .btn-outline {
@@ -475,4 +475,64 @@ table td {
     .stat-num {
         font-size: 1.5rem;
     }
+
+    .admin-container {
+        padding-bottom: 92px;
+    }
+
+    .admin-bottom-nav {
+        display: flex !important;
+    }
+}
+
+/* ── ULUTO MOBILE BOTTOM NAV (ADMIN) ── */
+.admin-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 66px;
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+    z-index: 600;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+}
+
+.admin-bnav-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 2px;
+}
+
+.admin-bnav-btn.active {
+    color: var(--burgundy);
+    font-weight: 700;
+}
+
+.admin-bnav-ic {
+    width: 42px;
+    height: 26px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-bnav-btn.active .admin-bnav-ic {
+    background: var(--burgundy-soft);
 }

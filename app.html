@@ -52,9 +52,17 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        html, body {
+        html {
+            width: 100%;
             min-height: 100dvh;
-            background: #e9ecef;
+            background: #f5f7fb;
+            overflow-x: hidden;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100dvh;
+            background: #f5f7fb;
             color: var(--ink);
             font-family: var(--font-sans);
             -webkit-font-smoothing: antialiased;
@@ -62,8 +70,66 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 20px 16px;
+            padding: 16px;
             overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .partner-switch-footer {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .partner-switch-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--ink2);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .partner-switch-btn:hover {
+            background: var(--soft);
+            border-color: var(--navy-line);
+        }
+
+        .back-to-client-btn {
+            background: var(--soft);
+            border: 1px solid var(--line);
+            color: var(--ink2);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .client-saved-card {
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            text-align: left;
         }
 
         .app-container {
@@ -644,60 +710,158 @@
             </div>
         </div>
 
-        <div class="brand-header">
-            <h1 data-i18n="hero_title">Найти барбершоп</h1>
-            <p data-i18n="hero_sub">Карта и онлайн-запись рядом с вами</p>
+        <!-- 1. CLIENT HOME (DEFAULT: SIMPLE & CLIENT-ONLY) -->
+        <div id="client-entry-view">
+            <div class="brand-header">
+                <h1 data-i18n="hero_title">Найти барбершоп</h1>
+                <p data-i18n="hero_sub">Карта, отзывы и запись за 30 секунд</p>
+            </div>
+
+            <div class="role-cards">
+                <button type="button" class="role-card primary-role" onclick="handleClientRole()">
+                    <div class="role-icon">
+                        <i data-lucide="map-pin" style="width:22px;height:22px;"></i>
+                        <span class="dot-open"></span>
+                    </div>
+                    <div class="role-info">
+                        <div class="role-title">
+                            <span data-i18n="role_client_title">Найти барбершоп на карте</span>
+                        </div>
+                        <div class="role-desc" data-i18n="role_client_desc">Салоны рядом по GPS и свободные окна</div>
+                    </div>
+                    <i data-lucide="chevron-right" class="role-arrow"></i>
+                </button>
+
+                <button type="button" class="role-card" onclick="openClientHubModal()">
+                    <div class="role-icon">
+                        <i data-lucide="calendar-check" style="width:19px;height:19px;"></i>
+                    </div>
+                    <div class="role-info">
+                        <div class="role-title">
+                            <span data-i18n="client_my_btn">Мои записи и избранное</span>
+                        </div>
+                        <div class="role-desc" id="client-hub-sub" data-i18n="client_my_sub">История визитов и сохранённые салоны</div>
+                    </div>
+                    <i data-lucide="chevron-right" class="role-arrow"></i>
+                </button>
+            </div>
+
+            <div class="partner-switch-footer">
+                <button type="button" class="partner-switch-btn" onclick="switchEntryView('partner')">
+                    <span data-i18n="for_business_btn">✂️ Для барберов и владельцев салонов</span>
+                    <span style="color:var(--burgundy);">→</span>
+                </button>
+            </div>
         </div>
 
-        <!-- ROLE SELECTION -->
-        <div class="role-cards">
-            <!-- 1. КЛИЕНТ -->
-            <button type="button" class="role-card primary-role" onclick="handleClientRole()">
-                <div class="role-icon">
-                    <i data-lucide="map-pin" style="width:22px;height:22px;"></i>
-                    <span class="dot-open"></span>
-                </div>
-                <div class="role-info">
-                    <div class="role-title">
-                        <span data-i18n="role_client_title">Открыть карту</span>
-                    </div>
-                    <div class="role-desc" data-i18n="role_client_desc">Барбершопы рядом по GPS и запись</div>
-                </div>
-                <i data-lucide="chevron-right" class="role-arrow"></i>
-            </button>
+        <!-- 2. PARTNER PORTAL (ULUTO LOGIC: REGISTER FIRST, THEN LOGIN) -->
+        <div id="partner-entry-view" style="display:none;">
+            <button type="button" class="back-to-client-btn" onclick="switchEntryView('client')" data-i18n="back_to_clients">← Для клиентов</button>
 
-            <div class="partner-divider" data-i18n="partner_section">Для партнёров</div>
+            <div class="brand-header" style="margin-bottom:16px;">
+                <h1 data-i18n="biz_title">Кабинет барбера и салона</h1>
+                <p data-i18n="biz_sub">14 дней бесплатно · запись открыта сразу</p>
+            </div>
 
-            <!-- 2. ВЛАДЕЛЕЦ БАРБЕРШОПА -->
-            <button type="button" class="role-card" onclick="openOwnerModal()">
-                <div class="role-icon">
-                    <i data-lucide="building-2" style="width:19px;height:19px;"></i>
-                </div>
-                <div class="role-info">
-                    <div class="role-title">
-                        <span data-i18n="role_owner_title">Владелец салона</span>
+            <div class="role-cards">
+                <!-- PRIMARY FOR NEW PARTNERS: REGISTER FIRST -->
+                <button type="button" class="role-card primary-role" onclick="openPartnerRolePickerModal()">
+                    <div class="role-icon">
+                        <i data-lucide="sparkles" style="width:22px;height:22px;"></i>
                     </div>
-                    <div class="role-desc" data-i18n="role_owner_desc">Расписание, мастера и аналитика</div>
-                </div>
-                <i data-lucide="chevron-right" class="role-arrow"></i>
-            </button>
+                    <div class="role-info">
+                        <div class="role-title">
+                            <span data-i18n="biz_register_btn">Зарегистрироваться бесплатно</span>
+                        </div>
+                        <div class="role-desc" data-i18n="biz_register_desc">Настройка мастера или салона за 1 минуту</div>
+                    </div>
+                    <i data-lucide="chevron-right" class="role-arrow"></i>
+                </button>
 
-            <!-- 3. Я МАСТЕР (СОЛО) -->
-            <button type="button" class="role-card" onclick="openMasterModal()">
-                <div class="role-icon">
-                    <i data-lucide="scissors" style="width:19px;height:19px;"></i>
-                </div>
-                <div class="role-info">
-                    <div class="role-title">
-                        <span data-i18n="role_master_title">Мастер</span>
+                <div class="partner-divider" data-i18n="already_account_div">Уже есть аккаунт? Войти</div>
+
+                <!-- 2. ВЛАДЕЛЕЦ БАРБЕРШОПА (ВХОД) -->
+                <button type="button" class="role-card" onclick="openOwnerModal()">
+                    <div class="role-icon">
+                        <i data-lucide="building-2" style="width:19px;height:19px;"></i>
                     </div>
-                    <div class="role-desc" data-i18n="role_master_desc">Личный график и записи</div>
-                </div>
-                <i data-lucide="chevron-right" class="role-arrow"></i>
-            </button>
+                    <div class="role-info">
+                        <div class="role-title">
+                            <span data-i18n="role_owner_title">Владелец салона</span>
+                        </div>
+                        <div class="role-desc" data-i18n="role_owner_desc">Войти в кабинет салона</div>
+                    </div>
+                    <i data-lucide="chevron-right" class="role-arrow"></i>
+                </button>
+
+                <!-- 3. Я МАСТЕР (ВХОД) -->
+                <button type="button" class="role-card" onclick="openMasterModal()">
+                    <div class="role-icon">
+                        <i data-lucide="scissors" style="width:19px;height:19px;"></i>
+                    </div>
+                    <div class="role-info">
+                        <div class="role-title">
+                            <span data-i18n="role_master_title">Мастер</span>
+                        </div>
+                        <div class="role-desc" data-i18n="role_master_desc">Войти в личный график</div>
+                    </div>
+                    <i data-lucide="chevron-right" class="role-arrow"></i>
+                </button>
+            </div>
         </div>
 
         <div class="gps-status-toast" id="gps-toast"></div>
+    </div>
+
+    <!-- ══════════ MODAL 0: КЛИЕНТСКИЙ КАБИНЕТ (МОИ ЗАПИСИ И ИЗБРАННОЕ) ══════════ -->
+    <div class="modal-overlay" id="client-hub-modal">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h2><i data-lucide="calendar-check" style="width:20px;height:20px;"></i> <span>Мои записи</span></h2>
+                <button type="button" class="close-btn" onclick="closeRoleModals()"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+            </div>
+            <div id="client-hub-auth-bar" style="margin-bottom:14px;"></div>
+            <div id="client-hub-bookings-list" style="margin-bottom:14px;"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <a href="barbermap_kg.html?filter=fav" class="btn-gold" style="margin-top:0; background:var(--soft); color:var(--navy); border:1px solid var(--line); box-shadow:none; text-decoration:none; font-size:13px;">❤️ Избранное</a>
+                <button type="button" class="btn-gold" style="margin-top:0; font-size:13px;" onclick="handleClientRole()">Найти салон →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════ MODAL 0B: ВЫБОР КТО РЕГИСТРИРУЕТСЯ (МАСТЕР ИЛИ САЛОН) ══════════ -->
+    <div class="modal-overlay" id="partner-role-picker-modal">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h2><span>Создать кабинет</span></h2>
+                <button type="button" class="close-btn" onclick="closeRoleModals()"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+            </div>
+            <div class="onb-heading" style="font-size:18px;">Как вы работаете?</div>
+            <div class="onb-sub">Подберём нужный формат за пару шагов.</div>
+            <div class="role-cards" style="gap:10px;">
+                <button type="button" class="role-card" onclick="openRequestAccessModal('master')">
+                    <div class="role-icon"><i data-lucide="scissors" style="width:19px;height:19px;"></i></div>
+                    <div class="role-info">
+                        <div class="role-title">Я Мастер</div>
+                        <div class="role-desc">Работаю сам, нужна личная запись и график</div>
+                    </div>
+                    <i data-lucide="chevron-right" class="role-arrow"></i>
+                </button>
+                <button type="button" class="role-card" onclick="openRequestAccessModal('owner')">
+                    <div class="role-icon"><i data-lucide="building-2" style="width:19px;height:19px;"></i></div>
+                    <div class="role-info">
+                        <div class="role-title">Владелец барбершопа</div>
+                        <div class="role-desc">Салон, несколько мастеров и учёт</div>
+                    </div>
+                    <i data-lucide="chevron-right" class="role-arrow"></i>
+                </button>
+            </div>
+            <div class="partner-divider" style="margin-top:16px;">Уже есть аккаунт?</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+                <button type="button" onclick="openMasterModal()" style="padding:10px; border-radius:12px; border:1px solid var(--line); background:var(--soft); color:var(--navy); font-weight:700; font-size:12.5px; cursor:pointer;">Войти (Мастер)</button>
+                <button type="button" onclick="openOwnerModal()" style="padding:10px; border-radius:12px; border:1px solid var(--line); background:var(--soft); color:var(--navy); font-weight:700; font-size:12.5px; cursor:pointer;">Войти (Салон)</button>
+            </div>
+        </div>
     </div>
 
     <!-- ══════════ MODAL 1: ВХОД ВЛАДЕЛЬЦА САЛОНА (EMAIL + ПАРОЛЬ ИЛИ ID + PIN) ══════════ -->
@@ -1050,14 +1214,22 @@
             ru: {
                 shops_count: "● 1 218 барбершопов",
                 hero_title: "Найти барбершоп",
-                hero_sub: "Карта и онлайн-запись рядом с вами",
-                partner_section: "Для партнёров",
-                role_client_title: "Открыть карту",
-                role_client_desc: "Барбершопы рядом по GPS и запись",
+                hero_sub: "Карта, отзывы и запись за 30 секунд",
+                role_client_title: "Найти барбершоп на карте",
+                role_client_desc: "Салоны рядом по GPS и свободные окна",
+                client_my_btn: "Мои записи и избранное",
+                client_my_sub: "История визитов и сохранённые салоны",
+                for_business_btn: "✂️ Для барберов и владельцев салонов",
+                back_to_clients: "← Для клиентов",
+                biz_title: "Кабинет барбера и салона",
+                biz_sub: "14 дней бесплатно · запись открыта сразу",
+                biz_register_btn: "Зарегистрироваться бесплатно",
+                biz_register_desc: "Настройка мастера или салона за 1 минуту",
+                already_account_div: "Уже есть аккаунт? Войти",
                 role_owner_title: "Владелец салона",
-                role_owner_desc: "Расписание, мастера и аналитика",
+                role_owner_desc: "Войти в кабинет салона",
                 role_master_title: "Мастер",
-                role_master_desc: "Личный график и записи",
+                role_master_desc: "Войти в личный график",
                 owner_modal_title: "Вход для Владельца",
                 owner_lock_note: "🔒 <b>Закрытый доступ:</b> у каждого салона строго своя админка. Введите ваш <b>цифровой ID</b> и <b>4-значный пароль</b>, выданные главным администратором.",
                 owner_id_lbl: "1. Цифровой ID салона (только цифры)",
@@ -1087,14 +1259,22 @@
             kg: {
                 shops_count: "● 1 218 барбершоп",
                 hero_title: "Барбершоп табуу",
-                hero_sub: "Карта жана онлайн жазылуу",
-                partner_section: "Өнөктөштөр үчүн",
-                role_client_title: "Картаны ачуу",
-                role_client_desc: "GPS боюнча жакын барбершоптор",
+                hero_sub: "Карта, сын-пикирлер жана тез жазылуу",
+                role_client_title: "Картадан барбершоп табуу",
+                role_client_desc: "GPS боюнча жакын салондор",
+                client_my_btn: "Менин жазылууларым",
+                client_my_sub: "Келүү тарыхы жана тандалгандар",
+                for_business_btn: "✂️ Барберлер жана салон ээлери үчүн",
+                back_to_clients: "← Кардарларга",
+                biz_title: "Чебер жана салон кабинети",
+                biz_sub: "14 күн бекер · дароо иштейт",
+                biz_register_btn: "Бекер катталуу",
+                biz_register_desc: "1 мүнөттө салонду же чеберди кошуу",
+                already_account_div: "Аккаунтуңуз барбы? Кирүү",
                 role_owner_title: "Салон ээси",
-                role_owner_desc: "График, чеберлер жана аналитика",
+                role_owner_desc: "Салон кабинетине кирүү",
                 role_master_title: "Чебер",
-                role_master_desc: "Жеке график жана жазылуулар",
+                role_master_desc: "Жеке графикке кирүү",
                 owner_modal_title: "Салон ээси үчүн кирүү",
                 owner_lock_note: "🔒 <b>Жабык кирүү:</b> ар бир салондун өзүнүн гана админкасы бар. Башкы администратор берген <b>сандык ID</b> жана <b>4 орундуу сырсөздү</b> киргизиңиз.",
                 owner_id_lbl: "1. Салондун сандык ID'си (сандар гана)",
@@ -1124,14 +1304,22 @@
             uz: {
                 shops_count: "● 1 218 ta barbershop",
                 hero_title: "Barbershop topish",
-                hero_sub: "Xarita va onlayn yozilish",
-                partner_section: "Hamkorlar uchun",
-                role_client_title: "Xaritani ochish",
-                role_client_desc: "GPS orqali yaqin barbershoplar",
+                hero_sub: "Xarita, sharhlar va 30 soniyada yozilish",
+                role_client_title: "Xaritadan barbershop topish",
+                role_client_desc: "GPS orqali yaqin salonlar va bo'sh vaqtlar",
+                client_my_btn: "Yozuvlarim va saralanganlar",
+                client_my_sub: "Tashriflar tarixi va saqlangan salonlar",
+                for_business_btn: "✂️ Sartaroshlar va salon egalari uchun",
+                back_to_clients: "← Mijozlarga",
+                biz_title: "Usta va salon kabineti",
+                biz_sub: "14 kun bepul · darhol yozilish ochiladi",
+                biz_register_btn: "Bepul ro'yxatdan o'tish",
+                biz_register_desc: "1 daqiqada usta yoki salonni sozlash",
+                already_account_div: "Akkauntingiz bormi? Kirish",
                 role_owner_title: "Salon egasi",
-                role_owner_desc: "Jadval, ustalar va tahlil",
+                role_owner_desc: "Salon kabinetiga kirish",
                 role_master_title: "Usta",
-                role_master_desc: "Shaxsiy jadval va yozuvlar",
+                role_master_desc: "Shaxsiy jadvalga kirish",
                 owner_modal_title: "Salon egasi uchun kirish",
                 owner_lock_note: "🔒 <b>Yopiq kirish:</b> har bir salonning o'z admin paneli bor. Bosh administrator bergan <b>raqamli ID</b> va <b>4 xonali parolni</b> kiriting.",
                 owner_id_lbl: "1. Salon raqamli ID'si (faqat raqamlar)",
@@ -1161,14 +1349,22 @@
             kz: {
                 shops_count: "● 1 218 барбершоп",
                 hero_title: "Барбершоп табу",
-                hero_sub: "Карта және онлайн жазылу",
-                partner_section: "Серіктестер үшін",
-                role_client_title: "Картаны ашу",
-                role_client_desc: "GPS арқылы жақын барбершоптар",
+                hero_sub: "Карта, пікірлер және 30 секундта жазылу",
+                role_client_title: "Картадан барбершоп табу",
+                role_client_desc: "GPS арқылы жақын салондар",
+                client_my_btn: "Менің жазылуларым",
+                client_my_sub: "Келу тарихы және таңдаулылар",
+                for_business_btn: "✂️ Барберлер мен салон иелері үшін",
+                back_to_clients: "← Клиенттерге",
+                biz_title: "Шебер мен салон кабинеті",
+                biz_sub: "14 күн тегін · бірден іске қосылады",
+                biz_register_btn: "Тегін тіркелу",
+                biz_register_desc: "1 минутта шебер не салонды баптау",
+                already_account_div: "Аккаунтыңыз бар ма? Кіру",
                 role_owner_title: "Салон иесі",
-                role_owner_desc: "Кесте, шеберлер және талдау",
+                role_owner_desc: "Салон кабинетіне кіру",
                 role_master_title: "Шебер",
-                role_master_desc: "Жеке кесте және жазылулар",
+                role_master_desc: "Жеке кестеге кіру",
                 owner_modal_title: "Салон иесі үшін кіру",
                 owner_lock_note: "🔒 <b>Жабық кіру:</b> әр салонның жеке админкасы бар. Бас әкімші берген <b>сандық ID</b> мен <b>4 таңбалы құпиясөзді</b> енгізіңіз.",
                 owner_id_lbl: "1. Салонның сандық ID-і (тек цифрлар)",
@@ -1198,14 +1394,22 @@
             en: {
                 shops_count: "● 1,218 barbershops",
                 hero_title: "Find a Barbershop",
-                hero_sub: "Map & online booking nearby",
-                partner_section: "For Partners",
-                role_client_title: "Open Map",
-                role_client_desc: "Nearby barbershops via GPS & booking",
+                hero_sub: "Map, reviews & 30-sec booking",
+                role_client_title: "Find Barbershops on Map",
+                role_client_desc: "Nearby salons via GPS & open slots",
+                client_my_btn: "My Bookings & Saved",
+                client_my_sub: "Visit history & favorite salons",
+                for_business_btn: "✂️ For Barbers & Salon Owners",
+                back_to_clients: "← For Clients",
+                biz_title: "Barber & Salon Cabinet",
+                biz_sub: "14 days free · instant booking page",
+                biz_register_btn: "Register for Free",
+                biz_register_desc: "Set up solo barber or salon in 1 minute",
+                already_account_div: "Already have an account? Sign in",
                 role_owner_title: "Salon Owner",
-                role_owner_desc: "Schedule, barbers & analytics",
+                role_owner_desc: "Sign in to salon dashboard",
                 role_master_title: "Barber",
-                role_master_desc: "Personal schedule & bookings",
+                role_master_desc: "Sign in to personal schedule",
                 owner_modal_title: "Owner Login",
                 owner_lock_note: "🔒 <b>Private Access:</b> each salon has its own dedicated dashboard. Enter your <b>numeric ID</b> and <b>4-digit PIN</b> issued by the administrator.",
                 owner_id_lbl: "1. Numeric Salon ID (digits only)",
@@ -1279,6 +1483,109 @@
             return list;
         }
 
+        function switchEntryView(mode) {
+            const clientView = document.getElementById('client-entry-view');
+            const partnerView = document.getElementById('partner-entry-view');
+            const isPartner = mode === 'partner';
+            if (clientView) clientView.style.display = isPartner ? 'none' : 'block';
+            if (partnerView) partnerView.style.display = isPartner ? 'block' : 'none';
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        }
+
+        function openPartnerRolePickerModal() {
+            closeRoleModals();
+            const modal = document.getElementById('partner-role-picker-modal');
+            if (modal) modal.classList.add('active');
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        }
+
+        async function openClientHubModal() {
+            closeRoleModals();
+            const modal = document.getElementById('client-hub-modal');
+            const authBar = document.getElementById('client-hub-auth-bar');
+            const listBox = document.getElementById('client-hub-bookings-list');
+            if (!modal) return;
+
+            let curUser = null;
+            try {
+                if (window.appDB && window.appDB.getCurrentAuthUser) {
+                    curUser = await window.appDB.getCurrentAuthUser(600);
+                }
+            } catch (_) {}
+
+            if (authBar) {
+                if (curUser && curUser.email) {
+                    authBar.innerHTML = `<div class="client-saved-card" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0;">
+                        <div>
+                            <div style="font-size:13px; font-weight:800; color:var(--navy);">${curUser.displayName || 'Мой аккаунт'}</div>
+                            <div style="font-size:11.5px; color:var(--muted);">${curUser.email}</div>
+                        </div>
+                        <span style="font-size:11px; font-weight:700; color:var(--green); background:var(--green-bg); padding:3px 8px; border-radius:999px;">Подключён</span>
+                    </div>`;
+                } else {
+                    authBar.innerHTML = `<button type="button" class="google-btn-uluto" style="margin-bottom:0;" onclick="loginClientHubGoogle()">
+                        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        <span>Войти через Google (история и бонусы)</span>
+                    </button>`;
+                }
+            }
+
+            // Collect recent client bookings from localStorage across saved shops
+            const items = [];
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i) || '';
+                    if (key.startsWith('client_last_booking_') || key.endsWith('_client_bookings') || key === 'my_recent_bookings') {
+                        const raw = localStorage.getItem(key);
+                        if (!raw) continue;
+                        const parsed = JSON.parse(raw);
+                        const arr = Array.isArray(parsed) ? parsed : [parsed];
+                        arr.forEach(b => {
+                            if (b && (b.serviceName || b.service || b.shopName || b.date)) items.push(b);
+                        });
+                    }
+                }
+            } catch (_) {}
+
+            if (listBox) {
+                if (items.length === 0) {
+                    listBox.innerHTML = `<div class="client-saved-card" style="text-align:center; padding:18px 14px;">
+                        <div style="font-size:13.5px; font-weight:700; color:var(--navy); margin-bottom:4px;">Пока нет активных записей</div>
+                        <div style="font-size:12px; color:var(--muted);">Выберите барбершоп на карте и запишитесь за 30 секунд.</div>
+                    </div>`;
+                } else {
+                    listBox.innerHTML = items.slice(0, 4).map(b => {
+                        const title = b.shopName || b.tenantName || 'Барбершоп';
+                        const srv = b.serviceName || b.service || 'Услуга';
+                        const when = [b.date, b.time].filter(Boolean).join(' · ');
+                        const href = b.tenantId ? `index.html?id=${encodeURIComponent(b.tenantId)}` : 'barbermap_kg.html';
+                        return `<a href="${href}" class="client-saved-card" style="display:flex; align-items:center; justify-content:space-between; text-decoration:none;">
+                            <div>
+                                <div style="font-size:13.5px; font-weight:700; color:var(--navy);">${title}</div>
+                                <div style="font-size:12px; color:var(--muted); margin-top:2px;">${srv}${when ? ' · ' + when : ''}</div>
+                            </div>
+                            <span style="color:var(--burgundy); font-weight:800;">→</span>
+                        </a>`;
+                    }).join('');
+                }
+            }
+
+            modal.classList.add('active');
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        }
+
+        async function loginClientHubGoogle() {
+            try {
+                if (!window.appDB || !window.appDB.initPromise) return;
+                await window.appDB.initPromise;
+                const { getAuth, GoogleAuthProvider, signInWithPopup } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js');
+                await signInWithPopup(getAuth(window.appDB.app), new GoogleAuthProvider());
+                openClientHubModal();
+            } catch (e) {
+                alert((window.appDB && window.appDB.mapAuthError) ? window.appDB.mapAuthError(e) : 'Не удалось войти через Google');
+            }
+        }
+
         // 1. AUTO-CHECK DEFERRED DEEP LINK & SAVED SESSION ON LAUNCH
         (function initLaunchRouting() {
             const params = new URLSearchParams(window.location.search);
@@ -1294,6 +1601,7 @@
             const reqAccessRole = params.get('request_access');
             if (reqAccessRole === 'owner' || reqAccessRole === 'master') {
                 window.addEventListener('DOMContentLoaded', () => {
+                    switchEntryView('partner');
                     openRequestAccessModal(reqAccessRole);
                 });
                 return;
@@ -1303,10 +1611,18 @@
             const openRole = params.get('open');
             if (openRole === 'owner' || openRole === 'master') {
                 window.addEventListener('DOMContentLoaded', () => {
+                    switchEntryView('partner');
                     if (openRole === 'master') openMasterModal();
                     else openOwnerModal();
                 });
                 return;
+            }
+
+            // B3. If opened from Partner cabinet ("← Меню") or with ?partner=1, show Partner Portal (Register first + Login)
+            if (params.get('partner') === '1' || params.get('switch_role') === '1' || params.get('logged_out') === '1') {
+                window.addEventListener('DOMContentLoaded', () => {
+                    switchEntryView('partner');
+                });
             }
 
             // C. Check Saved Owner / Master Session (only if numeric ID exists in Super Admin list)

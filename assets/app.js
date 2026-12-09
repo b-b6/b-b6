@@ -1533,6 +1533,24 @@ const i18n = {
 
             myHistory.push(bookingData.id); saveDB(DB_MY_HISTORY, myHistory);
 
+            try {
+                const stNowSave = getSettings();
+                const recents = JSON.parse(localStorage.getItem('my_recent_bookings') || '[]');
+                const summaryRec = {
+                    id: String(committedEntry.id || bookingData.id || ''),
+                    tenantId: String((window.appDB && window.appDB.tenantId) || ''),
+                    shopName: (stNowSave && (stNowSave.shopName || stNowSave.soloMasterName)) || 'Барбершоп',
+                    serviceName: bookingData.serviceName || '',
+                    masterName: bookingData.masterName || '',
+                    date: bookingData.date || '',
+                    time: bookingData.time || '',
+                    createdAt: Date.now()
+                };
+                const filteredRec = (Array.isArray(recents) ? recents : []).filter(r => r && r.id !== summaryRec.id);
+                filteredRec.unshift(summaryRec);
+                localStorage.setItem('my_recent_bookings', JSON.stringify(filteredRec.slice(0, 12)));
+            } catch (e) {}
+
             if (bookingData.name) {
                 try { localStorage.setItem('barber_client_name', bookingData.name); } catch(e) {}
             }
