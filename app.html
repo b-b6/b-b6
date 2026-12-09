@@ -86,31 +86,30 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-bottom: 16px;
-            margin-bottom: 18px;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
             border-bottom: 1px solid var(--line);
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
             font-weight: 800;
-            font-size: 20px;
+            font-size: 18px;
             letter-spacing: -.03em;
             text-decoration: none;
             color: var(--navy);
         }
 
         .logo .mk {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
             background: var(--navy);
             color: #fff;
             display: grid;
             place-items: center;
-            box-shadow: 0 3px 10px rgba(12, 25, 44, .22);
         }
 
         .logo .map-word {
@@ -118,20 +117,19 @@
         }
 
         .logo .tag {
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 700;
-            padding: 2px 7px;
+            padding: 2px 6px;
             border-radius: 6px;
-            background: var(--burgundy-soft);
-            color: var(--burgundy);
-            border: 1px solid var(--burgundy-line);
+            background: var(--soft);
+            color: var(--muted);
             letter-spacing: .04em;
         }
 
         .status-open-pill {
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 600;
-            padding: 3px 9px;
+            padding: 3px 8px;
             border-radius: 999px;
             color: var(--green);
             background: var(--green-bg);
@@ -139,42 +137,61 @@
 
         .brand-header {
             text-align: left;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .brand-header h1 {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 800;
-            letter-spacing: -0.025em;
+            letter-spacing: -0.03em;
             color: var(--navy);
-            margin-bottom: 5px;
-            line-height: 1.2;
+            margin-bottom: 4px;
+            line-height: 1.18;
         }
 
         .brand-header p {
             color: var(--muted);
             font-size: 13.5px;
             font-weight: 500;
-            line-height: 1.45;
+            line-height: 1.4;
         }
 
-        /* ── 3 ROLE CARDS ── */
+        /* ── ROLE CARDS (MINIMALIST) ── */
         .role-cards {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
+        }
+
+        .partner-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0 2px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 0.02em;
+        }
+
+        .partner-divider::before,
+        .partner-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--line);
         }
 
         .role-card {
             background: #ffffff;
-            border: 1.5px solid var(--line);
-            border-radius: 18px;
-            padding: 16px 16px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 13px 14px;
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             cursor: pointer;
-            transition: all 0.18s var(--ease);
+            transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
             text-align: left;
             width: 100%;
             color: var(--navy);
@@ -182,50 +199,53 @@
         }
 
         .role-card:hover, .role-card:active {
-            background: var(--navy-soft);
+            background: var(--soft);
             border-color: var(--navy-line);
-            transform: translateY(-1px);
-            box-shadow: var(--sh);
         }
 
         .role-card.primary-role {
-            border-color: var(--burgundy-line);
-            background: linear-gradient(to right, #ffffff, var(--burgundy-soft));
+            padding: 16px 16px;
+            border-radius: 18px;
+            border-color: var(--burgundy);
+            background: var(--burgundy);
+            color: #ffffff;
         }
 
-        .role-card.primary-role:hover {
-            border-color: var(--burgundy);
-            box-shadow: 0 6px 20px rgba(122, 28, 45, .12);
+        .role-card.primary-role:hover, .role-card.primary-role:active {
+            background: var(--burgundy-dark);
+            border-color: var(--burgundy-dark);
         }
 
         .role-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 15px;
-            background: var(--navy);
-            color: #ffffff;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--soft);
+            color: var(--navy);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(12, 25, 44, .18);
             position: relative;
         }
 
         .role-card.primary-role .role-icon {
-            background: var(--burgundy);
-            box-shadow: 0 4px 14px rgba(122, 28, 45, .28);
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
         }
 
         .role-icon .dot-open {
             position: absolute;
             right: -2px;
             bottom: -2px;
-            width: 12px;
-            height: 12px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
-            background: var(--green);
-            border: 2px solid #fff;
+            background: #22c55e;
+            border: 2px solid var(--burgundy);
         }
 
         .role-info {
@@ -234,42 +254,40 @@
         }
 
         .role-title {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
             letter-spacing: -0.015em;
             color: var(--navy);
-            margin-bottom: 3px;
+            margin-bottom: 2px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
+        }
+
+        .role-card.primary-role .role-title {
+            font-size: 16.5px;
+            color: #ffffff;
         }
 
         .role-card:hover .role-title {
             color: var(--burgundy);
         }
 
-        .role-tag {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: var(--burgundy-soft);
-            color: var(--burgundy);
-            border: 1px solid var(--burgundy-line);
-        }
-
-        .role-tag.navy-tag {
-            background: var(--navy-soft);
-            color: var(--navy);
-            border-color: var(--navy-line);
+        .role-card.primary-role:hover .role-title {
+            color: #ffffff;
         }
 
         .role-desc {
-            font-size: 13px;
+            font-size: 12.5px;
             color: var(--muted);
-            line-height: 1.38;
+            line-height: 1.35;
             font-weight: 400;
+        }
+
+        .role-card.primary-role .role-desc {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
         }
 
         .role-arrow {
@@ -278,9 +296,17 @@
             transition: transform 0.15s, color 0.15s;
         }
 
+        .role-card.primary-role .role-arrow {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
         .role-card:hover .role-arrow {
             color: var(--burgundy);
             transform: translateX(2px);
+        }
+
+        .role-card.primary-role:hover .role-arrow {
+            color: #ffffff;
         }
 
         /* ── MODALS FOR OWNER & SOLO MASTER AUTH ── */
@@ -487,39 +513,39 @@
         </div>
 
         <div class="brand-header">
-            <h1 data-i18n="hero_title">Выберите вашу роль</h1>
-            <p data-i18n="hero_sub">Единая платформа поиска барбершопов, онлайн-записи и управления салонами в СНГ (Кыргызстан, Узбекистан, Казахстан)</p>
+            <h1 data-i18n="hero_title">Найти барбершоп</h1>
+            <p data-i18n="hero_sub">Карта и онлайн-запись рядом с вами</p>
         </div>
 
-        <!-- 3 ROLE SELECTION BUTTONS -->
+        <!-- ROLE SELECTION -->
         <div class="role-cards">
             <!-- 1. КЛИЕНТ -->
             <button type="button" class="role-card primary-role" onclick="handleClientRole()">
                 <div class="role-icon">
-                    <i data-lucide="map-pin" style="width:24px;height:24px;"></i>
+                    <i data-lucide="map-pin" style="width:22px;height:22px;"></i>
                     <span class="dot-open"></span>
                 </div>
                 <div class="role-info">
                     <div class="role-title">
-                        <span data-i18n="role_client_title">Я Клиент</span>
-                        <span class="role-tag" data-i18n="role_client_tag">Записаться</span>
+                        <span data-i18n="role_client_title">Открыть карту</span>
                     </div>
-                    <div class="role-desc" data-i18n="role_client_desc">Интерактивная карта 1 218 барбершопов, умный поиск по GPS рядом с вами и онлайн-запись</div>
+                    <div class="role-desc" data-i18n="role_client_desc">Барбершопы рядом по GPS и запись</div>
                 </div>
                 <i data-lucide="chevron-right" class="role-arrow"></i>
             </button>
 
+            <div class="partner-divider" data-i18n="partner_section">Для партнёров</div>
+
             <!-- 2. ВЛАДЕЛЕЦ БАРБЕРШОПА -->
             <button type="button" class="role-card" onclick="openOwnerModal()">
                 <div class="role-icon">
-                    <i data-lucide="bar-chart-3" style="width:24px;height:24px;"></i>
+                    <i data-lucide="building-2" style="width:19px;height:19px;"></i>
                 </div>
                 <div class="role-info">
                     <div class="role-title">
-                        <span data-i18n="role_owner_title">Владелец барбершопа</span>
-                        <span class="role-tag navy-tag" data-i18n="role_owner_tag">Салон / CRM</span>
+                        <span data-i18n="role_owner_title">Владелец салона</span>
                     </div>
-                    <div class="role-desc" data-i18n="role_owner_desc">Панель управления салоном: мастера, расписание, выручка, коворкинг, QR и точка на карте</div>
+                    <div class="role-desc" data-i18n="role_owner_desc">Расписание, мастера и аналитика</div>
                 </div>
                 <i data-lucide="chevron-right" class="role-arrow"></i>
             </button>
@@ -527,14 +553,13 @@
             <!-- 3. Я МАСТЕР (СОЛО) -->
             <button type="button" class="role-card" onclick="openMasterModal()">
                 <div class="role-icon">
-                    <i data-lucide="scissors" style="width:24px;height:24px;"></i>
+                    <i data-lucide="scissors" style="width:19px;height:19px;"></i>
                 </div>
                 <div class="role-info">
                     <div class="role-title">
-                        <span data-i18n="role_master_title">Я Мастер</span>
-                        <span class="role-tag navy-tag" data-i18n="role_master_tag">Соло-кабинет</span>
+                        <span data-i18n="role_master_title">Мастер</span>
                     </div>
-                    <div class="role-desc" data-i18n="role_master_desc">Личное расписание в 1 колонку, автоподсчет заработка по %, аренда кресел и личный QR</div>
+                    <div class="role-desc" data-i18n="role_master_desc">Личный график и записи</div>
                 </div>
                 <i data-lucide="chevron-right" class="role-arrow"></i>
             </button>
@@ -558,22 +583,18 @@
 
             <!-- Блок входа по Email и паролю -->
             <div id="owner-email-pane">
-                <div style="background:var(--navy-soft); border:1px solid var(--navy-line); border-radius:14px; padding:10px 12px; margin-bottom:14px; font-size:12px; color:var(--navy); font-weight:600; line-height:1.45;">
-                    🔐 <b>Вход в кабинет салона:</b> введите ваш привязанный <b>Gmail</b> и пароль, или подайте заявку на регистрацию салона.
-                </div>
-
                 <div class="form-group">
                     <label style="display:flex; justify-content:space-between; align-items:center;">
-                        <span>1. Ваш Email (Gmail)</span>
-                        <button type="button" onclick="openRequestAccessModal('owner')" style="background:none; border:none; color:var(--burgundy); font-size:11.5px; font-weight:800; cursor:pointer; text-decoration:underline;">Регистрация →</button>
+                        <span>Email (Gmail)</span>
+                        <button type="button" onclick="openRequestAccessModal('owner')" style="background:none; border:none; color:var(--burgundy); font-size:11.5px; font-weight:700; cursor:pointer; text-decoration:underline;">Регистрация →</button>
                     </label>
                     <input type="email" id="owner-email-input" class="inp" placeholder="salon@gmail.com" autocomplete="email">
                 </div>
 
                 <div class="form-group">
                     <label style="display:flex; justify-content:space-between; align-items:center;">
-                        <span>2. Пароль</span>
-                        <button type="button" onclick="resetPartnerPassword('owner')" style="background:none; border:none; color:#475569; font-size:11.5px; font-weight:700; cursor:pointer; text-decoration:underline;">Забыли пароль?</button>
+                        <span>Пароль</span>
+                        <button type="button" onclick="resetPartnerPassword('owner')" style="background:none; border:none; color:#475569; font-size:11.5px; font-weight:600; cursor:pointer; text-decoration:underline;">Забыли пароль?</button>
                     </label>
                     <input type="password" id="owner-pass-input" class="inp" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitPartnerEmailLogin('owner')">
                 </div>
@@ -581,11 +602,11 @@
                 <div id="owner-email-status" style="display:none; border-radius:14px; padding:12px; margin-bottom:12px; font-size:12.5px; line-height:1.45;"></div>
 
                 <button type="button" class="btn-gold" id="owner-email-login-btn" onclick="submitPartnerEmailLogin('owner')">
-                    <span>Войти в кабинет салона</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                    <span>Войти</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
                 </button>
 
-                <button type="button" onclick="openRequestAccessModal('owner')" style="width:100%; margin-top:10px; padding:11px 14px; border-radius:14px; border:1.5px dashed var(--burgundy-line); background:var(--burgundy-soft); color:var(--burgundy); font-family:var(--font-sans); font-size:13px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
-                    📝 Нет аккаунта? Зарегистрироваться и запросить одобрение
+                <button type="button" onclick="openRequestAccessModal('owner')" style="width:100%; margin-top:10px; padding:11px 14px; border-radius:12px; border:1px solid var(--line); background:var(--soft); color:var(--navy); font-family:var(--font-sans); font-size:13px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+                    Создать аккаунт салона
                 </button>
             </div>
 
@@ -639,22 +660,18 @@
 
             <!-- Блок входа по Email и паролю -->
             <div id="master-email-pane">
-                <div style="background:var(--navy-soft); border:1px solid var(--navy-line); border-radius:14px; padding:10px 12px; margin-bottom:14px; font-size:12px; color:var(--navy); font-weight:600; line-height:1.45;">
-                    🔐 <b>Личный соло-кабинет:</b> войдите по привязанному <b>Gmail</b> и паролю, или зарегистрируйтесь и отправьте заявку на одобрение.
-                </div>
-
                 <div class="form-group">
                     <label style="display:flex; justify-content:space-between; align-items:center;">
-                        <span>1. Ваш Email (Gmail)</span>
-                        <button type="button" onclick="openRequestAccessModal('master')" style="background:none; border:none; color:var(--burgundy); font-size:11.5px; font-weight:800; cursor:pointer; text-decoration:underline;">Регистрация →</button>
+                        <span>Email (Gmail)</span>
+                        <button type="button" onclick="openRequestAccessModal('master')" style="background:none; border:none; color:var(--burgundy); font-size:11.5px; font-weight:700; cursor:pointer; text-decoration:underline;">Регистрация →</button>
                     </label>
                     <input type="email" id="master-email-input" class="inp" placeholder="barber@gmail.com" autocomplete="email">
                 </div>
 
                 <div class="form-group">
                     <label style="display:flex; justify-content:space-between; align-items:center;">
-                        <span>2. Пароль</span>
-                        <button type="button" onclick="resetPartnerPassword('master')" style="background:none; border:none; color:#475569; font-size:11.5px; font-weight:700; cursor:pointer; text-decoration:underline;">Забыли пароль?</button>
+                        <span>Пароль</span>
+                        <button type="button" onclick="resetPartnerPassword('master')" style="background:none; border:none; color:#475569; font-size:11.5px; font-weight:600; cursor:pointer; text-decoration:underline;">Забыли пароль?</button>
                     </label>
                     <input type="password" id="master-pass-input" class="inp" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitPartnerEmailLogin('master')">
                 </div>
@@ -662,11 +679,11 @@
                 <div id="master-email-status" style="display:none; border-radius:14px; padding:12px; margin-bottom:12px; font-size:12.5px; line-height:1.45;"></div>
 
                 <button type="button" class="btn-gold" id="master-email-login-btn" onclick="submitPartnerEmailLogin('master')">
-                    <span>Войти в кабинет мастера</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                    <span>Войти</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
                 </button>
 
-                <button type="button" onclick="openRequestAccessModal('master')" style="width:100%; margin-top:10px; padding:11px 14px; border-radius:14px; border:1.5px dashed var(--burgundy-line); background:var(--burgundy-soft); color:var(--burgundy); font-family:var(--font-sans); font-size:13px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
-                    📝 Нет аккаунта? Зарегистрироваться и запросить одобрение
+                <button type="button" onclick="openRequestAccessModal('master')" style="width:100%; margin-top:10px; padding:11px 14px; border-radius:12px; border:1px solid var(--line); background:var(--soft); color:var(--navy); font-family:var(--font-sans); font-size:13px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+                    Создать аккаунт мастера
                 </button>
             </div>
 
@@ -815,17 +832,15 @@
         const APP_I18N = {
             ru: {
                 shops_count: "● 1 218 барбершопов",
-                hero_title: "Выберите вашу роль",
-                hero_sub: "Единая платформа поиска барбершопов, онлайн-записи и управления салонами в СНГ (Кыргызстан, Узбекистан, Казахстан)",
-                role_client_title: "Я Клиент",
-                role_client_tag: "Записаться",
-                role_client_desc: "Интерактивная карта 1 218 барбершопов, умный поиск по GPS рядом с вами и онлайн-запись",
-                role_owner_title: "Владелец барбершопа",
-                role_owner_tag: "Салон / CRM",
-                role_owner_desc: "Панель управления салоном: мастера, расписание, выручка, коворкинг, QR и точка на карте",
-                role_master_title: "Я Мастер",
-                role_master_tag: "Соло-кабинет",
-                role_master_desc: "Личное расписание в 1 колонку, автоподсчет заработка по %, аренда кресел и личный QR",
+                hero_title: "Найти барбершоп",
+                hero_sub: "Карта и онлайн-запись рядом с вами",
+                partner_section: "Для партнёров",
+                role_client_title: "Открыть карту",
+                role_client_desc: "Барбершопы рядом по GPS и запись",
+                role_owner_title: "Владелец салона",
+                role_owner_desc: "Расписание, мастера и аналитика",
+                role_master_title: "Мастер",
+                role_master_desc: "Личный график и записи",
                 owner_modal_title: "Вход для Владельца",
                 owner_lock_note: "🔒 <b>Закрытый доступ:</b> у каждого салона строго своя админка. Введите ваш <b>цифровой ID</b> и <b>4-значный пароль</b>, выданные главным администратором.",
                 owner_id_lbl: "1. Цифровой ID салона (только цифры)",
@@ -854,17 +869,15 @@
             },
             kg: {
                 shops_count: "● 1 218 барбершоп",
-                hero_title: "Ролуңузду тандаңыз",
-                hero_sub: "КМШ өлкөлөрүндө (Кыргызстан, Өзбекстан, Казакстан) барбершопторду издөө, онлайн жазылуу жана салонду башкаруу бирдиктүү платформасы",
-                role_client_title: "Мен Кардармын",
-                role_client_tag: "Жазылуу",
-                role_client_desc: "1 218 барбершоптун интерактивдүү картасы, GPS аркылуу жакын жерден издөө жана онлайн жазылуу",
-                role_owner_title: "Барбершоптун ээси",
-                role_owner_tag: "Салон / CRM",
-                role_owner_desc: "Салонду башкаруу панели: чеберлер, график, киреше, коворкинг, QR жана картадагы чекит",
-                role_master_title: "Мен Чебермин",
-                role_master_tag: "Соло-кабинет",
-                role_master_desc: "Жеке график (1 тилке), % боюнча кирешени авто-эсептөө, кресло ижарасы жана жеке QR",
+                hero_title: "Барбершоп табуу",
+                hero_sub: "Карта жана онлайн жазылуу",
+                partner_section: "Өнөктөштөр үчүн",
+                role_client_title: "Картаны ачуу",
+                role_client_desc: "GPS боюнча жакын барбершоптор",
+                role_owner_title: "Салон ээси",
+                role_owner_desc: "График, чеберлер жана аналитика",
+                role_master_title: "Чебер",
+                role_master_desc: "Жеке график жана жазылуулар",
                 owner_modal_title: "Салон ээси үчүн кирүү",
                 owner_lock_note: "🔒 <b>Жабык кирүү:</b> ар бир салондун өзүнүн гана админкасы бар. Башкы администратор берген <b>сандык ID</b> жана <b>4 орундуу сырсөздү</b> киргизиңиз.",
                 owner_id_lbl: "1. Салондун сандык ID'си (сандар гана)",
@@ -893,17 +906,15 @@
             },
             uz: {
                 shops_count: "● 1 218 ta barbershop",
-                hero_title: "Rolingizni tanlang",
-                hero_sub: "MDH davlatlarida (Qirg'iziston, O'zbekiston, Qozog'iston) barbershoplarni qidirish, onlayn yozilish va salonlarni boshqarish yagona platformasi",
-                role_client_title: "Men Mijozman",
-                role_client_tag: "Yozilish",
-                role_client_desc: "1 218 ta barbershopning interaktiv xaritasi, GPS orqali yaqin joylarni qidirish va onlayn yozilish",
-                role_owner_title: "Barbershop egasi",
-                role_owner_tag: "Salon / CRM",
-                role_owner_desc: "Salon boshqaruv paneli: ustalar, jadval, daromad, kovorking, QR va xaritadagi nuqta",
-                role_master_title: "Men Ustaman",
-                role_master_tag: "Solo-kabinet",
-                role_master_desc: "1 ustunli shaxsiy jadval, % bo'yicha daromadni avto-hisoblash, kreslo ijarasi va shaxsiy QR",
+                hero_title: "Barbershop topish",
+                hero_sub: "Xarita va onlayn yozilish",
+                partner_section: "Hamkorlar uchun",
+                role_client_title: "Xaritani ochish",
+                role_client_desc: "GPS orqali yaqin barbershoplar",
+                role_owner_title: "Salon egasi",
+                role_owner_desc: "Jadval, ustalar va tahlil",
+                role_master_title: "Usta",
+                role_master_desc: "Shaxsiy jadval va yozuvlar",
                 owner_modal_title: "Salon egasi uchun kirish",
                 owner_lock_note: "🔒 <b>Yopiq kirish:</b> har bir salonning o'z admin paneli bor. Bosh administrator bergan <b>raqamli ID</b> va <b>4 xonali parolni</b> kiriting.",
                 owner_id_lbl: "1. Salon raqamli ID'si (faqat raqamlar)",
@@ -932,17 +943,15 @@
             },
             kz: {
                 shops_count: "● 1 218 барбершоп",
-                hero_title: "Рөліңізді таңдаңыз",
-                hero_sub: "ТМД елдерінде (Қырғызстан, Өзбекстан, Қазақстан) барбершоптарды іздеу, онлайн жазылу және салондарды басқару бірыңғай платформасы",
-                role_client_title: "Мен Клиентпін",
-                role_client_tag: "Жазылу",
-                role_client_desc: "1 218 барбершоптың интерактивті картасы, GPS арқылы жақын маңнан іздеу және онлайн жазылу",
-                role_owner_title: "Барбершоп иесі",
-                role_owner_tag: "Салон / CRM",
-                role_owner_desc: "Салонды басқару панелі: шеберлер, кесте, табыс, коворкинг, QR және картадағы нүкте",
-                role_master_title: "Мен Шебермін",
-                role_master_tag: "Соло-кабинет",
-                role_master_desc: "1 бағанды жеке кесте, % бойынша табысты авто-есептеу, кресло жалдау және жеке QR",
+                hero_title: "Барбершоп табу",
+                hero_sub: "Карта және онлайн жазылу",
+                partner_section: "Серіктестер үшін",
+                role_client_title: "Картаны ашу",
+                role_client_desc: "GPS арқылы жақын барбершоптар",
+                role_owner_title: "Салон иесі",
+                role_owner_desc: "Кесте, шеберлер және талдау",
+                role_master_title: "Шебер",
+                role_master_desc: "Жеке кесте және жазылулар",
                 owner_modal_title: "Салон иесі үшін кіру",
                 owner_lock_note: "🔒 <b>Жабық кіру:</b> әр салонның жеке админкасы бар. Бас әкімші берген <b>сандық ID</b> мен <b>4 таңбалы құпиясөзді</b> енгізіңіз.",
                 owner_id_lbl: "1. Салонның сандық ID-і (тек цифрлар)",
@@ -971,17 +980,15 @@
             },
             en: {
                 shops_count: "● 1,218 barbershops",
-                hero_title: "Choose Your Role",
-                hero_sub: "Unified barbershop discovery, online booking & salon management platform across Central Asia (Kyrgyzstan, Uzbekistan, Kazakhstan)",
-                role_client_title: "I'm a Client",
-                role_client_tag: "Book Now",
-                role_client_desc: "Interactive map of 1,218 barbershops, smart GPS search nearby & instant online booking",
-                role_owner_title: "Barbershop Owner",
-                role_owner_tag: "Salon / CRM",
-                role_owner_desc: "Salon management dashboard: barbers, schedule, revenue, coworking, QR & map pin",
-                role_master_title: "I'm a Barber",
-                role_master_tag: "Solo Cabinet",
-                role_master_desc: "1-column personal schedule, automatic % commission tracking, chair rental & personal QR",
+                hero_title: "Find a Barbershop",
+                hero_sub: "Map & online booking nearby",
+                partner_section: "For Partners",
+                role_client_title: "Open Map",
+                role_client_desc: "Nearby barbershops via GPS & booking",
+                role_owner_title: "Salon Owner",
+                role_owner_desc: "Schedule, barbers & analytics",
+                role_master_title: "Barber",
+                role_master_desc: "Personal schedule & bookings",
                 owner_modal_title: "Owner Login",
                 owner_lock_note: "🔒 <b>Private Access:</b> each salon has its own dedicated dashboard. Enter your <b>numeric ID</b> and <b>4-digit PIN</b> issued by the administrator.",
                 owner_id_lbl: "1. Numeric Salon ID (digits only)",
