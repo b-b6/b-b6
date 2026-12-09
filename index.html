@@ -87,7 +87,7 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="styles/main.css?v=8">
+    <link rel="stylesheet" href="styles/main.css?v=9">
 </head>
 <body>
 
@@ -305,10 +305,12 @@
                     </div>
 
                     <!-- SUCCESS -->
-                    <div class="step-content" id="step-success" style="text-align: center; padding: 24px 0;">
-                        <div class="success-icon"><i data-lucide="check" style="width:34px; height:34px; stroke-width: 2.5;"></i></div>
-                        <h2 data-i18n="success_title" style="margin-bottom: 8px; text-align:center;">Вы успешно записаны!</h2>
-                        <p data-i18n="success_desc" style="color: var(--text-muted); margin-bottom: 24px; font-size:0.92rem;">Ждем вас в назначенное время. Мы свяжемся с вами для подтверждения.</p>
+                    <div class="step-content" id="step-success" style="text-align: center; padding: 12px 0 24px;">
+                        <div style="background:#ecfdf5; border:1px solid #bbf7d0; border-radius:16px; padding:18px 16px; margin-bottom:16px;">
+                            <div class="success-icon" style="margin:0 auto 10px; width:44px; height:44px; background:#dcfce7; color:#15803d;"><i data-lucide="check" style="width:24px; height:24px; stroke-width: 2.5;"></i></div>
+                            <h2 data-i18n="success_title" style="margin-bottom: 4px; text-align:center; font-size:1.2rem; color:#0f172a;">Вы записаны!</h2>
+                            <p data-i18n="success_desc" style="color: #475569; margin:0; font-size:0.86rem; line-height:1.4;">Ждём вас в назначенное время.</p>
+                        </div>
                         
                         <!-- WhatsApp Bridge for Catalog Barbershops -->
                         <div id="catalog-wa-bridge-box" style="display:none; background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:18px; padding:20px 16px; margin: 16px 0 22px; text-align:center;">
@@ -399,7 +401,7 @@
         </form>
     </div>
 
-    <script src="assets/app.js?v=17"></script>
+    <script src="assets/app.js?v=18"></script>
 
     <script>
     if ('serviceWorker' in navigator) {

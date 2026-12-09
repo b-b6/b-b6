@@ -924,6 +924,16 @@ const i18n = {
             const numMasters = Math.max(1, workingMasters.length);
 
             let availableCount = 0;
+            const periodLabels = {
+                ru: { morning: 'Утро', day: 'День', evening: 'Вечер' },
+                kg: { morning: 'Эртең менен', day: 'Күндүз', evening: 'Кечинде' },
+                uz: { morning: 'Ertalab', day: 'Kunduzi', evening: 'Kechqurun' },
+                kz: { morning: 'Таңертең', day: 'Күндіз', evening: 'Кешке' },
+                en: { morning: 'Morning', day: 'Afternoon', evening: 'Evening' }
+            };
+            const pMap = periodLabels[currentLang] || periodLabels.ru;
+            const groups = { morning: [], day: [], evening: [] };
+
             slotsMeta.forEach(slotObj => {
                 const time = slotObj.time;
                 const isPast = BL.isSlotInPast(bookingData.date, slotObj.minuteOffset);
@@ -936,22 +946,37 @@ const i18n = {
                     return;
                 }
 
-                let slot = document.createElement('div');
-                slot.className = `time-slot ${disabled ? 'disabled' : ''}`;
-                slot.innerText = time;
-                if (isBlocked) slot.title = 'Занято';
-                if (!disabled) {
-                    availableCount++;
-                    slot.onclick = () => {
-                        bookingData.time = time;
-                        document.querySelectorAll('.time-slot').forEach(c => c.classList.remove('selected'));
-                        slot.classList.add('selected');
-                        document.getElementById('btn-next-3').disabled = false;
-                    };
-                }
-                if (bookingData.time === time && !disabled) slot.classList.add('selected');
-                else if (bookingData.time === time && disabled) bookingData.time = null;
-                container.appendChild(slot);
+                const hour = parseInt(String(time).split(':')[0], 10);
+                const periodKey = hour < 12 ? 'morning' : (hour < 17 ? 'day' : 'evening');
+                groups[periodKey].push({ time, disabled, isBlocked });
+            });
+
+            ['morning', 'day', 'evening'].forEach(key => {
+                const list = groups[key];
+                if (!list.length) return;
+                const lbl = document.createElement('div');
+                lbl.className = 'time-period-label';
+                lbl.textContent = pMap[key];
+                container.appendChild(lbl);
+
+                list.forEach(({ time, disabled, isBlocked }) => {
+                    let slot = document.createElement('div');
+                    slot.className = `time-slot ${disabled ? 'disabled' : ''}`;
+                    slot.innerText = time;
+                    if (isBlocked) slot.title = 'Занято';
+                    if (!disabled) {
+                        availableCount++;
+                        slot.onclick = () => {
+                            bookingData.time = time;
+                            document.querySelectorAll('.time-slot').forEach(c => c.classList.remove('selected'));
+                            slot.classList.add('selected');
+                            document.getElementById('btn-next-3').disabled = false;
+                        };
+                    }
+                    if (bookingData.time === time && !disabled) slot.classList.add('selected');
+                    else if (bookingData.time === time && disabled) bookingData.time = null;
+                    container.appendChild(slot);
+                });
             });
 
             if (availableCount === 0) {
