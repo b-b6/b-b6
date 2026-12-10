@@ -50,6 +50,12 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             background: var(--bg-deep);
             color: var(--text-main);
@@ -160,16 +166,18 @@
 
         /* Container */
         .container {
+            width: 100%;
             max-width: 720px;
             margin: 0 auto;
             padding: 16px;
+            overflow-x: hidden;
         }
 
         /* Personal Earnings Summary Cards */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
             margin-bottom: 16px;
         }
 
@@ -558,7 +566,7 @@
 
         .uluto-week-days {
             display: grid;
-            grid-template-columns: repeat(7, 1fr);
+            grid-template-columns: repeat(7, minmax(0, 1fr));
             gap: 4px;
         }
 
@@ -777,7 +785,7 @@
 <body>
 
     <!-- Top Header -->
-    <header class="top-header">
+    <header class="top-header" style="flex-wrap:wrap;">
         <div class="master-profile">
             <div class="master-avatar" id="master-avatar-box">
                 <span id="master-avatar-letter">М</span>

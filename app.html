@@ -205,7 +205,34 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 6px 0 14px;
+            gap: 8px;
+            padding: 4px 0 12px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        @media (max-width: 420px) {
+            body {
+                padding: 12px 14px 32px;
+            }
+            .logo {
+                font-size: 16.5px;
+                gap: 6px;
+                flex-shrink: 1;
+                min-width: 0;
+            }
+            .logo .mk {
+                width: 26px;
+                height: 26px;
+            }
+            #lang-select {
+                padding: 5px 6px !important;
+                font-size: 11px !important;
+            }
+            .top-mode-toggle {
+                padding: 5px 10px;
+                font-size: 11.5px;
+            }
         }
 
         .logo {
