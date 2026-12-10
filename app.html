@@ -55,72 +55,44 @@
         html {
             width: 100%;
             min-height: 100dvh;
-            background: #f5f7fb;
+            background: #ffffff;
             overflow-x: hidden;
         }
 
         body {
             width: 100%;
             min-height: 100dvh;
-            background: #f5f7fb;
+            background: radial-gradient(circle at 50% -10%, #eff6ff 0%, #ffffff 55%);
             color: var(--ink);
             font-family: var(--font-sans);
             -webkit-font-smoothing: antialiased;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 16px;
+            justify-content: flex-start;
+            padding: 18px 20px 40px;
             overflow-y: auto;
             overflow-x: hidden;
         }
 
-        .partner-switch-footer {
-            margin-top: 18px;
-            padding-top: 14px;
-            border-top: 1px solid var(--line);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .partner-switch-btn {
-            background: transparent;
+        .top-mode-toggle {
+            background: var(--soft);
             border: 1px solid var(--line);
-            color: var(--ink2);
+            color: var(--ink);
             font-family: var(--font-sans);
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
-            padding: 9px 14px;
-            border-radius: 12px;
+            padding: 6px 12px;
+            border-radius: 999px;
             cursor: pointer;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            white-space: nowrap;
             transition: background 0.15s, border-color 0.15s;
         }
 
-        .partner-switch-btn:hover {
-            background: var(--soft);
-            border-color: var(--navy-line);
-        }
-
-        .back-to-client-btn {
-            background: var(--soft);
-            border: 1px solid var(--line);
-            color: var(--ink2);
-            font-family: var(--font-sans);
-            font-size: 12px;
-            font-weight: 700;
-            padding: 5px 10px;
-            border-radius: 999px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            margin-bottom: 12px;
+        .top-mode-toggle:hover {
+            background: var(--burgundy-soft);
+            border-color: var(--burgundy-line);
+            color: var(--burgundy);
         }
 
         .client-saved-card {
@@ -134,17 +106,98 @@
 
         .app-container {
             width: 100%;
-            max-width: 440px;
+            max-width: 520px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100dvh - 60px);
+            animation: fadeIn 0.24s var(--ease);
+        }
+
+        .hero-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 24px 0 36px;
+        }
+
+        .hero-headline {
+            font-size: clamp(28px, 6.5vw, 38px);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.12;
+            color: var(--navy);
+            margin-bottom: 24px;
+        }
+
+        .main-cta-btn {
+            width: 100%;
+            height: 54px;
+            border: none;
+            border-radius: 16px;
+            background: var(--burgundy);
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.22);
+            transition: background 0.15s, transform 0.12s;
+        }
+
+        .main-cta-btn:hover {
+            background: var(--burgundy-dark);
+        }
+
+        .main-cta-btn:active {
+            transform: scale(0.99);
+        }
+
+        .quick-pills-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .quick-pill-btn {
+            height: 46px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
             background: #ffffff;
-            border-radius: 24px;
-            box-shadow: var(--sh-lg);
-            border: 1px solid rgba(12, 25, 44, .05);
-            padding: 24px 22px 26px;
-            animation: fadeIn 0.28s var(--ease);
+            color: var(--navy);
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .quick-pill-btn:hover {
+            background: var(--soft);
+            border-color: var(--navy-line);
+        }
+
+        .partner-auth-card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 24px 20px;
+            box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -152,9 +205,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-bottom: 14px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid var(--line);
+            padding: 6px 0 14px;
         }
 
         .logo {
@@ -694,123 +745,79 @@
         <div class="brand-row-top">
             <a class="logo" href="barbermap_kg.html">
                 <span class="mk">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
                 </span>
-                Barber<span class="map-word">Map</span><span class="tag">KG · UZ · KZ</span>
+                Barber<span class="map-word">Map</span>
             </a>
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span class="status-open-pill" data-i18n="shops_count">● 1 218 барбершопов</span>
-                <select id="lang-select" onchange="changeAppLang(this.value)" style="padding:5px 8px; border-radius:999px; border:1px solid var(--navy-line); background:#fff; color:var(--navy); font-size:11.5px; font-weight:800; cursor:pointer; outline:none;" aria-label="Язык и валюта">
-                    <option value="ru">🇷🇺 RU · руб</option>
-                    <option value="kg">🇰🇬 KG · сом</option>
-                    <option value="uz">🇺🇿 UZ · сум</option>
-                    <option value="kz">🇰🇿 KZ · ₸</option>
-                    <option value="en">🇬🇧 EN · $</option>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <select id="lang-select" onchange="changeAppLang(this.value)" style="padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:12px; font-weight:700; cursor:pointer; outline:none;" aria-label="Язык и валюта">
+                    <option value="ru">🇷🇺 RU</option>
+                    <option value="kg">🇰🇬 KG</option>
+                    <option value="uz">🇺🇿 UZ</option>
+                    <option value="kz">🇰🇿 KZ</option>
+                    <option value="en">🇬🇧 EN</option>
                 </select>
+                <button type="button" id="top-mode-toggle" class="top-mode-toggle" onclick="toggleEntryMode()" data-i18n="for_business_btn">Мастерам</button>
             </div>
         </div>
 
-        <!-- 1. CLIENT HOME (DEFAULT: SIMPLE & CLIENT-ONLY) -->
-        <div id="client-entry-view">
-            <div class="brand-header">
-                <h1 data-i18n="hero_title">Найти барбершоп</h1>
-                <p data-i18n="hero_sub">Карта, отзывы и запись за 30 секунд</p>
-            </div>
+        <!-- 1. CLIENT HOME (ULTRA-CLEAN, MINIMUM TEXT, FULL FOCUS) -->
+        <div id="client-entry-view" class="hero-stage">
+            <h1 class="hero-headline" data-i18n="hero_title">Запись к барберу</h1>
 
-            <div class="role-cards">
-                <button type="button" class="role-card primary-role" onclick="handleClientRole()">
-                    <div class="role-icon">
-                        <i data-lucide="map-pin" style="width:22px;height:22px;"></i>
-                        <span class="dot-open"></span>
-                    </div>
-                    <div class="role-info">
-                        <div class="role-title">
-                            <span data-i18n="role_client_title">Найти барбершоп на карте</span>
-                        </div>
-                        <div class="role-desc" data-i18n="role_client_desc">Салоны рядом по GPS и свободные окна</div>
-                    </div>
-                    <i data-lucide="chevron-right" class="role-arrow"></i>
-                </button>
+            <button type="button" class="main-cta-btn" onclick="handleClientRole()">
+                <i data-lucide="map-pin" style="width:19px;height:19px;"></i>
+                <span data-i18n="role_client_title">Открыть карту</span>
+            </button>
 
-                <button type="button" class="role-card" onclick="openClientHubModal()">
-                    <div class="role-icon">
-                        <i data-lucide="calendar-check" style="width:19px;height:19px;"></i>
-                    </div>
-                    <div class="role-info">
-                        <div class="role-title">
-                            <span data-i18n="client_my_btn">Мои записи и избранное</span>
-                        </div>
-                        <div class="role-desc" id="client-hub-sub" data-i18n="client_my_sub">История визитов и сохранённые салоны</div>
-                    </div>
-                    <i data-lucide="chevron-right" class="role-arrow"></i>
+            <div class="quick-pills-row">
+                <button type="button" class="quick-pill-btn" onclick="openClientHubModal()">
+                    <i data-lucide="calendar-check" style="width:17px;height:17px; color:var(--burgundy);"></i>
+                    <span data-i18n="client_my_btn">Мои записи</span>
                 </button>
-            </div>
-
-            <div class="partner-switch-footer">
-                <button type="button" class="partner-switch-btn" onclick="switchEntryView('partner')">
-                    <span data-i18n="for_business_btn">✂️ Для барберов и владельцев салонов</span>
-                    <span style="color:var(--burgundy);">→</span>
-                </button>
+                <a href="barbermap_kg.html?filter=fav" class="quick-pill-btn">
+                    <i data-lucide="heart" style="width:17px;height:17px; color:#ef4444;"></i>
+                    <span data-i18n="client_fav_btn">Избранное</span>
+                </a>
             </div>
         </div>
 
-        <!-- 2. PARTNER PORTAL (ULUTO LOGIC: REGISTER FIRST, THEN LOGIN) -->
-        <div id="partner-entry-view" style="display:none;">
-            <button type="button" class="back-to-client-btn" onclick="switchEntryView('client')" data-i18n="back_to_clients">← Для клиентов</button>
+        <!-- 2. PARTNER PORTAL (ULUTO CLEAN: REGISTER FIRST + GOOGLE + EMAIL) -->
+        <div id="partner-entry-view" class="hero-stage" style="display:none;">
+            <div class="partner-auth-card">
+                <h1 class="hero-headline" style="font-size:24px; margin-bottom:18px; text-align:center;" data-i18n="biz_title">Кабинет барбера</h1>
 
-            <div class="brand-header" style="margin-bottom:16px;">
-                <h1 data-i18n="biz_title">Кабинет барбера и салона</h1>
-                <p data-i18n="biz_sub">14 дней бесплатно · запись открыта сразу</p>
-            </div>
-
-            <div class="role-cards">
-                <!-- PRIMARY FOR NEW PARTNERS: REGISTER FIRST -->
-                <button type="button" class="role-card primary-role" onclick="openPartnerRolePickerModal()">
-                    <div class="role-icon">
-                        <i data-lucide="sparkles" style="width:22px;height:22px;"></i>
-                    </div>
-                    <div class="role-info">
-                        <div class="role-title">
-                            <span data-i18n="biz_register_btn">Зарегистрироваться бесплатно</span>
-                        </div>
-                        <div class="role-desc" data-i18n="biz_register_desc">Настройка мастера или салона за 1 минуту</div>
-                    </div>
-                    <i data-lucide="chevron-right" class="role-arrow"></i>
+                <button type="button" class="main-cta-btn" style="height:48px; font-size:15px; border-radius:14px;" onclick="openPartnerRolePickerModal()">
+                    <span data-i18n="biz_register_btn">Зарегистрироваться</span>
+                    <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
                 </button>
 
-                <div class="partner-divider" data-i18n="already_account_div">Уже есть аккаунт? Войти</div>
+                <div class="auth-or-line" data-i18n="or_word">или войти</div>
 
-                <!-- 2. ВЛАДЕЛЕЦ БАРБЕРШОПА (ВХОД) -->
-                <button type="button" class="role-card" onclick="openOwnerModal()">
-                    <div class="role-icon">
-                        <i data-lucide="building-2" style="width:19px;height:19px;"></i>
-                    </div>
-                    <div class="role-info">
-                        <div class="role-title">
-                            <span data-i18n="role_owner_title">Владелец салона</span>
-                        </div>
-                        <div class="role-desc" data-i18n="role_owner_desc">Войти в кабинет салона</div>
-                    </div>
-                    <i data-lucide="chevron-right" class="role-arrow"></i>
+                <button type="button" class="google-btn-uluto" onclick="loginPartnerWithGoogle('any')">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    <span>Войти через Google</span>
                 </button>
 
-                <!-- 3. Я МАСТЕР (ВХОД) -->
-                <button type="button" class="role-card" onclick="openMasterModal()">
-                    <div class="role-icon">
-                        <i data-lucide="scissors" style="width:19px;height:19px;"></i>
-                    </div>
-                    <div class="role-info">
-                        <div class="role-title">
-                            <span data-i18n="role_master_title">Мастер</span>
-                        </div>
-                        <div class="role-desc" data-i18n="role_master_desc">Войти в личный график</div>
-                    </div>
-                    <i data-lucide="chevron-right" class="role-arrow"></i>
-                </button>
+                <div class="quick-pills-row" style="margin-top:0;">
+                    <button type="button" class="quick-pill-btn" onclick="openMasterModal()" data-i18n="role_master_title">Вход: Мастер</button>
+                    <button type="button" class="quick-pill-btn" onclick="openOwnerModal()" data-i18n="role_owner_title">Вход: Салон</button>
+                </div>
             </div>
         </div>
 
         <div class="gps-status-toast" id="gps-toast"></div>
+    </div>
+
+    <!-- MULTI-CABINET ACCOUNT PICKER MODAL (when 1 email owns 2+ salons/barbers) -->
+    <div class="modal-overlay" id="partner-account-picker-modal">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h2><span>Выберите кабинет</span></h2>
+                <button type="button" class="close-btn" onclick="closeRoleModals()"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+            </div>
+            <div id="partner-account-picker-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
     </div>
 
     <!-- ══════════ MODAL 0: КЛИЕНТСКИЙ КАБИНЕТ (МОИ ЗАПИСИ И ИЗБРАННОЕ) ══════════ -->
@@ -1157,8 +1164,8 @@
 
             <!-- STEP 4: ACCOUNT & INSTANT LAUNCH -->
             <div class="onb-step" id="onb-step-4">
-                <div class="onb-heading">Последний шаг — вход</div>
-                <div class="onb-sub">14 дней бесплатно, все функции открыты сразу.</div>
+                <div class="onb-heading">Почта и пароль</div>
+                <div class="onb-sub">Для входа в ваш кабинет.</div>
 
                 <div class="form-group">
                     <label>Ваш Gmail (Email для входа) *</label>
@@ -1213,23 +1220,17 @@
         const APP_I18N = {
             ru: {
                 shops_count: "● 1 218 барбершопов",
-                hero_title: "Найти барбершоп",
-                hero_sub: "Карта, отзывы и запись за 30 секунд",
-                role_client_title: "Найти барбершоп на карте",
-                role_client_desc: "Салоны рядом по GPS и свободные окна",
-                client_my_btn: "Мои записи и избранное",
-                client_my_sub: "История визитов и сохранённые салоны",
-                for_business_btn: "✂️ Для барберов и владельцев салонов",
-                back_to_clients: "← Для клиентов",
-                biz_title: "Кабинет барбера и салона",
-                biz_sub: "14 дней бесплатно · запись открыта сразу",
-                biz_register_btn: "Зарегистрироваться бесплатно",
-                biz_register_desc: "Настройка мастера или салона за 1 минуту",
-                already_account_div: "Уже есть аккаунт? Войти",
-                role_owner_title: "Владелец салона",
-                role_owner_desc: "Войти в кабинет салона",
-                role_master_title: "Мастер",
-                role_master_desc: "Войти в личный график",
+                hero_title: "Запись к барберу",
+                role_client_title: "Открыть карту",
+                client_my_btn: "Мои записи",
+                client_fav_btn: "Избранное",
+                for_business_btn: "Мастерам",
+                back_to_clients: "← Клиентам",
+                biz_title: "Кабинет барбера",
+                biz_register_btn: "Зарегистрироваться",
+                or_word: "или войти",
+                role_owner_title: "Вход: Салон",
+                role_master_title: "Вход: Мастер",
                 owner_modal_title: "Вход для Владельца",
                 owner_lock_note: "🔒 <b>Закрытый доступ:</b> у каждого салона строго своя админка. Введите ваш <b>цифровой ID</b> и <b>4-значный пароль</b>, выданные главным администратором.",
                 owner_id_lbl: "1. Цифровой ID салона (только цифры)",
@@ -1258,23 +1259,17 @@
             },
             kg: {
                 shops_count: "● 1 218 барбершоп",
-                hero_title: "Барбершоп табуу",
-                hero_sub: "Карта, сын-пикирлер жана тез жазылуу",
-                role_client_title: "Картадан барбершоп табуу",
-                role_client_desc: "GPS боюнча жакын салондор",
-                client_my_btn: "Менин жазылууларым",
-                client_my_sub: "Келүү тарыхы жана тандалгандар",
-                for_business_btn: "✂️ Барберлер жана салон ээлери үчүн",
+                hero_title: "Барберге жазылуу",
+                role_client_title: "Картаны ачуу",
+                client_my_btn: "Жазылууларым",
+                client_fav_btn: "Тандалгандар",
+                for_business_btn: "Чеберлерге",
                 back_to_clients: "← Кардарларга",
-                biz_title: "Чебер жана салон кабинети",
-                biz_sub: "14 күн бекер · дароо иштейт",
-                biz_register_btn: "Бекер катталуу",
-                biz_register_desc: "1 мүнөттө салонду же чеберди кошуу",
-                already_account_div: "Аккаунтуңуз барбы? Кирүү",
-                role_owner_title: "Салон ээси",
-                role_owner_desc: "Салон кабинетине кирүү",
-                role_master_title: "Чебер",
-                role_master_desc: "Жеке графикке кирүү",
+                biz_title: "Чебер кабинети",
+                biz_register_btn: "Катталуу",
+                or_word: "же кирүү",
+                role_owner_title: "Кирүү: Салон",
+                role_master_title: "Кирүү: Чебер",
                 owner_modal_title: "Салон ээси үчүн кирүү",
                 owner_lock_note: "🔒 <b>Жабык кирүү:</b> ар бир салондун өзүнүн гана админкасы бар. Башкы администратор берген <b>сандык ID</b> жана <b>4 орундуу сырсөздү</b> киргизиңиз.",
                 owner_id_lbl: "1. Салондун сандык ID'си (сандар гана)",
@@ -1303,23 +1298,17 @@
             },
             uz: {
                 shops_count: "● 1 218 ta barbershop",
-                hero_title: "Barbershop topish",
-                hero_sub: "Xarita, sharhlar va 30 soniyada yozilish",
-                role_client_title: "Xaritadan barbershop topish",
-                role_client_desc: "GPS orqali yaqin salonlar va bo'sh vaqtlar",
-                client_my_btn: "Yozuvlarim va saralanganlar",
-                client_my_sub: "Tashriflar tarixi va saqlangan salonlar",
-                for_business_btn: "✂️ Sartaroshlar va salon egalari uchun",
+                hero_title: "Sartaroshga yozilish",
+                role_client_title: "Xaritani ochish",
+                client_my_btn: "Yozuvlarim",
+                client_fav_btn: "Saralanganlar",
+                for_business_btn: "Ustalarga",
                 back_to_clients: "← Mijozlarga",
-                biz_title: "Usta va salon kabineti",
-                biz_sub: "14 kun bepul · darhol yozilish ochiladi",
-                biz_register_btn: "Bepul ro'yxatdan o'tish",
-                biz_register_desc: "1 daqiqada usta yoki salonni sozlash",
-                already_account_div: "Akkauntingiz bormi? Kirish",
-                role_owner_title: "Salon egasi",
-                role_owner_desc: "Salon kabinetiga kirish",
-                role_master_title: "Usta",
-                role_master_desc: "Shaxsiy jadvalga kirish",
+                biz_title: "Usta kabineti",
+                biz_register_btn: "Ro'yxatdan o'tish",
+                or_word: "yoki kirish",
+                role_owner_title: "Kirish: Salon",
+                role_master_title: "Kirish: Usta",
                 owner_modal_title: "Salon egasi uchun kirish",
                 owner_lock_note: "🔒 <b>Yopiq kirish:</b> har bir salonning o'z admin paneli bor. Bosh administrator bergan <b>raqamli ID</b> va <b>4 xonali parolni</b> kiriting.",
                 owner_id_lbl: "1. Salon raqamli ID'si (faqat raqamlar)",
@@ -1348,23 +1337,17 @@
             },
             kz: {
                 shops_count: "● 1 218 барбершоп",
-                hero_title: "Барбершоп табу",
-                hero_sub: "Карта, пікірлер және 30 секундта жазылу",
-                role_client_title: "Картадан барбершоп табу",
-                role_client_desc: "GPS арқылы жақын салондар",
-                client_my_btn: "Менің жазылуларым",
-                client_my_sub: "Келу тарихы және таңдаулылар",
-                for_business_btn: "✂️ Барберлер мен салон иелері үшін",
+                hero_title: "Барберге жазылу",
+                role_client_title: "Картаны ашу",
+                client_my_btn: "Жазылуларым",
+                client_fav_btn: "Таңдаулылар",
+                for_business_btn: "Шеберлерге",
                 back_to_clients: "← Клиенттерге",
-                biz_title: "Шебер мен салон кабинеті",
-                biz_sub: "14 күн тегін · бірден іске қосылады",
-                biz_register_btn: "Тегін тіркелу",
-                biz_register_desc: "1 минутта шебер не салонды баптау",
-                already_account_div: "Аккаунтыңыз бар ма? Кіру",
-                role_owner_title: "Салон иесі",
-                role_owner_desc: "Салон кабинетіне кіру",
-                role_master_title: "Шебер",
-                role_master_desc: "Жеке кестеге кіру",
+                biz_title: "Шебер кабинеті",
+                biz_register_btn: "Тіркелу",
+                or_word: "немесе кіру",
+                role_owner_title: "Кіру: Салон",
+                role_master_title: "Кіру: Шебер",
                 owner_modal_title: "Салон иесі үшін кіру",
                 owner_lock_note: "🔒 <b>Жабық кіру:</b> әр салонның жеке админкасы бар. Бас әкімші берген <b>сандық ID</b> мен <b>4 таңбалы құпиясөзді</b> енгізіңіз.",
                 owner_id_lbl: "1. Салонның сандық ID-і (тек цифрлар)",
@@ -1393,23 +1376,17 @@
             },
             en: {
                 shops_count: "● 1,218 barbershops",
-                hero_title: "Find a Barbershop",
-                hero_sub: "Map, reviews & 30-sec booking",
-                role_client_title: "Find Barbershops on Map",
-                role_client_desc: "Nearby salons via GPS & open slots",
-                client_my_btn: "My Bookings & Saved",
-                client_my_sub: "Visit history & favorite salons",
-                for_business_btn: "✂️ For Barbers & Salon Owners",
+                hero_title: "Book a Barber",
+                role_client_title: "Open Map",
+                client_my_btn: "My Bookings",
+                client_fav_btn: "Favorites",
+                for_business_btn: "For Barbers",
                 back_to_clients: "← For Clients",
-                biz_title: "Barber & Salon Cabinet",
-                biz_sub: "14 days free · instant booking page",
-                biz_register_btn: "Register for Free",
-                biz_register_desc: "Set up solo barber or salon in 1 minute",
-                already_account_div: "Already have an account? Sign in",
-                role_owner_title: "Salon Owner",
-                role_owner_desc: "Sign in to salon dashboard",
-                role_master_title: "Barber",
-                role_master_desc: "Sign in to personal schedule",
+                biz_title: "Barber Cabinet",
+                biz_register_btn: "Create Account",
+                or_word: "or sign in",
+                role_owner_title: "Sign in: Salon",
+                role_master_title: "Sign in: Barber",
                 owner_modal_title: "Owner Login",
                 owner_lock_note: "🔒 <b>Private Access:</b> each salon has its own dedicated dashboard. Enter your <b>numeric ID</b> and <b>4-digit PIN</b> issued by the administrator.",
                 owner_id_lbl: "1. Numeric Salon ID (digits only)",
@@ -1483,19 +1460,58 @@
             return list;
         }
 
+        let currentEntryMode = 'client';
+        let pendingGoogleSignupUser = null;
+
+        function toggleEntryMode() {
+            switchEntryView(currentEntryMode === 'partner' ? 'client' : 'partner');
+        }
+
         function switchEntryView(mode) {
             const clientView = document.getElementById('client-entry-view');
             const partnerView = document.getElementById('partner-entry-view');
+            const toggleBtn = document.getElementById('top-mode-toggle');
             const isPartner = mode === 'partner';
-            if (clientView) clientView.style.display = isPartner ? 'none' : 'block';
-            if (partnerView) partnerView.style.display = isPartner ? 'block' : 'none';
+            currentEntryMode = isPartner ? 'partner' : 'client';
+            if (clientView) clientView.style.display = isPartner ? 'none' : 'flex';
+            if (partnerView) partnerView.style.display = isPartner ? 'flex' : 'none';
+            if (toggleBtn) {
+                const dict = APP_I18N[currentAppLang] || APP_I18N.ru;
+                toggleBtn.setAttribute('data-i18n', isPartner ? 'back_to_clients' : 'for_business_btn');
+                toggleBtn.textContent = isPartner ? (dict.back_to_clients || '← Клиентам') : (dict.for_business_btn || 'Мастерам');
+            }
             if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         }
 
-        function openPartnerRolePickerModal() {
+        function openPartnerRolePickerModal(googleUser = null) {
             closeRoleModals();
+            pendingGoogleSignupUser = googleUser && googleUser.email ? googleUser : null;
             const modal = document.getElementById('partner-role-picker-modal');
             if (modal) modal.classList.add('active');
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        }
+
+        function openAccountPickerModal(tenantsList, authUser) {
+            closeRoleModals();
+            const modal = document.getElementById('partner-account-picker-modal');
+            const listEl = document.getElementById('partner-account-picker-list');
+            if (!modal || !listEl || !Array.isArray(tenantsList)) return;
+            const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
+            listEl.innerHTML = '';
+            tenantsList.forEach(t => {
+                const r = (t.role === 'master') ? 'master' : 'owner';
+                const title = esc(t.shopName || t.name || (r === 'master' ? `Мастер #${t.id}` : `Салон #${t.id}`));
+                const sub = r === 'master' ? `Мастер · ID ${esc(t.id)}` : `Салон · ID ${esc(t.id)}`;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'role-card';
+                btn.innerHTML = `<div class="role-icon"><i data-lucide="${r === 'master' ? 'scissors' : 'building-2'}" style="width:18px;height:18px;"></i></div>
+                    <div class="role-info"><div class="role-title">${title}</div><div class="role-desc">${sub}</div></div>
+                    <i data-lucide="chevron-right" class="role-arrow"></i>`;
+                btn.onclick = () => enterPartnerCabinet(r, t, authUser);
+                listEl.appendChild(btn);
+            });
+            modal.classList.add('active');
             if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         }
 
@@ -1785,8 +1801,9 @@
         }
 
         async function loginPartnerWithGoogle(role) {
+            const isAny = role === 'any';
             const r = role === 'master' ? 'master' : 'owner';
-            const statusBox = document.getElementById(r + '-email-status');
+            const statusBox = isAny ? null : document.getElementById(r + '-email-status');
             if (statusBox) {
                 statusBox.style.display = 'block';
                 statusBox.style.background = 'var(--burgundy-soft)';
@@ -1799,24 +1816,34 @@
                 const { getAuth, GoogleAuthProvider, signInWithPopup } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js');
                 const auth = getAuth(window.appDB.app);
                 const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
                 const res = await signInWithPopup(auth, provider);
                 const user = res && res.user ? res.user : null;
                 if (!user || !user.email) throw new Error('Не удалось получить Email из Google');
 
                 const tenants = await getVerifiedTenantsList();
-                const matched = window.appDB.resolvePartnerTenant(user, tenants, r);
-                if (matched) {
+                const matches = window.appDB.resolvePartnerTenants
+                    ? window.appDB.resolvePartnerTenants(user, tenants, isAny ? '' : r)
+                    : [];
+
+                if (matches.length === 1) {
                     if (statusBox) statusBox.style.display = 'none';
-                    await enterPartnerCabinet(r, matched, user);
+                    const only = matches[0];
+                    await enterPartnerCabinet(only.role === 'master' ? 'master' : 'owner', only, user);
                     return;
                 }
-                // New user via Google -> open 4-step onboarding directly with pre-filled Gmail
-                if (statusBox) statusBox.style.display = 'none';
-                await openRequestAccessModal(r);
-                const nameInp = document.getElementById('req-name-input');
-                if (nameInp && !nameInp.value && user.displayName && r === 'master') {
-                    nameInp.value = user.displayName;
+                if (matches.length > 1) {
+                    if (statusBox) statusBox.style.display = 'none';
+                    openAccountPickerModal(matches, user);
+                    return;
                 }
+                // Brand new Google user -> let them pick role (if clicked from 'any') or open wizard directly with their fresh Google email
+                if (statusBox) statusBox.style.display = 'none';
+                if (isAny) {
+                    openPartnerRolePickerModal(user);
+                    return;
+                }
+                await openRequestAccessModal(r, user);
             } catch (err) {
                 if (statusBox) {
                     statusBox.style.display = 'block';
@@ -1830,7 +1857,12 @@
         }
 
         // 4. REQUEST ACCESS / REGISTER FROM SUPER ADMIN (FOR SALON OWNER OR SOLO MASTER)
-        async function openRequestAccessModal(role) {
+        async function openRequestAccessModal(role, explicitGoogleUser = null) {
+            const googleUser = (explicitGoogleUser && explicitGoogleUser.email)
+                ? explicitGoogleUser
+                : (pendingGoogleSignupUser && pendingGoogleSignupUser.email ? pendingGoogleSignupUser : null);
+            pendingGoogleSignupUser = null;
+
             closeRoleModals();
             const r = role === 'master' ? 'master' : 'owner';
             document.getElementById('req-role-input').value = r;
@@ -1848,44 +1880,44 @@
             const nameLbl = document.getElementById('req-name-label');
             const nameInp = document.getElementById('req-name-input');
             const titleEl = document.getElementById('req-modal-title');
+            if (nameInp) nameInp.value = '';
+            const addrInp = document.getElementById('req-address-input');
+            if (addrInp) addrInp.value = '';
+            const instaInp = document.getElementById('req-insta-input');
+            if (instaInp) instaInp.value = '';
 
             if (r === 'master') {
                 shopWrap.style.display = 'none';
-                nameLbl.textContent = 'Ваше имя и специализация (Мастер) *';
-                nameInp.placeholder = 'Например: Азамат (Top Barber)';
-                titleEl.innerHTML = '✂️ Регистрация и доступ Мастера';
+                nameLbl.textContent = 'Ваше имя (Мастер) *';
+                nameInp.placeholder = 'Например: Азамат';
+                titleEl.innerHTML = '✂️ Регистрация мастера';
             } else {
                 shopWrap.style.display = 'block';
-                nameLbl.textContent = 'Название вашего барбершопа *';
+                nameLbl.textContent = 'Название барбершопа *';
                 nameInp.placeholder = 'Например: Shine Barbershop';
-                titleEl.innerHTML = '🏢 Регистрация и доступ Салона';
+                titleEl.innerHTML = '🏢 Регистрация салона';
             }
 
-            preSignedInPartnerUser = null;
+            // NEVER silently pull a previous account's email! Only prefill if explicitly came from a fresh Google login.
+            preSignedInPartnerUser = googleUser || null;
             const emailInp = document.getElementById('req-email-input');
-            if (window.appDB && window.appDB.getCurrentAuthUser) {
-                try {
-                    const cur = await window.appDB.getCurrentAuthUser(800);
-                    if (cur && cur.email) {
-                        preSignedInPartnerUser = cur;
-                        if (emailInp) emailInp.value = cur.email;
-                    }
-                } catch (_) {}
-            }
-            if (emailInp && !emailInp.value) {
-                emailInp.value = localStorage.getItem('last_partner_email') || '';
+            const passInp = document.getElementById('req-password-input');
+            if (emailInp) emailInp.value = googleUser && googleUser.email ? googleUser.email : '';
+            if (passInp) passInp.value = '';
+            if (googleUser && googleUser.displayName && r === 'master' && nameInp && !nameInp.value) {
+                nameInp.value = googleUser.displayName;
             }
             onReqEmailInputChange(emailInp ? emailInp.value : '');
 
-            const savedPhone = localStorage.getItem('last_req_phone') || '';
-            if (savedPhone) {
-                document.getElementById('req-phone-input').value = savedPhone;
+            const phoneInp = document.getElementById('req-phone-input');
+            if (phoneInp && !phoneInp.value) {
+                phoneInp.value = '';
             }
-            checkExistingRequestStatus(savedPhone);
+            checkExistingRequestStatus(phoneInp ? phoneInp.value : '');
 
             document.getElementById('request-access-modal').classList.add('active');
             const s1Title = document.getElementById('onb-step1-title');
-            if (s1Title) s1Title.textContent = r === 'master' ? 'Как вас зовут?' : 'Название вашего салона';
+            if (s1Title) s1Title.textContent = r === 'master' ? 'Как вас зовут?' : 'Название салона';
             goOnbStep(1);
             lucide.createIcons();
         }
@@ -2235,149 +2267,155 @@
             if (submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.dataset.prevText = submitBtn.innerHTML;
-                submitBtn.innerHTML = '⏳ Создаём аккаунт и отправляем заявку...';
+                submitBtn.innerHTML = '⏳ Создаём кабинет...';
             }
 
-            let authUser = alreadyAuthedSame ? preSignedInPartnerUser : null;
             try {
-                if (!authUser && window.appDB && window.appDB.registerOrSignInWithEmail) {
-                    const res = await window.appDB.registerOrSignInWithEmail(normEmail, password);
-                    authUser = res.user;
-                    preSignedInPartnerUser = authUser;
-                }
-            } catch (authErr) {
-                errEl.textContent = (authErr && authErr.message) || 'Не удалось зарегистрировать Email и пароль.';
-                errEl.style.display = 'block';
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = submitBtn.dataset.prevText || '📝 Зарегистрироваться и запросить одобрение';
-                }
-                return;
-            }
-
-            localStorage.setItem('last_req_phone', phone);
-            localStorage.setItem('last_partner_email', normEmail);
-
-            // Check if this email already owns an approved tenant of that role
-            let existingTenants = [];
-            try {
-                existingTenants = await getVerifiedTenantsList();
-                const alreadyOwned = authUser && window.appDB
-                    ? window.appDB.resolvePartnerTenant(authUser, existingTenants, role)
-                    : null;
-                if (alreadyOwned) {
-                    if (submitBtn) {
-                        submitBtn.disabled = false;
-                        submitBtn.innerHTML = submitBtn.dataset.prevText || 'Создать и открыть кабинет';
+                let authUser = alreadyAuthedSame ? preSignedInPartnerUser : null;
+                if (!authUser) {
+                    // Sign out any previously cached partner before creating/signing in with the new email
+                    if (window.appDB && window.appDB.getCurrentAuthUser && window.appDB.signOutAuth) {
+                        try {
+                            const prevAuth = await window.appDB.getCurrentAuthUser(500);
+                            if (prevAuth && prevAuth.email && window.appDB.normalizeEmail(prevAuth.email) !== normEmail) {
+                                await window.appDB.signOutAuth();
+                            }
+                        } catch (_) {}
                     }
-                    await enterPartnerCabinet(role, alreadyOwned, authUser);
-                    return;
-                }
-            } catch (_) {}
-
-            // Security check: if user selected an existing catalog shop that already has another owner, route to manual admin approval
-            const claimedShop = catalogId
-                ? existingTenants.find(t => String(t.id) === String(catalogId) && t.ownerEmail && window.appDB && window.appDB.normalizeEmail(t.ownerEmail) !== normEmail)
-                : null;
-
-            const workFormat = (document.getElementById('req-work-format') && document.getElementById('req-work-format').value) || 'place';
-            const openTime = (document.getElementById('req-open-time') && document.getElementById('req-open-time').value) || '10:00';
-            const closeTime = (document.getElementById('req-close-time') && document.getElementById('req-close-time').value) || '21:00';
-            const firstSrvName = (document.getElementById('req-first-service-name') && document.getElementById('req-first-service-name').value.trim()) || 'Мужская стрижка';
-            const firstSrvPrice = Math.max(50, parseInt((document.getElementById('req-first-service-price') && document.getElementById('req-first-service-price').value) || '600', 10) || 600);
-            const firstSrvDur = parseInt((document.getElementById('req-first-service-dur') && document.getElementById('req-first-service-dur').value) || '45', 10) || 45;
-
-            if (!claimedShop && mode === 'instant') {
-                // Allocate free numeric tenant ID (2000+ for solo master, 1000+ for salon, or selected free catalogId)
-                const usedIds = new Set(existingTenants.map(t => String(t.id)));
-                let newId = catalogId && !usedIds.has(String(catalogId)) ? String(catalogId) : '';
-                if (!newId) {
-                    let base = role === 'master' ? 2001 : 1001;
-                    while (usedIds.has(String(base))) base++;
-                    newId = String(base);
+                    if (window.appDB && window.appDB.registerOrSignInWithEmail) {
+                        const res = await window.appDB.registerOrSignInWithEmail(normEmail, password);
+                        authUser = res.user;
+                        preSignedInPartnerUser = authUser;
+                    }
                 }
 
-                const trialEnd = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
-                const randPin = String(Math.floor(1000 + Math.random() * 9000));
-                const newTenant = {
-                    id: newId,
-                    name: name,
-                    role: role,
-                    isSoloMaster: role === 'master',
-                    phone: phone,
-                    address: address || 'Бишкек',
-                    instagram: shopInsta || '',
-                    workFormat: workFormat,
-                    ownerEmail: normEmail,
-                    ownerUid: authUser ? authUser.uid : '',
-                    pin: randPin,
-                    status: 'active',
-                    plan: 'trial',
-                    trialEndsAt: trialEnd,
-                    createdAt: new Date().toISOString()
-                };
+                localStorage.setItem('last_req_phone', phone);
+                localStorage.setItem('last_partner_email', normEmail);
 
-                const nextTenants = Array.isArray(existingTenants) ? [...existingTenants, newTenant] : [newTenant];
-                if (window.appDB && window.appDB.saveGlobalTenants) {
-                    await window.appDB.saveGlobalTenants(nextTenants);
-                } else {
-                    localStorage.setItem('global_saas_tenants', JSON.stringify(nextTenants));
-                }
-
-                const seedSettings = {
-                    shopName: name,
-                    soloMasterName: role === 'master' ? name : undefined,
-                    phone: phone,
-                    address: address || 'Бишкек',
-                    instagram: shopInsta || '',
-                    workFormat: workFormat,
-                    openTime: openTime,
-                    closeTime: closeTime,
-                    isSoloMaster: role === 'master',
-                    trialEndsAt: trialEnd
-                };
-                const seedServices = [
-                    { id: 'srv_' + Date.now(), name: firstSrvName, price: firstSrvPrice, duration: firstSrvDur }
-                ];
-                if (window.appDB && window.appDB.seedTenantSettings) {
-                    await window.appDB.seedTenantSettings(newId, seedSettings, seedServices);
-                }
-
-                // Log as auto-approved in access_requests so Super Admin has full audit trail
+                // Fetch latest list of tenants from Firestore + local fallback
+                let existingTenants = [];
                 try {
-                    let reqsLog = window.appDB && window.appDB.getAccessRequests
-                        ? await window.appDB.getAccessRequests()
-                        : JSON.parse(localStorage.getItem('global_access_requests') || '[]');
-                    if (!Array.isArray(reqsLog)) reqsLog = [];
-                    reqsLog.unshift({
-                        reqId: 'req_' + Date.now(),
-                        role: role,
-                        email: normEmail,
-                        authUid: authUser ? authUser.uid : '',
-                        name: name,
-                        phone: phone,
-                        address: address || 'Бишкек',
-                        catalogId: newId,
-                        shopInsta: shopInsta || '',
-                        status: 'approved',
-                        assignedId: newId,
-                        autoProvisioned: true,
-                        createdAt: new Date().toLocaleString('ru-RU')
-                    });
-                    if (window.appDB && window.appDB.saveAccessRequests) {
-                        await window.appDB.saveAccessRequests(reqsLog);
-                    } else {
-                        localStorage.setItem('global_access_requests', JSON.stringify(reqsLog));
-                    }
+                    existingTenants = await getVerifiedTenantsList();
                 } catch (_) {}
 
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = submitBtn.dataset.prevText || 'Создать и открыть кабинет';
+                // If not instant signup (legacy approval flow) and account already owns a tenant of that role, enter it
+                const matchesSameRole = authUser && window.appDB && window.appDB.resolvePartnerTenants
+                    ? window.appDB.resolvePartnerTenants(authUser, existingTenants, role)
+                    : [];
+                const alreadyExactShop = matchesSameRole.find(t =>
+                    (catalogId && String(t.id) === String(catalogId)) ||
+                    ((t.shopName || t.name || '').trim().toLowerCase() === name.toLowerCase())
+                );
+                if (alreadyExactShop) {
+                    await enterPartnerCabinet(role, alreadyExactShop, authUser);
+                    return;
                 }
-                await enterPartnerCabinet(role, newTenant, authUser);
-                return;
-            }
+
+                // Security check: if user selected an existing catalog shop that already belongs to ANOTHER owner, route to manual admin approval
+                const claimedShop = catalogId
+                    ? existingTenants.find(t => String(t.id) === String(catalogId) && t.ownerEmail && window.appDB && window.appDB.normalizeEmail(t.ownerEmail) !== normEmail)
+                    : null;
+
+                const workFormat = (document.getElementById('req-work-format') && document.getElementById('req-work-format').value) || 'place';
+                const openTime = (document.getElementById('req-open-time') && document.getElementById('req-open-time').value) || '10:00';
+                const closeTime = (document.getElementById('req-close-time') && document.getElementById('req-close-time').value) || '21:00';
+                const firstSrvName = (document.getElementById('req-first-service-name') && document.getElementById('req-first-service-name').value.trim()) || 'Мужская стрижка';
+                const firstSrvPrice = Math.max(50, parseInt((document.getElementById('req-first-service-price') && document.getElementById('req-first-service-price').value) || '600', 10) || 600);
+                const firstSrvDur = parseInt((document.getElementById('req-first-service-dur') && document.getElementById('req-first-service-dur').value) || '45', 10) || 45;
+
+                if (!claimedShop && channel === 'instant') {
+                    // Allocate free numeric tenant ID (2000+ for solo master, 1000+ for salon, or selected free catalogId)
+                    const usedIds = new Set(existingTenants.map(t => String(t.id)));
+                    let newId = catalogId && !usedIds.has(String(catalogId)) ? String(catalogId) : '';
+                    if (!newId) {
+                        let base = role === 'master' ? 2001 : 1001;
+                        while (usedIds.has(String(base))) base++;
+                        newId = String(base);
+                    }
+
+                    const trialEnd = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
+                    const randPin = String(Math.floor(1000 + Math.random() * 9000));
+                    const newTenant = {
+                        id: newId,
+                        name: name,
+                        shopName: name,
+                        email: normEmail,
+                        role: role,
+                        isSoloMaster: role === 'master',
+                        phone: phone,
+                        address: address || 'Бишкек',
+                        instagram: shopInsta || '',
+                        workFormat: workFormat,
+                        ownerEmail: normEmail,
+                        ownerUid: authUser ? authUser.uid : '',
+                        pin: randPin,
+                        status: 'active',
+                        plan: 'trial',
+                        trialEndsAt: trialEnd,
+                        createdAt: new Date().toISOString()
+                    };
+
+                    const nextTenants = Array.isArray(existingTenants) ? [...existingTenants, newTenant] : [newTenant];
+                    if (window.appDB && window.appDB.saveGlobalTenants) {
+                        await window.appDB.saveGlobalTenants(nextTenants);
+                        if (window.appDB._lastGlobalTenantsSaveError) {
+                            throw new Error('Ошибка сохранения в базу: ' + window.appDB._lastGlobalTenantsSaveError);
+                        }
+                    } else {
+                        localStorage.setItem('global_saas_tenants', JSON.stringify(nextTenants));
+                    }
+
+                    const seedSettings = {
+                        shopName: name,
+                        phone: phone,
+                        address: address || 'Бишкек',
+                        instagram: shopInsta || '',
+                        workFormat: workFormat,
+                        openTime: openTime,
+                        closeTime: closeTime,
+                        isSoloMaster: role === 'master',
+                        trialEndsAt: trialEnd
+                    };
+                    if (role === 'master') seedSettings.soloMasterName = name;
+
+                    const seedServices = [
+                        { id: 'srv_' + Date.now(), name: firstSrvName, price: firstSrvPrice, duration: firstSrvDur }
+                    ];
+                    if (window.appDB && window.appDB.seedTenantSettings) {
+                        await window.appDB.seedTenantSettings(newId, seedSettings, seedServices);
+                    }
+
+                    // Log as auto-approved in access_requests so Super Admin has full audit trail
+                    try {
+                        let reqsLog = window.appDB && window.appDB.getAccessRequests
+                            ? await window.appDB.getAccessRequests()
+                            : JSON.parse(localStorage.getItem('global_access_requests') || '[]');
+                        if (!Array.isArray(reqsLog)) reqsLog = [];
+                        reqsLog.unshift({
+                            reqId: 'req_' + Date.now(),
+                            role: role,
+                            email: normEmail,
+                            authUid: authUser ? authUser.uid : '',
+                            name: name,
+                            phone: phone,
+                            address: address || 'Бишкек',
+                            catalogId: newId,
+                            shopInsta: shopInsta || '',
+                            status: 'approved',
+                            assignedId: newId,
+                            autoProvisioned: true,
+                            createdAt: new Date().toLocaleString('ru-RU')
+                        });
+                        if (window.appDB && window.appDB.saveAccessRequests) {
+                            await window.appDB.saveAccessRequests(reqsLog);
+                        } else {
+                            localStorage.setItem('global_access_requests', JSON.stringify(reqsLog));
+                        }
+                    } catch (_) {}
+
+                    await enterPartnerCabinet(role, newTenant, authUser);
+                    return;
+                }
 
             const reqId = 'req_' + Date.now();
             const newReq = {
@@ -2413,15 +2451,15 @@
                 localStorage.setItem('global_access_requests', JSON.stringify(reqs));
             }
 
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = submitBtn.dataset.prevText || '📝 Зарегистрироваться и запросить одобрение';
-            }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = submitBtn.dataset.prevText || 'Создать и открыть кабинет';
+                }
 
-            const roleLabel = role === 'master' ? '✂️ Мастер (Соло-кабинет)' : '🏢 Владелец барбершопа (Салон)';
-            const cleanInsta = shopInsta ? (shopInsta.startsWith('@') ? shopInsta : '@' + shopInsta) : 'не указан';
+                const roleLabel = role === 'master' ? '✂️ Мастер (Соло-кабинет)' : '🏢 Владелец барбершопа (Салон)';
+                const cleanInsta = shopInsta ? (shopInsta.startsWith('@') ? shopInsta : '@' + shopInsta) : 'не указан';
 
-            const rawMessage = 
+                const rawMessage =
 `Здравствуйте! Я зарегистрировался в BarberMap KG и прошу одобрить доступ в кабинет.
 
 📧 Email для входа: ${normEmail}
@@ -2433,56 +2471,66 @@
 
 Жду нажатия «Одобрить» в Супер-админке!`;
 
-            copyTextToClipboard(rawMessage);
+                copyTextToClipboard(rawMessage);
 
-            const previewEl = document.getElementById('req-preview-text');
-            if (previewEl) previewEl.value = rawMessage;
+                const previewEl = document.getElementById('req-preview-text');
+                if (previewEl) previewEl.value = rawMessage;
 
-            const igBtn = document.getElementById('req-ig-direct-btn');
-            if (igBtn) igBtn.href = 'https://www.instagram.com/tu1anow/';
+                const igBtn = document.getElementById('req-ig-direct-btn');
+                if (igBtn) igBtn.href = 'https://www.instagram.com/tu1anow/';
 
-            let adminPhone = '';
-            try {
-                const gSet = window.appDB && window.appDB.getGlobalSettings
-                    ? await window.appDB.getGlobalSettings()
-                    : JSON.parse(localStorage.getItem('global_saas_settings') || '{}');
-                adminPhone = (gSet && gSet.superAdminPhone ? gSet.superAdminPhone : '').replace(/\D/g, '');
-            } catch (e) {}
+                let adminPhone = '';
+                try {
+                    const gSet = window.appDB && window.appDB.getGlobalSettings
+                        ? await window.appDB.getGlobalSettings()
+                        : JSON.parse(localStorage.getItem('global_saas_settings') || '{}');
+                    adminPhone = (gSet && gSet.superAdminPhone ? gSet.superAdminPhone : '').replace(/\D/g, '');
+                } catch (e) {}
 
-            const waBtn = document.getElementById('req-wa-btn');
-            if (waBtn) {
-                const waText = encodeURIComponent(rawMessage);
-                waBtn.href = adminPhone ? `https://wa.me/${adminPhone}?text=${waText}` : `https://wa.me/?text=${waText}`;
-            }
+                const waBtn = document.getElementById('req-wa-btn');
+                if (waBtn) {
+                    const waText = encodeURIComponent(rawMessage);
+                    waBtn.href = adminPhone ? `https://wa.me/${adminPhone}?text=${waText}` : `https://wa.me/?text=${waText}`;
+                }
 
-            const submitActions = document.getElementById('req-submit-actions');
-            if (submitActions) submitActions.style.display = 'none';
-            const successBox = document.getElementById('req-success-box');
-            successBox.style.background = 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)';
-            successBox.style.borderColor = '#f59e0b';
-            successBox.style.display = 'block';
-            const waitStatus = document.getElementById('req-live-wait-status');
-            if (waitStatus) {
-                waitStatus.style.color = '#78350f';
-                waitStatus.innerHTML = '<span>⏳</span><span>Заявка отправлена администратору! Не закрывайте это окно — как только её одобрят, здесь сразу появится кнопка входа.</span>';
-            }
+                const submitActions = document.getElementById('req-submit-actions');
+                if (submitActions) submitActions.style.display = 'none';
+                const successBox = document.getElementById('req-success-box');
+                successBox.style.background = '#fffbeb';
+                successBox.style.borderColor = '#fcd34d';
+                successBox.style.display = 'block';
+                const waitStatus = document.getElementById('req-live-wait-status');
+                if (waitStatus) {
+                    waitStatus.style.color = '#78350f';
+                    waitStatus.innerHTML = '<span>⏳</span><span>Этот салон уже есть на карте. Заявка отправлена администратору для сверки.</span>';
+                }
 
-            watchPartnerPendingStatus({
-                mode: 'request',
-                reqId,
-                email: normEmail,
-                authUid: authUser ? authUser.uid : '',
-                phone,
-                role,
-                authUser
-            });
+                watchPartnerPendingStatus({
+                    mode: 'request',
+                    reqId,
+                    email: normEmail,
+                    authUid: authUser ? authUser.uid : '',
+                    phone,
+                    role,
+                    authUser
+                });
 
-            if (channel === 'ig') {
-                window.open('https://www.instagram.com/tu1anow/', '_blank');
-            } else if (channel === 'wa') {
-                const waText = encodeURIComponent(rawMessage);
-                const url = adminPhone ? `https://wa.me/${adminPhone}?text=${waText}` : `https://wa.me/?text=${waText}`;
-                window.open(url, '_blank');
+                if (channel === 'ig') {
+                    window.open('https://www.instagram.com/tu1anow/', '_blank');
+                } else if (channel === 'wa') {
+                    const waText = encodeURIComponent(rawMessage);
+                    const url = adminPhone ? `https://wa.me/${adminPhone}?text=${waText}` : `https://wa.me/?text=${waText}`;
+                    window.open(url, '_blank');
+                }
+            } catch (err) {
+                if (errEl) {
+                    errEl.textContent = (err && err.message) || 'Не удалось создать кабинет. Проверьте данные и попробуйте снова.';
+                    errEl.style.display = 'block';
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = submitBtn.dataset.prevText || 'Создать и открыть кабинет';
+                }
             }
         }
 
@@ -2516,7 +2564,14 @@
                 const user = await window.appDB.signInWithEmail(email, pass);
                 localStorage.setItem('last_partner_email', user.email || email);
                 const tenants = await getVerifiedTenantsList();
-                let matched = window.appDB.resolvePartnerTenant(user, tenants, r);
+                const allRoleMatches = window.appDB.resolvePartnerTenants
+                    ? window.appDB.resolvePartnerTenants(user, tenants, r)
+                    : [];
+                if (allRoleMatches.length > 1) {
+                    openAccountPickerModal(allRoleMatches, user);
+                    return;
+                }
+                let matched = allRoleMatches[0] || window.appDB.resolvePartnerTenant(user, tenants, r);
 
                 if (matched) {
                     if (!matched.ownerUid && user.uid && window.appDB.bindEmailToTenant) {

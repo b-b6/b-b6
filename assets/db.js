@@ -399,18 +399,21 @@ class BarberDB {
 
     async saveGlobalTenants(tenantsList) {
         await this.initPromise;
+        this._lastGlobalTenantsSaveError = null;
+        const safeTenants = JSON.parse(JSON.stringify(tenantsList || []));
         try {
-            localStorage.setItem('global_saas_tenants', JSON.stringify(tenantsList));
+            localStorage.setItem('global_saas_tenants', JSON.stringify(safeTenants));
         } catch (e) {}
         if(!this.useFirebase) { return true; }
         try {
             const docRef = this.fsTools.doc(this.fs, `global/saas`);
             await Promise.race([
-                this.fsTools.setDoc(docRef, { tenants: tenantsList }),
+                this.fsTools.setDoc(docRef, { tenants: safeTenants }),
                 new Promise((_, rej) => setTimeout(() => rej(new Error('Global tenants save timeout')), 5000))
             ]);
             return true;
         } catch(e) {
+            this._lastGlobalTenantsSaveError = e.message || String(e);
             console.warn('⚠️ saveGlobalTenants failed:', e.message);
             return true;
         }
@@ -496,23 +499,25 @@ class BarberDB {
     async seedTenantSettings(targetTenantId, settingsObj, servicesList) {
         await this.initPromise;
         const tid = String(targetTenantId);
+        const safeSettings = JSON.parse(JSON.stringify(settingsObj || {}));
+        const safeServices = Array.isArray(servicesList) ? JSON.parse(JSON.stringify(servicesList)) : [];
         try {
-            localStorage.setItem(tid + '_barber_settings', JSON.stringify(settingsObj || {}));
-            if (Array.isArray(servicesList) && servicesList.length > 0) {
-                localStorage.setItem(tid + '_barber_services', JSON.stringify(servicesList));
+            localStorage.setItem(tid + '_barber_settings', JSON.stringify(safeSettings));
+            if (safeServices.length > 0) {
+                localStorage.setItem(tid + '_barber_services', JSON.stringify(safeServices));
             }
         } catch (e) {}
         if (!this.useFirebase) return true;
         try {
             const setRef = this.fsTools.doc(this.fs, `tenants/${tid}/data/barber_settings`);
             await Promise.race([
-                this.fsTools.setDoc(setRef, { items: settingsObj || {}, updatedAt: new Date().toISOString() }),
+                this.fsTools.setDoc(setRef, { items: safeSettings, updatedAt: new Date().toISOString() }),
                 new Promise((_, rej) => setTimeout(() => rej(new Error('seedTenantSettings timeout')), 5000))
             ]);
-            if (Array.isArray(servicesList) && servicesList.length > 0) {
+            if (safeServices.length > 0) {
                 const srvRef = this.fsTools.doc(this.fs, `tenants/${tid}/data/barber_services`);
                 await Promise.race([
-                    this.fsTools.setDoc(srvRef, { items: servicesList, updatedAt: new Date().toISOString() }),
+                    this.fsTools.setDoc(srvRef, { items: safeServices, updatedAt: new Date().toISOString() }),
                     new Promise((_, rej) => setTimeout(() => rej(new Error('seedTenantServices timeout')), 5000))
                 ]);
             }
