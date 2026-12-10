@@ -61,9 +61,45 @@
             color: var(--text-main);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             min-height: 100vh;
-            padding-bottom: 96px;
+            padding-bottom: 148px;
             -webkit-font-smoothing: antialiased;
         }
+        body.auth-pending {
+            overflow: hidden;
+            height: 100dvh;
+        }
+        body.auth-pending > header,
+        body.auth-pending > main,
+        body.auth-pending > nav,
+        body.auth-pending > .uluto-fab {
+            display: none !important;
+        }
+        #solo-auth-loader {
+            display: none;
+        }
+        body.auth-pending #solo-auth-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-deep);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            z-index: 9999;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .solo-spin {
+            width: 34px;
+            height: 34px;
+            border: 3px solid var(--navy-line);
+            border-top-color: var(--burgundy);
+            border-radius: 50%;
+            animation: soloSpin 0.7s linear infinite;
+        }
+        @keyframes soloSpin { to { transform: rotate(360deg); } }
 
         /* Header */
         .top-header {
@@ -614,7 +650,7 @@
 
         .uluto-fab {
             position: fixed;
-            right: max(18px, calc(50% - 342px));
+            right: 16px;
             bottom: 84px;
             z-index: 190;
             background: var(--burgundy);
@@ -631,6 +667,12 @@
             cursor: pointer;
             box-shadow: 0 8px 24px rgba(37, 99, 235, 0.34);
             transition: transform 0.15s, background 0.15s;
+        }
+        @media (min-width: 960px) {
+            .uluto-fab {
+                right: max(20px, calc(50% - 496px));
+                bottom: 28px;
+            }
         }
 
         .uluto-fab:hover {
@@ -782,7 +824,11 @@
     </style>
 </head>
 
-<body>
+<body class="auth-pending">
+    <div id="solo-auth-loader">
+        <div class="solo-spin"></div>
+        <span>Проверяем доступ...</span>
+    </div>
 
     <!-- Top Header -->
     <header class="top-header" style="flex-wrap:wrap;">
@@ -1155,12 +1201,13 @@
                 </p>
                 <div class="form-group">
                     <select id="solo-theme-color" class="form-input" onchange="saveSoloDesign()">
-                        <option value="#7a1c2d">🍷 Благородный бордовый (По умолчанию)</option>
+                        <option value="#2563eb">💙 Синий Uluto (По умолчанию)</option>
                         <option value="#111827">🖤 Премиум графит / Черный</option>
                         <option value="#1d4ed8">🔵 Сапфировый королевский</option>
                         <option value="#047857">🟢 Изумрудный барбер</option>
                         <option value="#b45309">🟡 Теплый янтарь / Бронза</option>
                         <option value="#4338ca">🟣 Глубокий индиго</option>
+                        <option value="#7a1c2d">🍷 Классический бордовый</option>
                     </select>
                 </div>
             </div>
@@ -1388,11 +1435,11 @@
         </button>
     </nav>
 
-    <script src="barbershops_kg.js?v=15"></script>
+    <script src="barbershops_kg.js?v=16"></script>
     <script src="assets/db.js?v=16"></script>
     <script src="assets/booking-logic.js?v=9"></script>
     <script src="assets/mobile-bridge.js?v=18"></script>
-    <script src="assets/barber.js?v=19"></script>
+    <script src="assets/barber.js?v=20"></script>
     <script>
         const BARBER_I18N = {
             ru: {

@@ -1854,6 +1854,25 @@ function openCatalogForMyShape(shapeKey) {
     filterCatalogCategory('all');
 }
 
+function getAiBookingHref() {
+    try {
+        const p = new URLSearchParams(window.location.search);
+        const urlId = (p.get('id') || p.get('shop') || '').trim();
+        const storedId = (localStorage.getItem('tenant_id') || '').trim();
+        const tid = (urlId && urlId !== 'default') ? urlId : ((storedId && storedId !== 'default') ? storedId : '');
+        if (tid) return `index.html?id=${encodeURIComponent(tid)}`;
+    } catch (_) {}
+    return 'barbermap_kg.html';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const href = getAiBookingHref();
+    const back = document.getElementById('ai-nav-back');
+    const cta = document.getElementById('ai-cta-book-link');
+    if (back) back.href = href;
+    if (cta) cta.href = href;
+});
+
 function renderCatalogCards() {
     const grid = document.getElementById('catalog-grid');
     if (!grid) return;
@@ -1908,7 +1927,7 @@ function renderCatalogCards() {
                     <span style="color:#f59e0b; font-weight:700;">💡 Совет:</span> ${whyText}
                 </div>
             </div>
-            <a href="index.html" class="btn-book" style="display:flex; align-items:center; justify-content:center; gap:6px; padding:9px 10px; font-size:0.84rem; text-decoration:none; border-radius:8px; background:var(--surface-hover); color:var(--accent); border:1px solid var(--accent); font-weight:700; transition:all 0.2s;">✂️ ${t.find_master}</a>
+            <a href="${getAiBookingHref()}" class="btn-book" style="display:flex; align-items:center; justify-content:center; gap:6px; padding:9px 10px; font-size:0.84rem; text-decoration:none; border-radius:8px; background:var(--surface-hover); color:var(--accent); border:1px solid var(--accent); font-weight:700; transition:all 0.2s;">✂️ ${t.find_master}</a>
         `;
         grid.appendChild(card);
     });
@@ -1983,7 +2002,7 @@ function renderResults(data) {
             ${styleSpec ? `<div style="font-size:0.78rem; color:var(--accent); background:rgba(94,106,210,0.12); border:1px solid rgba(94,106,210,0.28); border-radius:8px; padding:6px 10px; margin-bottom:10px; font-weight:600;">${styleSpec}</div>` : ''}
             <p>${styleDesc}</p>
             <span class="match-badge">✓ ${t.match_text} ${s.baseMatch}%</span>
-            <a href="index.html" class="btn-book" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:15px; padding: 10px; font-size: 0.9rem; background: var(--surface-hover); color: var(--accent); border: 1px solid var(--accent);"><i data-lucide="scissors" style="width:16px;"></i> ${t.find_master}</a>
+            <a href="${getAiBookingHref()}" class="btn-book" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:15px; padding: 10px; font-size: 0.9rem; background: var(--surface-hover); color: var(--accent); border: 1px solid var(--accent);"><i data-lucide="scissors" style="width:16px;"></i> ${t.find_master}</a>
         `;
         grid.appendChild(card);
     });
@@ -2010,7 +2029,7 @@ function renderResults(data) {
             <div style="font-size:0.78rem; color:var(--accent); background:rgba(94,106,210,0.12); border:1px solid rgba(94,106,210,0.28); border-radius:8px; padding:6px 10px; margin-bottom:10px; font-weight:600;">${it.spec[lang] || it.spec.ru}</div>
             <p>👤 <b>${t.cat_faces_lbl || 'Форма лица:'}</b> ${it.faces[lang] || it.faces.ru}</p>
             <span class="match-badge">✓ ${t.match_text} ${Math.max(80, lastMatch - 2 - j * 2)}%</span>
-            <a href="index.html" class="btn-book" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:15px; padding: 10px; font-size: 0.9rem; background: var(--surface-hover); color: var(--accent); border: 1px solid var(--accent);"><i data-lucide="scissors" style="width:16px;"></i> ${t.find_master}</a>
+            <a href="${getAiBookingHref()}" class="btn-book" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:15px; padding: 10px; font-size: 0.9rem; background: var(--surface-hover); color: var(--accent); border: 1px solid var(--accent);"><i data-lucide="scissors" style="width:16px;"></i> ${t.find_master}</a>
         `;
         grid.appendChild(card);
     });

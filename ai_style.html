@@ -15,8 +15,8 @@
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Import DB Layer for Firebase AI key access -->
-    <script src="assets/db.js?v=15"></script>
-    <link rel="stylesheet" href="styles/ai_style.css">
+    <script src="assets/db.js?v=16"></script>
+    <link rel="stylesheet" href="styles/ai_style.css?v=2">
 
     <script>
         (function () {
@@ -148,6 +148,37 @@
             overflow-y: auto;
             padding: 4px 6px 14px 2px;
         }
+        @media (max-width: 640px) {
+            #catalog-modal .modal-content {
+                padding: 16px 14px !important;
+                max-height: 92dvh !important;
+                width: 96% !important;
+            }
+            .face-filter-bar,
+            .style-filter-bar {
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                scrollbar-width: none !important;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 4px;
+                margin-bottom: 6px !important;
+            }
+            .face-filter-bar::-webkit-scrollbar,
+            .style-filter-bar::-webkit-scrollbar {
+                display: none;
+            }
+            .cat-filter-btn,
+            .cat-filter-btn.sub {
+                white-space: nowrap !important;
+                flex-shrink: 0 !important;
+                padding: 6px 11px !important;
+                font-size: 0.78rem !important;
+            }
+            .catalog-cards-grid {
+                grid-template-columns: 1fr !important;
+                max-height: none !important;
+            }
+        }
         .catalog-item-card {
             background: var(--bg-dark);
             border: 1px solid var(--border);
@@ -167,11 +198,11 @@
 
 <body>
     <div class="bg-layer" style="background-image: url('assets/bg_2.jpg');"></div>
-    <button class="theme-btn" onclick="toggleTheme()"
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Переключить тему" title="Переключить тему"
         style="position: fixed; top: 15px; right: 20px; z-index:200; background: var(--surface); color: var(--text-main); border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; cursor: pointer; transition: var(--transition); display:flex; align-items:center; gap:6px;"><i
             data-lucide="sun" id="theme-icon" style="width:18px;height:18px;"></i></button>
     <div class="lang-switcher" style="top: 15px; right: 80px;">
-        <select class="lang-select" id="lang-select" onchange="changeLanguage(this.value)">
+        <select class="lang-select" id="lang-select" onchange="changeLanguage(this.value)" aria-label="Язык и валюта">
             <option value="ru">🇷🇺 RU · руб</option>
             <option value="kg">🇰🇬 KG · сом</option>
             <option value="uz">🇺🇿 UZ · сум</option>
@@ -179,7 +210,7 @@
             <option value="en">🇬🇧 EN · $</option>
         </select>
     </div>
-    <a href="index.html" class="back-link" data-i18n="nav_back">← На сайт записи</a>
+    <a href="barbermap_kg.html" id="ai-nav-back" class="back-link" data-i18n="nav_back">← На сайт записи</a>
     <div class="hero">
         <div class="ai-badge"><span class="dot"></span> Powered by AI</div>
         <h1 data-i18n="hero_title">Подбор стрижки по лицу</h1>
@@ -258,7 +289,7 @@
             <div class="cta-section">
                 <h3 data-i18n="cta_title">Готовы к новому образу?</h3>
                 <p data-i18n="cta_desc">Запишитесь — мастера воплотят вашу идеальную стрижку</p>
-                <a href="index.html" class="btn-book"
+                <a href="barbermap_kg.html" id="ai-cta-book-link" class="btn-book"
                     style="display:inline-flex; align-items:center; justify-content:center; gap:8px;"><i
                         data-lucide="calendar" style="width:20px;"></i> <span data-i18n="btn_book_now">Записаться
                         онлайн</span></a>
@@ -314,7 +345,7 @@
         </div>
     </div>
 
-    <script src="assets/ai_style.js"></script>
+    <script src="assets/ai_style.js?v=2"></script>
 
     <!-- 3D BACKGROUND EXPORTED ENGINE -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

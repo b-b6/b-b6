@@ -21,7 +21,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <!-- Core Logic, Barbershops KG Catalog & Mobile Bridge -->
-    <script src="barbershops_kg.js?v=15"></script>
+    <script src="barbershops_kg.js?v=16"></script>
     <script src="barbershops_uz.js?v=15"></script>
     <script src="barbershops_kz.js?v=14"></script>
     <script src="assets/booking-logic.js?v=9"></script>
@@ -87,7 +87,7 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="styles/main.css?v=9">
+    <link rel="stylesheet" href="styles/main.css?v=10">
 </head>
 <body>
 
@@ -141,6 +141,7 @@
                     Barber<span class="bm-map-word">Map</span><span class="bm-tag">KG</span>
                 </a>
                 <div class="top-nav-right">
+                    <button type="button" class="top-nav-pill mobile-chat-pill" onclick="toggleChat()" aria-label="ИИ-ассистент" title="Чат с ИИ-ассистентом">💬</button>
                     <select class="top-nav-pill" id="lang-select" onchange="changeLanguage(this.value)" aria-label="Язык и валюта">
                         <option value="ru">🇷🇺 RU · руб</option>
                         <option value="kg">🇰🇬 KG · сом</option>
@@ -148,7 +149,7 @@
                         <option value="kz">🇰🇿 KZ · ₸</option>
                         <option value="en">🇬🇧 EN · $</option>
                     </select>
-                    <a href="app.html?switch_role=1" class="top-nav-pill bm-menu-pill" title="Сменить роль (Клиент / Владелец / Мастер)" data-i18n="menu_btn">
+                    <a href="app.html?client=1" class="top-nav-pill bm-menu-pill" title="В главное меню" data-i18n="menu_btn">
                         ← Меню
                     </a>
                 </div>
@@ -401,7 +402,7 @@
         </form>
     </div>
 
-    <script src="assets/app.js?v=18"></script>
+    <script src="assets/app.js?v=19"></script>
 
     <script>
     if ('serviceWorker' in navigator) {

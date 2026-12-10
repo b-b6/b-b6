@@ -9,7 +9,7 @@ const i18n = {
                 review_title: "Оцените работу мастера", review_placeholder: "Ваш отзыв (необязательно)", review_send: "Отправить отзыв", reviews_public_title: "Отзывы наших клиентов", reviews_empty: "Пока нет отзывов. Будьте первым!", review_success: "✅ Спасибо за ваш отзыв!",
                 verified_visit_badge: "✓ Подтверждённый визит", verified_reviews_summary: "подтверждены визитом", verified_you_have_visit: "✓ У вас есть завершённая запись — отзыв получит зелёный бейдж доверия",
                 fav_add_title: "Добавить в избранное", fav_saved_title: "В избранном (нажмите чтобы убрать)", fav_toast_added: "❤️ Добавлено в избранное", fav_toast_removed: "Убрано из избранного",
-                auth_modal_title_booking: "Быстрый вход", auth_modal_desc_booking: "Войдите, чтобы получать бонусы и сохранять историю ваших записей, или продолжите без регистрации.", auth_modal_title_review: "Вход для отзыва", auth_modal_desc_review: "Войдите через Google или Telegram — после этого откроется форма отзыва о мастере.", auth_guest_skip: "Пропустить и записаться", review_auth_later: "Позже", review_auth_gate: "Чтобы оставить отзыв о мастере, войдите через Google или Telegram.", review_auth_btn: "Войти и оставить отзыв",
+                auth_modal_title_booking: "Быстрый вход", auth_modal_desc_booking: "Войдите, чтобы получать бонусы и сохранять историю ваших записей, или продолжите без регистрации.", auth_modal_title_review: "Вход для отзыва", auth_modal_desc_review: "Войдите через Google — после этого откроется форма отзыва о мастере.", auth_guest_skip: "Пропустить и записаться", review_auth_later: "Позже", review_auth_gate: "Чтобы оставить отзыв о мастере, войдите через Google.", review_auth_btn: "Войти и оставить отзыв",
                 stat_masters: "Мастеров", stat_today: "Сегодня", stat_rating: "Рейтинг", stat_total: "Клиентов",
                 ai_promo_title: "Интеллектуальный подбор", ai_promo_desc: "Глубокий анализ лица и подбор идеального образа с помощью нейросети",
                 chat_header: "Барбер-Ассистент", chat_welcome: "Привет! Я ваш персональный ИИ-ассистент. Отвечу на любые вопросы о стрижках, мастерах и ценах. Как я могу вам помочь?", chat_typing: "Бот печатает...", chat_placeholder: "Спросите что-нибудь..."
@@ -24,7 +24,7 @@ const i18n = {
                 review_title: "Rate your Master", review_placeholder: "Your review (optional)", review_send: "Submit Review", reviews_public_title: "Our Client Reviews", reviews_empty: "No reviews yet. Be the first!", review_success: "✅ Thank you for your feedback!",
                 verified_visit_badge: "✓ Verified visit", verified_reviews_summary: "verified visits", verified_you_have_visit: "✓ You have a completed visit — your review will show a Verified badge",
                 fav_add_title: "Add to Favorites", fav_saved_title: "Saved in Favorites (click to remove)", fav_toast_added: "❤️ Added to Favorites", fav_toast_removed: "Removed from Favorites",
-                auth_modal_title_booking: "Quick sign-in", auth_modal_desc_booking: "Sign in for perks and booking history, or continue as a guest.", auth_modal_title_review: "Sign in to review", auth_modal_desc_review: "Use Google or Telegram — then the review form will open.", auth_guest_skip: "Skip and book", review_auth_later: "Not now", review_auth_gate: "To leave a review about your barber, sign in with Google or Telegram.", review_auth_btn: "Sign in and review",
+                auth_modal_title_booking: "Quick sign-in", auth_modal_desc_booking: "Sign in for perks and booking history, or continue as a guest.", auth_modal_title_review: "Sign in to review", auth_modal_desc_review: "Sign in with Google — then the review form will open.", auth_guest_skip: "Skip and book", review_auth_later: "Not now", review_auth_gate: "To leave a review about your barber, sign in with Google.", review_auth_btn: "Sign in and review",
                 stat_masters: "Masters", stat_today: "Today", stat_rating: "Rating", stat_total: "Clients",
                 ai_promo_title: "Smart AI Selection", ai_promo_desc: "Deep facial analysis to find your ideal look using neural networks",
                 chat_header: "Barber Assistant", chat_welcome: "Hi! I'm your personal AI Assistant. Ask me anything about haircuts, masters, or pricing. How can I help you?", chat_typing: "Bot is typing...", chat_placeholder: "Ask something...",
@@ -42,7 +42,7 @@ const i18n = {
                 review_title: "Ustani baholang", review_placeholder: "Fikringiz (ixtiyoriy)", review_send: "Yuborish", reviews_public_title: "Mijozlarimiz fikrlari", reviews_empty: "Hozircha sharhlar yo'q. Birinchi bo'ling!", review_success: "✅ Sharh uchun rahmat!",
                 verified_visit_badge: "✓ Tasdiqlangan tashrif", verified_reviews_summary: "tasdiqlangan", verified_you_have_visit: "✓ Sizda yakunlangan tashrif bor — sharhingizda tasdiq belgisi chiqadi",
                 fav_add_title: "Saralanganlarga qo'shish", fav_saved_title: "Saralanganlarda", fav_toast_added: "❤️ Saralanganlarga qo'shildi", fav_toast_removed: "Saralanganlardan olib tashlandi",
-                auth_modal_title_booking: "Tezkor kirish", auth_modal_desc_booking: "Bonuslar va tarix uchun kiring yoki mehmon sifatida davom eting.", auth_modal_title_review: "Sharh uchun kirish", auth_modal_desc_review: "Google yoki Telegram orqali kiring — keyin sharh formasi ochiladi.", auth_guest_skip: "Mehmon sifatida yozilish", review_auth_later: "Keyinroq", review_auth_gate: "Usta haqida sharh qoldirish uchun Google yoki Telegram orqali kiring.", review_auth_btn: "Kirish va sharh",
+                auth_modal_title_booking: "Tezkor kirish", auth_modal_desc_booking: "Bonuslar va tarix uchun kiring yoki mehmon sifatida davom eting.", auth_modal_title_review: "Sharh uchun kirish", auth_modal_desc_review: "Google orqali kiring — keyin sharh formasi ochiladi.", auth_guest_skip: "Mehmon sifatida yozilish", review_auth_later: "Keyinroq", review_auth_gate: "Usta haqida sharh qoldirish uchun Google orqali kiring.", review_auth_btn: "Kirish va sharh",
                 stat_masters: "Ustalar", stat_today: "Bugun", stat_rating: "Reyting", stat_total: "Mijozlar",
                 ai_promo_title: "Aqlli sun'iy intellekt tanlovi", ai_promo_desc: "Sun'iy intellekt yordamida yuzingizni chuqur tahlil qilib, mos obrazni tanlash",
                 chat_header: "Barber Yordamchi", chat_welcome: "Salom! Men shaxsiy AI yordamchingizman. Menga soch turmaklari, ustalar va narxlar haqida savol berishingiz mumkin. Qanday yordam bera olaman?", chat_typing: "Bot yozmoqda...", chat_placeholder: "Biror narsa so'rang...",
@@ -60,7 +60,7 @@ const i18n = {
                 review_title: "Чеберге баа бериңиз", review_placeholder: "Сиздин оюңуз (милдеттүү эмес)", review_send: "Жөнөтүү", reviews_public_title: "Кардарларыбыздын сын-пикирлери", reviews_empty: "Азырынча сын-пикирлер жок. Биринчи болуңуз!", review_success: "✅ Пикириңиз үчүн рахмат!",
                 verified_visit_badge: "✓ Тастыкталган баруу", verified_reviews_summary: "тастыкталган", verified_you_have_visit: "✓ Сиздин аяктаган жазууңуз бар — пикириңизде жашыл белги чыгат",
                 fav_add_title: "Тандалмаларга кошуу", fav_saved_title: "Тандалмаларда", fav_toast_added: "❤️ Тандалмаларга кошулду", fav_toast_removed: "Тандалмалардан өчүрүлдү",
-                auth_modal_title_booking: "Тез кирүү", auth_modal_desc_booking: "Бонустар жана тарых үчүн кириңиз же конок катары улантыңыз.", auth_modal_title_review: "Пикир үчүн кирүү", auth_modal_desc_review: "Google же Telegram аркылуу кириңиз — андан кийин пикир формасы ачылат.", auth_guest_skip: "Конок катары жазылуу", review_auth_later: "Кийин", review_auth_gate: "Чебер жөнүндө пикир калтыруу үчүн Google же Telegram аркылуу кириңиз.", review_auth_btn: "Кирүү жана пикир",
+                auth_modal_title_booking: "Тез кирүү", auth_modal_desc_booking: "Бонустар жана тарых үчүн кириңиз же конок катары улантыңыз.", auth_modal_title_review: "Пикир үчүн кирүү", auth_modal_desc_review: "Google аркылуу кириңиз — андан кийин пикир формасы ачылат.", auth_guest_skip: "Конок катары жазылуу", review_auth_later: "Кийин", review_auth_gate: "Чебер жөнүндө пикир калтыруу үчүн Google аркылуу кириңиз.", review_auth_btn: "Кирүү жана пикир",
                 stat_masters: "Чеберлер", stat_today: "Бүгүн", stat_rating: "Рейтинг", stat_total: "Кардарлар",
                 ai_promo_title: "Акылдуу ЖИ тандоосу", ai_promo_desc: "Бетти терең анализдөө жана жасалма интеллект менен идеалдуу образды тандоо",
                 chat_header: "Чачтарач жардамчысы", chat_welcome: "Салам! Мен сиздин жеке ЖИ жардамчыңызмын. Чач кыркуу, чеберлер жана баалар жөнүндө сураңыз. Кантип жардам бере алам?", chat_typing: "Бот жазып жатат...", chat_placeholder: "Бир нерсе сураңыз...",
@@ -78,7 +78,7 @@ const i18n = {
                 review_title: "Шебердің жұмысын бағалаңыз", review_placeholder: "Пікіріңіз (міндетті емес)", review_send: "Пікір жіберу", reviews_public_title: "Клиенттеріміздің пікірлері", reviews_empty: "Әзірге пікірлер жоқ. Бірінші болыңыз!", review_success: "✅ Пікіріңізге рақмет!",
                 verified_visit_badge: "✓ Расталған сапар", verified_reviews_summary: "расталған", verified_you_have_visit: "✓ Сізде аяқталған жазылу бар — пікіріңізде жасыл белгі шығады",
                 fav_add_title: "Таңдаулыларға қосу", fav_saved_title: "Таңдаулыларда", fav_toast_added: "❤️ Таңдаулыларға қосылды", fav_toast_removed: "Таңдаулылардан алынды",
-                auth_modal_title_booking: "Жылдам кіру", auth_modal_desc_booking: "Бонустар мен жазылу тарихын сақтау үшін кіріңіз немесе тіркеусіз жалғастырыңыз.", auth_modal_title_review: "Пікір қалдыру үшін кіру", auth_modal_desc_review: "Google немесе Telegram арқылы кіріңіз — содан кейін пікір формасы ашылады.", auth_guest_skip: "Тіркеусіз жазылу", review_auth_later: "Кейінірек", review_auth_gate: "Шебер туралы пікір қалдыру үшін Google немесе Telegram арқылы кіріңіз.", review_auth_btn: "Кіру және пікір қалдыру",
+                auth_modal_title_booking: "Жылдам кіру", auth_modal_desc_booking: "Бонустар мен жазылу тарихын сақтау үшін кіріңіз немесе тіркеусіз жалғастырыңыз.", auth_modal_title_review: "Пікір қалдыру үшін кіру", auth_modal_desc_review: "Google арқылы кіріңіз — содан кейін пікір формасы ашылады.", auth_guest_skip: "Тіркеусіз жазылу", review_auth_later: "Кейінірек", review_auth_gate: "Шебер туралы пікір қалдыру үшін Google арқылы кіріңіз.", review_auth_btn: "Кіру және пікір қалдыру",
                 stat_masters: "Шеберлер", stat_today: "Бүгін", stat_rating: "Рейтинг", stat_total: "Клиенттер",
                 ai_promo_title: "ЖИ арқылы таңдау", ai_promo_desc: "Жасанды интеллект көмегімен бет пішінін талдау және мінсіз шаш үлгісін таңдау",
                 chat_header: "Барбер-Көмекші", chat_welcome: "Сәлем! Мен сіздің жеке ЖИ-көмекшіңізбін. Шаш үлгілері, шеберлер мен бағалар туралы кез келген сұраққа жауап беремін!", chat_typing: "Бот жазуда...", chat_placeholder: "Бірдеңе сұраңыз...",
@@ -614,16 +614,20 @@ const i18n = {
                 const effectiveName = savedName || urlShopName || (catShop && catShop.name) || customName || formatTenantTitle(window.appDB && window.appDB.tenantId);
                 const shopPhoto = st.shopLogo || (catShop && (catShop.avatar || catShop.photo)) || '';
 
-                if (badgeTextEl) badgeTextEl.textContent = '● Онлайн-запись открыта';
+                if (badgeTextEl) badgeTextEl.textContent = '● Онлайн-запись';
                 applyHeaderAvatar(shopPhoto, effectiveName);
                 document.title = effectiveName + ' — Онлайн-запись';
                 document.querySelectorAll('[data-i18n="title"]').forEach(el => { el.textContent = effectiveName; });
 
                 if (catShop && (catShop.address || catShop.city)) {
                     const addrParts = [];
-                    if (catShop.city && catShop.address) addrParts.push(`📍 ${catShop.city}, ${catShop.address}`);
-                    else if (catShop.address) addrParts.push(`📍 ${catShop.address}`);
-                    else if (catShop.city) addrParts.push(`📍 ${catShop.city}`);
+                    const rawAddr = String(catShop.address || '').trim();
+                    const rawCity = String(catShop.city || '').trim();
+                    if (rawCity && rawAddr) {
+                        const hasCity = rawAddr.toLowerCase().includes(rawCity.toLowerCase());
+                        addrParts.push(hasCity ? `📍 ${rawAddr}` : `📍 ${rawCity}, ${rawAddr}`);
+                    } else if (rawAddr) addrParts.push(`📍 ${rawAddr}`);
+                    else if (rawCity) addrParts.push(`📍 ${rawCity}`);
                     // Часы работы берём из настроек админки (приоритет), а не из старого каталога карты
                     if (st.openTime && st.closeTime) addrParts.push(`🕒 ${st.openTime}–${st.closeTime === '24:00' ? '00:00' : st.closeTime}`);
                     else if (catShop.hours) addrParts.push(`🕒 ${catShop.hours}`);
@@ -635,6 +639,15 @@ const i18n = {
                     document.querySelectorAll('[data-i18n="subtitle"]').forEach(el => {
                         el.textContent = `📍 ${st.address} • 🕒 ${st.openTime || '10:00'}–${st.closeTime || '21:00'}`;
                     });
+                }
+
+                const phoneInp = document.getElementById('client-phone');
+                if (phoneInp) {
+                    const isUzCity = (catShop && (catShop.country === 'Узбекистан' || ['Ташкент', 'Самарканд', 'Бухара', 'Фергана', 'Андижан', 'Наманган'].includes(catShop.city))) ||
+                        ['Ташкент', 'Самарканд', 'Бухара'].includes(st.city || '');
+                    const isKzCity = (catShop && (catShop.country === 'Казахстан' || ['Алматы', 'Астана', 'Шымкент', 'Караганда', 'Актобе'].includes(catShop.city))) ||
+                        ['Алматы', 'Астана', 'Шымкент'].includes(st.city || '');
+                    phoneInp.placeholder = isUzCity ? '+998 (90) 123-45-67' : (isKzCity ? '+7 (701) 123-45-67' : '+996 (555) 00-00-00');
                 }
 
                 window._currentShopFavMeta = {

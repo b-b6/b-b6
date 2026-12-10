@@ -705,18 +705,14 @@ html, body {
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding-bottom: 8px;
+    padding-bottom: 6px;
     margin-bottom: 20px;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 .dates-scroll::-webkit-scrollbar {
-    height: 4px;
-}
-
-.dates-scroll::-webkit-scrollbar-thumb {
-    background: #d1d5db;
-    border-radius: 999px;
+    display: none;
 }
 
 .date-card {
@@ -1367,7 +1363,7 @@ body, .app-shell {
 #ai-chat-btn {
     background: var(--burgundy) !important;
     color: #ffffff !important;
-    box-shadow: 0 6px 20px rgba(122, 28, 45, 0.35) !important;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35) !important;
 }
 
 #ai-chat-btn svg {
@@ -1523,7 +1519,78 @@ body, .app-shell {
 }
 
 .bm-menu-pill:hover {
-    background: #f5dce1 !important;
+    background: #dbeafe !important;
+}
+
+.mobile-chat-pill {
+    display: none;
+    padding: 6px 9px !important;
+}
+
+@media (max-width: 899px) {
+    #ai-chat-btn {
+        display: none !important;
+    }
+    .mobile-chat-pill {
+        display: inline-flex;
+    }
+    #ai-chat-window {
+        bottom: 16px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .booking-top-nav {
+        padding: 8px 10px;
+        gap: 6px;
+    }
+    .bm-logo {
+        gap: 6px;
+        font-size: 15px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .bm-mk {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+    }
+    .bm-mk svg {
+        width: 15px;
+        height: 15px;
+    }
+    .bm-tag {
+        font-size: 10px;
+        padding: 1px 6px;
+    }
+    .top-nav-right {
+        gap: 5px;
+        flex-shrink: 0;
+    }
+    .top-nav-pill {
+        padding: 5px 8px;
+        font-size: 11px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .bm-sub-bar {
+        padding: 6px 10px;
+        gap: 6px;
+    }
+    .bm-back-link {
+        font-size: 12px;
+        gap: 4px;
+        white-space: nowrap;
+    }
+    .bm-mode-pill {
+        font-size: 10.5px;
+        padding: 3px 8px;
+        white-space: nowrap;
+    }
 }
 
 .bm-sub-bar {

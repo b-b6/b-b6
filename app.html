@@ -14,9 +14,9 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="assets/db.js?v=16"></script>
     <script src="assets/mobile-bridge.js?v=18"></script>
-    <script src="barbershops_kg.js?v=15" defer></script>
-    <script src="barbershops_uz.js" defer></script>
-    <script src="barbershops_kz.js" defer></script>
+    <script src="barbershops_kg.js?v=16" defer></script>
+    <script src="barbershops_uz.js?v=15" defer></script>
+    <script src="barbershops_kz.js?v=14" defer></script>
 
     <style>
         :root {
@@ -1094,12 +1094,12 @@
                 </div>
 
                 <div class="form-group">
-                    <label id="req-name-label" data-i18n="req_name_lbl">Название барбершопа *</label>
+                    <label id="req-name-label" data-i18n="req_name_lbl">1. Название барбершопа *</label>
                     <input type="text" id="req-name-input" class="inp" placeholder="Например: Shine Barbershop">
                 </div>
 
                 <div class="form-group">
-                    <label data-i18n="req_phone_lbl">Телефон (WhatsApp) *</label>
+                    <label data-i18n="req_phone_lbl">2. Ваш номер телефона (WhatsApp) *</label>
                     <input type="tel" id="req-phone-input" class="inp" placeholder="+996 555 00-00-00" oninput="checkExistingRequestStatus(this.value)">
                 </div>
 
@@ -1271,7 +1271,7 @@
                 master_lock_note: "🔒 <b>Личный кабинет мастера:</b> доступ выдаётся только главным администратором. Введите ваш <b>цифровой ID</b> и <b>4-значный пароль</b>.",
                 master_id_lbl: "1. Цифровой ID мастера (только цифры)",
                 master_login_btn: "Войти в кабинет мастера",
-                req_modal_title: "Запросить ID и пароль",
+                req_modal_title: "Регистрация",
                 req_ig_note: "🛡 <b>Верификация владельца через Instagram @tu1anow</b><br>Чтобы никто посторонний не мог привязать чужой барбершоп, верификация проходит через Instagram администратора <b>@tu1anow</b>. Нажмите кнопку внизу: готовый текст запроса скопируется, и откроется Direct Instagram.",
                 req_search_lbl: "Ваш салон на карте (если он уже есть в каталоге)",
                 req_search_ph: "Начните вводить название салона на карте...",
@@ -1310,7 +1310,7 @@
                 master_lock_note: "🔒 <b>Чебердин жеке кабинети:</b> кирүү укугу башкы администратор тарабынан гана берилет. <b>Сандык ID</b> жана <b>4 орундуу сырсөздү</b> киргизиңиз.",
                 master_id_lbl: "1. Чебердин сандык ID'си (сандар гана)",
                 master_login_btn: "Чебердин кабинетине кирүү",
-                req_modal_title: "ID жана сырсөз алуу",
+                req_modal_title: "Катталуу",
                 req_ig_note: "🛡 <b>Instagram @tu1anow аркылуу тастыктоо</b><br>Башка бирөө сиздин барбершопту ээлеп албашы үчүн, тастыктоо администратордун <b>@tu1anow</b> Instagram баракчасы аркылуу өтөт.",
                 req_search_lbl: "Картадагы салонуңуз (эгер каталогдо бар болсо)",
                 req_search_ph: "Салондун атын жаза баштаңыз...",
@@ -1349,7 +1349,7 @@
                 master_lock_note: "🔒 <b>Ustaning shaxsiy kabineti:</b> kirish faqat bosh administrator tomonidan beriladi. <b>Raqamli ID</b> va <b>4 xonali parolni</b> kiriting.",
                 master_id_lbl: "1. Usta raqamli ID'si (faqat raqamlar)",
                 master_login_btn: "Usta kabinetiga kirish",
-                req_modal_title: "ID va parol so'rash",
+                req_modal_title: "Ro'yxatdan o'tish",
                 req_ig_note: "🛡 <b>Instagram @tu1anow orqali tasdiqlash</b><br>Begona shaxslar boshqa barbershopni ulab olmasligi uchun tasdiqlash administratorning <b>@tu1anow</b> Instagram sahifasi orqali amalga oshiriladi.",
                 req_search_lbl: "Xaritadagi saloningiz (agar katalogda bo'lsa)",
                 req_search_ph: "Salon nomini yozishni boshlang...",
@@ -1388,7 +1388,7 @@
                 master_lock_note: "🔒 <b>Шебердің жеке кабинеті:</b> рұқсат тек бас әкімші тарапынан беріледі. <b>Сандық ID</b> мен <b>4 таңбалы құпиясөзді</b> енгізіңіз.",
                 master_id_lbl: "1. Шебердің сандық ID-і (тек цифрлар)",
                 master_login_btn: "Шебер кабинетіне кіру",
-                req_modal_title: "ID мен құпиясөз сұрау",
+                req_modal_title: "Тіркелу",
                 req_ig_note: "🛡 <b>Instagram @tu1anow арқылы растау</b><br>Бөгде адамдар сіздің барбершопты иемденбеуі үшін растау әкімшінің <b>@tu1anow</b> Instagram парақшасы арқылы өтеді.",
                 req_search_lbl: "Картадағы салоныңыз (каталогта бар болса)",
                 req_search_ph: "Салон атауын жаза бастаңыз...",
@@ -1427,7 +1427,7 @@
                 master_lock_note: "🔒 <b>Personal Barber Cabinet:</b> access is issued by the platform administrator. Enter your <b>numeric ID</b> and <b>4-digit PIN</b>.",
                 master_id_lbl: "1. Numeric Barber ID (digits only)",
                 master_login_btn: "Sign in to Barber Cabinet",
-                req_modal_title: "Request ID & PIN",
+                req_modal_title: "Create Account",
                 req_ig_note: "🛡 <b>Owner Verification via Instagram @tu1anow</b><br>To protect salons from unauthorized claims, verification is done via the administrator's Instagram <b>@tu1anow</b>. Click the button below to copy your request and open Instagram Direct.",
                 req_search_lbl: "Your salon on the map (if already listed)",
                 req_search_ph: "Start typing your salon name...",
@@ -1640,6 +1640,14 @@
                 return;
             }
 
+            // A0. Explicit client-home return ("← Меню" from map or booking page)
+            if (params.get('client') === '1') {
+                window.addEventListener('DOMContentLoaded', () => {
+                    if (typeof switchEntryView === 'function') switchEntryView('client');
+                });
+                return;
+            }
+
             // B. Check if opened with ?request_access=owner or master
             const reqAccessRole = params.get('request_access');
             if (reqAccessRole === 'owner' || reqAccessRole === 'master') {
@@ -1661,7 +1669,15 @@
                 return;
             }
 
-            // B3. If opened from Partner cabinet ("← Меню") or with ?partner=1, show Partner Portal (Register first + Login)
+            // B3. If opened with ?claimId=... (owner claiming shop from map), stay on Partner view without auto-redirecting
+            if (params.get('claimId')) {
+                window.addEventListener('DOMContentLoaded', () => {
+                    switchEntryView('partner');
+                });
+                return;
+            }
+
+            // B4. If opened from Partner cabinet ("← Меню") or with ?partner=1, show Partner Portal (Register first + Login)
             if (params.get('partner') === '1' || params.get('switch_role') === '1' || params.get('logged_out') === '1') {
                 window.addEventListener('DOMContentLoaded', () => {
                     switchEntryView('partner');
@@ -1669,7 +1685,7 @@
             }
 
             // C. Check Saved Owner / Master Session (only if numeric ID exists in Super Admin list)
-            if (!params.get('logged_out') && !params.get('switch_role')) {
+            if (!params.get('logged_out') && !params.get('switch_role') && !params.get('claimId') && !params.get('client')) {
                 const session = window.BarberMobileBridge.getSession();
                 if (session && session.tenantId && /^\d+$/.test(String(session.tenantId))) {
                     if (session.role === 'owner') {
@@ -1915,12 +1931,12 @@
 
             if (r === 'master') {
                 shopWrap.style.display = 'none';
-                nameLbl.textContent = 'Ваше имя (Мастер) *';
+                nameLbl.textContent = '1. Ваше имя (Мастер) *';
                 nameInp.placeholder = 'Например: Азамат';
                 titleEl.innerHTML = '✂️ Регистрация мастера';
             } else {
                 shopWrap.style.display = 'block';
-                nameLbl.textContent = 'Название барбершопа *';
+                nameLbl.textContent = '1. Название барбершопа *';
                 nameInp.placeholder = 'Например: Shine Barbershop';
                 titleEl.innerHTML = '🏢 Регистрация салона';
             }
@@ -2330,7 +2346,7 @@
                     ? window.appDB.resolvePartnerTenants(authUser, existingTenants, role)
                     : [];
                 const alreadyExactShop = matchesSameRole.find(t =>
-                    (catalogId && String(t.id) === String(catalogId)) ||
+                    (catalogId && (String(t.id) === String(catalogId) || (t.catalogId && String(t.catalogId) === String(catalogId)))) ||
                     ((t.shopName || t.name || '').trim().toLowerCase() === name.toLowerCase())
                 );
                 if (alreadyExactShop) {
@@ -2340,7 +2356,10 @@
 
                 // Security check: if user selected an existing catalog shop that already belongs to ANOTHER owner, route to manual admin approval
                 const claimedShop = catalogId
-                    ? existingTenants.find(t => String(t.id) === String(catalogId) && t.ownerEmail && window.appDB && window.appDB.normalizeEmail(t.ownerEmail) !== normEmail)
+                    ? existingTenants.find(t =>
+                        (String(t.id) === String(catalogId) || (t.catalogId && String(t.catalogId) === String(catalogId))) &&
+                        t.ownerEmail && window.appDB && window.appDB.normalizeEmail(t.ownerEmail) !== normEmail
+                    )
                     : null;
 
                 const workFormat = (document.getElementById('req-work-format') && document.getElementById('req-work-format').value) || 'place';
@@ -2351,9 +2370,9 @@
                 const firstSrvDur = parseInt((document.getElementById('req-first-service-dur') && document.getElementById('req-first-service-dur').value) || '45', 10) || 45;
 
                 if (!claimedShop && channel === 'instant') {
-                    // Allocate free numeric tenant ID (2000+ for solo master, 1000+ for salon, or selected free catalogId)
+                    // Allocate strictly numeric tenant ID (2001+ for solo master, 1001+ for salon)
                     const usedIds = new Set(existingTenants.map(t => String(t.id)));
-                    let newId = catalogId && !usedIds.has(String(catalogId)) ? String(catalogId) : '';
+                    let newId = /^\d+$/.test(String(catalogId)) && !usedIds.has(String(catalogId)) ? String(catalogId) : '';
                     if (!newId) {
                         let base = role === 'master' ? 2001 : 1001;
                         while (usedIds.has(String(base))) base++;
@@ -2364,6 +2383,7 @@
                     const randPin = String(Math.floor(1000 + Math.random() * 9000));
                     const newTenant = {
                         id: newId,
+                        catalogId: catalogId || newId,
                         name: name,
                         shopName: name,
                         email: normEmail,
@@ -2678,7 +2698,7 @@
                     statusBox.style.color = '#334155';
                     statusBox.innerHTML = `<b>✅ Email ${esc(user.email)} подтверждён, но кабинет ещё не привязан.</b>
                         <div style="margin-top:6px;">Выберите свой барбершоп и отправьте заявку администратору — после одобрения вход откроется автоматически.</div>
-                        <button type="button" onclick="openRequestAccessModal('${r}')" style="margin-top:8px;width:100%;padding:9px 12px;border:none;border-radius:9px;background:#7a1c2d;color:#fff;font-weight:800;cursor:pointer;">Выбрать салон и отправить заявку →</button>`;
+                        <button type="button" onclick="openRequestAccessModal('${r}')" style="margin-top:8px;width:100%;padding:9px 12px;border:none;border-radius:9px;background:#2563eb;color:#fff;font-weight:800;cursor:pointer;">Выбрать салон и отправить заявку →</button>`;
                     statusBox.style.display = 'block';
                 }
             } catch (authErr) {
@@ -2768,10 +2788,16 @@
                     const city = p.get('city') || p.get('address') || '';
                     const phone = p.get('phone') || '';
                     const insta = p.get('insta') || '';
-                    setTimeout(() => {
+                    const runClaim = () => {
+                        switchEntryView('partner');
                         openRequestAccessModal(role);
                         selectCatalogForRequest(claimId, name, city, phone, insta);
-                    }, 150);
+                    };
+                    if (document.readyState === 'loading') {
+                        window.addEventListener('DOMContentLoaded', runClaim);
+                    } else {
+                        runClaim();
+                    }
                 }
             } catch (e) {}
         })();

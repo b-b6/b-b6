@@ -107,6 +107,7 @@ window.addEventListener('DOMContentLoaded', async () => {
 
     sessionStorage.setItem('barberSoloAuth', 'true');
     sessionStorage.setItem('barberSoloAuthTenantId', tenantId);
+    document.body.classList.remove('auth-pending');
     if (matchedMasterAuth && authUser && !masterRecord.ownerUid && authUser.uid && window.appDB.bindEmailToTenant) {
         try { masterRecord = await window.appDB.bindEmailToTenant(masterRecord.id, authUser); } catch (_) {}
     }
@@ -1021,6 +1022,8 @@ window.switchSoloTab = function (tabId, btnEl) {
     if (tabId === 'settings') {
         setTimeout(() => initSoloLocationMap(), 120);
     }
+    const fab = document.getElementById('solo-fab-add');
+    if (fab) fab.style.display = tabId === 'schedule' ? 'inline-flex' : 'none';
 };
 
 window.logoutMasterSession = async function () {
@@ -2019,7 +2022,7 @@ window.exportSoloBookingsToCSV = async function () {
 // 5. Theme accent color save
 window.saveSoloDesign = async function () {
     const colorSelect = document.getElementById('solo-theme-color');
-    const color = colorSelect ? colorSelect.value : '#7a1c2d';
+    const color = colorSelect ? colorSelect.value : '#2563eb';
     if (!window.appDB) return;
     try {
         const settings = (await window.appDB.getSettings()) || {};

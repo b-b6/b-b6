@@ -255,6 +255,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             if (!isAuthedForThisTenant) {
                 sessionStorage.removeItem('adminAuth');
                 sessionStorage.removeItem('adminAuthTenantId');
+                document.body.classList.add('auth-locked');
                 document.getElementById('auth-overlay').style.display = 'flex';
                 if (urlTenantId && /^\d+$/.test(urlTenantId)) {
                     const emIn = document.getElementById('email-input');
@@ -273,6 +274,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 if (matchedByFirebaseAuth && authUser && !tenantRecord.ownerUid && authUser.uid && window.appDB.bindEmailToTenant) {
                     try { tenantRecord = await window.appDB.bindEmailToTenant(tenantRecord.id, authUser); } catch (_) {}
                 }
+                document.body.classList.remove('auth-locked');
                 document.getElementById('auth-overlay').style.display = 'none';
                 if (window.BarberMobileBridge && window.BarberMobileBridge.mountPartnerEmailBindBanner) {
                     window.BarberMobileBridge.mountPartnerEmailBindBanner({
@@ -735,7 +737,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             
             const des = set.design || {};
             if(document.getElementById('set_theme_color')) {
-                document.getElementById('set_theme_color').value = (des.accentColor && des.accentColor !== '#ffffff') ? des.accentColor : '#7a1c2d';
+                document.getElementById('set_theme_color').value = (des.accentColor && des.accentColor !== '#ffffff') ? des.accentColor : '#2563eb';
             }
             if(document.getElementById('set_show_ai')) document.getElementById('set_show_ai').checked = des.hideAi !== true;
             if(document.getElementById('set_show_stats')) document.getElementById('set_show_stats').checked = des.hideStats !== true;
@@ -1087,7 +1089,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             const showStatsEl = document.getElementById('set_show_stats');
             const showReviewsEl = document.getElementById('set_show_reviews');
 
-            store.settings.design.accentColor = colEl ? colEl.value : '#7a1c2d';
+            store.settings.design.accentColor = colEl ? colEl.value : '#2563eb';
             store.settings.design.hideAi = showAiEl ? !showAiEl.checked : false;
             store.settings.design.hideStats = showStatsEl ? !showStatsEl.checked : false;
             store.settings.design.hideReviews = showReviewsEl ? !showReviewsEl.checked : false;
@@ -1121,7 +1123,9 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             }
         }
         function saveAIKey(btn) {
-            const key = document.getElementById('set_ai_key').value.trim();
+            const keyEl = document.getElementById('set_ai_key') || document.getElementById('ai-key');
+            if (!keyEl) return;
+            const key = keyEl.value.trim();
             localStorage.setItem('openrouter_api_key', key);
             localStorage.setItem('chatbot_api_key', key);
             if(btn) { 
