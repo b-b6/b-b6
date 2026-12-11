@@ -9,7 +9,7 @@
     <link rel="manifest" href="site.webmanifest">
     <link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/pwa-icon-192.png">
-    <title>BarberMap KG — Выбор роли</title>
+    <title>BarberMap — Онлайн-запись к барберу</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="assets/db.js?v=19"></script>
@@ -106,11 +106,11 @@
 
         .app-container {
             width: 100%;
-            max-width: 520px;
+            max-width: 460px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            min-height: calc(100dvh - 60px);
+            min-height: calc(100dvh - 58px);
             animation: fadeIn 0.24s var(--ease);
         }
 
@@ -119,34 +119,115 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 24px 0 36px;
+            padding: 16px 0 28px;
         }
 
-        .hero-headline {
-            font-size: clamp(28px, 6.5vw, 38px);
-            font-weight: 800;
-            letter-spacing: -0.035em;
-            line-height: 1.12;
-            color: var(--navy);
-            margin-bottom: 24px;
+        .entry-shell-card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 22px 20px 24px;
+            box-shadow: 0 14px 40px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.03);
         }
 
-        .main-cta-btn {
-            width: 100%;
-            height: 54px;
+        .entry-mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 4px;
+            margin-bottom: 22px;
+        }
+
+        .entry-mode-tab {
             border: none;
-            border-radius: 16px;
-            background: var(--burgundy);
-            color: #ffffff;
+            border-radius: 10px;
+            padding: 10px 8px;
+            background: transparent;
+            color: var(--muted);
             font-family: var(--font-sans);
-            font-size: 16px;
+            font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.22);
+            gap: 6px;
+            transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+        }
+
+        .entry-mode-tab.active {
+            background: #ffffff;
+            color: var(--navy);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        }
+
+        .hero-headline {
+            font-size: clamp(23px, 5.6vw, 28px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.16;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .hero-subline {
+            font-size: 13.5px;
+            line-height: 1.45;
+            color: var(--muted);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .entry-section-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .entry-foot-link {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .entry-foot-link button {
+            background: none;
+            border: none;
+            color: var(--burgundy);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 2px 4px;
+        }
+
+        .entry-foot-link button:hover {
+            text-decoration: underline;
+        }
+
+        .main-cta-btn {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 15px;
+            background: var(--burgundy);
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 15.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.24);
             transition: background 0.15s, transform 0.12s;
         }
 
@@ -778,58 +859,90 @@
             </a>
             <div style="display:flex; align-items:center; gap:8px;">
                 <select id="lang-select" onchange="changeAppLang(this.value)" style="padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:12px; font-weight:700; cursor:pointer; outline:none;" aria-label="Язык и валюта">
-                    <option value="ru">🇷🇺 RU</option>
-                    <option value="kg">🇰🇬 KG</option>
-                    <option value="uz">🇺🇿 UZ</option>
-                    <option value="kz">🇰🇿 KZ</option>
-                    <option value="en">🇬🇧 EN</option>
+                    <option value="ru">RU</option>
+                    <option value="kg">KG</option>
+                    <option value="uz">UZ</option>
+                    <option value="kz">KZ</option>
+                    <option value="en">EN</option>
                 </select>
-                <button type="button" id="top-mode-toggle" class="top-mode-toggle" onclick="toggleEntryMode()" data-i18n="for_business_btn">Мастерам</button>
             </div>
         </div>
 
-        <!-- 1. CLIENT HOME (ULTRA-CLEAN, MINIMUM TEXT, FULL FOCUS) -->
-        <div id="client-entry-view" class="hero-stage">
-            <h1 class="hero-headline" data-i18n="hero_title">Запись к барберу</h1>
+        <div class="hero-stage">
+            <div class="entry-shell-card">
+                <!-- CRYSTAL-CLEAR 1-SECOND ROLE SWITCHER -->
+                <div class="entry-mode-tabs" role="tablist" aria-label="Выбор режима">
+                    <button type="button" id="entry-tab-client" class="entry-mode-tab active" role="tab" aria-selected="true" onclick="switchEntryView('client')">
+                        <i data-lucide="user" style="width:16px;height:16px;"></i>
+                        <span data-i18n="tab_client">Клиент</span>
+                    </button>
+                    <button type="button" id="entry-tab-partner" class="entry-mode-tab" role="tab" aria-selected="false" onclick="switchEntryView('partner')">
+                        <i data-lucide="scissors" style="width:16px;height:16px;"></i>
+                        <span data-i18n="tab_partner">Мастер / Салон</span>
+                    </button>
+                </div>
 
-            <button type="button" class="main-cta-btn" onclick="handleClientRole()">
-                <i data-lucide="map-pin" style="width:19px;height:19px;"></i>
-                <span data-i18n="role_client_title">Открыть карту</span>
-            </button>
+                <!-- 1. CLIENT VIEW (INSTANT BOOKING, ZERO FRICTION) -->
+                <div id="client-entry-view">
+                    <h1 class="hero-headline" data-i18n="hero_title">Найдите барбера рядом</h1>
+                    <p class="hero-subline" data-i18n="hero_sub">1 200+ барбершопов и мастеров · онлайн-запись без звонков</p>
 
-            <div class="quick-pills-row">
-                <button type="button" class="quick-pill-btn" onclick="openClientHubModal()">
-                    <i data-lucide="calendar-check" style="width:17px;height:17px; color:var(--burgundy);"></i>
-                    <span data-i18n="client_my_btn">Мои записи</span>
-                </button>
-                <a href="barbermap_kg.html?filter=fav" class="quick-pill-btn">
-                    <i data-lucide="heart" style="width:17px;height:17px; color:#ef4444;"></i>
-                    <span data-i18n="client_fav_btn">Избранное</span>
-                </a>
-            </div>
-        </div>
+                    <button type="button" class="main-cta-btn" onclick="handleClientRole()">
+                        <i data-lucide="map-pin" style="width:19px;height:19px;"></i>
+                        <span data-i18n="role_client_title">Открыть карту</span>
+                    </button>
 
-        <!-- 2. PARTNER PORTAL (ULUTO CLEAN: REGISTER FIRST + GOOGLE + EMAIL) -->
-        <div id="partner-entry-view" class="hero-stage" style="display:none;">
-            <div class="partner-auth-card">
-                <h1 class="hero-headline" style="font-size:24px; margin-bottom:18px; text-align:center;" data-i18n="biz_title">Кабинет барбера</h1>
+                    <div class="quick-pills-row">
+                        <button type="button" class="quick-pill-btn" onclick="openClientHubModal()">
+                            <i data-lucide="calendar-check" style="width:17px;height:17px; color:var(--burgundy);"></i>
+                            <span data-i18n="client_my_btn">Мои записи</span>
+                        </button>
+                        <a href="barbermap_kg.html?filter=fav" class="quick-pill-btn">
+                            <i data-lucide="heart" style="width:17px;height:17px; color:#ef4444;"></i>
+                            <span data-i18n="client_fav_btn">Избранное</span>
+                        </a>
+                    </div>
+                </div>
 
-                <button type="button" class="main-cta-btn" style="height:48px; font-size:15px; border-radius:14px;" onclick="openPartnerRolePickerModal()">
-                    <span data-i18n="biz_register_btn">Зарегистрироваться</span>
-                    <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
-                </button>
+                <!-- 2. PARTNER VIEW (CLEAR CREATE vs SIGN IN — ZERO MODAL MAZE) -->
+                <div id="partner-entry-view" style="display:none;">
+                    <h1 class="hero-headline" data-i18n="biz_title">Кабинет мастера и салона</h1>
+                    <p class="hero-subline" data-i18n="biz_sub">Онлайн-запись, расписание и клиенты в одном месте</p>
 
-                <div class="auth-or-line" data-i18n="or_word">или войти</div>
+                    <div class="entry-section-label" data-i18n="biz_new_label">Создать кабинет</div>
+                    <div class="role-cards" style="gap:9px; margin-bottom:18px;">
+                        <button type="button" class="role-card" onclick="openRequestAccessModal('master')">
+                            <div class="role-icon"><i data-lucide="scissors" style="width:18px;height:18px;"></i></div>
+                            <div class="role-info">
+                                <div class="role-title" data-i18n="biz_master_title">Я частный мастер</div>
+                                <div class="role-desc" data-i18n="biz_master_desc">Личный график и ссылка для записи</div>
+                            </div>
+                            <i data-lucide="chevron-right" class="role-arrow"></i>
+                        </button>
+                        <button type="button" class="role-card" onclick="openRequestAccessModal('owner')">
+                            <div class="role-icon"><i data-lucide="building-2" style="width:18px;height:18px;"></i></div>
+                            <div class="role-info">
+                                <div class="role-title" data-i18n="biz_salon_title">У меня барбершоп</div>
+                                <div class="role-desc" data-i18n="biz_salon_desc">Команда мастеров, касса и учёт</div>
+                            </div>
+                            <i data-lucide="chevron-right" class="role-arrow"></i>
+                        </button>
+                    </div>
 
-                <button type="button" class="google-btn-uluto" onclick="loginPartnerWithGoogle('any')">
-                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                    <span>Войти через Google</span>
-                </button>
+                    <div class="auth-or-line" data-i18n="biz_have_acc">уже есть кабинет? войти</div>
 
-                <button type="button" class="google-btn-uluto" style="margin-bottom:0;" onclick="openUnifiedPartnerLogin()">
-                    <i data-lucide="mail" style="width:17px;height:17px;color:var(--navy);"></i>
-                    <span>Войти по почте или ID</span>
-                </button>
+                    <div id="partner-google-status" style="display:none; border-radius:12px; padding:10px 12px; margin-bottom:10px; font-size:12.5px; font-weight:600; line-height:1.4;"></div>
+
+                    <button type="button" class="google-btn-uluto" onclick="loginPartnerWithGoogle('any')">
+                        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        <span data-i18n="btn_google_login">Войти через Google</span>
+                    </button>
+
+                    <button type="button" class="google-btn-uluto" style="margin-bottom:0;" onclick="openUnifiedPartnerLogin()">
+                        <i data-lucide="mail" style="width:17px;height:17px;color:var(--navy);"></i>
+                        <span data-i18n="btn_email_id_login">Войти по почте или ID</span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -909,167 +1022,131 @@
         </div>
     </div>
 
-    <!-- ══════════ MODAL 1: ВХОД ВЛАДЕЛЬЦА САЛОНА (EMAIL + ПАРОЛЬ ИЛИ ID + PIN) ══════════ -->
+    <!-- ══════════ MODAL 1: ВХОД В КАБИНЕТ (ПОЧТА ИЛИ ID + PIN — МАКСИМАЛЬНО ЧИСТО) ══════════ -->
     <div class="modal-overlay" id="owner-modal">
         <div class="modal-box">
             <div class="modal-top">
-                <h2><i data-lucide="building-2" style="width:22px;height:22px;"></i> <span data-i18n="owner_modal_title">Вход для Владельца</span></h2>
+                <h2><i data-lucide="log-in" style="width:20px;height:20px;"></i> <span data-i18n="owner_modal_title">Вход в кабинет</span></h2>
                 <button type="button" class="close-btn" onclick="closeRoleModals()"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
             </div>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#f1f5f9; padding:4px; border-radius:12px; margin-bottom:14px;">
-                <button type="button" id="owner-tab-email" onclick="switchPartnerLoginMode('owner','email')" style="border:none; border-radius:9px; padding:9px 8px; font-size:12.5px; font-weight:800; cursor:pointer; background:#0c192c; color:#ffffff;">📧 Email и пароль</button>
-                <button type="button" id="owner-tab-pin" onclick="switchPartnerLoginMode('owner','pin')" style="border:none; border-radius:9px; padding:9px 8px; font-size:12.5px; font-weight:700; cursor:pointer; background:transparent; color:#475569;">🔑 ID и PIN (старый)</button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#f1f5f9; padding:4px; border-radius:12px; margin-bottom:16px;">
+                <button type="button" id="owner-tab-email" onclick="switchPartnerLoginMode('owner','email')" style="border:none; border-radius:9px; padding:9px 8px; font-size:13px; font-weight:800; cursor:pointer; background:#0c192c; color:#ffffff;">Email и пароль</button>
+                <button type="button" id="owner-tab-pin" onclick="switchPartnerLoginMode('owner','pin')" style="border:none; border-radius:9px; padding:9px 8px; font-size:13px; font-weight:700; cursor:pointer; background:transparent; color:#475569;">ID и PIN</button>
             </div>
 
             <!-- Блок входа по Email и паролю -->
             <div id="owner-email-pane">
-                <button type="button" class="google-btn-uluto" onclick="loginPartnerWithGoogle('owner')">
-                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                    <span>Войти через Google</span>
-                </button>
-                <div class="auth-or-line">или по почте</div>
                 <div class="form-group">
-                    <label style="display:flex; justify-content:space-between; align-items:center;">
-                        <span>Email (Gmail)</span>
-                        <button type="button" onclick="openRequestAccessModal('owner')" style="background:none; border:none; color:var(--burgundy); font-size:11.5px; font-weight:700; cursor:pointer; text-decoration:underline;">Регистрация →</button>
-                    </label>
-                    <input type="email" id="owner-email-input" class="inp" placeholder="salon@gmail.com" autocomplete="email">
+                    <label>Email</label>
+                    <input type="email" id="owner-email-input" class="inp" placeholder="name@gmail.com" autocomplete="email">
                 </div>
 
                 <div class="form-group">
                     <label style="display:flex; justify-content:space-between; align-items:center;">
                         <span>Пароль</span>
-                        <button type="button" onclick="resetPartnerPassword('owner')" style="background:none; border:none; color:#475569; font-size:11.5px; font-weight:600; cursor:pointer; text-decoration:underline;">Забыли пароль?</button>
+                        <button type="button" onclick="resetPartnerPassword('owner')" style="background:none; border:none; color:var(--burgundy); font-size:12px; font-weight:600; cursor:pointer;">Забыли пароль?</button>
                     </label>
                     <input type="password" id="owner-pass-input" class="inp" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitPartnerEmailLogin('owner')">
                 </div>
 
-                <div id="owner-email-status" style="display:none; border-radius:14px; padding:12px; margin-bottom:12px; font-size:12.5px; line-height:1.45;"></div>
+                <div id="owner-email-status" style="display:none; border-radius:12px; padding:10px 12px; margin-bottom:10px; font-size:12.5px; line-height:1.45;"></div>
 
                 <button type="button" class="btn-gold" id="owner-email-login-btn" onclick="submitPartnerEmailLogin('owner')">
                     <span>Войти</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
                 </button>
 
-                <button type="button" onclick="openRequestAccessModal('owner')" style="width:100%; margin-top:10px; padding:11px 14px; border-radius:12px; border:1px solid var(--line); background:var(--soft); color:var(--navy); font-family:var(--font-sans); font-size:13px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
-                    Создать аккаунт салона
-                </button>
+                <div class="entry-foot-link">
+                    Нет кабинета? <button type="button" onclick="openPartnerRolePickerModal()">Создать</button>
+                </div>
             </div>
 
-            <!-- Блок старого входа по выданным ID и PIN -->
+            <!-- Блок входа по ID и PIN -->
             <div id="owner-pin-pane" style="display:none;">
-                <div style="background:var(--navy-soft); border:1px solid var(--navy-line); border-radius:14px; padding:10px 12px; margin-bottom:14px; font-size:12px; color:var(--navy); font-weight:600; line-height:1.45;" data-i18n="owner_lock_note">
-                    🔒 <b>Закрытый доступ:</b> у каждого салона строго своя админка. Введите ваш <b>цифровой ID</b> и <b>4-значный пароль</b>, выданные главным администратором.
+                <div class="form-group">
+                    <label data-i18n="owner_id_lbl">Цифровой ID</label>
+                    <input type="text" id="owner-id-input" class="inp" inputmode="numeric" pattern="[0-9]*" placeholder="Например: 1001 или 2001" oninput="this.value=this.value.replace(/\D/g,'')">
                 </div>
 
                 <div class="form-group">
-                    <label style="display:flex; justify-content:space-between; align-items:center;">
-                        <span data-i18n="owner_id_lbl">1. Цифровой ID салона (только цифры)</span>
-                        <button type="button" onclick="openRequestAccessModal('owner')" style="background:none; border:none; color:var(--burgundy); font-size:11.5px; font-weight:800; cursor:pointer; text-decoration:underline;" data-i18n="ask_admin_btn">Попросить у админа →</button>
-                    </label>
-                    <input type="text" id="owner-id-input" class="inp" inputmode="numeric" pattern="[0-9]*" placeholder="Например: 1001" oninput="this.value=this.value.replace(/\D/g,'')">
-                </div>
-
-                <div class="form-group">
-                    <label style="display:flex; justify-content:space-between; align-items:center;">
-                        <span data-i18n="owner_pin_lbl">2. Четырёхзначный пароль (4 цифры)</span>
-                        <button type="button" onclick="openRequestAccessModal('owner')" style="background:none; border:none; color:var(--burgundy); font-size:11.5px; font-weight:800; cursor:pointer; text-decoration:underline;" data-i18n="no_pin_btn">Нет пароля?</button>
-                    </label>
-                    <input type="password" id="owner-pin-input" class="inp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="•••• (4 цифры)" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
+                    <label data-i18n="owner_pin_lbl">4-значный PIN</label>
+                    <input type="password" id="owner-pin-input" class="inp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" onkeydown="if(event.key==='Enter')submitOwnerLogin()">
                 </div>
 
                 <button type="button" class="btn-gold" onclick="submitOwnerLogin()">
-                    <span data-i18n="owner_login_btn">Войти в кабинет салона</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                    <span data-i18n="owner_login_btn">Войти</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
                 </button>
 
-                <button type="button" onclick="openRequestAccessModal('owner')" style="width:100%; margin-top:10px; padding:11px 14px; border-radius:14px; border:1.5px dashed var(--burgundy-line); background:var(--burgundy-soft); color:var(--burgundy); font-family:var(--font-sans); font-size:13px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;" data-i18n="no_creds_btn">
-                    🔑 Нет ID и пароля? Попросить доступ у Админа
-                </button>
+                <div class="entry-foot-link">
+                    Нет ID? <button type="button" onclick="openPartnerRolePickerModal()">Создать кабинет</button>
+                </div>
             </div>
 
-            <div class="err-msg" id="owner-err" data-i18n="owner_err_msg">Неверный Email или пароль</div>
+            <div class="err-msg" id="owner-err" data-i18n="owner_err_msg">Неверный логин или пароль</div>
         </div>
     </div>
 
-    <!-- ══════════ MODAL 2: ВХОД СОЛО-МАСТЕРА (EMAIL + ПАРОЛЬ ИЛИ ID + PIN) ══════════ -->
+    <!-- ══════════ MODAL 2: ВХОД СОЛО-МАСТЕРА (DIRECT ?open=master LINK COMPAT) ══════════ -->
     <div class="modal-overlay" id="master-modal">
         <div class="modal-box">
             <div class="modal-top">
-                <h2><i data-lucide="scissors" style="width:22px;height:22px;"></i> <span data-i18n="master_modal_title">Вход для Мастера</span></h2>
+                <h2><i data-lucide="scissors" style="width:20px;height:20px;"></i> <span data-i18n="master_modal_title">Вход для Мастера</span></h2>
                 <button type="button" class="close-btn" onclick="closeRoleModals()"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
             </div>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#f1f5f9; padding:4px; border-radius:12px; margin-bottom:14px;">
-                <button type="button" id="master-tab-email" onclick="switchPartnerLoginMode('master','email')" style="border:none; border-radius:9px; padding:9px 8px; font-size:12.5px; font-weight:800; cursor:pointer; background:#0c192c; color:#ffffff;">📧 Email и пароль</button>
-                <button type="button" id="master-tab-pin" onclick="switchPartnerLoginMode('master','pin')" style="border:none; border-radius:9px; padding:9px 8px; font-size:12.5px; font-weight:700; cursor:pointer; background:transparent; color:#475569;">🔑 ID и PIN (старый)</button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#f1f5f9; padding:4px; border-radius:12px; margin-bottom:16px;">
+                <button type="button" id="master-tab-email" onclick="switchPartnerLoginMode('master','email')" style="border:none; border-radius:9px; padding:9px 8px; font-size:13px; font-weight:800; cursor:pointer; background:#0c192c; color:#ffffff;">Email и пароль</button>
+                <button type="button" id="master-tab-pin" onclick="switchPartnerLoginMode('master','pin')" style="border:none; border-radius:9px; padding:9px 8px; font-size:13px; font-weight:700; cursor:pointer; background:transparent; color:#475569;">ID и PIN</button>
             </div>
 
             <!-- Блок входа по Email и паролю -->
             <div id="master-email-pane">
-                <button type="button" class="google-btn-uluto" onclick="loginPartnerWithGoogle('master')">
-                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                    <span>Войти через Google</span>
-                </button>
-                <div class="auth-or-line">или по почте</div>
                 <div class="form-group">
-                    <label style="display:flex; justify-content:space-between; align-items:center;">
-                        <span>Email (Gmail)</span>
-                        <button type="button" onclick="openRequestAccessModal('master')" style="background:none; border:none; color:var(--burgundy); font-size:11.5px; font-weight:700; cursor:pointer; text-decoration:underline;">Регистрация →</button>
-                    </label>
+                    <label>Email</label>
                     <input type="email" id="master-email-input" class="inp" placeholder="barber@gmail.com" autocomplete="email">
                 </div>
 
                 <div class="form-group">
                     <label style="display:flex; justify-content:space-between; align-items:center;">
                         <span>Пароль</span>
-                        <button type="button" onclick="resetPartnerPassword('master')" style="background:none; border:none; color:#475569; font-size:11.5px; font-weight:600; cursor:pointer; text-decoration:underline;">Забыли пароль?</button>
+                        <button type="button" onclick="resetPartnerPassword('master')" style="background:none; border:none; color:var(--burgundy); font-size:12px; font-weight:600; cursor:pointer;">Забыли пароль?</button>
                     </label>
                     <input type="password" id="master-pass-input" class="inp" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitPartnerEmailLogin('master')">
                 </div>
 
-                <div id="master-email-status" style="display:none; border-radius:14px; padding:12px; margin-bottom:12px; font-size:12.5px; line-height:1.45;"></div>
+                <div id="master-email-status" style="display:none; border-radius:12px; padding:10px 12px; margin-bottom:10px; font-size:12.5px; line-height:1.45;"></div>
 
                 <button type="button" class="btn-gold" id="master-email-login-btn" onclick="submitPartnerEmailLogin('master')">
                     <span>Войти</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
                 </button>
 
-                <button type="button" onclick="openRequestAccessModal('master')" style="width:100%; margin-top:10px; padding:11px 14px; border-radius:12px; border:1px solid var(--line); background:var(--soft); color:var(--navy); font-family:var(--font-sans); font-size:13px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
-                    Создать аккаунт мастера
-                </button>
+                <div class="entry-foot-link">
+                    Нет кабинета? <button type="button" onclick="openRequestAccessModal('master')">Создать аккаунт мастера</button>
+                </div>
             </div>
 
-            <!-- Блок старого входа по выданным ID и PIN -->
+            <!-- Блок входа по ID и PIN -->
             <div id="master-pin-pane" style="display:none;">
-                <div style="background:var(--navy-soft); border:1px solid var(--navy-line); border-radius:14px; padding:10px 12px; margin-bottom:14px; font-size:12px; color:var(--navy); font-weight:600; line-height:1.45;" data-i18n="master_lock_note">
-                    🔒 <b>Личный кабинет мастера:</b> доступ выдаётся только главным администратором. Введите ваш <b>цифровой ID</b> и <b>4-значный пароль</b>.
-                </div>
-
                 <div class="form-group">
-                    <label style="display:flex; justify-content:space-between; align-items:center;">
-                        <span data-i18n="master_id_lbl">1. Цифровой ID мастера (только цифры)</span>
-                        <button type="button" onclick="openRequestAccessModal('master')" style="background:none; border:none; color:var(--burgundy); font-size:11.5px; font-weight:800; cursor:pointer; text-decoration:underline;" data-i18n="ask_admin_btn">Попросить у админа →</button>
-                    </label>
+                    <label data-i18n="master_id_lbl">Цифровой ID мастера</label>
                     <input type="text" id="solo-id-input" class="inp" inputmode="numeric" pattern="[0-9]*" placeholder="Например: 2001" oninput="this.value=this.value.replace(/\D/g,'')">
                 </div>
 
                 <div class="form-group">
-                    <label style="display:flex; justify-content:space-between; align-items:center;">
-                        <span data-i18n="owner_pin_lbl">2. Четырёхзначный пароль (4 цифры)</span>
-                        <button type="button" onclick="openRequestAccessModal('master')" style="background:none; border:none; color:var(--burgundy); font-size:11.5px; font-weight:800; cursor:pointer; text-decoration:underline;" data-i18n="no_pin_btn">Нет пароля?</button>
-                    </label>
-                    <input type="password" id="solo-pin-input" class="inp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="•••• (4 цифры)" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
+                    <label data-i18n="owner_pin_lbl">4-значный PIN</label>
+                    <input type="password" id="solo-pin-input" class="inp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" onkeydown="if(event.key==='Enter')submitMasterLogin()">
                 </div>
 
                 <button type="button" class="btn-gold" onclick="submitMasterLogin()">
-                    <span data-i18n="master_login_btn">Войти в кабинет мастера</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                    <span data-i18n="master_login_btn">Войти</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
                 </button>
 
-                <button type="button" onclick="openRequestAccessModal('master')" style="width:100%; margin-top:10px; padding:11px 14px; border-radius:14px; border:1.5px dashed var(--burgundy-line); background:var(--burgundy-soft); color:var(--burgundy); font-family:var(--font-sans); font-size:13px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;" data-i18n="no_creds_btn">
-                    🔑 Нет ID и пароля? Попросить доступ у Админа
-                </button>
+                <div class="entry-foot-link">
+                    Нет ID? <button type="button" onclick="openRequestAccessModal('master')">Создать аккаунт мастера</button>
+                </div>
             </div>
 
-            <div class="err-msg" id="solo-err" data-i18n="owner_err_msg">Неверный Email или пароль</div>
+            <div class="err-msg" id="solo-err" data-i18n="owner_err_msg">Неверный логин или пароль</div>
         </div>
     </div>
 
@@ -1257,31 +1334,43 @@
 
         const APP_I18N = {
             ru: {
+                tab_client: "Клиент",
+                tab_partner: "Мастер / Салон",
                 shops_count: "● 1 218 барбершопов",
-                hero_title: "Запись к барберу",
+                hero_title: "Найдите барбера рядом",
+                hero_sub: "1 200+ барбершопов и мастеров · онлайн-запись без звонков",
                 role_client_title: "Открыть карту",
                 client_my_btn: "Мои записи",
                 client_fav_btn: "Избранное",
                 for_business_btn: "Мастерам",
                 back_to_clients: "← Клиентам",
-                biz_title: "Кабинет барбера",
+                biz_title: "Кабинет мастера и салона",
+                biz_sub: "Онлайн-запись, расписание и клиенты в одном месте",
+                biz_new_label: "Создать кабинет",
+                biz_master_title: "Я частный мастер",
+                biz_master_desc: "Личный график и ссылка для записи",
+                biz_salon_title: "У меня барбершоп",
+                biz_salon_desc: "Команда мастеров, касса и учёт",
+                biz_have_acc: "уже есть кабинет? войти",
+                btn_google_login: "Войти через Google",
+                btn_email_id_login: "Войти по почте или ID",
                 biz_register_btn: "Зарегистрироваться",
                 or_word: "или войти",
                 role_owner_title: "Вход: Салон",
                 role_master_title: "Вход: Мастер",
-                owner_modal_title: "Вход для Владельца",
-                owner_lock_note: "🔒 <b>Закрытый доступ:</b> у каждого салона строго своя админка. Введите ваш <b>цифровой ID</b> и <b>4-значный пароль</b>, выданные главным администратором.",
-                owner_id_lbl: "1. Цифровой ID салона (только цифры)",
+                owner_modal_title: "Вход в кабинет",
+                owner_lock_note: "Введите ваш цифровой ID и 4-значный PIN.",
+                owner_id_lbl: "Цифровой ID",
                 ask_admin_btn: "Попросить у админа →",
-                owner_pin_lbl: "2. Четырёхзначный пароль (4 цифры)",
+                owner_pin_lbl: "4-значный PIN",
                 no_pin_btn: "Нет пароля?",
-                owner_login_btn: "Войти в кабинет салона",
-                no_creds_btn: "🔑 Нет ID и пароля? Попросить доступ у Админа",
-                owner_err_msg: "Неверный цифровой ID или 4-значный пароль",
+                owner_login_btn: "Войти",
+                no_creds_btn: "Нет ID? Создать кабинет",
+                owner_err_msg: "Неверный логин или пароль",
                 master_modal_title: "Вход для Мастера",
-                master_lock_note: "🔒 <b>Личный кабинет мастера:</b> доступ выдаётся только главным администратором. Введите ваш <b>цифровой ID</b> и <b>4-значный пароль</b>.",
-                master_id_lbl: "1. Цифровой ID мастера (только цифры)",
-                master_login_btn: "Войти в кабинет мастера",
+                master_lock_note: "Введите ваш цифровой ID и 4-значный PIN.",
+                master_id_lbl: "Цифровой ID мастера",
+                master_login_btn: "Войти",
                 req_modal_title: "Регистрация",
                 req_ig_note: "🛡 <b>Верификация владельца через Instagram @tu1anow</b><br>Чтобы никто посторонний не мог привязать чужой барбершоп, верификация проходит через Instagram администратора <b>@tu1anow</b>. Нажмите кнопку внизу: готовый текст запроса скопируется, и откроется Direct Instagram.",
                 req_search_lbl: "Ваш салон на карте (если он уже есть в каталоге)",
@@ -1296,31 +1385,43 @@
                 gps_toast: "📍 Запрос разрешения на геолокацию (GPS)..."
             },
             kg: {
+                tab_client: "Кардар",
+                tab_partner: "Чебер / Салон",
                 shops_count: "● 1 218 барбершоп",
-                hero_title: "Барберге жазылуу",
+                hero_title: "Жакын барберди табыңыз",
+                hero_sub: "1 200+ барбершоп жана чеберлер · чалуусуз онлайн-жазылуу",
                 role_client_title: "Картаны ачуу",
                 client_my_btn: "Жазылууларым",
                 client_fav_btn: "Тандалгандар",
                 for_business_btn: "Чеберлерге",
                 back_to_clients: "← Кардарларга",
-                biz_title: "Чебер кабинети",
+                biz_title: "Чебер жана салон кабинети",
+                biz_sub: "Онлайн-жазылуу, график жана кардарлар бир жерде",
+                biz_new_label: "Кабинет түзүү",
+                biz_master_title: "Мен жеке чебермин",
+                biz_master_desc: "Жеке график жана жазылуу шилтемеси",
+                biz_salon_title: "Менин барбершопум бар",
+                biz_salon_desc: "Чеберлер командасы, касса жана эсеп",
+                biz_have_acc: "кабинетиңиз барбы? кирүү",
+                btn_google_login: "Google аркылуу кирүү",
+                btn_email_id_login: "Почта же ID аркылуу кирүү",
                 biz_register_btn: "Катталуу",
                 or_word: "же кирүү",
                 role_owner_title: "Кирүү: Салон",
                 role_master_title: "Кирүү: Чебер",
-                owner_modal_title: "Салон ээси үчүн кирүү",
-                owner_lock_note: "🔒 <b>Жабык кирүү:</b> ар бир салондун өзүнүн гана админкасы бар. Башкы администратор берген <b>сандык ID</b> жана <b>4 орундуу сырсөздү</b> киргизиңиз.",
-                owner_id_lbl: "1. Салондун сандык ID'си (сандар гана)",
+                owner_modal_title: "Кабинетке кирүү",
+                owner_lock_note: "Сандык ID жана 4 орундуу PIN киргизиңиз.",
+                owner_id_lbl: "Сандык ID",
                 ask_admin_btn: "Админден суроо →",
-                owner_pin_lbl: "2. Төрт орундуу сырсөз (4 сан)",
+                owner_pin_lbl: "4 орундуу PIN",
                 no_pin_btn: "Сырсөз жокпу?",
-                owner_login_btn: "Салондун кабинетине кирүү",
-                no_creds_btn: "🔑 ID жана сырсөз жокпу? Админден суроо",
-                owner_err_msg: "Сандык ID же 4 орундуу сырсөз туура эмес",
+                owner_login_btn: "Кирүү",
+                no_creds_btn: "ID жокпу? Кабинет түзүү",
+                owner_err_msg: "Логин же сырсөз туура эмес",
                 master_modal_title: "Чебер үчүн кирүү",
-                master_lock_note: "🔒 <b>Чебердин жеке кабинети:</b> кирүү укугу башкы администратор тарабынан гана берилет. <b>Сандык ID</b> жана <b>4 орундуу сырсөздү</b> киргизиңиз.",
-                master_id_lbl: "1. Чебердин сандык ID'си (сандар гана)",
-                master_login_btn: "Чебердин кабинетине кирүү",
+                master_lock_note: "Сандык ID жана 4 орундуу PIN киргизиңиз.",
+                master_id_lbl: "Чебердин сандык ID'си",
+                master_login_btn: "Кирүү",
                 req_modal_title: "Катталуу",
                 req_ig_note: "🛡 <b>Instagram @tu1anow аркылуу тастыктоо</b><br>Башка бирөө сиздин барбершопту ээлеп албашы үчүн, тастыктоо администратордун <b>@tu1anow</b> Instagram баракчасы аркылуу өтөт.",
                 req_search_lbl: "Картадагы салонуңуз (эгер каталогдо бар болсо)",
@@ -1335,31 +1436,43 @@
                 gps_toast: "📍 Геолокация (GPS) суралууда..."
             },
             uz: {
+                tab_client: "Mijoz",
+                tab_partner: "Usta / Salon",
                 shops_count: "● 1 218 ta barbershop",
-                hero_title: "Sartaroshga yozilish",
+                hero_title: "Yaqin sartaroshni toping",
+                hero_sub: "1 200+ barbershop va ustalar · qo'ng'iroqsiz onlayn yozilish",
                 role_client_title: "Xaritani ochish",
                 client_my_btn: "Yozuvlarim",
                 client_fav_btn: "Saralanganlar",
                 for_business_btn: "Ustalarga",
                 back_to_clients: "← Mijozlarga",
-                biz_title: "Usta kabineti",
+                biz_title: "Usta va salon kabineti",
+                biz_sub: "Onlayn yozilish, jadval va mijozlar bir joyda",
+                biz_new_label: "Kabinet ochish",
+                biz_master_title: "Men shaxsiy ustaman",
+                biz_master_desc: "Shaxsiy jadval va yozilish havolasi",
+                biz_salon_title: "Mening barbershopim bor",
+                biz_salon_desc: "Ustalar jamoasi, kassa va hisob",
+                biz_have_acc: "kabinetingiz bormi? kirish",
+                btn_google_login: "Google orqali kirish",
+                btn_email_id_login: "Pochta yoki ID orqali kirish",
                 biz_register_btn: "Ro'yxatdan o'tish",
                 or_word: "yoki kirish",
                 role_owner_title: "Kirish: Salon",
                 role_master_title: "Kirish: Usta",
-                owner_modal_title: "Salon egasi uchun kirish",
-                owner_lock_note: "🔒 <b>Yopiq kirish:</b> har bir salonning o'z admin paneli bor. Bosh administrator bergan <b>raqamli ID</b> va <b>4 xonali parolni</b> kiriting.",
-                owner_id_lbl: "1. Salon raqamli ID'si (faqat raqamlar)",
+                owner_modal_title: "Kabinetga kirish",
+                owner_lock_note: "Raqamli ID va 4 xonali PIN kiriting.",
+                owner_id_lbl: "Raqamli ID",
                 ask_admin_btn: "Admindan so'rash →",
-                owner_pin_lbl: "2. To'rt xonali parol (4 ta raqam)",
+                owner_pin_lbl: "4 xonali PIN",
                 no_pin_btn: "Parol yo'qmi?",
-                owner_login_btn: "Salon kabinetiga kirish",
-                no_creds_btn: "🔑 ID va parol yo'qmi? Admindan ruxsat so'rash",
-                owner_err_msg: "Raqamli ID yoki 4 xonali parol noto'g'ri",
+                owner_login_btn: "Kirish",
+                no_creds_btn: "ID yo'qmi? Kabinet ochish",
+                owner_err_msg: "Login yoki parol noto'g'ri",
                 master_modal_title: "Usta uchun kirish",
-                master_lock_note: "🔒 <b>Ustaning shaxsiy kabineti:</b> kirish faqat bosh administrator tomonidan beriladi. <b>Raqamli ID</b> va <b>4 xonali parolni</b> kiriting.",
-                master_id_lbl: "1. Usta raqamli ID'si (faqat raqamlar)",
-                master_login_btn: "Usta kabinetiga kirish",
+                master_lock_note: "Raqamli ID va 4 xonali PIN kiriting.",
+                master_id_lbl: "Usta raqamli ID'si",
+                master_login_btn: "Kirish",
                 req_modal_title: "Ro'yxatdan o'tish",
                 req_ig_note: "🛡 <b>Instagram @tu1anow orqali tasdiqlash</b><br>Begona shaxslar boshqa barbershopni ulab olmasligi uchun tasdiqlash administratorning <b>@tu1anow</b> Instagram sahifasi orqali amalga oshiriladi.",
                 req_search_lbl: "Xaritadagi saloningiz (agar katalogda bo'lsa)",
@@ -1374,31 +1487,43 @@
                 gps_toast: "📍 Geolokatsiya (GPS) so'ralmoqda..."
             },
             kz: {
+                tab_client: "Клиент",
+                tab_partner: "Шебер / Салон",
                 shops_count: "● 1 218 барбершоп",
-                hero_title: "Барберге жазылу",
+                hero_title: "Жақын барберді табыңыз",
+                hero_sub: "1 200+ барбершоп пен шебер · қоңыраусыз онлайн-жазылу",
                 role_client_title: "Картаны ашу",
                 client_my_btn: "Жазылуларым",
                 client_fav_btn: "Таңдаулылар",
                 for_business_btn: "Шеберлерге",
                 back_to_clients: "← Клиенттерге",
-                biz_title: "Шебер кабинеті",
+                biz_title: "Шебер және салон кабинеті",
+                biz_sub: "Онлайн-жазылу, кесте және клиенттер бір жерде",
+                biz_new_label: "Кабинет ашу",
+                biz_master_title: "Мен жеке шебермін",
+                biz_master_desc: "Жеке кесте және жазылу сілтемесі",
+                biz_salon_title: "Менің барбершопым бар",
+                biz_salon_desc: "Шеберлер командасы, касса және есеп",
+                biz_have_acc: "кабинетіңіз бар ма? кіру",
+                btn_google_login: "Google арқылы кіру",
+                btn_email_id_login: "Пошта немесе ID арқылы кіру",
                 biz_register_btn: "Тіркелу",
                 or_word: "немесе кіру",
                 role_owner_title: "Кіру: Салон",
                 role_master_title: "Кіру: Шебер",
-                owner_modal_title: "Салон иесі үшін кіру",
-                owner_lock_note: "🔒 <b>Жабық кіру:</b> әр салонның жеке админкасы бар. Бас әкімші берген <b>сандық ID</b> мен <b>4 таңбалы құпиясөзді</b> енгізіңіз.",
-                owner_id_lbl: "1. Салонның сандық ID-і (тек цифрлар)",
+                owner_modal_title: "Кабинетке кіру",
+                owner_lock_note: "Сандық ID және 4 таңбалы PIN енгізіңіз.",
+                owner_id_lbl: "Сандық ID",
                 ask_admin_btn: "Админнен сұрау →",
-                owner_pin_lbl: "2. Төрт таңбалы құпиясөз (4 цифр)",
+                owner_pin_lbl: "4 таңбалы PIN",
                 no_pin_btn: "Құпиясөз жоқ па?",
-                owner_login_btn: "Салон кабинетіне кіру",
-                no_creds_btn: "🔑 ID мен құпиясөз жоқ па? Админнен сұрау",
-                owner_err_msg: "Сандық ID немесе 4 таңбалы құпиясөз қате",
+                owner_login_btn: "Кіру",
+                no_creds_btn: "ID жоқ па? Кабинет ашу",
+                owner_err_msg: "Логин немесе құпиясөз қате",
                 master_modal_title: "Шебер үшін кіру",
-                master_lock_note: "🔒 <b>Шебердің жеке кабинеті:</b> рұқсат тек бас әкімші тарапынан беріледі. <b>Сандық ID</b> мен <b>4 таңбалы құпиясөзді</b> енгізіңіз.",
-                master_id_lbl: "1. Шебердің сандық ID-і (тек цифрлар)",
-                master_login_btn: "Шебер кабинетіне кіру",
+                master_lock_note: "Сандық ID және 4 таңбалы PIN енгізіңіз.",
+                master_id_lbl: "Шебердің сандық ID-і",
+                master_login_btn: "Кіру",
                 req_modal_title: "Тіркелу",
                 req_ig_note: "🛡 <b>Instagram @tu1anow арқылы растау</b><br>Бөгде адамдар сіздің барбершопты иемденбеуі үшін растау әкімшінің <b>@tu1anow</b> Instagram парақшасы арқылы өтеді.",
                 req_search_lbl: "Картадағы салоныңыз (каталогта бар болса)",
@@ -1413,31 +1538,43 @@
                 gps_toast: "📍 Геолокация (GPS) сұралуда..."
             },
             en: {
+                tab_client: "Client",
+                tab_partner: "Barber / Salon",
                 shops_count: "● 1,218 barbershops",
-                hero_title: "Book a Barber",
+                hero_title: "Find a barber nearby",
+                hero_sub: "1,200+ barbershops & masters · instant online booking",
                 role_client_title: "Open Map",
                 client_my_btn: "My Bookings",
                 client_fav_btn: "Favorites",
                 for_business_btn: "For Barbers",
                 back_to_clients: "← For Clients",
-                biz_title: "Barber Cabinet",
+                biz_title: "Barber & Salon Cabinet",
+                biz_sub: "Online booking, schedule and clients in one place",
+                biz_new_label: "Create cabinet",
+                biz_master_title: "I'm a solo barber",
+                biz_master_desc: "Personal schedule & booking link",
+                biz_salon_title: "I own a barbershop",
+                biz_salon_desc: "Team of barbers, cash desk & CRM",
+                biz_have_acc: "already have a cabinet? sign in",
+                btn_google_login: "Sign in with Google",
+                btn_email_id_login: "Sign in with Email or ID",
                 biz_register_btn: "Create Account",
                 or_word: "or sign in",
                 role_owner_title: "Sign in: Salon",
                 role_master_title: "Sign in: Barber",
-                owner_modal_title: "Owner Login",
-                owner_lock_note: "🔒 <b>Private Access:</b> each salon has its own dedicated dashboard. Enter your <b>numeric ID</b> and <b>4-digit PIN</b> issued by the administrator.",
-                owner_id_lbl: "1. Numeric Salon ID (digits only)",
+                owner_modal_title: "Sign In",
+                owner_lock_note: "Enter your numeric ID and 4-digit PIN.",
+                owner_id_lbl: "Numeric ID",
                 ask_admin_btn: "Request from Admin →",
-                owner_pin_lbl: "2. Four-digit PIN (4 digits)",
+                owner_pin_lbl: "4-digit PIN",
                 no_pin_btn: "No PIN?",
-                owner_login_btn: "Sign in to Salon Dashboard",
-                no_creds_btn: "🔑 No ID or PIN? Request access from Admin",
-                owner_err_msg: "Invalid numeric ID or 4-digit PIN",
-                master_modal_title: "Barber Login",
-                master_lock_note: "🔒 <b>Personal Barber Cabinet:</b> access is issued by the platform administrator. Enter your <b>numeric ID</b> and <b>4-digit PIN</b>.",
-                master_id_lbl: "1. Numeric Barber ID (digits only)",
-                master_login_btn: "Sign in to Barber Cabinet",
+                owner_login_btn: "Sign In",
+                no_creds_btn: "No ID? Create cabinet",
+                owner_err_msg: "Invalid login or password",
+                master_modal_title: "Barber Sign In",
+                master_lock_note: "Enter your numeric ID and 4-digit PIN.",
+                master_id_lbl: "Numeric Barber ID",
+                master_login_btn: "Sign In",
                 req_modal_title: "Create Account",
                 req_ig_note: "🛡 <b>Owner Verification via Instagram @tu1anow</b><br>To protect salons from unauthorized claims, verification is done via the administrator's Instagram <b>@tu1anow</b>. Click the button below to copy your request and open Instagram Direct.",
                 req_search_lbl: "Your salon on the map (if already listed)",
@@ -1508,15 +1645,19 @@
         function switchEntryView(mode) {
             const clientView = document.getElementById('client-entry-view');
             const partnerView = document.getElementById('partner-entry-view');
-            const toggleBtn = document.getElementById('top-mode-toggle');
+            const tabClient = document.getElementById('entry-tab-client');
+            const tabPartner = document.getElementById('entry-tab-partner');
             const isPartner = mode === 'partner';
             currentEntryMode = isPartner ? 'partner' : 'client';
-            if (clientView) clientView.style.display = isPartner ? 'none' : 'flex';
-            if (partnerView) partnerView.style.display = isPartner ? 'flex' : 'none';
-            if (toggleBtn) {
-                const dict = APP_I18N[currentAppLang] || APP_I18N.ru;
-                toggleBtn.setAttribute('data-i18n', isPartner ? 'back_to_clients' : 'for_business_btn');
-                toggleBtn.textContent = isPartner ? (dict.back_to_clients || '← Клиентам') : (dict.for_business_btn || 'Мастерам');
+            if (clientView) clientView.style.display = isPartner ? 'none' : 'block';
+            if (partnerView) partnerView.style.display = isPartner ? 'block' : 'none';
+            if (tabClient) {
+                tabClient.classList.toggle('active', !isPartner);
+                tabClient.setAttribute('aria-selected', isPartner ? 'false' : 'true');
+            }
+            if (tabPartner) {
+                tabPartner.classList.toggle('active', isPartner);
+                tabPartner.setAttribute('aria-selected', isPartner ? 'true' : 'false');
             }
             if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         }
@@ -1848,9 +1989,7 @@
             const titleSpan = document.querySelector('#owner-modal .modal-top h2 span');
             if (titleSpan) titleSpan.textContent = 'Вход в кабинет';
             const idLbl = document.querySelector('#owner-pin-pane [data-i18n="owner_id_lbl"]');
-            if (idLbl) idLbl.textContent = '1. Цифровой ID салона или мастера';
-            const gBtn = document.querySelector('#owner-email-pane .google-btn-uluto');
-            if (gBtn) gBtn.setAttribute('onclick', "loginPartnerWithGoogle('any')");
+            if (idLbl) idLbl.textContent = 'Цифровой ID';
         }
 
         function openOwnerModal() {
@@ -1936,7 +2075,9 @@
         async function loginPartnerWithGoogle(role) {
             const isAny = role === 'any';
             const r = role === 'master' ? 'master' : 'owner';
-            const statusBox = isAny ? null : document.getElementById(r + '-email-status');
+            const statusBox = isAny
+                ? document.getElementById('partner-google-status')
+                : document.getElementById(r + '-email-status');
             if (statusBox) {
                 statusBox.style.display = 'block';
                 statusBox.style.background = 'var(--burgundy-soft)';
