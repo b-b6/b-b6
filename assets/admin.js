@@ -475,10 +475,20 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             const reviews = store.reviews;
             
             // Render basic stats
+            const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
+            const BL = window.BookingLogic;
             const list = document.getElementById('admin-bookings-list');
-            let sorted = bookings.slice().sort((a,b) => new Date(a.date) - new Date(b.date));
+            const realBookings = (bookings || []).filter(b => b && !b.isBreak);
+            let sorted = realBookings.slice().sort((a, b) => {
+                const da = String(a.date || '');
+                const db = String(b.date || '');
+                if (da !== db) return da < db ? -1 : 1;
+                const ta = String(a.time || '');
+                const tb = String(b.time || '');
+                return ta < tb ? -1 : (ta > tb ? 1 : 0);
+            });
 
-            let today = new Date().toISOString().split('T')[0];
+            let today = BL ? BL.getLocalIsoDate() : new Date().toISOString().split('T')[0];
             let tRev = 0, todayRev = 0, todayCnt = 0;
 
             list.innerHTML = '';
@@ -502,20 +512,20 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                     }
                     
                     let groupBadge = (b.isGroupBooking || isPendingConf)
-                        ? `<span style="background:rgba(245,158,11,0.2); border:1px solid #f59e0b; color:#d97706; padding:2px 8px; border-radius:10px; font-size:0.75rem; font-weight:700; margin-left:6px;">👥 Групповая (${b.groupIndex || '3-4'} чел) — Позвонить!</span>`
+                        ? `<span style="background:rgba(245,158,11,0.2); border:1px solid #f59e0b; color:#d97706; padding:2px 8px; border-radius:10px; font-size:0.75rem; font-weight:700; margin-left:6px;">👥 Групповая (${esc(b.groupIndex || '3-4')} чел) — Позвонить!</span>`
                         : '';
 
                     const waCleanPhone = (window.BarberMobileBridge && window.BarberMobileBridge.normalizeWhatsAppPhone)
                         ? window.BarberMobileBridge.normalizeWhatsAppPhone(b.phone || '')
                         : '';
-                    list.innerHTML += `<div class="booking-item" style="${isCancelled ? 'opacity: 0.5;' : ''} align-items: stretch; flex-direction: column;"><div style="display: flex; justify-content: space-between; align-items: flex-start;"><div class="booking-details" style="flex: 1;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 5px; flex-wrap:wrap; gap:6px;"><div style="display:flex; align-items:center;"><h4 style="margin:0;">${b.date} в ${b.time}</h4>${groupBadge}</div><select onchange="updateBookingStatus('${b.id}', this.value)" style="background:var(--bg-dark); color:${stColor}; border:1px solid var(--border); padding:4px 8px; border-radius:6px; outline:none; font-size:0.85rem; font-weight:600; cursor:pointer;"><option value="pending_confirmation" style="color:#f59e0b;" ${st === 'pending_confirmation' ? 'selected' : ''}>⏳ Требует звонка</option><option value="pending" style="color:#f1c40f;" ${st === 'pending' || st === 'confirmed' ? 'selected' : ''}>🟡 Ожидается</option><option value="in_progress" style="color:#1e90ff;" ${st === 'in_progress' ? 'selected' : ''}>🔵 В кресле</option><option value="completed" style="color:#2ed573;" ${st === 'completed' ? 'selected' : ''}>🟢 Завершено</option><option value="cancelled" style="color:#ff4757;" ${st === 'cancelled' ? 'selected' : ''}>🔴 Отменено</option></select></div><p><strong style="color: var(--text-main);">КЛИЕНТ:</strong> ${b.name} (${b.phone})</p><p><strong style="color: var(--text-main);">УСЛУГА:</strong> ${b.service} - ${fmtAdminPrice(b.price, b.currency)}</p><p><strong style="color: var(--text-main);">МАСТЕР:</strong> ${b.masterName || 'Любой'}</p></div><div style="display: flex; flex-direction: column; justify-content: flex-end; margin-left: 15px; gap: 6px;">${waCleanPhone ? `<button type="button" class="btn-outline" style="padding:7px 10px; font-size:0.8rem; border-color:#16a34a; color:#15803d; font-weight:700; white-space:nowrap;" onclick="openAdminBookingWhatsApp('${b.id}')">💬 WhatsApp</button>` : ''}<button class="btn-danger" onclick="deleteBooking('${b.id}')">Удалить</button></div></div></div>`;
+                    list.innerHTML += `<div class="booking-item" style="${isCancelled ? 'opacity: 0.5;' : ''} align-items: stretch; flex-direction: column;"><div style="display: flex; justify-content: space-between; align-items: flex-start;"><div class="booking-details" style="flex: 1;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 5px; flex-wrap:wrap; gap:6px;"><div style="display:flex; align-items:center;"><h4 style="margin:0;">${esc(b.date)} в ${esc(b.time)}</h4>${groupBadge}</div><select onchange="updateBookingStatus('${esc(b.id)}', this.value)" style="background:var(--bg-dark); color:${stColor}; border:1px solid var(--border); padding:4px 8px; border-radius:6px; outline:none; font-size:0.85rem; font-weight:600; cursor:pointer;"><option value="pending_confirmation" style="color:#f59e0b;" ${st === 'pending_confirmation' ? 'selected' : ''}>⏳ Требует звонка</option><option value="pending" style="color:#f1c40f;" ${st === 'pending' || st === 'confirmed' ? 'selected' : ''}>🟡 Ожидается</option><option value="in_progress" style="color:#1e90ff;" ${st === 'in_progress' ? 'selected' : ''}>🔵 В кресле</option><option value="completed" style="color:#2ed573;" ${st === 'completed' ? 'selected' : ''}>🟢 Завершено</option><option value="cancelled" style="color:#ff4757;" ${st === 'cancelled' ? 'selected' : ''}>🔴 Отменено</option></select></div><p><strong style="color: var(--text-main);">КЛИЕНТ:</strong> ${esc(b.name)} (${esc(b.phone || '—')})</p><p><strong style="color: var(--text-main);">УСЛУГА:</strong> ${esc(b.service)} - ${fmtAdminPrice(b.price, b.currency)}</p><p><strong style="color: var(--text-main);">МАСТЕР:</strong> ${esc(b.masterName || 'Любой')}</p></div><div style="display: flex; flex-direction: column; justify-content: flex-end; margin-left: 15px; gap: 6px;">${waCleanPhone ? `<button type="button" class="btn-outline" style="padding:7px 10px; font-size:0.8rem; border-color:#16a34a; color:#15803d; font-weight:700; white-space:nowrap;" onclick="openAdminBookingWhatsApp('${esc(b.id)}')">💬 WhatsApp</button>` : ''}<button class="btn-danger" onclick="deleteBooking('${esc(b.id)}')">Удалить</button></div></div></div>`;
                 });
             }
 
             let eRev = document.getElementById('stat-total-rev'); if(eRev) eRev.innerText = fmtAdminPrice(tRev);
             let eTodRev = document.getElementById('stat-today-rev'); if(eTodRev) eTodRev.innerText = fmtAdminPrice(todayRev);
             let eCnt = document.getElementById('stat-today-count'); if(eCnt) eCnt.innerText = todayCnt;
-            let eTotClass = document.getElementById('stat-total-count'); if(eTotClass) eTotClass.innerText = bookings.length;
+            let eTotClass = document.getElementById('stat-total-count'); if(eTotClass) eTotClass.innerText = realBookings.length;
 
             renderSalaries(bookings, masters);
             renderProductsList(products);
@@ -651,22 +661,38 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
             } catch (e) {}
 
-            // Also sync to BarberMobileBridge custom location if this tenant is pinned on map
+            // Also sync to BarberMobileBridge custom location ONLY when valid coordinates exist (avoid NaN pins!)
             if (window.BarberMobileBridge && window.BarberMobileBridge.saveBarbershopLocation) {
                 try {
                     const tid = String(window.appDB.tenantId);
                     let targetLocId = tid;
-                    try {
-                        const tenants = JSON.parse(localStorage.getItem('global_saas_tenants') || '[]');
-                        const myT = Array.isArray(tenants) ? tenants.find(t => String(t.id) === tid) : null;
-                        if (myT && myT.catalogId) targetLocId = String(myT.catalogId);
-                    } catch (e) {}
+                    const tenants = await getVerifiedGlobalTenants();
+                    const myT = Array.isArray(tenants) ? tenants.find(t => String(t.id) === tid) : null;
+                    if (myT && myT.catalogId) targetLocId = String(myT.catalogId);
                     const allLocs = window.BarberMobileBridge.getCustomLocationsLocal() || {};
-                    const curLoc = allLocs[targetLocId] || allLocs[tid] || {};
-                    curLoc.chairRent = chairRentObj;
-                    curLoc.name = store.settings.shopName || curLoc.name;
-                    curLoc.phone = contactPhone || curLoc.phone;
-                    await window.BarberMobileBridge.saveBarbershopLocation(targetLocId, curLoc);
+                    const allCatalog = [
+                        ...(Array.isArray(window.BARBERSHOPS_DATA) ? window.BARBERSHOPS_DATA : []),
+                        ...(Array.isArray(window.BARBERSHOPS_UZ_DATA) ? window.BARBERSHOPS_UZ_DATA : []),
+                        ...(Array.isArray(window.BARBERSHOPS_KZ_DATA) ? window.BARBERSHOPS_KZ_DATA : [])
+                    ];
+                    const catMatch = allCatalog.find(b => String(b.id) === targetLocId || (b.tenantId && String(b.tenantId) === tid));
+                    const baseLoc = allLocs[targetLocId] || allLocs[tid] || catMatch || {};
+                    const latNum = parseFloat(baseLoc.lat ?? store.settings.lat);
+                    const lonNum = parseFloat(baseLoc.lon ?? baseLoc.lng ?? store.settings.lon);
+                    if (isFinite(latNum) && isFinite(lonNum) && (latNum !== 0 || lonNum !== 0)) {
+                        await window.BarberMobileBridge.saveBarbershopLocation(targetLocId, {
+                            ...baseLoc,
+                            tenantId: tid,
+                            lat: latNum,
+                            lon: lonNum,
+                            city: store.settings.city || baseLoc.city || 'Бишкек',
+                            address: store.settings.address || baseLoc.address || 'Адрес указан на карте',
+                            hours: baseLoc.hours || `${store.settings.openTime || '10:00'} - ${store.settings.closeTime || '21:00'}`,
+                            chairRent: chairRentObj,
+                            name: store.settings.shopName || baseLoc.name,
+                            phone: contactPhone || baseLoc.phone || store.settings.phone || ''
+                        });
+                    }
                 } catch(e) {}
             }
 
@@ -937,16 +963,20 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             await window.appDB.saveSettings(store.settings);
 
             if (window.BarberMobileBridge && window.BarberMobileBridge.saveBarbershopLocation) {
-                let targetLocId = window.appDB.tenantId;
+                const tid = String(window.appDB.tenantId);
+                let targetLocId = tid;
                 try {
-                    const tenants = JSON.parse(localStorage.getItem('global_saas_tenants') || '[]');
-                    const myT = Array.isArray(tenants) ? tenants.find(t => String(t.id) === String(window.appDB.tenantId)) : null;
+                    const tenants = await getVerifiedGlobalTenants();
+                    const myT = Array.isArray(tenants) ? tenants.find(t => String(t.id) === tid) : null;
                     if (myT && myT.catalogId) targetLocId = String(myT.catalogId);
                 } catch (e) {}
                 await window.BarberMobileBridge.saveBarbershopLocation(targetLocId, {
+                    tenantId: tid,
                     name: shopName,
                     city: city,
                     address: address,
+                    phone: store.settings.phone || '',
+                    chairRent: store.settings.chairRent,
                     lat: lat,
                     lon: lon,
                     hours: `${store.settings.openTime || '10:00'} - ${store.settings.closeTime || '21:00'}`
@@ -1054,22 +1084,30 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 localStorage.setItem('barber_design_settings', JSON.stringify(store.settings.design));
                 localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
 
-                let tenants = await window.appDB.getGlobalTenants();
+                let tenants = await getVerifiedGlobalTenants();
                 let myT = tenants.find(t => String(t.id) === String(window.appDB.tenantId));
                 if(myT && store.settings.shopName) {
-                    myT.shopName = store.settings.shopName;
-                    await window.appDB.saveGlobalTenants(tenants);
-                    document.getElementById('header-shop-name').innerText = `— ${myT.shopName} (ID: ${myT.id})`;
+                    if (window.appDB.upsertGlobalTenant) {
+                        await window.appDB.upsertGlobalTenant({ id: myT.id, shopName: store.settings.shopName });
+                    } else {
+                        myT.shopName = store.settings.shopName;
+                        await window.appDB.saveGlobalTenants(tenants);
+                    }
+                    document.getElementById('header-shop-name').innerText = `— ${store.settings.shopName} (ID: ${myT.id})`;
                 }
 
-                // Обновляем часы работы и на общей карте клиентов (точка салона)
+                // Обновляем часы работы и название на общей карте клиентов (точка салона)
                 try {
                     const closeLabel = store.settings.closeTime === '24:00' ? '00:00' : store.settings.closeTime;
                     const hoursStr = `${store.settings.openTime} – ${closeLabel}`;
                     const customLocs = window.BarberMobileBridge ? window.BarberMobileBridge.getCustomLocationsLocal() : {};
                     const locId = (myT && myT.catalogId) ? String(myT.catalogId) : String(window.appDB.tenantId);
                     if (customLocs && customLocs[locId] && window.BarberMobileBridge.saveBarbershopLocation) {
-                        await window.BarberMobileBridge.saveBarbershopLocation(locId, { ...customLocs[locId], hours: hoursStr });
+                        await window.BarberMobileBridge.saveBarbershopLocation(locId, {
+                            ...customLocs[locId],
+                            name: store.settings.shopName || customLocs[locId].name,
+                            hours: hoursStr
+                        });
                     }
                 } catch (e) {}
 
@@ -1532,21 +1570,24 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         function renderServicesEditor() {
             let html = '';
             const activeCurr = window.BarberCurrency ? window.BarberCurrency.getActive() : 'KGS';
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
             store.services.forEach(s => {
                 let dur = s.duration || 60;
                 let sCurr = s.currency || activeCurr || 'KGS';
+                const ruTitle = (s.strings && s.strings.ru && s.strings.ru.title) || s.name || 'Услуга';
+                const ruDesc = (s.strings && s.strings.ru && s.strings.ru.desc) || s.desc || '';
                 html += `
                 <div class="admin-card" style="margin-bottom: 20px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                        <h4 style="margin: 0; color: var(--accent);">${s.strings.ru.title}</h4>
-                        <button class="btn-danger" style="width: auto; padding: 6px 12px; font-size: 0.8rem;" onclick="deleteService('${s.id}')">Удалить</button>
+                        <h4 style="margin: 0; color: var(--accent);">${esc(ruTitle)}</h4>
+                        <button class="btn-danger" style="width: auto; padding: 6px 12px; font-size: 0.8rem;" onclick="deleteService('${esc(s.id)}')">Удалить</button>
                     </div>
                     <div style="display: flex; gap: 15px; margin-bottom: 15px; align-items: flex-end; flex-wrap: wrap;">
-                        <div class="form-group" style="margin:0; flex: 2; min-width: 220px;"><label>Название на сайт (RU)</label><input type="text" id="title_ru_${s.id}" class="form-control" value="${s.strings.ru.title}"></div>
-                        <div class="form-group" style="margin:0; flex: 1; min-width: 120px;"><label>Цена</label><input type="number" id="price_${s.id}" class="form-control" value="${s.price}"></div>
+                        <div class="form-group" style="margin:0; flex: 2; min-width: 220px;"><label>Название на сайт (RU)</label><input type="text" id="title_ru_${esc(s.id)}" class="form-control" value="${esc(ruTitle)}"></div>
+                        <div class="form-group" style="margin:0; flex: 1; min-width: 120px;"><label>Цена</label><input type="number" id="price_${esc(s.id)}" class="form-control" value="${Number(s.price) || 0}"></div>
                         <div class="form-group" style="margin:0; flex: 1; min-width: 130px;">
                             <label>Валюта</label>
-                            <select id="curr_${s.id}" class="form-control" style="appearance:auto; font-weight:700;">
+                            <select id="curr_${esc(s.id)}" class="form-control" style="appearance:auto; font-weight:700;">
                                 <option value="KGS" ${sCurr==='KGS'?'selected':''}>🇰🇬 сом (KGS)</option>
                                 <option value="RUB" ${sCurr==='RUB'?'selected':''}>🇷🇺 руб (RUB)</option>
                                 <option value="UZS" ${sCurr==='UZS'?'selected':''}>🇺🇿 сум (UZS)</option>
@@ -1556,7 +1597,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                         </div>
                         <div class="form-group" style="margin:0; flex: 1; min-width: 130px;">
                             <label>Длительность (мин)</label>
-                            <select id="duration_${s.id}" class="form-control" style="appearance:auto;">
+                            <select id="duration_${esc(s.id)}" class="form-control" style="appearance:auto;">
                                 <option value="30" ${dur==30?'selected':''}>30 мин</option>
                                 <option value="45" ${dur==45?'selected':''}>45 мин</option>
                                 <option value="60" ${dur==60?'selected':''}>1 час</option>
@@ -1566,8 +1607,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                             </select>
                         </div>
                     </div>
-                    <div class="form-group"><label>Описание снизу (RU)</label><input type="text" id="desc_ru_${s.id}" class="form-control" value="${s.strings.ru.desc}"></div>
-                    <button class="btn" style="padding: 10px 20px; font-size: 0.9rem; width: auto;" onclick="saveService('${s.id}')">💾 Сохранить изменения для "${s.strings.ru.title}"</button>
+                    <div class="form-group"><label>Описание снизу (RU)</label><input type="text" id="desc_ru_${esc(s.id)}" class="form-control" value="${esc(ruDesc)}"></div>
+                    <button class="btn" style="padding: 10px 20px; font-size: 0.9rem; width: auto;" onclick="saveService('${esc(s.id)}')">💾 Сохранить изменения для "${esc(ruTitle)}"</button>
                 </div>`;
             });
             document.getElementById('admin-services-list').innerHTML = html;
@@ -1630,7 +1671,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
         async function deleteService(id) {
             showCustomConfirm('Удалить эту услугу навсегда?', async () => {
-                store.services = store.services.filter(s => s.id !== id);
+                store.services = store.services.filter(s => String(s.id) !== String(id));
                 await window.appDB.saveServices(store.services);
                 renderManualOptions(store.services, store.masters);
                 renderServicesEditor();
@@ -1638,12 +1679,12 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         }
 
         async function saveService(id) {
-            let s = store.services.find(x => x.id === id);
+            let s = store.services.find(x => String(x.id) === String(id));
             if(s) {
                 s.price = parseFloat(document.getElementById(`price_${id}`).value) || 0;
                 const currEl = document.getElementById(`curr_${id}`);
                 s.currency = currEl ? currEl.value : (window.BarberCurrency ? window.BarberCurrency.getActive() : 'KGS');
-                s.duration = parseInt(document.getElementById(`duration_${id}`).value);
+                s.duration = parseInt(document.getElementById(`duration_${id}`).value, 10) || 60;
 
                 let curTitle = document.getElementById(`title_ru_${id}`).value;
                 let curDesc = document.getElementById(`desc_ru_${id}`).value;
@@ -1651,12 +1692,13 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 if(!s.strings) s.strings = {};
                 if(!s.strings.ru) s.strings.ru = { title: "", desc: "" };
 
+                s.name = curTitle;
                 s.strings.ru.title = curTitle;
                 s.strings.ru.desc = curDesc;
 
-                // Sync to other languages if they are still the default placeholder
+                // Sync to other languages if they are still empty or default placeholder
                 if (!s.strings.en || s.strings.en.title === "New Service" || s.strings.en.title === "") {
-                    ['en', 'uz', 'kg'].forEach(l => {
+                    ['en', 'uz', 'kg', 'kz'].forEach(l => {
                         if(!s.strings[l]) s.strings[l] = {};
                         s.strings[l].title = curTitle;
                         s.strings[l].desc = curDesc;
@@ -1835,51 +1877,66 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         // --- APGRADE LOGIC ---
 
         function renderClientsTab() {
-            let bookings = store.bookings;
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
+            const BL = window.BookingLogic;
+            let bookings = store.bookings || [];
             let clients = {};
             bookings.forEach(b => {
+                if (!b || b.isBreak) return;
                 let st = b.status || 'pending';
-                if(st === 'cancelled') return; // Игнорируем отмененных вообще для визитов
-                
-                let p = b.phone.trim();
-                if(!clients[p]) clients[p] = { name: b.name, phone: p, visits: 0, revenue: 0, lastVisit: b.date };
-                
-                clients[p].visits++;
+                if (st === 'cancelled') return; // Игнорируем отмененных вообще для визитов
+
+                const rawPhone = String(b.phone || '').trim();
+                const normPhone = (BL && BL.normalizePhone && rawPhone) ? BL.normalizePhone(rawPhone) : '';
+                const key = normPhone || (rawPhone ? 'raw:' + rawPhone : 'name:' + String(b.name || 'Клиент').trim().toLowerCase());
+                if (!clients[key]) clients[key] = { name: b.name || 'Клиент', phone: rawPhone || '—', visits: 0, revenue: 0, lastVisit: b.date || '' };
+
+                clients[key].visits++;
                 if (st === 'completed') {
-                    clients[p].revenue += toAdminBaseAmount(b.price, b.currency);
+                    clients[key].revenue += toAdminBaseAmount(b.price, b.currency);
                 }
-                
-                if (b.date > clients[p].lastVisit) clients[p].lastVisit = b.date;
-                clients[p].name = b.name; // обновляем имя на более свежее
+
+                if ((b.date || '') >= (clients[key].lastVisit || '')) {
+                    clients[key].lastVisit = b.date || clients[key].lastVisit;
+                    if (b.name) clients[key].name = b.name; // обновляем имя на более свежее
+                    if (rawPhone) clients[key].phone = rawPhone;
+                }
             });
             let arr = Object.values(clients).sort((a,b) => b.revenue - a.revenue);
             document.getElementById('admin-clients-list').innerHTML = arr.map(c => `
                 <tr style="border-bottom: 1px solid var(--border);">
-                    <td style="padding: 15px; font-weight: 500;">${c.name}</td>
-                    <td style="padding: 15px; color: var(--text-muted);">${c.phone}</td>
+                    <td style="padding: 15px; font-weight: 500;">${esc(c.name)}</td>
+                    <td style="padding: 15px; color: var(--text-muted);">${esc(c.phone)}</td>
                     <td style="padding: 15px;">${c.visits}</td>
-                    <td style="padding: 15px; color: var(--text-muted);">${c.lastVisit}</td>
+                    <td style="padding: 15px; color: var(--text-muted);">${esc(c.lastVisit)}</td>
                     <td style="padding: 15px; color: var(--accent); font-weight: 600;">${fmtAdminPrice(c.revenue)}</td>
                 </tr>
             `).join('');
         }
 
         function exportToCSV() {
-            let bookings = store.bookings;
+            const BL = window.BookingLogic;
+            let bookings = (store.bookings || []).filter(b => b && !b.isBreak);
             if(bookings.length === 0) { alert('Нет данных для выгрузки!'); return; }
-            
+
+            const csvCell = (val) => {
+                let s = String(val == null ? '' : val).replace(/[\r\n]+/g, ' ').replace(/;/g, ',');
+                if (/^[=+\-@]/.test(s)) s = "'" + s;
+                return s;
+            };
             let csv = '\uFEFF'; // BOM for Excel UTF-8
-            csv += 'Дата;Время;Имя клиента;Телефон;Услуга;Цена(RUB);Мастер\n';
+            csv += 'Дата;Время;Имя клиента;Телефон;Услуга;Цена;Валюта;Мастер;Статус\n';
             bookings.forEach(b => {
                 let mName = b.masterName === 'any' ? 'Любой' : (b.masterName || 'Любой');
-                csv += `${b.date};${b.time};${b.name};${b.phone};${b.service};${b.price || 0};${mName}\n`;
+                csv += `${csvCell(b.date)};${csvCell(b.time)};${csvCell(b.name)};${csvCell(b.phone)};${csvCell(b.service)};${b.price || 0};${csvCell(b.currency || 'KGS')};${csvCell(mName)};${csvCell(b.status || 'pending')}\n`;
             });
             
             let blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             let link = document.createElement("a");
             let url = URL.createObjectURL(blob);
+            const todayIso = BL ? BL.getLocalIsoDate() : new Date().toISOString().split('T')[0];
             link.setAttribute("href", url);
-            link.setAttribute("download", `barbershop_base_${new Date().toISOString().split('T')[0]}.csv`);
+            link.setAttribute("download", `barbershop_base_${todayIso}.csv`);
             link.style.visibility = 'hidden';
             document.body.appendChild(link);
             link.click();
@@ -1890,7 +1947,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         let mastersChartInstance = null;
 
         function renderCharts() {
-            let bookings = store.bookings;
+            const BL = window.BookingLogic;
+            let bookings = (store.bookings || []).filter(b => b && !b.isBreak);
             
             // 7 Days Revenue
             let todayObj = new Date();
@@ -1899,7 +1957,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             const storeBase = (store.settings && store.settings.currency) || 'KGS';
             for (let i=6; i>=0; i--) {
                 let d = new Date(todayObj); d.setDate(d.getDate() - i);
-                let iso = d.toISOString().split('T')[0];
+                let iso = BL ? BL.getLocalIsoDate(d) : d.toISOString().split('T')[0];
                 labels7Days.push(d.toLocaleDateString('ru-RU', {day:'numeric', month:'short'}));
                 let dayRev = bookings.filter(b => b.date === iso && b.status === 'completed').reduce((sum, b) => sum + toAdminBaseAmount(b.price, b.currency), 0);
                 data7Days.push(dayRev);
@@ -1937,27 +1995,37 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         function renderCalendarGrid() {
             let container = document.getElementById('calendar-grid');
             if (!container) return;
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
             const BL = window.BookingLogic;
             let todayObjDate = new Date();
-            let today = BL ? BL.getLocalIsoDate(todayObjDate) : todayObjDate.toISOString().split('T')[0];
-            let dayOfWeek = todayObjDate.getDay();
-            
-            document.getElementById('grid-today-date').innerText = todayObjDate.toLocaleDateString('ru-RU', {day:'numeric', month:'long'});
-            
+            let todayIso = BL ? BL.getLocalIsoDate(todayObjDate) : todayObjDate.toISOString().split('T')[0];
+            const gridDateInput = document.getElementById('admin-grid-date');
+            if (gridDateInput && !gridDateInput.value) gridDateInput.value = todayIso;
+            const gridDate = (gridDateInput && gridDateInput.value) ? gridDateInput.value : todayIso;
+            const viewDateObj = new Date(gridDate + 'T12:00:00');
+            let dayOfWeek = isNaN(viewDateObj.getTime()) ? todayObjDate.getDay() : viewDateObj.getDay();
+
+            const gridTitleDateEl = document.getElementById('grid-today-date');
+            if (gridTitleDateEl) {
+                gridTitleDateEl.innerText = isNaN(viewDateObj.getTime())
+                    ? todayObjDate.toLocaleDateString('ru-RU', {day:'numeric', month:'long'})
+                    : viewDateObj.toLocaleDateString('ru-RU', {day:'numeric', month:'long'});
+            }
+
             let settings = store.settings;
             let masters = store.masters;
             let allServices = store.services;
-            // В календарь выводим только НЕ отмененные записи
-            let bookings = store.bookings.filter(b => b.date === today && b.status !== 'cancelled');
-            
+            // В календарь выводим только НЕ отмененные записи на выбранный день
+            let bookings = (store.bookings || []).filter(b => b && b.date === gridDate && b.status !== 'cancelled');
+
             let mastersCopy = [...masters];
             // If any booking is assigned to 'any', add a virtual column for them
-            if (store.bookings.find(b => b.date === today && b.status !== 'cancelled' && b.masterId === 'any')) {
+            if (bookings.find(b => String(b.masterId) === 'any')) {
                 mastersCopy.push({ id: 'any', name: 'Ожидают распределения', workingDays: [0,1,2,3,4,5,6] });
             }
 
             let html = '<tr><th style="width: 80px;">Время</th>';
-            mastersCopy.forEach(m => { html += `<th>${m.name}${m.active === false ? ' <span style="color:#ff6464;font-size:0.7rem;">(пауза)</span>' : ''}</th>`; });
+            mastersCopy.forEach(m => { html += `<th>${esc(m.name)}${m.active === false ? ' <span style="color:#ff6464;font-size:0.7rem;">(пауза)</span>' : ''}</th>`; });
             html += '</tr>';
 
             // Та же сетка, что видит клиент (поддержка ночных смен 10:00 – 01:00)
@@ -1967,14 +2035,15 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
             // To handle rowspans, track skip counts per master
             let skipCells = {};
-            mastersCopy.forEach(m => skipCells[m.id] = 0);
-            
+            mastersCopy.forEach(m => skipCells[String(m.id)] = 0);
+
             slotsMeta.forEach(slotObj => {
                 let ts = slotObj.time;
-                const isPast = BL.isSlotInPast(today, slotObj.minuteOffset);
-                html += `<tr><td style="color:var(--text-muted); font-size:0.9rem;${isPast ? 'opacity:0.45;' : ''}">${ts}</td>`;
+                const isPast = BL ? BL.isSlotInPast(gridDate, slotObj.minuteOffset) : false;
+                html += `<tr><td style="color:var(--text-muted); font-size:0.9rem;${isPast ? 'opacity:0.45;' : ''}">${esc(ts)}</td>`;
 
                 mastersCopy.forEach(m => {
+                    const mKey = String(m.id);
                     let mDays = m.workingDays || [1,2,3,4,5,6,0];
                     let isWorking = mDays.includes(dayOfWeek);
 
@@ -1983,38 +2052,36 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                         return;
                     }
 
-                    if (skipCells[m.id] > 0) {
-                        skipCells[m.id]--;
+                    if (skipCells[mKey] > 0) {
+                        skipCells[mKey]--;
                         return; // Cell covered by rowspan
                     }
 
-                    let b = bookings.find(x => x.time === ts && x.masterId === m.id);
+                    let b = bookings.find(x => x.time === ts && String(x.masterId) === mKey);
                     if (b) {
-                        // Calculate duration in 30-min chunks
-                        let serv = allServices.find(s => String(s.id) === String(b.serviceKey) || (s.strings && s.strings.ru && s.strings.ru.title === b.service)) || {};
-                        let duration = parseInt(serv.duration) || 60; 
-                        // MUST be integer to prevent decimal rowspan which completely breaks HTML tables
+                        let duration = (BL && BL.getBookingDuration) ? BL.getBookingDuration(b, allServices) : (Number(b.duration) || 60);
                         let chunks = Math.ceil(duration / 30);
                         let rowSpan = Math.max(1, chunks);
-                        
-                        skipCells[m.id] = rowSpan - 1;
+
+                        skipCells[mKey] = rowSpan - 1;
 
                         let st = b.status || 'pending';
                         let bdCol = 'var(--accent)'; let icon = '<i data-lucide="clock" style="width:14px;height:14px;color:var(--accent);"></i>';
                         if (st === 'completed') { bdCol = '#2ed573'; icon = '<i data-lucide="check-circle" style="width:14px;height:14px;color:#2ed573;"></i>'; }
                         else if (st === 'in_progress') { bdCol = '#1e90ff'; icon = '<i data-lucide="play-circle" style="width:14px;height:14px;color:#1e90ff;"></i>'; }
-                        
-                        html += `<td rowspan="${rowSpan}" draggable="true" ondragstart="dragBooking(event, '${b.id}')" class="grid-cell-booked timeline-card" style="border-color:${bdCol}; cursor: grab;" ondragend="this.classList.remove('dragging')"><div class="grid-cell-booked-inner" style="display:flex;align-items:center;justify-content:center;gap:4px;">${icon} ${b.name}</div><div class="grid-cell-booked-sub">${b.service}</div></td>`;
+
+                        html += `<td rowspan="${rowSpan}" draggable="true" ondragstart="dragBooking(event, '${esc(b.id)}')" class="grid-cell-booked timeline-card" style="border-color:${bdCol}; cursor: grab;" ondragend="this.classList.remove('dragging')"><div class="grid-cell-booked-inner" style="display:flex;align-items:center;justify-content:center;gap:4px;">${icon} ${esc(b.name)}</div><div class="grid-cell-booked-sub">${esc(b.service)}</div></td>`;
                     } else if (isPast) {
                         html += `<td style="color:var(--text-muted); opacity:0.35; font-size:0.8rem; text-align:center;" title="Время прошло">—</td>`;
                     } else {
-                        html += `<td class="grid-cell-empty timeline-cell" onclick="fastBook('${ts}', '${m.id}')" ondragover="event.preventDefault()" ondragenter="this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropBooking(event, '${ts}', '${m.id}')">+ ${ts}</td>`;
+                        html += `<td class="grid-cell-empty timeline-cell" onclick="fastBook('${esc(ts)}', '${esc(m.id)}')" ondragover="event.preventDefault()" ondragenter="this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropBooking(event, '${esc(ts)}', '${esc(m.id)}')">+ ${esc(ts)}</td>`;
                     }
                 });
-                
+
                 html += '</tr>';
             });
             container.innerHTML = html;
+            if (window.lucide) try { lucide.createIcons(); } catch (_) {}
         }
 
         // DRAG AND DROP HANDLERS
@@ -2029,26 +2096,64 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             let id = ev.dataTransfer.getData('text/plain');
             if(!id) return;
 
-            let booking = store.bookings.find(x => x.id === id);
+            let booking = (store.bookings || []).find(x => String(x.id) === String(id));
             if(!booking) return;
 
-            // Optional: Prevent drag if completed or cancelled?
             if(booking.status === 'completed' || booking.status === 'cancelled') {
-                alert('Нельзя переносить завершенные или отмененные записи!'); 
+                alert('Нельзя переносить завершенные или отмененные записи!');
                 return;
             }
 
-            let confirmMove = confirm(`Перенести запись клиента ${booking.name} на ${newTime}?`);
+            const BL = window.BookingLogic;
+            const gridDateInput = document.getElementById('admin-grid-date');
+            const targetDate = (gridDateInput && gridDateInput.value) || booking.date || (BL ? BL.getLocalIsoDate() : new Date().toISOString().split('T')[0]);
+            const mObj = (store.masters || []).find(m => String(m.id) === String(newMasterId));
+            const targetMasterName = mObj ? mObj.name : 'Любой';
+
+            // Validate interval conflict BEFORE overwriting slot
+            if (BL && BL.validateNewBooking) {
+                const dur = BL.getBookingDuration ? BL.getBookingDuration(booking, store.services) : (Number(booking.duration) || 60);
+                const err = BL.validateNewBooking(store.bookings || [], {
+                    date: targetDate,
+                    time: newTime,
+                    masterId: newMasterId,
+                    serviceKey: booking.serviceKey,
+                    duration: dur,
+                    name: booking.name,
+                    phone: booking.phone
+                }, {
+                    masters: store.masters,
+                    services: store.services,
+                    settings: store.settings,
+                    allowPast: true,
+                    allowAdminBypass: true,
+                    excludeBookingId: booking.id
+                });
+                if (err) {
+                    alert(err === 'SLOT_TAKEN' ? `⚠️ Слот ${newTime} у ${targetMasterName} уже занят!` : err);
+                    return;
+                }
+            }
+
+            let confirmMove = confirm(`Перенести запись клиента ${booking.name} на ${targetDate} в ${newTime} (${targetMasterName})?`);
             if(!confirmMove) return;
 
-            let today = new Date().toISOString().split('T')[0];
-            booking.date = today;
-            booking.time = newTime;
-            booking.masterId = newMasterId;
-            let mObj = store.masters.find(m => m.id === newMasterId);
-            booking.masterName = mObj ? mObj.name : 'Любой';
-
-            await window.appDB.saveBookings(store.bookings);
+            if (window.appDB && window.appDB.mutateBooking) {
+                store.bookings = await window.appDB.mutateBooking(booking.id, (cur) => ({
+                    ...cur,
+                    date: targetDate,
+                    time: newTime,
+                    masterId: newMasterId,
+                    masterName: targetMasterName
+                }));
+            } else {
+                booking.date = targetDate;
+                booking.time = newTime;
+                booking.masterId = newMasterId;
+                booking.masterName = targetMasterName;
+                await window.appDB.saveBookings(store.bookings);
+            }
+            renderCalendarGrid();
         }
 
         function renderProductsList(products) {
@@ -2108,30 +2213,33 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         function renderSalaries(bookings, masters) {
             const list = document.getElementById('admin-salaries-list');
             if(!list) return;
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
             list.innerHTML = '';
-            
+
             let mRev = {};
-            masters.forEach(m => mRev[m.id] = { total: 0, salary: 0 });
-            
-            bookings.filter(b => b.status === 'completed').forEach(b => {
-                let mId = (b.masterId === 'any' || !b.masterId) ? 'any' : b.masterId;
-                if(mId !== 'any' && mRev[mId]) {
+            (masters || []).forEach(m => { mRev[String(m.id)] = { total: 0, salary: 0 }; });
+
+            (bookings || []).filter(b => b && !b.isBreak && b.status === 'completed').forEach(b => {
+                let mId = (b.masterId === 'any' || b.masterId === undefined || b.masterId === null || b.masterId === '') ? 'any' : String(b.masterId);
+                if (mId !== 'any' && mRev[mId]) {
                     let val = toAdminBaseAmount(b.price, b.currency);
                     mRev[mId].total += val;
-                    let share = masters.find(m => m.id === mId).share || 50;
+                    let mObj = (masters || []).find(m => String(m.id) === mId);
+                    let share = mObj && mObj.share != null ? (Number(mObj.share) || 0) : 50;
                     mRev[mId].salary += val * (share / 100);
                 }
             });
 
             let grandTotal = 0, grandSalary = 0;
-            masters.forEach(m => {
-                let share = m.share || 50;
-                let total = mRev[m.id].total;
-                let salary = Math.round(mRev[m.id].salary);
+            (masters || []).forEach(m => {
+                const mKey = String(m.id);
+                let share = m.share != null ? (Number(m.share) || 0) : 50;
+                let total = mRev[mKey] ? mRev[mKey].total : 0;
+                let salary = mRev[mKey] ? Math.round(mRev[mKey].salary) : 0;
                 let salon = total - salary;
                 grandTotal += total; grandSalary += salary;
                 list.innerHTML += `<tr>
-                    <td style="padding:15px; border-bottom:1px solid var(--border);">${m.name}</td>
+                    <td style="padding:15px; border-bottom:1px solid var(--border);">${esc(m.name)}</td>
                     <td style="padding:15px; border-bottom:1px solid var(--border); color:var(--text-muted);">${share}%</td>
                     <td style="padding:15px; border-bottom:1px solid var(--border);">${fmtAdminPrice(total)}</td>
                     <td style="padding:15px; border-bottom:1px solid var(--border); color:#2ed573; font-weight:600;">${fmtAdminPrice(salary)}</td>
@@ -2188,14 +2296,18 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         function renderManualOptions(services, masters) {
             const mService = document.getElementById('manual_service');
             const mMaster = document.getElementById('manual_master');
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
             if(mService && services) {
                 mService.innerHTML = '';
-                services.forEach(s => mService.innerHTML += `<option value="${s.id}">${s.strings[currentAdminLang]?.title || s.strings.ru.title} - ${fmtAdminPrice(s.price, s.currency)}</option>`);
+                services.forEach(s => {
+                    const sTitle = (s.strings && (s.strings[currentAdminLang]?.title || s.strings.ru?.title)) || s.name || 'Услуга';
+                    mService.innerHTML += `<option value="${esc(s.id)}">${esc(sTitle)} - ${fmtAdminPrice(s.price, s.currency)}</option>`;
+                });
             }
             if(mMaster && masters) {
                 const anyStr = currentAdminLang === 'ru' ? 'Любой мастер' : (currentAdminLang === 'en' ? 'Any master' : (currentAdminLang === 'uz' ? 'Istalgan usta' : 'Каалаган чебер'));
                 mMaster.innerHTML = `<option value="any">${anyStr}</option>`;
-                masters.forEach(m => mMaster.innerHTML += `<option value="${m.id}">${m.name}</option>`);
+                masters.forEach(m => mMaster.innerHTML += `<option value="${esc(m.id)}">${esc(m.name)}</option>`);
             }
         }
 
@@ -2325,15 +2437,16 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         }
 
         async function toggleMasterActive(id) {
-            const m = store.masters.find(x => x.id === id);
+            const m = store.masters.find(x => String(x.id) === String(id));
             if (!m) return;
             m.active = m.active === false ? true : false;
             await window.appDB.saveMasters(store.masters);
             renderMastersList(store.masters);
+            renderCalendarGrid();
         }
 
         async function saveMasterEdit(id) {
-            const m = store.masters.find(x => x.id === id);
+            const m = store.masters.find(x => String(x.id) === String(id));
             if (!m) return;
             const newName = document.getElementById('edit_name_' + id).value.trim();
             if (!newName) return alert('Имя не может быть пустым!');
@@ -2386,30 +2499,40 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
         async function deleteMaster(id) {
             showCustomConfirm('Вы уверены, что хотите удалить этого мастера?', async () => {
-                store.masters = store.masters.filter(m => m.id !== id);
+                store.masters = store.masters.filter(m => String(m.id) !== String(id));
                 await window.appDB.saveMasters(store.masters);
                 renderMastersList(store.masters);
                 renderManualOptions(store.services, store.masters);
+                renderCalendarGrid();
             });
         }
 
         async function updateBookingStatus(id, newStatus) {
-            let b = store.bookings.find(x => x.id === id);
-            if(b) {
-                b.status = newStatus;
-                await window.appDB.saveBookings(store.bookings);
-                renderCalendarGrid(store.bookings);
-                renderCharts(store.bookings); // Refresh stats
+            const targetId = String(id);
+            if (window.appDB && window.appDB.mutateBooking) {
+                store.bookings = await window.appDB.mutateBooking(targetId, (b) => ({ ...b, status: newStatus }));
+                loadAdminData();
+            } else {
+                let b = store.bookings.find(x => String(x.id) === targetId);
+                if(b) {
+                    b.status = newStatus;
+                    await window.appDB.saveBookings(store.bookings);
+                    renderCalendarGrid(store.bookings);
+                    renderCharts(store.bookings); // Refresh stats
+                }
             }
         }
 
         async function deleteBooking(id) {
+            const targetId = String(id);
             showCustomConfirm('Точно удалить запись? Это действие необратимо.', async () => {
-                store.bookings = store.bookings.filter(b => b.id !== id);
-                await window.appDB.saveBookings(store.bookings);
-                renderCalendarGrid(store.bookings);
-                if(typeof renderAdminBookings === 'function') renderAdminBookings(store.bookings);
-                renderCharts(store.bookings);
+                if (window.appDB && window.appDB.mutateBooking) {
+                    store.bookings = await window.appDB.mutateBooking(targetId, () => null);
+                } else {
+                    store.bookings = store.bookings.filter(b => String(b.id) !== targetId);
+                    await window.appDB.saveBookings(store.bookings);
+                }
+                loadAdminData();
             });
         }
 
@@ -2490,6 +2613,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 service: srvName,
                 price: srvPrice,
                 currency: srvCurrency,
+                duration: srv ? (Number(srv.duration) || 60) : 60,
                 masterId: mastId,
                 masterName: mName,
                 status: 'pending',
@@ -2502,7 +2626,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                     masters: store.masters,
                     services: store.services,
                     settings: store.settings,
-                    allowPast: true // админ может внести запись «задним числом» (клиент пришёл без записи)
+                    allowPast: true, // админ может внести запись «задним числом» (клиент пришёл без записи)
+                    allowAdminBypass: true
                 });
                 store.bookings = result.items;
                 savedEntry = result.entry || newBooking;
@@ -2540,7 +2665,9 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         }
 
         function fastBook(time, masterId) {
-            document.getElementById('manual_date').value = window.BookingLogic ? window.BookingLogic.getLocalIsoDate() : new Date().toISOString().split('T')[0];
+            const gridDateEl = document.getElementById('admin-grid-date');
+            const defaultDate = window.BookingLogic ? window.BookingLogic.getLocalIsoDate() : new Date().toISOString().split('T')[0];
+            document.getElementById('manual_date').value = (gridDateEl && gridDateEl.value) || defaultDate;
             document.getElementById('manual_time').value = time;
             document.getElementById('manual_master').value = masterId;
             document.getElementById('manual_client_name').focus();

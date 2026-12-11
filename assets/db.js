@@ -179,14 +179,18 @@ class BarberDB {
             } catch(e) {
                 console.warn('⚠️ Firebase read failed, trying localStorage cache:', e.message);
                 let cached = localStorage.getItem(`${this.tenantId}_${type}_cache`) || localStorage.getItem(`${this.tenantId}_${type}`);
-                if(!cached) cached = localStorage.getItem(type);
+                if (!cached && (this.tenantId === '1' || this.tenantId === 'markazibarbershop1')) {
+                    cached = localStorage.getItem(type);
+                }
                 return cached ? JSON.parse(cached) : fallback;
             }
         } else {
             return new Promise(resolve => {
                 setTimeout(() => {
                     let d = localStorage.getItem(`${this.tenantId}_${type}`);
-                    if(!d) d = localStorage.getItem(type); // Backward compatibility reading old keys
+                    if (!d && (this.tenantId === '1' || this.tenantId === 'markazibarbershop1')) {
+                        d = localStorage.getItem(type); // Backward compatibility only for default legacy tenant
+                    }
                     resolve(d ? JSON.parse(d) : fallback);
                 }, 50);
             });
@@ -360,9 +364,49 @@ class BarberDB {
         if(booking.phone) booking.phone = window.escapeHTML(booking.phone);
         if(booking.comment) booking.comment = window.escapeHTML(booking.comment);
         
-        let all = await this.getBookings();
-        all.push(booking);
-        return this.saveBookings(all);
+        return this.mutateBookingsList((items) => [...items, booking]);
+    }
+
+    /**
+     * Транзакционное изменение массива записей (отмена, завершение, перенос, перерыв)
+     * Исключает перезапись записей, созданных параллельно другими клиентами/устройствами.
+     */
+    async mutateBookingsList(transformFn) {
+        await this.initPromise;
+        const type = this.collections.bookings;
+        if (!this.useFirebase || !this.fsTools || !this.fsTools.runTransaction || !this.fs) {
+            const all = await this.getBookings();
+            const next = await transformFn(Array.isArray(all) ? all.slice() : []);
+            await this._save(type, next);
+            return next;
+        }
+        const docRef = this.fsTools.doc(this.fs, `tenants/${this.tenantId}/data/${type}`);
+        let resultItems = [];
+        await this.fsTools.runTransaction(this.fs, async (transaction) => {
+            const snap = await transaction.get(docRef);
+            let items = snap.exists() ? (snap.data().items || []) : [];
+            if (!Array.isArray(items)) items = [];
+            resultItems = await transformFn(items.slice());
+            transaction.set(docRef, { items: resultItems });
+        });
+        try { localStorage.setItem(`${this.tenantId}_${type}_cache`, JSON.stringify(resultItems)); } catch (e) {}
+        return resultItems;
+    }
+
+    async mutateBooking(bookingId, updaterFn) {
+        return this.mutateBookingsList((items) => {
+            const targetId = String(bookingId);
+            const idx = items.findIndex(x => String(x && x.id) === targetId);
+            if (idx === -1) return items;
+            const current = { ...items[idx] };
+            const updated = updaterFn(current, items, idx);
+            if (updated === null) {
+                items.splice(idx, 1);
+            } else if (updated && typeof updated === 'object') {
+                items[idx] = updated;
+            }
+            return items;
+        });
     }
     async saveMasters(data) { return this._save(this.collections.masters, data); }
     async saveServices(data) { return this._save(this.collections.services, data); }
@@ -415,7 +459,105 @@ class BarberDB {
         } catch(e) {
             this._lastGlobalTenantsSaveError = e.message || String(e);
             console.warn('⚠️ saveGlobalTenants failed:', e.message);
+            return false;
+        }
+    }
+
+    /**
+     * Атомарное выделение нового уникального numeric ID и добавление партнёра в global/saas
+     */
+    async allocateAndSaveTenant(tenantTemplate) {
+        await this.initPromise;
+        this._lastGlobalTenantsSaveError = null;
+        const role = (tenantTemplate && tenantTemplate.role === 'master') ? 'master' : 'owner';
+        const baseStart = role === 'master' ? 2001 : 1001;
+
+        const buildNextList = (list) => {
+            const safeList = Array.isArray(list) ? list.map(t => ({ ...t })) : [];
+            const usedIds = new Set(safeList.map(t => String(t.id)));
+            const desiredId = tenantTemplate && /^\d+$/.test(String(tenantTemplate.id || '')) && !usedIds.has(String(tenantTemplate.id))
+                ? String(tenantTemplate.id)
+                : '';
+            let nextId = desiredId;
+            if (!nextId) {
+                let n = baseStart;
+                while (usedIds.has(String(n))) n++;
+                nextId = String(n);
+            }
+            const entry = JSON.parse(JSON.stringify({ ...tenantTemplate, id: nextId }));
+            return { nextList: [...safeList, entry], entry };
+        };
+
+        if (!this.useFirebase || !this.fsTools || !this.fsTools.runTransaction || !this.fs) {
+            let local = [];
+            try { local = JSON.parse(localStorage.getItem('global_saas_tenants') || '[]'); } catch (e) {}
+            const { nextList, entry } = buildNextList(local);
+            try { localStorage.setItem('global_saas_tenants', JSON.stringify(nextList)); } catch (e) {}
+            return entry;
+        }
+
+        try {
+            const docRef = this.fsTools.doc(this.fs, `global/saas`);
+            let created = null;
+            let finalList = [];
+            await this.fsTools.runTransaction(this.fs, async (transaction) => {
+                const snap = await transaction.get(docRef);
+                const cur = snap.exists() && Array.isArray(snap.data().tenants) ? snap.data().tenants : [];
+                const { nextList, entry } = buildNextList(cur);
+                created = entry;
+                finalList = nextList;
+                transaction.set(docRef, { tenants: finalList });
+            });
+            try { localStorage.setItem('global_saas_tenants', JSON.stringify(finalList)); } catch (e) {}
+            return created;
+        } catch (e) {
+            this._lastGlobalTenantsSaveError = e.message || String(e);
+            console.warn('⚠️ allocateAndSaveTenant failed:', e.message);
+            return null;
+        }
+    }
+
+    /**
+     * Атомарное обновление/добавление одного партнёра (имя, PIN, email, catalogId) в global/saas
+     */
+    async upsertGlobalTenant(tenantRecord) {
+        if (!tenantRecord || !tenantRecord.id) return false;
+        await this.initPromise;
+        this._lastGlobalTenantsSaveError = null;
+        const targetId = String(tenantRecord.id);
+        const safeRec = JSON.parse(JSON.stringify(tenantRecord));
+
+        const applyUpdate = (list) => {
+            const safeList = Array.isArray(list) ? list.map(t => ({ ...t })) : [];
+            const idx = safeList.findIndex(t => String(t.id) === targetId);
+            if (idx >= 0) safeList[idx] = { ...safeList[idx], ...safeRec };
+            else safeList.push(safeRec);
+            return safeList;
+        };
+
+        if (!this.useFirebase || !this.fsTools || !this.fsTools.runTransaction || !this.fs) {
+            let local = [];
+            try { local = JSON.parse(localStorage.getItem('global_saas_tenants') || '[]'); } catch (e) {}
+            const next = applyUpdate(local);
+            try { localStorage.setItem('global_saas_tenants', JSON.stringify(next)); } catch (e) {}
             return true;
+        }
+
+        try {
+            const docRef = this.fsTools.doc(this.fs, `global/saas`);
+            let finalList = [];
+            await this.fsTools.runTransaction(this.fs, async (transaction) => {
+                const snap = await transaction.get(docRef);
+                const cur = snap.exists() && Array.isArray(snap.data().tenants) ? snap.data().tenants : [];
+                finalList = applyUpdate(cur);
+                transaction.set(docRef, { tenants: finalList });
+            });
+            try { localStorage.setItem('global_saas_tenants', JSON.stringify(finalList)); } catch (e) {}
+            return true;
+        } catch (e) {
+            this._lastGlobalTenantsSaveError = e.message || String(e);
+            console.warn('⚠️ upsertGlobalTenant failed:', e.message);
+            return false;
         }
     }
 

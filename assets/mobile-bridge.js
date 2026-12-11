@@ -151,57 +151,115 @@
         },
 
         async saveBarbershopLocation(tenantId, locData) {
+            const id = String(tenantId || '').trim();
+            if (!id) return null;
             const all = this.getCustomLocationsLocal();
-            const entry = {
-                id: String(tenantId),
-                name: locData.name || locData.shopName || 'Барбершоп',
-                city: locData.city || 'Бишкек',
-                address: locData.address || 'Адрес указан на карте',
-                lat: parseFloat(locData.lat),
-                lon: parseFloat(locData.lon ?? locData.lng),
-                rating: parseFloat(locData.rating) || 5.0,
-                reviews: parseInt(locData.reviews) || 25,
-                hours: locData.hours || `${locData.openTime || '10:00'} - ${locData.closeTime || '21:00'}`,
-                phone: locData.phone || '',
-                updatedAt: new Date().toISOString()
-            };
-            if (locData.isSolo) entry.isSolo = true;
-            if (locData.tenantId) entry.tenantId = String(locData.tenantId);
-            if (locData.spec) entry.spec = String(locData.spec);
-            if (locData.avatar) entry.avatar = String(locData.avatar);
-            if (locData.chairRent) entry.chairRent = locData.chairRent;
-            all[entry.id] = entry;
-            localStorage.setItem(CUSTOM_LOCATIONS_KEY, JSON.stringify(all));
+            const existing = (all[id] && typeof all[id] === 'object') ? all[id] : {};
 
-            // Also persist to Firebase global registry so all clients see the pin on barbermap_kg.html
+            const parseValidCoords = (obj) => {
+                if (!obj || typeof obj !== 'object') return null;
+                const la = parseFloat(obj.lat);
+                const lo = parseFloat(obj.lon ?? obj.lng);
+                if (isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 && (la !== 0 || lo !== 0)) {
+                    return { lat: la, lon: lo };
+                }
+                return null;
+            };
+
+            const buildEntry = (base) => {
+                const merged = { ...(base || {}), ...(locData || {}) };
+                const coords = parseValidCoords(locData) || parseValidCoords(base);
+                if (!coords) return null;
+                const entry = {
+                    id,
+                    name: merged.name || merged.shopName || 'Барбершоп',
+                    city: merged.city || 'Бишкек',
+                    address: merged.address || 'Адрес указан на карте',
+                    lat: coords.lat,
+                    lon: coords.lon,
+                    rating: parseFloat(merged.rating) || 5.0,
+                    reviews: parseInt(merged.reviews, 10) || 25,
+                    hours: merged.hours || `${merged.openTime || '10:00'} - ${merged.closeTime || '21:00'}`,
+                    phone: merged.phone !== undefined ? String(merged.phone || '') : '',
+                    updatedAt: new Date().toISOString()
+                };
+                if (merged.isSolo) entry.isSolo = true;
+                if (merged.active === false) entry.active = false;
+                if (merged.tenantId) entry.tenantId = String(merged.tenantId);
+                if (merged.spec) entry.spec = String(merged.spec);
+                if (merged.avatar) entry.avatar = String(merged.avatar);
+                if (merged.chairRent !== undefined) entry.chairRent = merged.chairRent;
+                return entry;
+            };
+
+            let savedEntry = buildEntry(existing);
+            if (savedEntry) {
+                all[id] = savedEntry;
+                localStorage.setItem(CUSTOM_LOCATIONS_KEY, JSON.stringify(all));
+            }
+
+            // Also persist atomically via Firestore transaction so concurrent admins never overwrite each other's pins
             try {
                 if (window.appDB && window.appDB.useFirebase && window.appDB.fs) {
-                    const { doc, getDoc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js');
+                    const { doc, runTransaction, getDoc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js');
                     const ref = doc(window.appDB.fs, 'global/data_locations');
-                    const snap = await getDoc(ref);
-                    const remoteMap = snap.exists() ? (snap.data().items || {}) : {};
-                    remoteMap[entry.id] = entry;
-                    await setDoc(ref, { items: remoteMap });
+                    if (typeof runTransaction === 'function') {
+                        await runTransaction(window.appDB.fs, async (transaction) => {
+                            const snap = await transaction.get(ref);
+                            const remoteMap = snap.exists() && snap.data().items ? { ...snap.data().items } : {};
+                            const txEntry = buildEntry({ ...existing, ...(remoteMap[id] || {}) });
+                            if (!txEntry) return;
+                            savedEntry = txEntry;
+                            remoteMap[id] = txEntry;
+                            transaction.set(ref, { items: remoteMap });
+                        });
+                    } else {
+                        const snap = await getDoc(ref);
+                        const remoteMap = snap.exists() && snap.data().items ? { ...snap.data().items } : {};
+                        const fallbackEntry = buildEntry({ ...existing, ...(remoteMap[id] || {}) });
+                        if (fallbackEntry) {
+                            savedEntry = fallbackEntry;
+                            remoteMap[id] = fallbackEntry;
+                            await setDoc(ref, { items: remoteMap });
+                        }
+                    }
+                    if (savedEntry) {
+                        all[id] = savedEntry;
+                        localStorage.setItem(CUSTOM_LOCATIONS_KEY, JSON.stringify(all));
+                    }
                 }
             } catch (e) {
                 console.warn('Firebase map location sync fallback to local:', e);
             }
-            return entry;
+            return savedEntry;
         },
 
         async deleteBarbershopLocation(pointId) {
+            const key = String(pointId);
             const all = this.getCustomLocationsLocal();
-            delete all[String(pointId)];
+            delete all[key];
             localStorage.setItem(CUSTOM_LOCATIONS_KEY, JSON.stringify(all));
             try {
                 if (window.appDB && window.appDB.useFirebase && window.appDB.fs) {
-                    const { doc, getDoc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js');
+                    const { doc, runTransaction, getDoc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js');
                     const ref = doc(window.appDB.fs, 'global/data_locations');
-                    const snap = await getDoc(ref);
-                    if (snap.exists() && snap.data().items) {
-                        const remoteMap = snap.data().items;
-                        delete remoteMap[String(pointId)];
-                        await setDoc(ref, { items: remoteMap });
+                    if (typeof runTransaction === 'function') {
+                        await runTransaction(window.appDB.fs, async (transaction) => {
+                            const snap = await transaction.get(ref);
+                            if (!snap.exists() || !snap.data().items) return;
+                            const remoteMap = { ...snap.data().items };
+                            if (key in remoteMap) {
+                                delete remoteMap[key];
+                                transaction.set(ref, { items: remoteMap });
+                            }
+                        });
+                    } else {
+                        const snap = await getDoc(ref);
+                        if (snap.exists() && snap.data().items) {
+                            const remoteMap = { ...snap.data().items };
+                            delete remoteMap[key];
+                            await setDoc(ref, { items: remoteMap });
+                        }
                     }
                 }
             } catch (e) {}
@@ -215,17 +273,19 @@
                     const ref = doc(window.appDB.fs, 'global/data_locations');
                     const snap = await getDoc(ref);
                     if (snap.exists() && snap.data().items) {
-                        const remoteItems = snap.data().items;
-                        const localItems = this.getCustomLocationsLocal();
-                        // Remove solo master pins from local cache if master hid them remotely
-                        Object.keys(localItems).forEach(k => {
-                            if (String(k).startsWith('solo_') && !remoteItems[k]) {
-                                delete localItems[k];
+                        const rawRemote = snap.data().items || {};
+                        const cleanRemote = {};
+                        Object.keys(rawRemote).forEach(k => {
+                            const item = rawRemote[k];
+                            if (!item || typeof item !== 'object') return;
+                            const la = parseFloat(item.lat);
+                            const lo = parseFloat(item.lon ?? item.lng);
+                            if (isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 && (la !== 0 || lo !== 0)) {
+                                cleanRemote[k] = { ...item, lat: la, lon: lo };
                             }
                         });
-                        const merged = Object.assign({}, localItems, remoteItems);
-                        localStorage.setItem(CUSTOM_LOCATIONS_KEY, JSON.stringify(merged));
-                        return merged;
+                        localStorage.setItem(CUSTOM_LOCATIONS_KEY, JSON.stringify(cleanRemote));
+                        return cleanRemote;
                     }
                 }
             } catch (e) {}

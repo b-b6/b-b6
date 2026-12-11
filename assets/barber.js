@@ -398,8 +398,16 @@ window.saveSoloProfile = async function (showToast) {
                 await window.appDB.saveMasters(masters);
             }
 
-            // Sync updated name & 4-digit PIN to global_saas_tenants so app.html login & Super Admin stay in sync
-            if (window.appDB.getGlobalTenants && window.appDB.saveGlobalTenants) {
+            // Sync updated name & 4-digit PIN atomically to global_saas_tenants so app.html login & Super Admin stay in sync
+            if (window.appDB.upsertGlobalTenant) {
+                const tenants = window.appDB.getGlobalTenants ? await window.appDB.getGlobalTenants() : [];
+                const myT = Array.isArray(tenants) ? tenants.find(t => String(t.id) === String(window.appDB.tenantId)) : null;
+                if (myT) {
+                    const patch = { id: myT.id, shopName: soloProfile.name };
+                    if (/^\d{4}$/.test(String(soloProfile.pin))) patch.pin = String(soloProfile.pin);
+                    await window.appDB.upsertGlobalTenant(patch);
+                }
+            } else if (window.appDB.getGlobalTenants && window.appDB.saveGlobalTenants) {
                 const tenants = await window.appDB.getGlobalTenants();
                 const myT = Array.isArray(tenants) ? tenants.find(t => String(t.id) === String(window.appDB.tenantId)) : null;
                 if (myT) {
@@ -616,35 +624,50 @@ window.renderSoloSchedule = function () {
     const container = document.getElementById('solo-slots-container');
     if (!container) return;
 
-    container.innerHTML = sortedTimes.map(timeStr => {
+    const BL = window.BookingLogic;
+    const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
+    const slotOffsets = (BL && BL.resolveScheduleMinuteOffsets) ? BL.resolveScheduleMinuteOffsets(sortedTimes) : [];
+    const fmtMinsToHHMM = (m) => {
+        const w = ((m % 1440) + 1440) % 1440;
+        return String(Math.floor(w / 60)).padStart(2, '0') + ':' + String(w % 60).padStart(2, '0');
+    };
+    const activeDayBookings = bookings.filter(b => b.status !== 'cancelled').map(b => {
+        const startM = (BL && BL.alignTimeToScheduleMinutes) ? BL.alignTimeToScheduleMinutes(b.time, slotOffsets) : parseMinutes(b.time);
+        const durM = (BL && BL.getBookingDuration) ? BL.getBookingDuration(b, soloServicesCache) : (Number(b.duration) || (b.isBreak ? 30 : 45));
+        return { b, startM, endM: startM + durM, durM };
+    });
+
+    container.innerHTML = sortedTimes.map((timeStr, idx) => {
         const booking = bookings.find(b => b.time === timeStr);
         if (booking) {
             if (booking.isBreak) {
                 return `
                     <div class="slot-row" style="background:#fffbeb; border:1px dashed #f59e0b; padding:10px 14px; border-radius:12px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between;">
-                        <div class="slot-time" style="color:#b45309; font-weight:800; font-size:15px;">${timeStr}</div>
+                        <div class="slot-time" style="color:#b45309; font-weight:800; font-size:15px;">${esc(timeStr)}</div>
                         <div class="slot-info" style="display:flex; align-items:center; gap:8px;">
                             <span style="font-size:13px; font-weight:700; color:#b45309;">☕️ Перерыв / Обед</span>
                             <span style="font-size:11px; color:#d97706; background:#fef3c7; border:1px solid #fde68a; padding:2px 7px; border-radius:6px; font-weight:600;">Онлайн закрыто</span>
                         </div>
                         <div class="slot-actions">
-                            <button class="btn-outline" style="padding:6px 11px; font-size:11.5px; border-color:#f59e0b; color:#b45309; background:#fff;" onclick="toggleSoloBreak('${timeStr}')">✕ Снять</button>
+                            <button class="btn-outline" style="padding:6px 11px; font-size:11.5px; border-color:#f59e0b; color:#b45309; background:#fff;" onclick="toggleSoloBreak('${esc(timeStr)}')">✕ Снять</button>
                         </div>
                     </div>
                 `;
             }
             const isDone = booking.status === 'completed';
-            const clientName = booking.name || booking.clientName || 'Клиент';
-            const clientPhone = booking.phone || booking.clientPhone || '—';
-            const serviceName = booking.service || booking.serviceName || 'Стрижка';
+            const clientName = esc(booking.name || booking.clientName || 'Клиент');
+            const clientPhone = esc(booking.phone || booking.clientPhone || '—');
+            const serviceName = esc(booking.service || booking.serviceName || 'Стрижка');
             const cleanPhone = (window.BarberMobileBridge && window.BarberMobileBridge.normalizeWhatsAppPhone)
-                ? window.BarberMobileBridge.normalizeWhatsAppPhone(clientPhone)
-                : clientPhone.replace(/[^0-9]/g, '');
+                ? window.BarberMobileBridge.normalizeWhatsAppPhone(booking.phone || booking.clientPhone || '')
+                : String(booking.phone || booking.clientPhone || '').replace(/[^0-9]/g, '');
             const masterCutRaw = (Number(booking.price) || 0) * (pct / 100);
             const masterCut = (booking.currency === 'USD') ? Math.round(masterCutRaw * 100) / 100 : Math.round(masterCutRaw);
+            const bDur = (BL && BL.getBookingDuration) ? BL.getBookingDuration(booking, soloServicesCache) : (Number(booking.duration) || 45);
+            const durTag = bDur > 30 ? `<span style="font-size:11px; color:var(--text-muted); margin-left:6px;">(${bDur} мин)</span>` : '';
             return `
                 <div class="slot-row ${isDone ? 'completed' : 'booked'}">
-                    <div class="slot-time">${timeStr}</div>
+                    <div class="slot-time">${esc(timeStr)}</div>
                     <div class="slot-info">
                         <div class="slot-client">
                             ${clientName}
@@ -653,46 +676,76 @@ window.renderSoloSchedule = function () {
                             </span>
                         </div>
                         <div class="slot-service">
-                            ✂️ ${serviceName} • 📞 ${clientPhone}
+                            ✂️ ${serviceName}${durTag} • 📞 ${clientPhone}
                         </div>
                     </div>
                     <div class="slot-actions">
-                        ${!isDone ? `<button class="btn-gold" style="padding: 6px 10px; font-size: 11.5px;" onclick="markSoloBookingDone('${booking.id}')" title="Отметить выполненным">✓ Готово</button>` : `<span style="color: var(--green); font-size: 12px; font-weight: 800;">✓ Оплачено</span>`}
-                        ${cleanPhone ? `<button type="button" class="btn-outline" style="padding: 6px 9px; border-color:rgba(22,163,74,0.45); color:#15803d; font-weight:800;" onclick="openSoloBookingWhatsApp('${booking.id}')" title="Отправить талон клиенту в WhatsApp">💬 WA</button>` : ''}
-                        <button type="button" class="btn-outline" style="padding: 6px 8px;" onclick="copySoloBookingTicket('${booking.id}')" title="Скопировать текст талона">📋</button>
-                        <button class="btn-outline" style="padding: 6px 9px; color: #f87171;" onclick="cancelSoloBooking('${booking.id}')" title="Отменить запись">✕</button>
-                    </div>
-                </div>
-            `;
-        } else {
-            return `
-                <div class="slot-row free">
-                    <div class="slot-time" style="color: var(--text-muted);">${timeStr}</div>
-                    <div class="slot-info" style="display: flex; align-items: center;">
-                        <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">Свободное окно</span>
-                    </div>
-                    <div class="slot-actions" style="display:flex; gap:6px;">
-                        <button class="btn-outline" onclick="openAddBookingModal('${timeStr}')">+ Записать</button>
-                        <button class="btn-outline" style="color:#b45309; border-color:rgba(217,119,6,0.35); padding:6px 9px;" onclick="toggleSoloBreak('${timeStr}')" title="Поставить перерыв / Обед">☕️</button>
+                        ${!isDone ? `<button class="btn-gold" style="padding: 6px 10px; font-size: 11.5px;" onclick="markSoloBookingDone('${esc(booking.id)}')" title="Отметить выполненным">✓ Готово</button>` : `<span style="color: var(--green); font-size: 12px; font-weight: 800;">✓ Оплачено</span>`}
+                        ${cleanPhone ? `<button type="button" class="btn-outline" style="padding: 6px 9px; border-color:rgba(22,163,74,0.45); color:#15803d; font-weight:800;" onclick="openSoloBookingWhatsApp('${esc(booking.id)}')" title="Отправить талон клиенту в WhatsApp">💬 WA</button>` : ''}
+                        <button type="button" class="btn-outline" style="padding: 6px 8px;" onclick="copySoloBookingTicket('${esc(booking.id)}')" title="Скопировать текст талона">📋</button>
+                        <button class="btn-outline" style="padding: 6px 9px; color: #f87171;" onclick="cancelSoloBooking('${esc(booking.id)}')" title="Отменить запись">✕</button>
                     </div>
                 </div>
             `;
         }
+
+        const slotM = slotOffsets[idx] !== undefined ? slotOffsets[idx] : parseMinutes(timeStr);
+        const ongoing = activeDayBookings.find(item => item.b.time !== timeStr && item.startM < slotM + 30 && item.endM > slotM);
+        if (ongoing) {
+            const oClient = esc(ongoing.b.name || ongoing.b.clientName || (ongoing.b.isBreak ? 'Перерыв' : 'Клиент'));
+            const oUntil = fmtMinsToHHMM(ongoing.endM);
+            return `
+                <div class="slot-row booked" style="opacity:0.72; background:#f8fafc;">
+                    <div class="slot-time" style="color:var(--text-muted);">${esc(timeStr)}</div>
+                    <div class="slot-info" style="display:flex; align-items:center; gap:8px;">
+                        <span style="font-size:12.5px; color:var(--text-muted); font-weight:700;">⏳ Занято до ${esc(oUntil)} (${oClient})</span>
+                    </div>
+                    <div class="slot-actions">
+                        <span style="font-size:11px; color:var(--text-muted); font-weight:600;">Слот занят</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="slot-row free">
+                <div class="slot-time" style="color: var(--text-muted);">${esc(timeStr)}</div>
+                <div class="slot-info" style="display: flex; align-items: center;">
+                    <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">Свободное окно</span>
+                </div>
+                <div class="slot-actions" style="display:flex; gap:6px;">
+                    <button class="btn-outline" onclick="openAddBookingModal('${esc(timeStr)}')">+ Записать</button>
+                    <button class="btn-outline" style="color:#b45309; border-color:rgba(217,119,6,0.35); padding:6px 9px;" onclick="toggleSoloBreak('${esc(timeStr)}')" title="Поставить перерыв / Обед">☕️</button>
+                </div>
+            </div>
+        `;
     }).join('');
 };
 
 window.markSoloBookingDone = async function (bookingId) {
     if (!window.appDB) return;
-    const bookings = (await window.appDB.getBookings()) || [];
-    const b = bookings.find(x => String(x.id) === String(bookingId));
-    if (b) {
-        b.status = 'completed';
-        await window.appDB.saveBookings(bookings);
+    let updatedBooking = null;
+    let bookings = [];
+    if (window.appDB.mutateBooking) {
+        bookings = await window.appDB.mutateBooking(bookingId, (b) => {
+            updatedBooking = { ...b, status: 'completed' };
+            return updatedBooking;
+        });
+    } else {
+        bookings = (await window.appDB.getBookings()) || [];
+        const b = bookings.find(x => String(x.id) === String(bookingId));
+        if (b) {
+            b.status = 'completed';
+            updatedBooking = b;
+            await window.appDB.saveBookings(bookings);
+        }
+    }
+    if (updatedBooking) {
         soloBookingsCache = bookings;
         renderSoloSchedule();
         renderSoloReviews();
         if (window.BarberMobileBridge && window.BarberMobileBridge.cancelSoloMasterReminder) {
-            window.BarberMobileBridge.cancelSoloMasterReminder(window.appDB.tenantId, b, soloSettingsCache).catch(() => {});
+            window.BarberMobileBridge.cancelSoloMasterReminder(window.appDB.tenantId, updatedBooking, soloSettingsCache).catch(() => {});
         }
     }
 };
@@ -700,17 +753,29 @@ window.markSoloBookingDone = async function (bookingId) {
 window.cancelSoloBooking = async function (bookingId) {
     if (!window.appDB) return;
     if (!confirm('Отменить эту запись?')) return;
-    const bookings = (await window.appDB.getBookings()) || [];
-    const b = bookings.find(x => String(x.id) === String(bookingId));
-    if (b) {
-        soloSuppressedAlertIds.add('cancel_' + b.id);
-        b.status = 'cancelled';
-        await window.appDB.saveBookings(bookings);
-        soloKnownCancelledIds.add(String(b.id));
+    let cancelledBooking = null;
+    soloSuppressedAlertIds.add('cancel_' + bookingId);
+    soloKnownCancelledIds.add(String(bookingId));
+    let bookings = [];
+    if (window.appDB.mutateBooking) {
+        bookings = await window.appDB.mutateBooking(bookingId, (b) => {
+            cancelledBooking = { ...b, status: 'cancelled' };
+            return cancelledBooking;
+        });
+    } else {
+        bookings = (await window.appDB.getBookings()) || [];
+        const b = bookings.find(x => String(x.id) === String(bookingId));
+        if (b) {
+            b.status = 'cancelled';
+            cancelledBooking = b;
+            await window.appDB.saveBookings(bookings);
+        }
+    }
+    if (cancelledBooking) {
         soloBookingsCache = bookings;
         renderSoloSchedule();
         if (window.BarberMobileBridge && window.BarberMobileBridge.cancelSoloMasterReminder) {
-            window.BarberMobileBridge.cancelSoloMasterReminder(window.appDB.tenantId, b, soloSettingsCache).catch(() => {});
+            window.BarberMobileBridge.cancelSoloMasterReminder(window.appDB.tenantId, cancelledBooking, soloSettingsCache).catch(() => {});
         }
     }
 };
@@ -831,20 +896,51 @@ window.saveManualSoloBooking = async function () {
 
     soloSuppressedAlertIds.add('new_' + newBooking.id);
     soloKnownBookingIds.add(String(newBooking.id));
-    await window.appDB.addBooking(newBooking);
-    soloBookingsCache = (await window.appDB.getBookings()) || [];
+    let savedEntry = newBooking;
+    try {
+        if (window.appDB.commitNewBooking) {
+            const soloMasterCtx = {
+                id: soloProfile.id,
+                name: soloProfile.name,
+                active: soloProfile.active !== false,
+                workingDays: mapWorkDaysToNumbers(soloProfile.workDays)
+            };
+            const settingsCtx = {
+                ...(soloSettingsCache || {}),
+                openTime: soloProfile.workStart || '10:00',
+                closeTime: soloProfile.workEnd || '21:00'
+            };
+            const res = await window.appDB.commitNewBooking(newBooking, {
+                masters: [soloMasterCtx],
+                services: services,
+                settings: settingsCtx,
+                allowPast: true,
+                allowAdminBypass: true
+            });
+            soloBookingsCache = res.items || [];
+            savedEntry = res.entry || newBooking;
+        } else {
+            await window.appDB.addBooking(newBooking);
+            soloBookingsCache = (await window.appDB.getBookings()) || [];
+        }
+    } catch (e) {
+        soloSuppressedAlertIds.delete('new_' + newBooking.id);
+        soloKnownBookingIds.delete(String(newBooking.id));
+        alert(e && e.message ? e.message : 'Это время уже занято клиентом или перерывом! Выберите другое время.');
+        return;
+    }
     persistSeenBookingIds();
     if (nameEl) nameEl.value = '';
     if (phoneEl) phoneEl.value = '';
     closeAddBookingModal();
     renderSoloSchedule();
     if (window.BarberMobileBridge && window.BarberMobileBridge.scheduleSoloMasterReminder) {
-        window.BarberMobileBridge.scheduleSoloMasterReminder(window.appDB.tenantId, newBooking, soloSettingsCache).catch(() => {});
+        window.BarberMobileBridge.scheduleSoloMasterReminder(window.appDB.tenantId, savedEntry, soloSettingsCache).catch(() => {});
     }
     checkUpcomingSoloReminders();
 
     if (shouldOpenWa && rawPhone && window.BarberMobileBridge && window.BarberMobileBridge.openBookingWhatsAppChat) {
-        window.BarberMobileBridge.openBookingWhatsAppChat(newBooking, getSoloWhatsAppContext(waLang));
+        window.BarberMobileBridge.openBookingWhatsAppChat(savedEntry, getSoloWhatsAppContext(waLang));
     }
 };
 
@@ -1358,25 +1454,11 @@ window.toggleSoloBreak = async function (timeStr) {
     if (!window.appDB) return;
     const dateInput = document.getElementById('solo-schedule-date');
     const dateStr = (dateInput && dateInput.value) ? dateInput.value : getTodayIso();
-    const bookings = (await window.appDB.getBookings()) || [];
-
-    const existingBreakIndex = bookings.findIndex(b => b.date === dateStr && b.time === timeStr && b.isBreak);
-    if (existingBreakIndex >= 0) {
-        bookings.splice(existingBreakIndex, 1);
-        await window.appDB.saveBookings(bookings);
-        soloBookingsCache = bookings;
-        renderSoloSchedule();
-        if (window.BarberMobileBridge && window.BarberMobileBridge.vibrate) {
-            window.BarberMobileBridge.vibrate(25);
-        }
-        return;
-    }
-
-    const existingClient = bookings.find(b => b.date === dateStr && b.time === timeStr && b.status !== 'cancelled' && !b.isBreak);
-    if (existingClient) {
-        alert('⚠️ В этот слот уже записан клиент (' + (existingClient.name || 'Клиент') + '). Сначала перенесите или отмените запись!');
-        return;
-    }
+    const BL = window.BookingLogic;
+    const rawSlots = (BL && BL.buildRawAvailableTimes)
+        ? BL.buildRawAvailableTimes(soloProfile.workStart || '10:00', soloProfile.workEnd || '21:00')
+        : [];
+    const slotOffsets = (BL && BL.resolveScheduleMinuteOffsets) ? BL.resolveScheduleMinuteOffsets(rawSlots) : [];
 
     const breakItem = {
         id: 'break_' + Date.now(),
@@ -1395,15 +1477,51 @@ window.toggleSoloBreak = async function (timeStr) {
         createdAt: new Date().toISOString()
     };
 
-    soloSuppressedAlertIds.add('new_' + breakItem.id);
-    soloKnownBookingIds.add(String(breakItem.id));
-    bookings.push(breakItem);
-    await window.appDB.saveBookings(bookings);
-    soloBookingsCache = bookings;
-    persistSeenBookingIds();
-    renderSoloSchedule();
-    if (window.BarberMobileBridge && window.BarberMobileBridge.vibrate) {
-        window.BarberMobileBridge.vibrate(25);
+    try {
+        soloSuppressedAlertIds.add('new_' + breakItem.id);
+        soloKnownBookingIds.add(String(breakItem.id));
+        const mutator = (bookings) => {
+            const list = Array.isArray(bookings) ? bookings : [];
+            const existingBreakIndex = list.findIndex(b => b.date === dateStr && b.time === timeStr && b.isBreak);
+            if (existingBreakIndex >= 0) {
+                list.splice(existingBreakIndex, 1);
+                return list;
+            }
+            const candM = (BL && BL.alignTimeToScheduleMinutes) ? BL.alignTimeToScheduleMinutes(timeStr, slotOffsets) : -1;
+            const existingClient = list.find(b => {
+                if (!b || b.date !== dateStr || b.status === 'cancelled' || b.isBreak) return false;
+                if (b.time === timeStr) return true;
+                if (candM >= 0 && BL && BL.intervalsOverlap && BL.alignTimeToScheduleMinutes && BL.getBookingDuration) {
+                    const bM = BL.alignTimeToScheduleMinutes(b.time, slotOffsets);
+                    const bD = BL.getBookingDuration(b, soloServicesCache);
+                    return bM >= 0 && BL.intervalsOverlap(candM, 30, bM, bD);
+                }
+                return false;
+            });
+            if (existingClient) {
+                throw new Error('В это время уже записан клиент (' + (existingClient.name || 'Клиент') + '). Сначала перенесите или отмените запись!');
+            }
+            list.push(breakItem);
+            return list;
+        };
+
+        if (window.appDB.mutateBookingsList) {
+            soloBookingsCache = await window.appDB.mutateBookingsList(mutator);
+        } else {
+            const cur = (await window.appDB.getBookings()) || [];
+            const next = mutator(cur);
+            await window.appDB.saveBookings(next);
+            soloBookingsCache = next;
+        }
+        persistSeenBookingIds();
+        renderSoloSchedule();
+        if (window.BarberMobileBridge && window.BarberMobileBridge.vibrate) {
+            window.BarberMobileBridge.vibrate(25);
+        }
+    } catch (e) {
+        soloSuppressedAlertIds.delete('new_' + breakItem.id);
+        soloKnownBookingIds.delete(String(breakItem.id));
+        alert('⚠️ ' + (e && e.message ? e.message : 'Не удалось поставить перерыв'));
     }
 };
 
@@ -2043,7 +2161,11 @@ let soloLocMarker = null;
 
 function getBoundCatalogPointForSolo() {
     const tid = (window.appDB && window.appDB.tenantId) ? String(window.appDB.tenantId) : '';
-    const catalog = Array.isArray(window.BARBERSHOPS_DATA) ? window.BARBERSHOPS_DATA : [];
+    const catalog = [
+        ...(Array.isArray(window.BARBERSHOPS_DATA) ? window.BARBERSHOPS_DATA : []),
+        ...(Array.isArray(window.BARBERSHOPS_UZ_DATA) ? window.BARBERSHOPS_UZ_DATA : []),
+        ...(Array.isArray(window.BARBERSHOPS_KZ_DATA) ? window.BARBERSHOPS_KZ_DATA : [])
+    ];
     try {
         const tenants = JSON.parse(localStorage.getItem('global_saas_tenants') || '[]');
         const myT = Array.isArray(tenants) ? tenants.find(t => String(t.id) === tid) : null;
@@ -2223,9 +2345,11 @@ async function publishSoloMapPin(st) {
         id: getSoloLocationId(),
         tenantId: tid,
         isSolo: true,
+        active: soloProfile.active !== false,
         name: soloProfile.name || st.soloMasterName || ('Мастер #' + tid),
         spec: soloProfile.spec || st.soloMasterSpec || 'Частный барбер',
-        avatar: soloProfile.mapAvatar || st.soloMapAvatar || '',
+        avatar: soloProfile.mapAvatar || st.soloMapAvatar || soloProfile.photo || '',
+        phone: st.phone || '',
         city: st.city || 'Бишкек',
         address: st.address || 'Адрес указан на карте',
         lat,

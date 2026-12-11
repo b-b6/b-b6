@@ -217,7 +217,7 @@ const i18n = {
 
         function isSoloBookingMode() {
             const params = new URLSearchParams(window.location.search);
-            if (params.get('solo') === '1' || Boolean(store.settings && store.settings.soloMode)) return true;
+            if (params.get('solo') === '1' || Boolean(store.settings && (store.settings.soloMode || store.settings.isSoloMaster))) return true;
             try {
                 const tid = window.appDB ? String(window.appDB.tenantId) : '';
                 const tenants = JSON.parse(localStorage.getItem('global_saas_tenants') || '[]');
@@ -780,7 +780,7 @@ const i18n = {
 
             masters.forEach((m, idx) => {
                 let card = document.createElement('div'); card.className = "service-card master-card-ui";
-                if (bookingData.masterId === m.id) card.classList.add('selected');
+                if (String(bookingData.masterId) === String(m.id)) card.classList.add('selected');
                 card.onclick = () => {
                     bookingData.masterId = m.id; bookingData.masterName = m.isAny ? 'Любой мастер' : m.name;
                     bookingData.time = null; // Сбрасываем выбранный слот времени при смене мастера
@@ -852,7 +852,7 @@ const i18n = {
             const container = document.getElementById('dates-container'); container.innerHTML = '';
             const today = new Date(); const disabledDates = getDB(DB_DISABLED_DATES);
             let masters = getMasters();
-            let selMaster = masters.find(m => m.id === bookingData.masterId);
+            let selMaster = masters.find(m => String(m.id) === String(bookingData.masterId));
             if (selMaster && selMaster.active === false) {
                 container.innerHTML = `<div style="grid-column:1/-1; padding:18px; text-align:center; background:rgba(243,156,18,0.1); border:1px solid rgba(243,156,18,0.35); border-radius:14px; color:#f39c12; font-weight:700; font-size:0.9rem;">⏸ Мастер временно приостановил приём онлайн-записей</div>`;
                 const tp = document.getElementById('time-picker');
@@ -1783,18 +1783,25 @@ const i18n = {
 
             if (!confirm(confirmMsg)) return;
 
-            // 1. Помечаем 'cancelled', освобождая временной слот в расписании
+            // 1. Атомарно помечаем 'cancelled' через транзакцию, освобождая временной слот без перезаписи чужих записей
             let cancelledEntry = null;
-            store.bookings = store.bookings.map(x => {
-                if (String(x.id) === String(id)) {
-                    cancelledEntry = { ...x, status: 'cancelled' };
+            if (window.appDB && window.appDB.mutateBooking) {
+                store.bookings = await window.appDB.mutateBooking(id, (cur) => {
+                    cancelledEntry = { ...cur, status: 'cancelled' };
                     return cancelledEntry;
-                }
-                return x;
-            });
+                });
+            } else {
+                store.bookings = store.bookings.map(x => {
+                    if (String(x.id) === String(id)) {
+                        cancelledEntry = { ...x, status: 'cancelled' };
+                        return cancelledEntry;
+                    }
+                    return x;
+                });
+                if (cancelledEntry) await window.appDB.saveBookings(store.bookings);
+            }
 
             if (cancelledEntry) {
-                await window.appDB.saveBookings(store.bookings);
                 sendTelegramPush(cancelledEntry, true);
                 if (window.BarberMobileBridge) {
                     const stNow = getSettings();

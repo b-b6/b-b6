@@ -361,8 +361,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <script src="barbershops_kg.js?v=16"></script>
 <script src="barbershops_uz.js?v=15"></script>
 <script src="barbershops_kz.js?v=14"></script>
-<script src="assets/db.js?v=16"></script>
-<script src="assets/mobile-bridge.js?v=18"></script>
+<script src="assets/db.js?v=17"></script>
+<script src="assets/mobile-bridge.js?v=19"></script>
 
 <script>
 (() => {
@@ -520,16 +520,21 @@ body.dragging .map-ctrls{transition:opacity .2s}
     const o = +m[1] * 60 + +m[2], c = +m[3] * 60 + +m[4];
     return { o, c, os: m[1].padStart(2, '0') + ':' + m[2], cs: m[3].padStart(2, '0') + ':' + m[4], h24: o === c || (o === 0 && c >= 1439) };
   }
-  function bishkekMinutes() {
+  function localMinutesForShop(b) {
     const d = new Date();
-    const t = (d.getUTCHours() + 6) % 24;
+    const cc = b && b.countryCode;
+    const offset = (cc === 'UZ' || cc === 'KZ') ? 5 : 6;
+    const t = (d.getUTCHours() + offset) % 24;
     return t * 60 + d.getUTCMinutes();
+  }
+  function bishkekMinutes() {
+    return localMinutesForShop({ countryCode: 'KG' });
   }
   function statusOf(b) {
     const h = b.h;
     if (!h) return { known: false };
     if (h.h24) return { known: true, open: true, text: tr('open_24') };
-    const t = bishkekMinutes();
+    const t = localMinutesForShop(b);
     const open = h.c <= h.o ? (t >= h.o || t < h.c) : (t >= h.o && t < h.c);
     return { known: true, open, text: open ? `${tr('open_to')} ${h.cs}` : `${tr('closed_to')} ${h.os}` };
   }
@@ -610,7 +615,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
         const globalTenants = JSON.parse(localStorage.getItem('global_saas_tenants') || '[]');
         Object.keys(customLocs).forEach(locKey => {
           const item = customLocs[locKey];
-          if (item && isFinite(item.lat) && isFinite(item.lon)) {
+          const itemLat = item ? parseFloat(item.lat) : NaN;
+          const itemLon = item ? parseFloat(item.lon ?? item.lng) : NaN;
+          if (item && isFinite(itemLat) && isFinite(itemLon) && (itemLat !== 0 || itemLon !== 0)) {
             let idx = rawCatalog.findIndex(b => String(b.id) === String(locKey));
             if (idx < 0 && item.tenantId) {
               const boundT = Array.isArray(globalTenants) ? globalTenants.find(t => String(t.id) === String(item.tenantId)) : null;
@@ -622,25 +629,28 @@ body.dragging .map-ctrls{transition:opacity .2s}
             if (idx >= 0) {
               const cat = rawCatalog[idx];
               const isPlaceholderAddr = (a) => !a || a === 'Адрес указан на карте' || a === 'Точка с карты Super Admin';
-              const sameSpot = Math.abs(+item.lat - (+cat.lat)) < 0.003 && Math.abs(+item.lon - (+cat.lon)) < 0.003;
+              const sameSpot = Math.abs(itemLat - (+cat.lat)) < 0.003 && Math.abs(itemLon - (+cat.lon)) < 0.003;
               const useOverrideAddr = !isPlaceholderAddr(item.address);
               const useOverrideCity = Boolean(item.city) && !(sameSpot && item.city === 'Бишкек' && cat.city && cat.city !== 'Бишкек' && !useOverrideAddr);
               rawCatalog[idx] = {
                 ...cat,
-                lat: item.lat,
-                lon: item.lon,
+                lat: itemLat,
+                lon: itemLon,
                 name: item.name || cat.name,
                 address: useOverrideAddr ? item.address : (cat.address || item.address),
                 city: useOverrideCity ? item.city : (cat.city || item.city),
                 phone: item.phone || cat.phone || '',
                 avatar: item.avatar || cat.avatar || '',
                 spec: item.spec || cat.spec || '',
+                hours: item.hours || cat.hours || cat.working_hours || '',
+                working_hours: item.hours || cat.working_hours || cat.hours || '',
+                chairRent: item.chairRent !== undefined ? item.chairRent : cat.chairRent,
                 isSolo: cat.isSolo || Boolean(item.isSolo),
                 tenantId: cat.tenantId || item.tenantId || ''
               };
             } else {
               rawCatalog.unshift({
-                id: item.id,
+                id: item.id || locKey,
                 tenantId: item.tenantId || '',
                 isSolo: Boolean(item.isSolo),
                 spec: item.spec || '',
@@ -649,11 +659,12 @@ body.dragging .map-ctrls{transition:opacity .2s}
                 city: item.city || 'Бишкек',
                 address: item.address || 'Адрес указан на карте',
                 phone: item.phone || '',
-                lat: item.lat,
-                lon: item.lon,
+                lat: itemLat,
+                lon: itemLon,
                 rating: item.rating || 5.0,
                 reviews: item.reviews || (item.isSolo ? 15 : 25),
-                hours: item.hours || '10:00 - 21:00'
+                hours: item.hours || '10:00 - 21:00',
+                chairRent: item.chairRent
               });
             }
           }
@@ -922,15 +933,16 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
   function getChairRentInfo(b) {
     if (!b) return null;
-    if (b.chairRent && b.chairRent.enabled) return b.chairRent;
     try {
       const customLocs = window.BarberMobileBridge ? window.BarberMobileBridge.getCustomLocationsLocal() : {};
       const cById = customLocs[b.id];
-      if (cById && cById.chairRent && cById.chairRent.enabled) return cById.chairRent;
+      if (cById && cById.chairRent) {
+        return cById.chairRent.enabled ? cById.chairRent : null;
+      }
 
       const tenantId = resolveBookingTargetId(b);
-      if (tenantId && customLocs[tenantId] && customLocs[tenantId].chairRent && customLocs[tenantId].chairRent.enabled) {
-        return customLocs[tenantId].chairRent;
+      if (tenantId && customLocs[tenantId] && customLocs[tenantId].chairRent) {
+        return customLocs[tenantId].chairRent.enabled ? customLocs[tenantId].chairRent : null;
       }
 
       // Only check settings if this barbershop is actually bound to a registered partner tenant
@@ -941,6 +953,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
       const stDirect = JSON.parse(localStorage.getItem(String(b.id) + '_barber_settings') || '{}');
       if (stDirect && stDirect.chairRent && stDirect.chairRent.enabled) return stDirect.chairRent;
     } catch (e) {}
+    if (b.chairRent && b.chairRent.enabled) return b.chairRent;
     return null;
   }
 
@@ -949,18 +962,29 @@ body.dragging .map-ctrls{transition:opacity .2s}
   }
 
   function resolveBoundTenant(b) {
+    if (!b) return null;
     try {
       const tenants = JSON.parse(localStorage.getItem('global_saas_tenants') || '[]');
       if (Array.isArray(tenants)) {
+        const bid = String(b.id || '');
+        const btid = b.tenantId ? String(b.tenantId) : '';
+        // 1. Exact ID / catalogId / tenantId bindings always win
+        const exact = tenants.find(t =>
+          (t.catalogId && String(t.catalogId) === bid) ||
+          (String(t.id) === bid) ||
+          (btid && String(t.id) === btid)
+        );
+        if (exact) return exact;
+
+        // 2. Fallback by coordinates / shopName ONLY for tenants without a conflicting catalogId
         const bName = String(b.name || b.title || '').trim().toLowerCase();
-        return tenants.find(t =>
-          (t.catalogId && String(t.catalogId) === String(b.id)) ||
-          (String(t.id) === String(b.id)) ||
-          (b.tenantId && String(t.id) === String(b.tenantId)) ||
-          (bName && String(t.id).toLowerCase() === bName) ||
-          (t.shopName && bName && String(t.shopName).trim().toLowerCase() === bName) ||
-          (t.customLat && b.lat && Math.abs(Number(t.customLat) - Number(b.lat)) < 0.0005 && Math.abs(Number(t.customLon) - Number(b.lon != null ? b.lon : b.lng)) < 0.0005)
-        ) || null;
+        return tenants.find(t => {
+          if (t.catalogId && String(t.catalogId) !== bid) return false;
+          if (bName && String(t.id).toLowerCase() === bName) return true;
+          if (t.shopName && bName && String(t.shopName).trim().toLowerCase() === bName) return true;
+          if (t.customLat && b.lat && Math.abs(Number(t.customLat) - Number(b.lat)) < 0.0005 && Math.abs(Number(t.customLon) - Number(b.lon != null ? b.lon : b.lng)) < 0.0005) return true;
+          return false;
+        }) || null;
       }
     } catch (e) {}
     return null;

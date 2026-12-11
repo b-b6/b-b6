@@ -12,8 +12,8 @@
     <title>BarberMap KG — Выбор роли</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="assets/db.js?v=16"></script>
-    <script src="assets/mobile-bridge.js?v=18"></script>
+    <script src="assets/db.js?v=17"></script>
+    <script src="assets/mobile-bridge.js?v=19"></script>
     <script src="barbershops_kg.js?v=16" defer></script>
     <script src="barbershops_uz.js?v=15" defer></script>
     <script src="barbershops_kz.js?v=14" defer></script>
@@ -843,7 +843,18 @@
                 <h2><span>Выберите кабинет</span></h2>
                 <button type="button" class="close-btn" onclick="closeRoleModals()"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
             </div>
+            <div id="partner-account-picker-meta" style="display:none; background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:12px; font-size:12.5px; color:var(--navy); line-height:1.45;"></div>
             <div id="partner-account-picker-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line);">
+                <button type="button" onclick="createAnotherCabinetFromPicker()" style="width:100%; padding:11px 14px; border-radius:12px; border:1.5px solid var(--burgundy-line); background:var(--burgundy-soft); color:var(--burgundy); font-family:var(--font-sans); font-size:13px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px;">
+                    <i data-lucide="plus-circle" style="width:16px;height:16px;"></i>
+                    <span>Создать ещё один кабинет (салон / мастер)</span>
+                </button>
+                <button type="button" onclick="switchGoogleAccountInPicker()" style="width:100%; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--muted); font-family:var(--font-sans); font-size:12.5px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px;">
+                    <i data-lucide="refresh-cw" style="width:14px;height:14px;"></i>
+                    <span>Войти через другой Google-аккаунт</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -870,6 +881,7 @@
                 <h2><span>Создать кабинет</span></h2>
                 <button type="button" class="close-btn" onclick="closeRoleModals()"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
             </div>
+            <div id="partner-role-google-bar" style="display:none; align-items:center; justify-content:space-between; gap:8px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:9px 12px; margin-bottom:12px; font-size:12px; color:#1e3a8a; font-weight:700;"></div>
             <div class="onb-heading" style="font-size:18px;">Как вы работаете?</div>
             <div class="onb-sub">Подберём нужный формат за пару шагов.</div>
             <div class="role-cards" style="gap:10px;">
@@ -1510,25 +1522,82 @@
             if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         }
 
+        let lastPickerGoogleUser = null;
+        let lastPickerRole = 'any';
+
         function openPartnerRolePickerModal(googleUser = null) {
             closeRoleModals();
             pendingGoogleSignupUser = googleUser && googleUser.email ? googleUser : null;
+            const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
+            const gBar = document.getElementById('partner-role-google-bar');
+            if (gBar) {
+                if (pendingGoogleSignupUser) {
+                    gBar.style.display = 'flex';
+                    gBar.innerHTML = `<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Google: <b>${esc(pendingGoogleSignupUser.email)}</b></span>
+                        <button type="button" onclick="clearRolePickerGoogleUser()" style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:4px 9px; font-size:11px; font-weight:700; color:#1d4ed8; cursor:pointer; flex:none;">Другой email</button>`;
+                } else {
+                    gBar.style.display = 'none';
+                    gBar.innerHTML = '';
+                }
+            }
             const modal = document.getElementById('partner-role-picker-modal');
             if (modal) modal.classList.add('active');
             if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         }
 
-        function openAccountPickerModal(tenantsList, authUser) {
+        async function clearRolePickerGoogleUser() {
+            pendingGoogleSignupUser = null;
+            preSignedInPartnerUser = null;
+            if (window.appDB && window.appDB.signOutAuth) {
+                try { await window.appDB.signOutAuth(); } catch (_) {}
+            }
+            openPartnerRolePickerModal(null);
+        }
+
+        function createAnotherCabinetFromPicker() {
+            const gUser = lastPickerGoogleUser;
             closeRoleModals();
+            openPartnerRolePickerModal(gUser);
+        }
+
+        async function switchGoogleAccountInPicker() {
+            const roleArg = lastPickerRole || 'any';
+            lastPickerGoogleUser = null;
+            pendingGoogleSignupUser = null;
+            preSignedInPartnerUser = null;
+            closeRoleModals();
+            if (window.appDB && window.appDB.signOutAuth) {
+                try { await window.appDB.signOutAuth(); } catch (_) {}
+            }
+            await loginPartnerWithGoogle(roleArg);
+        }
+
+        function openAccountPickerModal(tenantsList, authUser, roleCtx = 'any') {
+            closeRoleModals();
+            lastPickerGoogleUser = (authUser && authUser.email) ? authUser : null;
+            lastPickerRole = roleCtx || 'any';
             const modal = document.getElementById('partner-account-picker-modal');
             const listEl = document.getElementById('partner-account-picker-list');
+            const metaEl = document.getElementById('partner-account-picker-meta');
             if (!modal || !listEl || !Array.isArray(tenantsList)) return;
             const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
+            if (metaEl) {
+                if (authUser && authUser.email) {
+                    const n = tenantsList.length;
+                    const noun = n % 10 === 1 && n % 100 !== 11 ? 'кабинет' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'кабинета' : 'кабинетов');
+                    metaEl.style.display = 'block';
+                    metaEl.innerHTML = `Вы вошли через Google: <b>${esc(authUser.email)}</b><br><span style="color:var(--muted);">К этому аккаунту уже привязано <b>${n} ${noun}</b> — выберите нужный или создайте новый.</span>`;
+                } else {
+                    metaEl.style.display = 'none';
+                    metaEl.innerHTML = '';
+                }
+            }
             listEl.innerHTML = '';
             tenantsList.forEach(t => {
                 const r = (t.role === 'master') ? 'master' : 'owner';
                 const title = esc(t.shopName || t.name || (r === 'master' ? `Мастер #${t.id}` : `Салон #${t.id}`));
-                const sub = r === 'master' ? `Мастер · ID ${esc(t.id)}` : `Салон · ID ${esc(t.id)}`;
+                const cityPart = t.address || t.city ? ` · ${esc(t.city || t.address)}` : '';
+                const sub = (r === 'master' ? `Мастер · ID ${esc(t.id)}` : `Салон · ID ${esc(t.id)}`) + cityPart;
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'role-card';
@@ -1877,7 +1946,7 @@
                 }
                 if (matches.length > 1) {
                     if (statusBox) statusBox.style.display = 'none';
-                    openAccountPickerModal(matches, user);
+                    openAccountPickerModal(matches, user, isAny ? 'any' : r);
                     return;
                 }
                 // Brand new Google user -> let them pick role (if clicked from 'any') or open wizard directly with their fresh Google email
@@ -2370,63 +2439,120 @@
                 const firstSrvDur = parseInt((document.getElementById('req-first-service-dur') && document.getElementById('req-first-service-dur').value) || '45', 10) || 45;
 
                 if (!claimedShop && channel === 'instant') {
-                    // Allocate strictly numeric tenant ID (2001+ for solo master, 1001+ for salon)
-                    const usedIds = new Set(existingTenants.map(t => String(t.id)));
-                    let newId = /^\d+$/.test(String(catalogId)) && !usedIds.has(String(catalogId)) ? String(catalogId) : '';
-                    if (!newId) {
-                        let base = role === 'master' ? 2001 : 1001;
-                        while (usedIds.has(String(base))) base++;
-                        newId = String(base);
-                    }
-
-                    const trialEnd = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
+                    // Allocate strictly numeric tenant ID atomically (2001+ for solo master, 1001+ for salon)
+                    const desiredId = /^\d+$/.test(String(catalogId)) && !existingTenants.some(t => String(t.id) === String(catalogId))
+                        ? String(catalogId)
+                        : '';
                     const randPin = String(Math.floor(1000 + Math.random() * 9000));
-                    const newTenant = {
-                        id: newId,
-                        catalogId: catalogId || newId,
+                    const rawCatalogAll = [
+                        ...(window.BARBERSHOPS_DATA || []),
+                        ...(window.BARBERSHOPS_UZ_DATA || []),
+                        ...(window.BARBERSHOPS_KZ_DATA || [])
+                    ];
+                    const customLocsMap = (window.BarberMobileBridge && window.BarberMobileBridge.getCustomLocationsLocal)
+                        ? (window.BarberMobileBridge.getCustomLocationsLocal() || {})
+                        : {};
+                    const catPoint = catalogId
+                        ? (customLocsMap[catalogId] || rawCatalogAll.find(b => String(b.id) === String(catalogId)) || null)
+                        : null;
+                    const addrLow = String(address || '').toLowerCase();
+                    const inferredCity = (catPoint && catPoint.city) ||
+                        (/ташкент|самарканд|бухара|ферган|андижан|наманган|узбекистан/.test(addrLow) ? 'Ташкент'
+                        : (/алмат|астан|шымкент|караганд|актобе|казахстан/.test(addrLow) ? 'Алматы'
+                        : (/ош/.test(addrLow) ? 'Ош'
+                        : (/джалал|сузак/.test(addrLow) ? 'Джалал-Абад' : 'Бишкек'))));
+                    const inferredCurrency = (catPoint && (catPoint.countryCode === 'UZ' || catPoint.country === 'Узбекистан')) || ['Ташкент', 'Самарканд', 'Бухара'].includes(inferredCity)
+                        ? 'UZS'
+                        : ((catPoint && (catPoint.countryCode === 'KZ' || catPoint.country === 'Казахстан')) || ['Алматы', 'Астана', 'Шымкент'].includes(inferredCity) ? 'KZT' : 'KGS');
+
+                    const tenantTemplate = {
+                        id: desiredId,
+                        catalogId: catalogId || '',
                         name: name,
                         shopName: name,
                         email: normEmail,
                         role: role,
                         isSoloMaster: role === 'master',
                         phone: phone,
-                        address: address || 'Бишкек',
+                        city: inferredCity,
+                        address: address || inferredCity,
                         instagram: shopInsta || '',
                         workFormat: workFormat,
                         ownerEmail: normEmail,
                         ownerUid: authUser ? authUser.uid : '',
                         pin: randPin,
                         status: 'active',
-                        plan: 'trial',
-                        trialEndsAt: trialEnd,
                         createdAt: new Date().toISOString()
                     };
 
-                    const nextTenants = Array.isArray(existingTenants) ? [...existingTenants, newTenant] : [newTenant];
-                    if (window.appDB && window.appDB.saveGlobalTenants) {
-                        await window.appDB.saveGlobalTenants(nextTenants);
-                        if (window.appDB._lastGlobalTenantsSaveError) {
-                            throw new Error('Ошибка сохранения в базу: ' + window.appDB._lastGlobalTenantsSaveError);
+                    let newTenant = null;
+                    if (window.appDB && window.appDB.allocateAndSaveTenant) {
+                        newTenant = await window.appDB.allocateAndSaveTenant(tenantTemplate);
+                        if (!newTenant || window.appDB._lastGlobalTenantsSaveError) {
+                            throw new Error('Ошибка сохранения в базу: ' + (window.appDB._lastGlobalTenantsSaveError || 'попробуйте снова'));
                         }
                     } else {
-                        localStorage.setItem('global_saas_tenants', JSON.stringify(nextTenants));
+                        const usedIds = new Set(existingTenants.map(t => String(t.id)));
+                        let newId = desiredId;
+                        if (!newId) {
+                            let base = role === 'master' ? 2001 : 1001;
+                            while (usedIds.has(String(base))) base++;
+                            newId = String(base);
+                        }
+                        newTenant = { ...tenantTemplate, id: newId };
+                        const nextTenants = Array.isArray(existingTenants) ? [...existingTenants, newTenant] : [newTenant];
+                        if (window.appDB && window.appDB.saveGlobalTenants) {
+                            await window.appDB.saveGlobalTenants(nextTenants);
+                            if (window.appDB._lastGlobalTenantsSaveError) {
+                                throw new Error('Ошибка сохранения в базу: ' + window.appDB._lastGlobalTenantsSaveError);
+                            }
+                        } else {
+                            localStorage.setItem('global_saas_tenants', JSON.stringify(nextTenants));
+                        }
                     }
+                    const newId = String(newTenant.id);
 
                     const seedSettings = {
                         shopName: name,
                         phone: phone,
-                        address: address || 'Бишкек',
+                        city: inferredCity,
+                        address: address || inferredCity,
+                        currency: inferredCurrency,
                         instagram: shopInsta || '',
                         workFormat: workFormat,
                         openTime: openTime,
                         closeTime: closeTime,
-                        isSoloMaster: role === 'master',
-                        trialEndsAt: trialEnd
+                        workingDays: [1, 2, 3, 4, 5, 6, 0],
+                        soloMode: role === 'master',
+                        isSoloMaster: role === 'master'
                     };
-                    if (role === 'master') seedSettings.soloMasterName = name;
+                    if (catPoint && isFinite(+catPoint.lat) && isFinite(+catPoint.lon)) {
+                        seedSettings.lat = +catPoint.lat;
+                        seedSettings.lon = +catPoint.lon;
+                    }
+                    if (role === 'master') {
+                        seedSettings.soloMasterName = name;
+                        seedSettings.soloWorkStart = openTime;
+                        seedSettings.soloWorkEnd = closeTime;
+                        seedSettings.soloWorkDays = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
+                        seedSettings.soloPin = randPin;
+                    }
 
                     const seedServices = [
-                        { id: 'srv_' + Date.now(), name: firstSrvName, price: firstSrvPrice, duration: firstSrvDur }
+                        {
+                            id: 'srv_' + Date.now(),
+                            name: firstSrvName,
+                            price: firstSrvPrice,
+                            duration: firstSrvDur,
+                            currency: inferredCurrency,
+                            strings: {
+                                ru: { title: firstSrvName, desc: '' },
+                                en: { title: firstSrvName, desc: '' },
+                                kg: { title: firstSrvName, desc: '' },
+                                uz: { title: firstSrvName, desc: '' },
+                                kz: { title: firstSrvName, desc: '' }
+                            }
+                        }
                     ];
                     if (window.appDB && window.appDB.seedTenantSettings) {
                         await window.appDB.seedTenantSettings(newId, seedSettings, seedServices);

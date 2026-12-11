@@ -63,33 +63,99 @@
         return slotMinuteOffset <= nowMins;
     }
 
-    function serviceDuration(serviceKey, allServices) {
+    function serviceDuration(serviceKey, allServices, explicitDuration) {
+        const exp = Number(explicitDuration);
+        if (isFinite(exp) && exp > 0) return exp;
         const list = Array.isArray(allServices) ? allServices : [];
         const bSrv = list.find(s => String(s.id) === String(serviceKey));
         return bSrv && bSrv.duration ? Number(bSrv.duration) : 60;
     }
 
+    function getBookingDuration(b, allServices) {
+        if (!b) return 60;
+        const exp = Number(b.duration);
+        if (isFinite(exp) && exp > 0) return exp;
+        if (b.isBreak) return 30;
+        const services = Array.isArray(allServices) ? allServices : [];
+        if (b.serviceKey !== undefined && b.serviceKey !== null && b.serviceKey !== '') {
+            const byId = services.find(s => String(s.id) === String(b.serviceKey));
+            if (byId && byId.duration) return Number(byId.duration);
+        }
+        if (b.service) {
+            const byTitle = services.find(s =>
+                (s.strings && s.strings.ru && s.strings.ru.title === b.service) ||
+                (s.name && s.name === b.service)
+            );
+            if (byTitle && byTitle.duration) return Number(byTitle.duration);
+        }
+        return 60;
+    }
+
+    function resolveScheduleMinuteOffsets(rawAvailableTimes) {
+        const list = Array.isArray(rawAvailableTimes) ? rawAvailableTimes : [];
+        if (!list.length) return [];
+        const firstMin = parseTimeToMinutes(list[0], 10 * 60);
+        const offsets = [];
+        let prevMin = firstMin - STEP_MIN;
+        for (let i = 0; i < list.length; i++) {
+            let m = parseTimeToMinutes(list[i], prevMin + STEP_MIN);
+            while (m <= prevMin) m += 24 * 60;
+            offsets.push(m);
+            prevMin = m;
+        }
+        return offsets;
+    }
+
+    function alignTimeToScheduleMinutes(timeStr, slotOffsets) {
+        let mins = parseTimeToMinutes(timeStr, -1);
+        if (mins < 0) return -1;
+        if (Array.isArray(slotOffsets) && slotOffsets.length > 0) {
+            const first = slotOffsets[0];
+            const last = slotOffsets[slotOffsets.length - 1];
+            if (last >= 24 * 60 && mins < first && mins <= 6 * 60) {
+                mins += 24 * 60;
+            }
+        }
+        return mins;
+    }
+
     /**
-     * Карта занятости по дате (как в index renderTimes).
+     * Карта занятости по дате (поддержка длительности, перерывов и ручных нестандартных минут вроде 10:15).
      */
     function buildBookedMapForDate(existingBookings, date, rawAvailableTimes, allServices) {
         const bookedMap = {};
         const list = Array.isArray(existingBookings) ? existingBookings : [];
         const services = Array.isArray(allServices) ? allServices : [];
+        const times = Array.isArray(rawAvailableTimes) ? rawAvailableTimes : [];
+        const slotOffsets = resolveScheduleMinuteOffsets(times);
+
         list
-            .filter(b => b.status !== 'cancelled' && b.date === date)
+            .filter(b => b && b.status !== 'cancelled' && b.date === date)
             .forEach(b => {
-                let sDur = serviceDuration(b.serviceKey, services);
-                if (!b.serviceKey && b.service) {
-                    const byTitle = services.find(s => s.strings && s.strings.ru && s.strings.ru.title === b.service);
-                    if (byTitle && byTitle.duration) sDur = Number(byTitle.duration);
+                const sDur = getBookingDuration(b, services);
+                const bStart = alignTimeToScheduleMinutes(b.time, slotOffsets);
+                if (bStart >= 0 && slotOffsets.length > 0) {
+                    const bEnd = bStart + sDur;
+                    let matchedAny = false;
+                    for (let i = 0; i < slotOffsets.length; i++) {
+                        const sStart = slotOffsets[i];
+                        const sEnd = sStart + STEP_MIN;
+                        if (bStart < sEnd && bEnd > sStart) {
+                            const bkTime = times[i];
+                            if (!bookedMap[bkTime]) bookedMap[bkTime] = [];
+                            bookedMap[bkTime].push(b.masterId);
+                            matchedAny = true;
+                        }
+                    }
+                    if (matchedAny) return;
                 }
-                const bSlots = Math.max(1, Math.ceil(sDur / STEP_MIN));
-                const tIdx = rawAvailableTimes.indexOf(b.time);
+                // Fallback for exact label if custom non-grid slotOffsets failed
+                const tIdx = times.indexOf(b.time);
                 if (tIdx === -1) return;
+                const bSlots = Math.max(1, Math.ceil(sDur / STEP_MIN));
                 for (let k = 0; k < bSlots; k++) {
-                    if (tIdx + k < rawAvailableTimes.length) {
-                        const bkTime = rawAvailableTimes[tIdx + k];
+                    if (tIdx + k < times.length) {
+                        const bkTime = times[tIdx + k];
                         if (!bookedMap[bkTime]) bookedMap[bkTime] = [];
                         bookedMap[bkTime].push(b.masterId);
                     }
@@ -106,13 +172,15 @@
         const index = rawAvailableTimes.indexOf(timeStart);
         if (index === -1 || index + blocksNeeded > rawAvailableTimes.length) return true;
 
+        const targetMasterStr = String(masterId);
         for (let k = 0; k < blocksNeeded; k++) {
             const checkTime = rawAvailableTimes[index + k];
             const slotsBooked = bookedMap[checkTime] || [];
-            if (masterId === 'any') {
-                if (slotsBooked.length >= numMasters || slotsBooked.includes('any')) return true;
+            const hasAny = slotsBooked.some(id => String(id) === 'any');
+            if (targetMasterStr === 'any') {
+                if (slotsBooked.length >= numMasters || hasAny) return true;
             } else {
-                if (slotsBooked.includes(masterId) || slotsBooked.includes('any')) return true;
+                if (slotsBooked.some(id => String(id) === targetMasterStr) || hasAny) return true;
             }
         }
         return false;
@@ -165,9 +233,11 @@
             return 'INVALID_BOOKING_PAYLOAD';
         }
 
-        const dur = serviceDuration(candidate.serviceKey, services);
+        const dur = getBookingDuration(candidate, services);
         const slotsMeta = buildRawAvailableTimesWithMeta(settings.openTime, settings.closeTime);
         const rawAvailableTimes = slotsMeta.map(s => s.time);
+        const slotOffsets = slotsMeta.map(s => s.minuteOffset);
+        const excludeId = ctx.excludeBookingId ? String(ctx.excludeBookingId) : '';
 
         if (!ctx.allowPast) {
             const foundSlot = slotsMeta.find(s => s.time === candidate.time);
@@ -176,11 +246,13 @@
             }
         }
 
-        const existing = (existingItems || []).filter(b => b.status !== 'cancelled');
+        const existing = (existingItems || []).filter(b =>
+            b && b.status !== 'cancelled' && (!excludeId || String(b.id) !== excludeId)
+        );
 
-        // 3. Защита от спама и лимиты по номеру телефона (если не ручной ввод админа)
-        if (!ctx.allowAdminBypass && candidate.phone) {
-            const activeForPhone = getActiveBookingsForPhone(existing, candidate.phone);
+        // 3. Защита от спама и лимиты по номеру телефона (если не ручной ввод админа и не перерыв)
+        if (!ctx.allowAdminBypass && !candidate.isBreak && candidate.phone && normalizePhone(candidate.phone)) {
+            const activeForPhone = getActiveBookingsForPhone(existing.filter(b => !b.isBreak), candidate.phone);
 
             // Квота: максимум 4 активные записи на один номер
             if (activeForPhone.length >= 4) {
@@ -188,13 +260,13 @@
             }
 
             // Запрет наложения времени для одного и того же человека
-            const candStartMins = parseTimeToMinutes(candidate.time, 0);
+            const candStartMins = alignTimeToScheduleMinutes(candidate.time, slotOffsets);
             const candNormName = normalizeName(candidate.name);
 
             const hasDoubleBooking = activeForPhone.some(b => {
                 if (b.date !== candidate.date) return false;
-                const bStartMins = parseTimeToMinutes(b.time, 0);
-                const bDur = serviceDuration(b.serviceKey, services);
+                const bStartMins = alignTimeToScheduleMinutes(b.time, slotOffsets);
+                const bDur = getBookingDuration(b, services);
                 const overlaps = intervalsOverlap(candStartMins, dur, bStartMins, bDur);
                 if (!overlaps) return false;
 
@@ -210,9 +282,42 @@
             }
         }
 
-        const bookedMap = buildBookedMapForDate(existing, candidate.date, rawAvailableTimes, services);
-        const numMasters = Math.max(1, masters.filter(m => m.active !== false).length || masters.length);
+        const dow = new Date(candidate.date + 'T12:00:00').getDay();
+        const activeWorkingMasters = masters.filter(m => m.active !== false && (m.workingDays || [1,2,3,4,5,6,0]).includes(dow));
+        const activeAllMasters = masters.filter(m => m.active !== false);
+        const numMasters = Math.max(1, activeWorkingMasters.length || activeAllMasters.length || masters.length);
 
+        // Для ручных записей и переносов админа допускаем нестандартные минуты (напр. 10:15), но СТРОГО проверяем наложение интервалов!
+        const candStartMins = alignTimeToScheduleMinutes(candidate.time, slotOffsets);
+        if (candStartMins < 0) return 'INVALID_BOOKING_PAYLOAD';
+        const isOnGrid = rawAvailableTimes.indexOf(candidate.time) !== -1;
+
+        if (!isOnGrid && !ctx.allowAdminBypass) {
+            return 'SLOT_TAKEN';
+        }
+
+        if (ctx.allowAdminBypass && !isOnGrid) {
+            const targetMasterStr = String(candidate.masterId);
+            const sameDay = existing.filter(b => b.date === candidate.date);
+            const overlapping = sameDay.filter(b => {
+                const bStart = alignTimeToScheduleMinutes(b.time, slotOffsets);
+                if (bStart < 0) return false;
+                const bDur = getBookingDuration(b, services);
+                return intervalsOverlap(candStartMins, dur, bStart, bDur);
+            });
+            if (targetMasterStr === 'any') {
+                if (overlapping.length >= numMasters || overlapping.some(b => String(b.masterId) === 'any')) {
+                    return 'SLOT_TAKEN';
+                }
+            } else {
+                if (overlapping.some(b => String(b.masterId) === targetMasterStr || String(b.masterId) === 'any')) {
+                    return 'SLOT_TAKEN';
+                }
+            }
+            return null;
+        }
+
+        const bookedMap = buildBookedMapForDate(existing, candidate.date, rawAvailableTimes, services);
         if (slotIntervalBlocked(bookedMap, rawAvailableTimes, candidate.time, candidate.masterId, numMasters, dur)) {
             return 'SLOT_TAKEN';
         }
@@ -230,6 +335,9 @@
         slotIntervalBlocked,
         validateNewBooking,
         serviceDuration,
+        getBookingDuration,
+        alignTimeToScheduleMinutes,
+        resolveScheduleMinuteOffsets,
         normalizePhone,
         normalizeName,
         intervalsOverlap,

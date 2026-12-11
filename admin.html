@@ -15,10 +15,10 @@
     <script src="barbershops_kg.js?v=16"></script>
     <script src="barbershops_uz.js?v=15"></script>
     <script src="barbershops_kz.js?v=14"></script>
-    <script src="assets/booking-logic.js?v=9"></script>
+    <script src="assets/booking-logic.js?v=10"></script>
     <!-- Import DB Layer & Mobile Bridge -->
-    <script src="assets/db.js?v=16"></script>
-    <script src="assets/mobile-bridge.js?v=18"></script>
+    <script src="assets/db.js?v=17"></script>
+    <script src="assets/mobile-bridge.js?v=19"></script>
     <!-- Leaflet Interactive Map for Pinning Barbershop Coordinates -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -173,8 +173,11 @@
             
             <!-- CALENDAR GRID -->
             <div class="admin-card" style="padding: 0; overflow: hidden; margin-bottom: 30px;">
-                <div style="padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
-                    <h3 style="margin: 0; padding-bottom: 0;"><span data-i18n="book_grid_title">Сетка на сегодня</span> (<span id="grid-today-date" style="color:var(--accent);"></span>)</h3>
+                <div style="padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <h3 style="margin: 0; padding-bottom: 0;"><span data-i18n="book_grid_title">Сетка на сегодня</span> (<span id="grid-today-date" style="color:var(--accent);"></span>)</h3>
+                        <input type="date" id="admin-grid-date" class="form-control" style="width:auto; padding:6px 10px; font-size:0.85rem; margin:0;" onchange="renderCalendarGrid()">
+                    </div>
                     <div style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="book_grid_sub">Кликните на пустое окно, чтобы быстро записать</div>
                 </div>
                 <div style="overflow-x: auto; padding: 20px;">
@@ -854,7 +857,7 @@
         </div>
     </main>
 
-    <script src="assets/admin.js?v=13"></script>
+    <script src="assets/admin.js?v=14"></script>
 
     <!-- CUSTOM CONFIRM MODAL HTML structure -->
     <div id="customConfirmModal" class="modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index:999999; display:none; align-items: center; justify-content: center; background: rgba(12,25,44,0.55); backdrop-filter: blur(6px); transition: opacity 0.25s ease; opacity: 0;">
