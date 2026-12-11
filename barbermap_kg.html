@@ -269,12 +269,12 @@ body.dragging .map-ctrls{transition:opacity .2s}
       </a>
       <div style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;flex-shrink:0;">
         <span class="total" id="totalLabel"></span>
-        <select id="langSelect" class="chip" style="height:28px;font-size:11.5px;padding:0 7px;font-weight:700;cursor:pointer;outline:none;white-space:nowrap;" aria-label="Language & Currency">
-          <option value="ru">🇷🇺 RU · руб</option>
-          <option value="kg">🇰🇬 KG · сом</option>
-          <option value="uz">🇺🇿 UZ · сум</option>
-          <option value="kz">🇰🇿 KZ · ₸</option>
-          <option value="en">🇬🇧 EN · $</option>
+        <select id="langSelect" class="chip" style="height:28px;font-size:11.5px;padding:0 7px;font-weight:700;cursor:pointer;outline:none;white-space:nowrap;" aria-label="Язык">
+          <option value="ru">RU</option>
+          <option value="kg">KG</option>
+          <option value="uz">UZ</option>
+          <option value="kz">KZ</option>
+          <option value="en">EN</option>
         </select>
         <a href="app.html?client=1" id="btnBackMenu" class="chip" style="font-weight:700;color:var(--burgundy);text-decoration:none;border-color:var(--burgundy-line);height:28px;font-size:11.5px;padding:0 9px;white-space:nowrap;" title="Вернуться в главное меню">← Меню</a>
       </div>
@@ -308,7 +308,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     <div id="listView" class="view">
       <div class="list-head" id="listHead">
         <div>
-          <h2 id="listTitle">Весь Кыргызстан</h2>
+          <h2 id="listTitle">Все барбершопы</h2>
           <p id="listSub"></p>
         </div>
         <select id="sort" class="sort" aria-label="Сортировка">
@@ -361,7 +361,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <script src="barbershops_kg.js?v=16"></script>
 <script src="barbershops_uz.js?v=15"></script>
 <script src="barbershops_kz.js?v=14"></script>
-<script src="assets/db.js?v=17"></script>
+<script src="assets/db.js?v=18"></script>
 <script src="assets/mobile-bridge.js?v=19"></script>
 
 <script>

@@ -161,18 +161,6 @@ const i18n = {
         };
 
         // ═══ INTERACTIVE LEAFLET MAP & BOTTOM SHEET (YANDEX GO / AIRBNB STYLE) ═══
-        let mainMap = null;
-        let mapMarkers = [];
-        let userLocationMarker = null;
-        const TASHKENT_FALLBACK_COORDS = [
-            [42.8746, 74.5976],
-            [42.8765, 74.6020],
-            [42.8710, 74.5890],
-            [42.8425, 74.6110],
-            [42.8680, 74.5760],
-            [42.8810, 74.6150]
-        ];
-
         function getCatalogBarbershopInfo() {
             const tenantId = window.appDB ? String(window.appDB.tenantId) : '';
             const customMap = (window.BarberMobileBridge && window.BarberMobileBridge.getCustomLocationsLocal)
@@ -226,225 +214,6 @@ const i18n = {
                 }
             } catch (e) {}
             return false;
-        }
-
-        function getMasterCoords(m, idx) {
-            const lat = parseFloat(m.lat);
-            const lng = parseFloat(m.lng);
-            if (!isNaN(lat) && !isNaN(lng) && lat !== 0 && lng !== 0) {
-                return [lat, lng];
-            }
-            const catShop = getCatalogBarbershopInfo();
-            if (catShop && isFinite(+catShop.lat) && isFinite(+catShop.lon)) {
-                return [+catShop.lat + (idx * 0.0004), +catShop.lon + (idx * 0.0004)];
-            }
-            if (store.settings && isFinite(+store.settings.lat) && isFinite(+store.settings.lon)) {
-                return [+store.settings.lat + (idx * 0.0004), +store.settings.lon + (idx * 0.0004)];
-            }
-            return TASHKENT_FALLBACK_COORDS[idx % TASHKENT_FALLBACK_COORDS.length];
-        }
-
-        function initMainMap() {
-            const mapEl = document.getElementById('main-map');
-            if (!mapEl || typeof L === 'undefined') return;
-            const catShop = getCatalogBarbershopInfo();
-            const initCenter = (catShop && isFinite(+catShop.lat) && isFinite(+catShop.lon))
-                ? [+catShop.lat, +catShop.lon]
-                : (store.settings && isFinite(+store.settings.lat) && isFinite(+store.settings.lon))
-                    ? [+store.settings.lat, +store.settings.lon]
-                    : [42.8746, 74.5976];
-            if (mainMap) {
-                mainMap.invalidateSize();
-                mainMap.setView(initCenter, 14);
-                renderMapMarkers();
-                return;
-            }
-            mainMap = L.map('main-map', {
-                center: initCenter,
-                zoom: 14,
-                zoomControl: false
-            });
-            L.control.zoom({ position: 'bottomright' }).addTo(mainMap);
-            L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1.5&key=fb2542a3-ea70-441d-9b49-bbc1b26168c5', {
-                attribution: '&copy; 2GIS',
-                subdomains: '0123',
-                maxZoom: 19
-            }).addTo(mainMap);
-
-            renderMapMarkers();
-            initSheetTouchGestures();
-        }
-
-        function renderMapMarkers() {
-            if (!mainMap) return;
-            mapMarkers.forEach(mk => mainMap.removeLayer(mk));
-            mapMarkers = [];
-
-            const activeMasters = getMasters().filter(m => m.active !== false);
-            const chipsBar = document.getElementById('map-chips-bar');
-            if (chipsBar) {
-                let chipsHtml = `<button type="button" class="map-chip ${!bookingData.masterId || bookingData.masterId === 'any' ? 'active' : ''}" onclick="focusAllMastersOnMap()">📍 Все мастера (${activeMasters.length})</button>`;
-                activeMasters.forEach((m, idx) => {
-                    const isSel = bookingData.masterId === m.id;
-                    const shortName = (m.name || 'Мастер').split('(')[0].trim();
-                    const rating = getAverageRating(m.id).avg;
-                    chipsHtml += `<button type="button" class="map-chip ${isSel ? 'active' : ''}" onclick="selectMasterFromMap('${m.id}', ${idx})">✂️ ${shortName} <span style="color:#f59e0b;">★ ${rating}</span></button>`;
-                });
-                chipsBar.innerHTML = chipsHtml;
-            }
-
-            activeMasters.forEach((m, idx) => {
-                const coords = getMasterCoords(m, idx);
-                const isSel = bookingData.masterId === m.id;
-                const shortName = (m.name || 'Мастер').split('(')[0].trim();
-                const rating = getAverageRating(m.id).avg;
-
-                const icon = L.divIcon({
-                    className: '',
-                    html: `<div class="barber-map-pill ${isSel ? 'active' : ''}" id="map-pill-${m.id}">
-                        <span>✂️ ${shortName}</span>
-                        <span class="pill-star">★</span>
-                        <span>${rating}</span>
-                    </div>`,
-                    iconSize: [130, 34],
-                    iconAnchor: [65, 34]
-                });
-
-                const marker = L.marker(coords, { icon }).addTo(mainMap);
-                marker.on('click', () => {
-                    selectMasterFromMap(m.id, idx);
-                });
-                mapMarkers.push(marker);
-            });
-        }
-
-        function focusAllMastersOnMap() {
-            if (!mainMap) return;
-            const cardEl = document.getElementById('map-selected-card');
-            if (cardEl) cardEl.style.display = 'none';
-            mainMap.flyTo([41.3150, 69.2790], 12, { duration: 0.6 });
-        }
-
-        function selectMasterFromMap(masterId, idx = 0) {
-            const masters = getMasters().filter(m => m.active !== false);
-            const m = masters.find(x => x.id === masterId);
-            if (!m) return;
-
-            triggerHaptic('selection');
-            bookingData.masterId = m.id;
-            bookingData.masterName = m.name;
-
-            const coords = getMasterCoords(m, idx);
-            if (mainMap) {
-                mainMap.flyTo(coords, 14, { duration: 0.65 });
-            }
-
-            renderMapMarkers();
-            renderMastersUI();
-            const btn2 = document.getElementById('btn-next-2');
-            if (btn2) btn2.disabled = false;
-
-            // Show floating preview card on desktop or expand sheet on mobile
-            const cardEl = document.getElementById('map-selected-card');
-            if (cardEl) {
-                const rating = getAverageRating(m.id);
-                const ava = (m.photo || m.avatar)
-                    ? `<img src="${m.photo || m.avatar}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid #e5e7eb;">`
-                    : `<div style="width:48px;height:48px;border-radius:50%;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">${m.name.charAt(0)}</div>`;
-                cardEl.innerHTML = `
-                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-                        ${ava}
-                        <div style="flex:1;min-width:0;">
-                            <div style="font-weight:800;font-size:0.98rem;color:#111827;">${m.name}</div>
-                            <div style="font-size:0.8rem;color:#6b7280;">${m.district || m.address || 'Бишкек'} • <span style="color:#f59e0b;font-weight:700;">★ ${rating.avg}</span></div>
-                        </div>
-                        <button type="button" onclick="document.getElementById('map-selected-card').style.display='none'" style="background:none;border:none;font-size:1.2rem;color:#9ca3af;cursor:pointer;">&times;</button>
-                    </div>
-                    ${m.description || m.bio ? `<p style="font-size:0.82rem;color:#4b5563;margin-bottom:12px;line-height:1.4;">${m.description || m.bio}</p>` : ''}
-                    <button type="button" class="btn" style="padding:11px 16px;font-size:0.88rem;" onclick="bookSelectedMasterFromMap('${m.id}')">Записаться к мастеру →</button>
-                `;
-                cardEl.style.display = 'block';
-            }
-
-            if (window.innerWidth <= 960) {
-                setSheetSnap('half');
-            }
-        }
-
-        function bookSelectedMasterFromMap(masterId) {
-            if (!bookingData.serviceKey && store.services.length > 0) {
-                nextStep(1);
-            } else {
-                nextStep(3);
-            }
-            if (window.innerWidth <= 960) {
-                setSheetSnap('full');
-            }
-        }
-
-        function locateUserOnMap() {
-            if (!mainMap) return;
-            if (!navigator.geolocation) {
-                focusAllMastersOnMap();
-                return;
-            }
-            navigator.geolocation.getCurrentPosition(pos => {
-                const { latitude, longitude } = pos.coords;
-                if (userLocationMarker) mainMap.removeLayer(userLocationMarker);
-                const ico = L.divIcon({
-                    className: '',
-                    html: `<div style="width:16px;height:16px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 6px rgba(37,99,235,0.22);"></div>`,
-                    iconSize: [16, 16],
-                    iconAnchor: [8, 8]
-                });
-                userLocationMarker = L.marker([latitude, longitude], { icon: ico }).addTo(mainMap);
-                mainMap.flyTo([latitude, longitude], 14, { duration: 0.7 });
-            }, () => {
-                focusAllMastersOnMap();
-            });
-        }
-
-        // Bottom Sheet Snap States on Mobile ('peek', 'half', 'full')
-        let currentSheetSnap = 'half';
-        function setSheetSnap(mode) {
-            currentSheetSnap = mode;
-            const sheet = document.getElementById('bottom-sheet');
-            if (!sheet) return;
-            sheet.classList.remove('snap-peek', 'snap-full');
-            if (mode === 'peek') sheet.classList.add('snap-peek');
-            if (mode === 'full') sheet.classList.add('snap-full');
-
-            ['peek', 'half', 'full'].forEach(k => {
-                const b = document.getElementById('snap-btn-' + k);
-                if (b) b.classList.toggle('active', k === mode);
-            });
-            setTimeout(() => { if (mainMap) mainMap.invalidateSize(); }, 350);
-        }
-
-        function cycleSheetSnap() {
-            if (currentSheetSnap === 'half') setSheetSnap('full');
-            else if (currentSheetSnap === 'full') setSheetSnap('peek');
-            else setSheetSnap('half');
-        }
-
-        function initSheetTouchGestures() {
-            const handle = document.getElementById('sheet-handle');
-            if (!handle) return;
-            let startY = 0;
-            handle.addEventListener('touchstart', e => {
-                if (e.touches && e.touches[0]) startY = e.touches[0].clientY;
-            }, { passive: true });
-            handle.addEventListener('touchend', e => {
-                if (!e.changedTouches || !e.changedTouches[0]) return;
-                const dy = e.changedTouches[0].clientY - startY;
-                if (dy < -35) {
-                    if (currentSheetSnap === 'peek') setSheetSnap('half');
-                    else setSheetSnap('full');
-                } else if (dy > 35) {
-                    if (currentSheetSnap === 'full') setSheetSnap('half');
-                    else setSheetSnap('peek');
-                }
-            }, { passive: true });
         }
 
         function getDB(key) { 
@@ -520,6 +289,14 @@ const i18n = {
             if (elToday) elToday.textContent = todayCount;
             if (elRating) elRating.textContent = avgRating;
             if (elTotal) elTotal.textContent = totalClients || bookings.length || '0';
+
+            // Don't show dead-looking "0 Сегодня · 0 Клиентов" counters on fresh salons
+            const statsWrap = document.getElementById('live-stats-wrap');
+            const hideBySetting = Boolean(store.settings && store.settings.design && store.settings.design.hideStats);
+            if (statsWrap) {
+                const hasRealActivity = todayCount > 0 || totalClients > 0 || reviews.length > 0;
+                statsWrap.style.display = (!hideBySetting && hasRealActivity) ? '' : 'none';
+            }
         }
 
         function formatTenantTitle(tid) {
@@ -684,11 +461,12 @@ const i18n = {
                     document.documentElement.style.setProperty('--burgundy-line', des.accentColor + '33');
                 }
                 let stEl = document.getElementById('live-stats-wrap');
-                if (stEl) stEl.style.display = des.hideStats ? 'none' : '';
+                if (stEl && des.hideStats) stEl.style.display = 'none';
                 if (!solo && aiWrap) aiWrap.style.display = des.hideAi ? 'none' : '';
                 let revEl = document.getElementById('public-reviews');
                 if (revEl) revEl.style.display = des.hideReviews ? 'none' : '';
             }
+            if (typeof renderLiveStats === 'function') renderLiveStats();
         }
 
         async function initApp() {

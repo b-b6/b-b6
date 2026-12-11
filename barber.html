@@ -848,12 +848,12 @@
                 <span id="solo-bell-badge" class="bell-badge" style="display:none;">0</span>
                 <span id="solo-push-dot" class="push-dot"></span>
             </button>
-            <select id="lang-select" onchange="changeBarberLang(this.value)" style="padding: 6px 8px; border-radius: 999px; border: 1px solid var(--navy-line); background: #fff; color: var(--navy); font-size: 11.5px; font-weight: 800; cursor:pointer; outline: none;" aria-label="Язык и валюта">
-                <option value="ru">🇷🇺 RU · руб</option>
-                <option value="kg">🇰🇬 KG · сом</option>
-                <option value="uz">🇺🇿 UZ · сум</option>
-                <option value="kz">🇰🇿 KZ · ₸</option>
-                <option value="en">🇬🇧 EN · $</option>
+            <select id="lang-select" onchange="changeBarberLang(this.value)" style="padding: 6px 8px; border-radius: 999px; border: 1px solid var(--navy-line); background: #fff; color: var(--navy); font-size: 11.5px; font-weight: 800; cursor:pointer; outline: none;" aria-label="Язык">
+                <option value="ru">RU</option>
+                <option value="kg">KG</option>
+                <option value="uz">UZ</option>
+                <option value="kz">KZ</option>
+                <option value="en">EN</option>
             </select>
             <button class="status-toggle-btn active" id="status-toggle-btn" onclick="toggleMasterActiveStatus()">
                 <span class="status-dot"></span>
@@ -1178,39 +1178,33 @@
                 <button type="button" class="btn-gold" style="width: 100%;" onclick="openSoloNotifModal(true)">🔔 Открыть настройку ПУШ и Тест</button>
             </div>
 
-            <!-- BOOKKEEPING / CSV EXPORT -->
-            <div class="panel-card">
-                <div class="panel-head">
-                    <h2>📊 Бухгалтерия и База записей</h2>
+            <!-- SECONDARY SETTINGS COLLAPSED CLEANLY -->
+            <details class="panel-card" style="padding:14px 16px;">
+                <summary style="cursor:pointer; font-weight:800; font-size:14.5px; color:var(--navy); list-style:none; display:flex; align-items:center; justify-content:space-between;">
+                    <span>⚙️ Дополнительно (цвет страницы и экспорт CSV)</span>
+                    <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Открыть ▾</span>
+                </summary>
+                <div style="margin-top:14px; display:flex; flex-direction:column; gap:14px;">
+                    <div>
+                        <div style="font-size:13.5px; font-weight:800; color:var(--navy); margin-bottom:6px;">🎨 Фирменный цвет страницы записи</div>
+                        <select id="solo-theme-color" class="form-input" onchange="saveSoloDesign()">
+                            <option value="#2563eb">💙 Синий Uluto (По умолчанию)</option>
+                            <option value="#111827">🖤 Премиум графит / Черный</option>
+                            <option value="#1d4ed8">🔵 Сапфировый королевский</option>
+                            <option value="#047857">🟢 Изумрудный барбер</option>
+                            <option value="#b45309">🟡 Теплый янтарь / Бронза</option>
+                            <option value="#4338ca">🟣 Глубокий индиго</option>
+                            <option value="#7a1c2d">🍷 Классический бордовый</option>
+                        </select>
+                    </div>
+                    <div style="padding-top:12px; border-top:1px solid var(--border-color);">
+                        <div style="font-size:13.5px; font-weight:800; color:var(--navy); margin-bottom:6px;">📊 Бухгалтерия и экспорт записей</div>
+                        <button class="btn-outline" style="width: 100%; border-color: #059669; color: #059669; font-weight: 700; padding: 10px;" onclick="exportSoloBookingsToCSV()">
+                            📥 Скачать базу записей (.csv / Excel)
+                        </button>
+                    </div>
                 </div>
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
-                    Скачайте всю историю клиентов и заработанных сумм в формате Excel (.csv) на своё устройство.
-                </p>
-                <button class="btn-outline" style="width: 100%; border-color: #059669; color: #059669; font-weight: 700; padding: 10px;" onclick="exportSoloBookingsToCSV()">
-                    📥 Скачать базу записей (.csv / Excel)
-                </button>
-            </div>
-
-            <!-- THEME ACCENT COLOR -->
-            <div class="panel-card">
-                <div class="panel-head">
-                    <h2>🎨 Фирменный цвет страницы записи</h2>
-                </div>
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
-                    Выберите цвет кнопок и активных элементов для страницы записи:
-                </p>
-                <div class="form-group">
-                    <select id="solo-theme-color" class="form-input" onchange="saveSoloDesign()">
-                        <option value="#2563eb">💙 Синий Uluto (По умолчанию)</option>
-                        <option value="#111827">🖤 Премиум графит / Черный</option>
-                        <option value="#1d4ed8">🔵 Сапфировый королевский</option>
-                        <option value="#047857">🟢 Изумрудный барбер</option>
-                        <option value="#b45309">🟡 Теплый янтарь / Бронза</option>
-                        <option value="#4338ca">🟣 Глубокий индиго</option>
-                        <option value="#7a1c2d">🍷 Классический бордовый</option>
-                    </select>
-                </div>
-            </div>
+            </details>
 
             <div class="panel-card" style="text-align:center;">
                 <button class="logout-btn" style="width:100%; margin:0;" onclick="logoutMasterSession()">
@@ -1438,7 +1432,7 @@
     <script src="barbershops_kg.js?v=16"></script>
     <script src="barbershops_uz.js?v=15"></script>
     <script src="barbershops_kz.js?v=14"></script>
-    <script src="assets/db.js?v=17"></script>
+    <script src="assets/db.js?v=18"></script>
     <script src="assets/booking-logic.js?v=10"></script>
     <script src="assets/mobile-bridge.js?v=19"></script>
     <script src="assets/barber.js?v=21"></script>

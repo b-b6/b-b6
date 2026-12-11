@@ -12,7 +12,7 @@
     <title>BarberMap KG — Выбор роли</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="assets/db.js?v=17"></script>
+    <script src="assets/db.js?v=18"></script>
     <script src="assets/mobile-bridge.js?v=19"></script>
     <script src="barbershops_kg.js?v=16" defer></script>
     <script src="barbershops_uz.js?v=15" defer></script>
@@ -826,10 +826,10 @@
                     <span>Войти через Google</span>
                 </button>
 
-                <div class="quick-pills-row" style="margin-top:0;">
-                    <button type="button" class="quick-pill-btn" onclick="openMasterModal()" data-i18n="role_master_title">Вход: Мастер</button>
-                    <button type="button" class="quick-pill-btn" onclick="openOwnerModal()" data-i18n="role_owner_title">Вход: Салон</button>
-                </div>
+                <button type="button" class="google-btn-uluto" style="margin-bottom:0;" onclick="openUnifiedPartnerLogin()">
+                    <i data-lucide="mail" style="width:17px;height:17px;color:var(--navy);"></i>
+                    <span>Войти по почте или ID</span>
+                </button>
             </div>
         </div>
 
@@ -903,9 +903,8 @@
                 </button>
             </div>
             <div class="partner-divider" style="margin-top:16px;">Уже есть аккаунт?</div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
-                <button type="button" onclick="openMasterModal()" style="padding:10px; border-radius:12px; border:1px solid var(--line); background:var(--soft); color:var(--navy); font-weight:700; font-size:12.5px; cursor:pointer;">Войти (Мастер)</button>
-                <button type="button" onclick="openOwnerModal()" style="padding:10px; border-radius:12px; border:1px solid var(--line); background:var(--soft); color:var(--navy); font-weight:700; font-size:12.5px; cursor:pointer;">Войти (Салон)</button>
+            <div style="margin-top:8px;">
+                <button type="button" onclick="openUnifiedPartnerLogin()" style="width:100%; padding:11px; border-radius:12px; border:1px solid var(--line); background:var(--soft); color:var(--navy); font-weight:700; font-size:13px; cursor:pointer;">Войти в существующий кабинет</button>
             </div>
         </div>
     </div>
@@ -1625,12 +1624,13 @@
                 }
             } catch (_) {}
 
+            const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
             if (authBar) {
                 if (curUser && curUser.email) {
                     authBar.innerHTML = `<div class="client-saved-card" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0;">
                         <div>
-                            <div style="font-size:13px; font-weight:800; color:var(--navy);">${curUser.displayName || 'Мой аккаунт'}</div>
-                            <div style="font-size:11.5px; color:var(--muted);">${curUser.email}</div>
+                            <div style="font-size:13px; font-weight:800; color:var(--navy);">${esc(curUser.displayName || 'Мой аккаунт')}</div>
+                            <div style="font-size:11.5px; color:var(--muted);">${esc(curUser.email)}</div>
                         </div>
                         <span style="font-size:11px; font-weight:700; color:var(--green); background:var(--green-bg); padding:3px 8px; border-radius:999px;">Подключён</span>
                     </div>`;
@@ -1667,9 +1667,9 @@
                     </div>`;
                 } else {
                     listBox.innerHTML = items.slice(0, 4).map(b => {
-                        const title = b.shopName || b.tenantName || 'Барбершоп';
-                        const srv = b.serviceName || b.service || 'Услуга';
-                        const when = [b.date, b.time].filter(Boolean).join(' · ');
+                        const title = esc(b.shopName || b.tenantName || 'Барбершоп');
+                        const srv = esc(b.serviceName || b.service || 'Услуга');
+                        const when = esc([b.date, b.time].filter(Boolean).join(' · '));
                         const href = b.tenantId ? `index.html?id=${encodeURIComponent(b.tenantId)}` : 'barbermap_kg.html';
                         return `<a href="${href}" class="client-saved-card" style="display:flex; align-items:center; justify-content:space-between; text-decoration:none;">
                             <div>
@@ -1691,7 +1691,9 @@
                 if (!window.appDB || !window.appDB.initPromise) return;
                 await window.appDB.initPromise;
                 const { getAuth, GoogleAuthProvider, signInWithPopup } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js');
-                await signInWithPopup(getAuth(window.appDB.app), new GoogleAuthProvider());
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                await signInWithPopup(getAuth(window.appDB.app), provider);
                 openClientHubModal();
             } catch (e) {
                 alert((window.appDB && window.appDB.mapAuthError) ? window.appDB.mapAuthError(e) : 'Не удалось войти через Google');
@@ -1838,8 +1840,27 @@
             }, 60);
         }
 
-        function openOwnerModal() { openRoleLoginModal('owner'); }
-        function openMasterModal() { openRoleLoginModal('master'); }
+        let unifiedPartnerLoginActive = false;
+
+        function openUnifiedPartnerLogin() {
+            unifiedPartnerLoginActive = true;
+            openRoleLoginModal('owner');
+            const titleSpan = document.querySelector('#owner-modal .modal-top h2 span');
+            if (titleSpan) titleSpan.textContent = 'Вход в кабинет';
+            const idLbl = document.querySelector('#owner-pin-pane [data-i18n="owner_id_lbl"]');
+            if (idLbl) idLbl.textContent = '1. Цифровой ID салона или мастера';
+            const gBtn = document.querySelector('#owner-email-pane .google-btn-uluto');
+            if (gBtn) gBtn.setAttribute('onclick', "loginPartnerWithGoogle('any')");
+        }
+
+        function openOwnerModal() {
+            unifiedPartnerLoginActive = false;
+            openRoleLoginModal('owner');
+        }
+        function openMasterModal() {
+            unifiedPartnerLoginActive = false;
+            openRoleLoginModal('master');
+        }
 
         function closeRoleModals() {
             stopPartnerPendingWatch();
@@ -2737,20 +2758,28 @@
                 const user = await window.appDB.signInWithEmail(email, pass);
                 localStorage.setItem('last_partner_email', user.email || email);
                 const tenants = await getVerifiedTenantsList();
-                const allRoleMatches = window.appDB.resolvePartnerTenants
-                    ? window.appDB.resolvePartnerTenants(user, tenants, r)
+                const searchRole = unifiedPartnerLoginActive ? '' : r;
+                let allRoleMatches = window.appDB.resolvePartnerTenants
+                    ? window.appDB.resolvePartnerTenants(user, tenants, searchRole)
                     : [];
+                // If user typed their real partner email in the other role tab, auto-find across all roles!
+                if (allRoleMatches.length === 0 && searchRole) {
+                    allRoleMatches = window.appDB.resolvePartnerTenants
+                        ? window.appDB.resolvePartnerTenants(user, tenants, '')
+                        : [];
+                }
                 if (allRoleMatches.length > 1) {
-                    openAccountPickerModal(allRoleMatches, user);
+                    openAccountPickerModal(allRoleMatches, user, searchRole || 'any');
                     return;
                 }
-                let matched = allRoleMatches[0] || window.appDB.resolvePartnerTenant(user, tenants, r);
+                let matched = allRoleMatches[0] || window.appDB.resolvePartnerTenant(user, tenants, searchRole);
 
                 if (matched) {
+                    const matchedRole = matched.role === 'master' ? 'master' : 'owner';
                     if (!matched.ownerUid && user.uid && window.appDB.bindEmailToTenant) {
                         try { matched = await window.appDB.bindEmailToTenant(matched.id, user); } catch (_) {}
                     }
-                    await enterPartnerCabinet(r, matched, user);
+                    await enterPartnerCabinet(matchedRole, matched, user);
                     return;
                 }
 
@@ -2883,11 +2912,15 @@
             }
 
             const tenants = await getVerifiedTenantsList();
-            const matched = tenants.find(t =>
+            let matched = tenants.find(t =>
                 String(t.id) === rawId &&
                 String(t.pin) === pin &&
-                (t.role || 'owner') === (isMaster ? 'master' : 'owner')
+                (unifiedPartnerLoginActive || (t.role || 'owner') === (isMaster ? 'master' : 'owner'))
             );
+            // If user entered a valid ID+PIN belonging to the other role, route cleanly to their real cabinet
+            if (!matched) {
+                matched = tenants.find(t => String(t.id) === rawId && String(t.pin) === pin);
+            }
 
             if (!matched) {
                 errEl.textContent = isMaster
@@ -2897,7 +2930,8 @@
                 return;
             }
 
-            await enterPartnerCabinet(role, matched, null);
+            const finalRole = matched.role === 'master' ? 'master' : 'owner';
+            await enterPartnerCabinet(finalRole, matched, null);
         }
 
         function submitOwnerLogin() { return submitPartnerPinLogin('owner'); }

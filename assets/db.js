@@ -1284,8 +1284,9 @@ window.BarberCurrency = (function() {
         if (lang === 'uz') return 'UZS';
         if (lang === 'kz') return 'KZT';
         if (lang === 'kg') return 'KGS';
-        if (lang === 'ru') return 'RUB';
-        return 'RUB';
+        // Russian is spoken across KG, UZ, KZ — never force Russian Rubles; use local regional currency
+        if (lang === 'ru') return detectTimezoneCountryCurr() || 'KGS';
+        return detectTimezoneCountryCurr() || 'KGS';
     }
 
     // Auto-detect initial language & currency on first visit
@@ -1301,16 +1302,24 @@ window.BarberCurrency = (function() {
                 localStorage.setItem('barber_lang', detectedLang);
                 localStorage.setItem('adminLang', detectedLang);
             }
-            const curLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
-            localStorage.setItem('barber_currency', currencyForLang(curLang));
+            const savedCurr = localStorage.getItem('barber_currency');
+            if (!savedCurr || !CURRENCIES[savedCurr] || (savedCurr === 'RUB' && localStorage.getItem('barber_currency_manual') !== '1')) {
+                const curLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
+                localStorage.setItem('barber_currency', currencyForLang(curLang));
+            }
         } catch (e) {}
     })();
 
     function getActive() {
-        const curLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang');
-        if (curLang) return currencyForLang(curLang);
         const saved = localStorage.getItem('barber_currency');
-        return (saved && CURRENCIES[saved]) ? saved : 'RUB';
+        if (saved && CURRENCIES[saved]) {
+            if (saved === 'RUB' && localStorage.getItem('barber_currency_manual') !== '1') {
+                return detectTimezoneCountryCurr() || 'KGS';
+            }
+            return saved;
+        }
+        const curLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
+        return currencyForLang(curLang);
     }
 
     function updateUnifiedSelectLabels() {
@@ -1318,11 +1327,11 @@ window.BarberCurrency = (function() {
             if (!sel || !sel.options) return;
             Array.from(sel.options).forEach(opt => {
                 const isFull = opt.textContent.includes('Русский') || opt.textContent.includes('English') || opt.textContent.includes('Кыргызча');
-                if (opt.value === 'ru') opt.textContent = isFull ? `🇷🇺 Русский · руб` : `🇷🇺 RU · руб`;
-                else if (opt.value === 'kg') opt.textContent = isFull ? `🇰🇬 Кыргызча · сом` : `🇰🇬 KG · сом`;
-                else if (opt.value === 'uz') opt.textContent = isFull ? `🇺🇿 O'zbek · сум` : `🇺🇿 UZ · сум`;
-                else if (opt.value === 'kz') opt.textContent = isFull ? `🇰🇿 Қазақша · ₸` : `🇰🇿 KZ · ₸`;
-                else if (opt.value === 'en') opt.textContent = isFull ? `🇬🇧 English · $` : `🇬🇧 EN · $`;
+                if (opt.value === 'ru') opt.textContent = isFull ? 'Русский' : 'RU';
+                else if (opt.value === 'kg') opt.textContent = isFull ? 'Кыргызча' : 'KG';
+                else if (opt.value === 'uz') opt.textContent = isFull ? "O'zbek" : 'UZ';
+                else if (opt.value === 'kz') opt.textContent = isFull ? 'Қазақша' : 'KZ';
+                else if (opt.value === 'en') opt.textContent = isFull ? 'English' : 'EN';
             });
         });
     }
@@ -1332,15 +1341,26 @@ window.BarberCurrency = (function() {
     }
 
     function setActive(code, isManual) {
-        if (!CURRENCIES[code]) code = 'RUB';
+        if (!CURRENCIES[code]) code = detectTimezoneCountryCurr() || 'KGS';
         localStorage.setItem('barber_currency', code);
+        if (isManual) localStorage.setItem('barber_currency_manual', '1');
         syncSelects(code);
         window.dispatchEvent(new CustomEvent('barber:currency', { detail: { currency: code } }));
         return code;
     }
 
     function syncByLang(lang) {
-        const targetCurr = currencyForLang(lang);
+        let targetCurr = getActive();
+        if (lang === 'kg') targetCurr = 'KGS';
+        else if (lang === 'uz') targetCurr = 'UZS';
+        else if (lang === 'kz') targetCurr = 'KZT';
+        else if (lang === 'en') targetCurr = 'USD';
+        else if (lang === 'ru') {
+            // Keep KG/UZ/KZ local currency when switching to Russian UI
+            if (targetCurr === 'RUB' || targetCurr === 'USD') {
+                targetCurr = detectTimezoneCountryCurr() || 'KGS';
+            }
+        }
         localStorage.setItem('barber_currency', targetCurr);
         updateUnifiedSelectLabels();
         window.dispatchEvent(new CustomEvent('barber:currency', { detail: { currency: targetCurr } }));
@@ -1348,8 +1368,9 @@ window.BarberCurrency = (function() {
     }
 
     function autoSelectByCountry(shopOrCountry, city) {
+        const shopCurr = detectCountryCurrency(shopOrCountry, city);
         const curLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
-        const targetCurr = currencyForLang(curLang);
+        const targetCurr = shopCurr || (curLang === 'en' ? 'USD' : detectTimezoneCountryCurr()) || 'KGS';
         localStorage.setItem('barber_currency', targetCurr);
         updateUnifiedSelectLabels();
         return targetCurr;

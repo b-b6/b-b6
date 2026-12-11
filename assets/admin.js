@@ -557,6 +557,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             const target = document.getElementById(`admin-tab-${tabName}`);
             if (target) target.classList.add('active');
+            if (tabName === 'stats') renderCharts(store.bookings);
             if (tabName === 'settings') renderSettingsTab();
             if (tabName === 'coworking') renderCoworkingTab();
         }
