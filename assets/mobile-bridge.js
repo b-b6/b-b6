@@ -56,10 +56,12 @@
         saveSession(sessionData) {
             const payload = {
                 role: sessionData.role, // 'owner' | 'master'
-                tenantId: sessionData.tenantId,
+                tenantId: String(sessionData.tenantId),
                 shopName: sessionData.shopName || sessionData.tenantId,
                 masterId: sessionData.masterId || 'solo_master_1',
                 masterName: sessionData.masterName || sessionData.shopName || 'Мастер',
+                ownerEmail: sessionData.ownerEmail || '',
+                ownerUid: sessionData.ownerUid || '',
                 token: sessionData.token || ('tok_' + Date.now() + '_' + Math.random().toString(36).slice(2)),
                 savedAt: new Date().toISOString()
             };
@@ -67,18 +69,26 @@
             localStorage.setItem('tenant_id', payload.tenantId);
             if (payload.role === 'owner') {
                 sessionStorage.setItem('adminAuth', 'true');
+                sessionStorage.setItem('adminAuthTenantId', payload.tenantId);
             } else if (payload.role === 'master') {
                 sessionStorage.setItem('barberSoloAuth', 'true');
+                sessionStorage.setItem('barberSoloAuthTenantId', payload.tenantId);
             }
             postToNative('SAVE_SESSION', payload);
             return payload;
         },
 
-        logout() {
+        clearSession() {
             localStorage.removeItem(SESSION_KEY);
             sessionStorage.removeItem('adminAuth');
+            sessionStorage.removeItem('adminAuthTenantId');
             sessionStorage.removeItem('barberSoloAuth');
+            sessionStorage.removeItem('barberSoloAuthTenantId');
             postToNative('CLEAR_SESSION', null);
+        },
+
+        logout() {
+            this.clearSession();
             window.location.href = 'app.html?logged_out=1';
         },
 

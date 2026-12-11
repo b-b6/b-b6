@@ -1003,7 +1003,7 @@
         }
 
         async function approveAccessRequest(reqId) {
-            const req = accessRequests.find(r => r.reqId === reqId);
+            const req = accessRequests.find(r => String(r.reqId) === String(reqId));
             if (!req || req.status === 'approved') return;
 
             const isMaster = req.role === 'master';
@@ -1096,7 +1096,7 @@
         }
 
         async function rejectAccessRequest(reqId) {
-            const req = accessRequests.find(r => r.reqId === reqId);
+            const req = accessRequests.find(r => String(r.reqId) === String(reqId));
             if (!req) return;
             if (!confirm(`Отклонить заявку от «${req.name || req.email || req.phone}»?`)) return;
             req.status = 'rejected';
@@ -1110,7 +1110,7 @@
         }
 
         async function deleteAccessRequest(reqId) {
-            accessRequests = accessRequests.filter(r => r.reqId !== reqId);
+            accessRequests = accessRequests.filter(r => String(r.reqId) !== String(reqId));
             if (window.appDB && window.appDB.saveAccessRequests) {
                 await window.appDB.saveAccessRequests(accessRequests);
             } else {
@@ -1123,8 +1123,8 @@
         let activeTenantId = null;
 
         async function openTenantSettings(tenantId) {
-            activeTenantId = tenantId;
-            const tenant = tenants.find(t => t.id === tenantId);
+            activeTenantId = String(tenantId);
+            const tenant = tenants.find(t => String(t.id) === String(tenantId));
             document.getElementById('settings-tenant-label').textContent = `Salon: ${tenant ? tenant.shopName : tenantId} (${tenantId})`;
             document.getElementById('settings-save-status').textContent = 'Yuklanmoqda...';
 

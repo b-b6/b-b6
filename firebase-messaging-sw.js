@@ -29,13 +29,20 @@ self.addEventListener('push', function (event) {
 
 self.addEventListener('notificationclick', function (event) {
     event.notification.close();
-    const tenantId = (event.notification.data && event.notification.data.tenantId) || 'default';
-    const targetUrl = `/admin.html?id=${encodeURIComponent(tenantId)}`;
+    const data = (event.notification && event.notification.data) || {};
+    const tenantId = data.tenantId || 'default';
+    const role = String(data.role || '').toLowerCase();
+    const explicitUrl = typeof data.url === 'string' && /^\/[a-zA-Z0-9_.\-/?=&%]+$/.test(data.url) ? data.url : '';
+    const defaultPage = role === 'master' ? '/barber.html' : '/admin.html';
+    const targetUrl = explicitUrl || `${defaultPage}?id=${encodeURIComponent(tenantId)}`;
 
     event.waitUntil(
         clients.matchAll({ type: 'window', includeUncontrolled: true }).then(windowClients => {
+            const targetPath = targetUrl.split('?')[0];
             for (const client of windowClients) {
-                if ('focus' in client) return client.focus();
+                if (client.url && client.url.includes(targetPath) && 'focus' in client) {
+                    return client.focus();
+                }
             }
             if (clients.openWindow) return clients.openWindow(targetUrl);
         })

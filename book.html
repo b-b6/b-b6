@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f0f4f9">
-    <title>Переход к онлайн-записи | BarberMap KG</title>
-    <script src="assets/mobile-bridge.js?v=19"></script>
+    <title>Переход к онлайн-записи | BarberMap</title>
+    <script src="assets/mobile-bridge.js?v=20"></script>
     <style>
         body {
             background: #f5f7fb;
@@ -40,7 +40,12 @@
     <script>
         (function() {
             const params = new URLSearchParams(window.location.search);
-            const id = params.get('id') || params.get('shop') || 'markazibarbershop1';
+            const rawId = (params.get('id') || params.get('shop') || '').trim();
+            if (!rawId) {
+                window.location.replace('app.html');
+                return;
+            }
+            const id = rawId;
             const solo = params.get('solo') ? '&solo=1' : '';
 
             // Save Deferred Deep Link ID in persistent storage in case app is installed after

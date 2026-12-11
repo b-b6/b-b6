@@ -12,8 +12,8 @@
     <title>BarberMap KG — Выбор роли</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="assets/db.js?v=18"></script>
-    <script src="assets/mobile-bridge.js?v=19"></script>
+    <script src="assets/db.js?v=19"></script>
+    <script src="assets/mobile-bridge.js?v=20"></script>
     <script src="barbershops_kg.js?v=16" defer></script>
     <script src="barbershops_uz.js?v=15" defer></script>
     <script src="barbershops_kz.js?v=14" defer></script>
@@ -2094,24 +2094,35 @@
                 return;
             }
 
-            box.innerHTML = matches.map(b => {
-                const sId = String(b.id || '').replace(/'/g, '');
-                const sName = String(b.name || '').replace(/'/g, '');
-                const sAddr = `${b.city || ''}${b.address ? ', ' + b.address : ''}`.replace(/'/g, '');
-                const sPhone = String(b.phone || '').replace(/'/g, '');
-                const sInsta = String(b.instaHandle || b.instagram || '').replace(/'/g, '');
-                const isUz = b.country === 'Узбекистан' || ['Ташкент', 'Самарканд', 'Бухара', 'Фергана', 'Андижан', 'Наманган'].includes(b.city);
-                const isKz = b.country === 'Казахстан' || ['Алматы', 'Астана', 'Шымкент', 'Караганда', 'Актобе'].includes(b.city);
-                const flag = isUz ? '🇺🇿' : (isKz ? '🇰🇿' : '🇰🇬');
-                return `<div class="shop-search-item" onclick="selectCatalogForRequest('${sId}', '${sName}', '${sAddr}', '${sPhone}', '${sInsta}')">
+            window._catalogRequestSearchMatches = matches;
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
+            box.innerHTML = matches.map((b, idx) => {
+                const isUz = b.country === 'Узбекистан' || ['Ташкент', 'Самарканд', 'Бухара', 'Фергана', 'Андижан', 'Наманган', 'Нукус', 'Ургенч', 'Карши', 'Термез', 'Навои', 'Коканд', 'Джизак'].includes(b.city);
+                const isKz = b.country === 'Казахстан' || ['Алматы', 'Астана', 'Шымкент', 'Караганда', 'Актобе', 'Тараз', 'Павлодар'].includes(b.city);
+                const countryTag = isUz ? 'UZ' : (isKz ? 'KZ' : 'KG');
+                return `<div class="shop-search-item" onclick="selectCatalogForRequestByIndex(${idx})">
                     <div>
-                        <div style="font-weight:700; font-size:0.86rem; color:var(--navy);">${b.name}</div>
-                        <div style="font-size:0.74rem; color:var(--muted);">${flag} ${b.city || ''} • ${b.address || ''}</div>
+                        <div style="font-weight:700; font-size:0.86rem; color:var(--navy);">${esc(b.name)}</div>
+                        <div style="font-size:0.74rem; color:var(--muted);">${countryTag} · ${esc(b.city || '')}${b.address ? ' • ' + esc(b.address) : ''}</div>
                     </div>
                     <span style="font-size:0.75rem; font-weight:800; color:var(--burgundy);">Мой салон →</span>
                 </div>`;
             }).join('');
             box.style.display = 'block';
+        }
+
+        function selectCatalogForRequestByIndex(idx) {
+            const list = window._catalogRequestSearchMatches || [];
+            const b = list[idx];
+            if (!b) return;
+            const addr = `${b.city || ''}${b.address ? ', ' + b.address : ''}`;
+            selectCatalogForRequest(
+                String(b.id || ''),
+                String(b.name || ''),
+                addr,
+                String(b.phone || ''),
+                String(b.instaHandle || b.instagram || '')
+            );
         }
 
         function selectCatalogForRequest(id, name, addr, phone, insta) {

@@ -293,6 +293,8 @@ class BarberDB {
             time: safe.time,
             masterId: safe.masterId,
             serviceKey: safe.serviceKey,
+            duration: safe.duration,
+            isBreak: Boolean(safe.isBreak),
             name: safe.name,
             phone: safe.phone
         };
@@ -313,8 +315,8 @@ class BarberDB {
             }
 
             // Умная групповая бронь: 1-я и 2-я запись подтверждаются сразу, 3-я и 4-я требуют подтверждения админа
-            const activeCount = BL.getActiveBookingsForPhone(all, safe.phone).length;
-            if (activeCount >= 2 && !ctx.allowAdminBypass) {
+            const activeCount = BL.getActiveBookingsForPhone(all.filter(b => b && !b.isBreak), safe.phone).length;
+            if (activeCount >= 2 && !ctx.allowAdminBypass && !safe.isBreak) {
                 safe.status = 'pending_confirmation';
                 safe.isGroupBooking = true;
                 safe.groupIndex = activeCount + 1;
@@ -328,6 +330,7 @@ class BarberDB {
         }
 
         const docRef = this.fsTools.doc(this.fs, `tenants/${this.tenantId}/data/${type}`);
+        let committedItems = [];
 
         await this.fsTools.runTransaction(this.fs, async (transaction) => {
             const snap = await transaction.get(docRef);
@@ -343,8 +346,8 @@ class BarberDB {
                 throw e;
             }
 
-            const activeCount = BL.getActiveBookingsForPhone(items, safe.phone).length;
-            if (activeCount >= 2 && !ctx.allowAdminBypass) {
+            const activeCount = BL.getActiveBookingsForPhone(items.filter(b => b && !b.isBreak), safe.phone).length;
+            if (activeCount >= 2 && !ctx.allowAdminBypass && !safe.isBreak) {
                 safe.status = 'pending_confirmation';
                 safe.isGroupBooking = true;
                 safe.groupIndex = activeCount + 1;
@@ -352,11 +355,12 @@ class BarberDB {
                 safe.status = 'confirmed';
             }
 
-            transaction.set(docRef, { items: [...items, safe] });
+            committedItems = [...items, safe];
+            transaction.set(docRef, { items: committedItems });
         });
 
-        let finalItems = await this._get(type, []);
-        return { ok: true, items: finalItems, entry: safe };
+        try { localStorage.setItem(`${this.tenantId}_${type}_cache`, JSON.stringify(committedItems)); } catch (e) {}
+        return { ok: true, items: committedItems, entry: safe };
     }
 
     async addBooking(booking) {
@@ -1325,8 +1329,9 @@ window.BarberCurrency = (function() {
     function updateUnifiedSelectLabels() {
         document.querySelectorAll('#lang-select, #langSelect').forEach(sel => {
             if (!sel || !sel.options) return;
-            Array.from(sel.options).forEach(opt => {
-                const isFull = opt.textContent.includes('Русский') || opt.textContent.includes('English') || opt.textContent.includes('Кыргызча');
+            const opts = Array.from(sel.options);
+            const isFull = opts.some(o => /Русский|English|Кыргызча|O'zbek|Қазақша/.test(o.textContent || ''));
+            opts.forEach(opt => {
                 if (opt.value === 'ru') opt.textContent = isFull ? 'Русский' : 'RU';
                 else if (opt.value === 'kg') opt.textContent = isFull ? 'Кыргызча' : 'KG';
                 else if (opt.value === 'uz') opt.textContent = isFull ? "O'zbek" : 'UZ';

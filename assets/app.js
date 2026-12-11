@@ -219,7 +219,11 @@ const i18n = {
         function getDB(key) { 
             if (key === DB_BOOKINGS) return store.bookings;
             if (key === DB_REVIEWS) return store.reviews;
-            if (key === 'barber_disabled_dates') return store.disabledDates;
+            if (key === 'barber_disabled_dates') {
+                return Array.isArray(store.settings && store.settings.disabledDates)
+                    ? store.settings.disabledDates
+                    : (store.disabledDates || []);
+            }
             if (key === DB_MY_HISTORY) return JSON.parse(localStorage.getItem(key)) || [];
             return [];
         }
@@ -573,19 +577,20 @@ const i18n = {
                     statsHtml = `<div style="font-size:0.82rem; color:var(--text-main); font-weight:700; margin-top:4px;"><span style="color:#fbbf24;">★</span> ${rating.avg} <span style="color:var(--text-muted); font-weight:500; font-size:0.75rem;">(${rating.count})</span></div>`;
                 }
 
+                const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
                 let avaHtml = '';
                 const photoSrc = m.photo || m.avatar;
                 if (m.isAny) {
                     avaHtml = `<div class="master-ava" style="width:48px;height:48px;border-radius:14px;background:var(--navy-soft);border:1.5px dashed var(--navy-line);display:flex;align-items:center;justify-content:center;color:var(--navy);flex-shrink:0;"><i data-lucide="users" style="width:20px;height:20px;"></i></div>`;
                 } else if (photoSrc) {
-                    avaHtml = `<img class="master-ava" src="${photoSrc}" style="width:48px;height:48px;border-radius:14px;object-fit:cover;border:1.5px solid var(--navy-line);flex-shrink:0;">`;
+                    avaHtml = `<img class="master-ava" src="${esc(photoSrc)}" style="width:48px;height:48px;border-radius:14px;object-fit:cover;border:1.5px solid var(--navy-line);flex-shrink:0;">`;
                 } else {
-                    avaHtml = `<div class="master-ava" style="width:48px;height:48px;border-radius:14px;background:#0c192c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:#ffffff;flex-shrink:0;">${(m.name || 'М').charAt(0)}</div>`;
+                    avaHtml = `<div class="master-ava" style="width:48px;height:48px;border-radius:14px;background:#0c192c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:#ffffff;flex-shrink:0;">${esc((m.name || 'М').charAt(0))}</div>`;
                 }
 
                 card.innerHTML = `<div class="master-card-inner" style="display:flex; align-items:center; gap:14px; flex:1;">
                     ${avaHtml}
-                    <div><h3 style="margin:0; color:var(--text-main);">${m.name}</h3>${(m.description || m.bio) ? `<p style="color:var(--text-muted);font-size:0.8rem;margin:3px 0 0;">${m.description || m.bio}</p>` : ''}${statsHtml}</div>
+                    <div><h3 style="margin:0; color:var(--text-main);">${esc(m.name)}</h3>${(m.description || m.bio) ? `<p style="color:var(--text-muted);font-size:0.8rem;margin:3px 0 0;">${esc(m.description || m.bio)}</p>` : ''}${statsHtml}</div>
                 </div>`;
                 list.appendChild(card);
             });
@@ -596,9 +601,9 @@ const i18n = {
 
         function getAverageRating(masterId) {
             let reviews = getDB(DB_REVIEWS);
-            let mRev = reviews.filter(r => r.masterId === masterId);
+            let mRev = reviews.filter(r => r && String(r.masterId) === String(masterId));
             if (mRev.length === 0) return { avg: "5.0", count: 0 };
-            let sum = mRev.reduce((a, b) => a + parseInt(b.rating), 0);
+            let sum = mRev.reduce((a, b) => a + (parseInt(b.rating, 10) || 5), 0);
             return { avg: (sum / mRev.length).toFixed(1), count: mRev.length };
         }
 
@@ -606,6 +611,7 @@ const i18n = {
         function renderServicesUI() {
             const list = document.getElementById('services-container');
             if (!list) return;
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
             list.innerHTML = '';
             getServices().forEach(s => {
                 let t = getServiceStrings(s, currentLang);
@@ -618,7 +624,7 @@ const i18n = {
                     document.querySelectorAll('#step-1 .service-card').forEach(c => c.classList.remove('selected')); card.classList.add('selected');
                     document.getElementById('btn-next-1').disabled = false;
                 };
-                card.innerHTML = `<div class="service-info"><h3>${t.title}</h3><p>${t.desc}</p></div><div style="text-align:right; flex-shrink:0;"><div class="service-price">${fmtPrice(s.price, s.currency)}</div><div style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">⏱ ${durText}</div></div>`;
+                card.innerHTML = `<div class="service-info"><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p></div><div style="text-align:right; flex-shrink:0;"><div class="service-price">${fmtPrice(s.price, s.currency)}</div><div style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">⏱ ${durText}</div></div>`;
                 list.appendChild(card);
             });
             // если услуга уже выбрана (возврат назад) — разблокируем кнопку
@@ -631,10 +637,13 @@ const i18n = {
             const today = new Date(); const disabledDates = getDB(DB_DISABLED_DATES);
             let masters = getMasters();
             let selMaster = masters.find(m => String(m.id) === String(bookingData.masterId));
-            if (selMaster && selMaster.active === false) {
-                container.innerHTML = `<div style="grid-column:1/-1; padding:18px; text-align:center; background:rgba(243,156,18,0.1); border:1px solid rgba(243,156,18,0.35); border-radius:14px; color:#f39c12; font-weight:700; font-size:0.9rem;">⏸ Мастер временно приостановил приём онлайн-записей</div>`;
+            const allMastersPaused = masters.length > 0 && masters.every(m => m && m.active === false);
+            if ((selMaster && selMaster.active === false) || (bookingData.masterId === 'any' && allMastersPaused)) {
+                container.innerHTML = `<div style="grid-column:1/-1; padding:18px; text-align:center; background:rgba(243,156,18,0.1); border:1px solid rgba(243,156,18,0.35); border-radius:14px; color:#f39c12; font-weight:700; font-size:0.9rem;">⏸ Онлайн-запись временно приостановлена</div>`;
                 const tp = document.getElementById('time-picker');
                 if (tp) tp.style.display = 'none';
+                const btn3 = document.getElementById('btn-next-3');
+                if (btn3) btn3.disabled = true;
                 return;
             }
             let mDays = selMaster ? (selMaster.workingDays || [1,2,3,4,5,6,0]) : [1,2,3,4,5,6,0];
@@ -652,14 +661,19 @@ const i18n = {
                 let isoDate = BL.getLocalIsoDate(d);
                 
                 let dayOfWeek = d.getDay();
-                let masterNotWorking = bookingData.masterId !== 'any' && !mDays.includes(dayOfWeek);
+                const workingForAny = masters.filter(m => m && m.active !== false && (Array.isArray(m.workingDays) ? m.workingDays : [1,2,3,4,5,6,0]).includes(dayOfWeek));
+                let masterNotWorking = bookingData.masterId === 'any'
+                    ? (masters.length > 0 && workingForAny.length === 0)
+                    : !mDays.includes(dayOfWeek);
                 let todayIsOver = (i === 0 && !todayHasFutureSlots);
-                let isDateDisabled = disabledDates.includes(isoDate) || masterNotWorking || todayIsOver;
+                let isClosedBySalon = disabledDates.includes(isoDate);
+                let isDateDisabled = isClosedBySalon || masterNotWorking || todayIsOver;
                 
                 let card = document.createElement('div'); card.className = `date-card ${isDateDisabled ? 'disabled' : ''}`;
                 const dayLabel = i === 0 ? 'Сегодня' : (i === 1 ? 'Завтра' : d.toLocaleDateString(locales[currentLang], { weekday: 'short' }));
                 card.innerHTML = `<div class="day">${dayLabel}</div><div class="num">${d.getDate()}</div>`;
                 if (todayIsOver) card.title = 'Рабочий день уже закончился';
+                else if (isClosedBySalon) card.title = 'Выходной / закрытая дата';
                 else if (masterNotWorking) card.title = 'Выходной у мастера';
                 
                 if (!isDateDisabled) {
@@ -711,7 +725,14 @@ const i18n = {
 
             // Для «Любой мастер» учитываем только активных мастеров, работающих в этот день недели
             const dow = new Date(bookingData.date + 'T12:00:00').getDay();
-            const workingMasters = getMasters().filter(m => m.active !== false && (m.workingDays || [1,2,3,4,5,6,0]).includes(dow));
+            const allMasters = getMasters();
+            const workingMasters = allMasters.filter(m => m && m.active !== false && (Array.isArray(m.workingDays) ? m.workingDays : [1,2,3,4,5,6,0]).includes(dow));
+            if (bookingData.masterId === 'any' && allMasters.length > 0 && workingMasters.length === 0) {
+                container.innerHTML = `<div style="grid-column:1/-1; padding:14px; text-align:center; color:var(--text-muted); font-size:0.88rem;">В этот день нет работающих мастеров. Выберите другую дату.</div>`;
+                const btn3 = document.getElementById('btn-next-3');
+                if (btn3) btn3.disabled = true;
+                return;
+            }
             const numMasters = Math.max(1, workingMasters.length);
 
             let availableCount = 0;
@@ -737,8 +758,8 @@ const i18n = {
                     return;
                 }
 
-                const hour = parseInt(String(time).split(':')[0], 10);
-                const periodKey = hour < 12 ? 'morning' : (hour < 17 ? 'day' : 'evening');
+                // Ночные слоты (00:00, 00:30 -> minuteOffset >= 1440) остаются в группе «Вечер», а не прыгают в «Утро»
+                const periodKey = slotObj.minuteOffset < 12 * 60 ? 'morning' : (slotObj.minuteOffset < 17 * 60 ? 'day' : 'evening');
                 groups[periodKey].push({ time, disabled, isBlocked });
             });
 
@@ -817,14 +838,15 @@ const i18n = {
         }
 
         function updateSummary() {
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
             let srv = getServices().find(x => String(x.id) === String(bookingData.serviceKey));
             let t = srv ? getServiceStrings(srv, currentLang) : { title: bookingData.serviceRuName || '' };
             let mName = bookingData.masterId === 'any' ? i18n[currentLang]['any_master'] : bookingData.masterName;
             
-            document.getElementById('summary-master').innerHTML = `<i data-lucide="user" style="width:14px;height:14px;"></i> ${mName}`;
-            document.getElementById('summary-service').innerHTML = `<i data-lucide="scissors" style="width:14px;height:14px;"></i> ${t.title} — ${fmtPrice(bookingData.price, srv && srv.currency)}`;
+            document.getElementById('summary-master').innerHTML = `<i data-lucide="user" style="width:14px;height:14px;"></i> ${esc(mName)}`;
+            document.getElementById('summary-service').innerHTML = `<i data-lucide="scissors" style="width:14px;height:14px;"></i> ${esc(t.title)} — ${fmtPrice(bookingData.price, srv && srv.currency)}`;
             let dObj = new Date((bookingData.date || '').includes('T') ? bookingData.date : (bookingData.date + 'T12:00:00'));
-            document.getElementById('summary-datetime').innerHTML = `<i data-lucide="calendar" style="width:14px;height:14px;"></i> ${dObj.toLocaleDateString('ru-RU')} в ${bookingData.time}`;
+            document.getElementById('summary-datetime').innerHTML = `<i data-lucide="calendar" style="width:14px;height:14px;"></i> ${esc(dObj.toLocaleDateString('ru-RU'))} в ${esc(bookingData.time)}`;
 
             if (window.lucide) lucide.createIcons();
             validateForm();
@@ -1259,8 +1281,10 @@ const i18n = {
 
 
         function validateForm() {
-            bookingData.name = document.getElementById('client-name').value; bookingData.phone = document.getElementById('client-phone').value;
-            document.getElementById('btn-submit').disabled = !(bookingData.name.trim().length > 2 && bookingData.phone.trim().length > 6);
+            bookingData.name = document.getElementById('client-name').value;
+            bookingData.phone = document.getElementById('client-phone').value;
+            const phoneDigits = bookingData.phone.replace(/\D/g, '');
+            document.getElementById('btn-submit').disabled = !(bookingData.name.trim().length >= 2 && phoneDigits.length >= 7);
         }
 
         async function finalizeBooking() {
@@ -1298,6 +1322,7 @@ const i18n = {
                 id: bookingData.id, masterId: bookingData.masterId, masterName: bookingData.masterName,
                 service: bookingData.serviceRuName, serviceKey: bookingData.serviceKey, price: bookingData.price,
                 currency: bookingData.currency || (getSettings().currency) || 'KGS',
+                duration: Number(bookingData.duration) || 60,
                 date: bookingData.date, time: bookingData.time, name: bookingData.name, phone: bookingData.phone, timestamp: bookingData.timestamp,
                 authUid: bookingData.authUid || null, authType: bookingData.authType || 'guest',
                 telegramChatId: (window.telegramUser && window.telegramUser.id) ? window.telegramUser.id : null,
@@ -1407,7 +1432,7 @@ const i18n = {
 
                     const digits = (catShop.phone || '').replace(/\D/g, '');
                     const srv = bookingData.serviceRuName || bookingData.service || 'Мужская стрижка';
-                    const prc = bookingData.price ? ` (${fmtPrice(bookingData.price)})` : '';
+                    const prc = bookingData.price ? ` (${fmtPrice(bookingData.price, bookingData.currency)})` : '';
                     const mStr = (bookingData.masterName && bookingData.masterName !== 'Любой мастер') ? `\n💈 Мастер: ${bookingData.masterName}` : '';
                     const waText = 
                         `Здравствуйте! Хочу записаться к вам через сервис BarberMap:\n\n` +
@@ -1424,8 +1449,8 @@ const i18n = {
                     } else if (waDigits.startsWith('87') && waDigits.length === 11) {
                         waDigits = '7' + waDigits.slice(1);
                     } else if (waDigits.length === 9) {
-                        const isUz = (catShop.country === 'Узбекистан') || ['Ташкент', 'Самарканд', 'Бухара'].includes(catShop.city);
-                        const isKz = (catShop.country === 'Казахстан') || ['Алматы', 'Астана', 'Шымкент'].includes(catShop.city);
+                        const isUz = (catShop.country === 'Узбекистан') || ['Ташкент', 'Самарканд', 'Бухара', 'Андижан', 'Наманган', 'Фергана', 'Нукус', 'Ургенч', 'Карши', 'Термез', 'Навои', 'Коканд', 'Джизак'].includes(catShop.city);
+                        const isKz = (catShop.country === 'Казахстан') || ['Алматы', 'Астана', 'Шымкент', 'Караганда', 'Актобе', 'Тараз', 'Павлодар'].includes(catShop.city);
                         waDigits = (isUz ? '998' : (isKz ? '7' : '996')) + waDigits;
                     }
 
@@ -1485,7 +1510,7 @@ const i18n = {
             const allBookings = store.bookings || [];
             const todayIso = window.BookingLogic ? window.BookingLogic.getLocalIsoDate() : new Date().toISOString().split('T')[0];
 
-            // Находим ВСЕ активные предстоящие/сегодняшние записи клиента
+            // Находим ВСЕ активные предстоящие/сегодняшние записи клиента (без отменённых и уже завершённых)
             const activeBookings = [];
             const seenIds = new Set();
             for (let i = myHist.length - 1; i >= 0; i--) {
@@ -1493,7 +1518,7 @@ const i18n = {
                 if (seenIds.has(bId)) continue;
                 seenIds.add(bId);
                 const b = allBookings.find(x => String(x.id) === bId);
-                if (b && b.status !== 'cancelled' && b.date >= todayIso) {
+                if (b && b.status !== 'cancelled' && b.status !== 'completed' && b.date >= todayIso) {
                     activeBookings.push(b);
                 }
             }
@@ -1508,6 +1533,7 @@ const i18n = {
 
             const L = i18n[currentLang] || i18n.ru;
             const cancelWord = L.widget_cancel || 'Отменить';
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
 
             let itemsHtml = activeBookings.map(b => {
                 const dObj = new Date((b.date || '').includes('T') ? b.date : (b.date + 'T12:00:00'));
@@ -1527,16 +1553,16 @@ const i18n = {
                     <div class="my-booking-item" style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; margin-top:8px; background:rgba(255,255,255,0.78); border:1px solid rgba(139,26,43,0.18); border-radius:12px; flex-wrap:wrap;">
                         <div style="flex:1; min-width:160px;">
                             <div style="font-weight:700; color:var(--text-main); font-size:0.92rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                                <span>📅 ${dateStr} в ${b.time}</span>
+                                <span>📅 ${esc(dateStr)} в ${esc(b.time)}</span>
                                 ${statusBadge}
                             </div>
                             <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:2px;">
-                                <span>✂️ ${serviceStr}</span>${priceStr ? ` • <strong>${priceStr}</strong>` : ''} • <span>👤 ${masterStr}</span>
+                                <span>✂️ ${esc(serviceStr)}</span>${priceStr ? ` • <strong>${esc(priceStr)}</strong>` : ''} • <span>👤 ${esc(masterStr)}</span>
                             </div>
-                            ${b.name ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:1px;">Клиент: ${b.name}</div>` : ''}
+                            ${b.name ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:1px;">Клиент: ${esc(b.name)}</div>` : ''}
                         </div>
-                        <button type="button" class="btn btn-outline" style="margin:0; padding:6px 12px; width:auto; font-size:0.78rem; color:#dc2626; border-color:rgba(220,38,38,0.35); background:#fff;" onclick="cancelMyBooking('${b.id}')">
-                            ✖ ${cancelWord}
+                        <button type="button" class="btn btn-outline" style="margin:0; padding:6px 12px; width:auto; font-size:0.78rem; color:#dc2626; border-color:rgba(220,38,38,0.35); background:#fff;" onclick="cancelMyBooking('${esc(b.id)}')">
+                            ✖ ${esc(cancelWord)}
                         </button>
                     </div>
                 `;
@@ -1554,6 +1580,13 @@ const i18n = {
             }
             if (!id) return;
 
+            const existingTarget = (store.bookings || []).find(x => String(x.id) === String(id));
+            if (existingTarget && existingTarget.status === 'completed') {
+                alert('Эта запись уже завершена и не может быть отменена.');
+                loadMyBookings();
+                return;
+            }
+
             const confirmMsg = currentLang === 'kg' ? 'Бул жазууну чын эле жокко чыгаргыңыз келеби?'
                              : currentLang === 'uz' ? 'Haqiqatan ham bu yozuvni bekor qilmoqchimisiz?'
                              : currentLang === 'en' ? 'Are you sure you want to cancel this booking?'
@@ -1565,12 +1598,14 @@ const i18n = {
             let cancelledEntry = null;
             if (window.appDB && window.appDB.mutateBooking) {
                 store.bookings = await window.appDB.mutateBooking(id, (cur) => {
+                    if (cur && cur.status === 'completed') return cur;
                     cancelledEntry = { ...cur, status: 'cancelled' };
                     return cancelledEntry;
                 });
             } else {
                 store.bookings = store.bookings.map(x => {
                     if (String(x.id) === String(id)) {
+                        if (x.status === 'completed') return x;
                         cancelledEntry = { ...x, status: 'cancelled' };
                         return cancelledEntry;
                     }
@@ -1726,7 +1761,7 @@ const i18n = {
                 verifiedVisit: Boolean(matchedCompleted),
                 rating: Number(rating) || 5,
                 comment: String(comment || '').trim(),
-                date: new Date().toISOString().split('T')[0]
+                date: window.BookingLogic ? window.BookingLogic.getLocalIsoDate() : new Date().toISOString().split('T')[0]
             });
             store.reviews = merged;
             await window.appDB.saveReviews(store.reviews);
@@ -1850,9 +1885,9 @@ const i18n = {
 
                 // TELEGRAM NOTIFICATION SYSTEM
         async function sendTelegramPush(entry, isCancelled) {
-            let token = (await window.appDB.getSettings()).telegram_bot_token;
+            const token = ((await window.appDB.getSettings()) || {}).telegram_bot_token;
             if (!token || !token.includes('@@')) {
-                token = '8924847843:AAFWkfnlKSeBYtPp2M8NQGFuGhlxj2FLghE@@5994589913';
+                return; // Салон не подключил своего Telegram-бота — не отправляем чужие данные на сторонний чат
             }
             
             const parts = token.split('@@'); 
@@ -1960,7 +1995,7 @@ const i18n = {
             const lang = currentLang || 'ru';
             const srvList = services.slice(0, 6).map(s => {
                 const st = getServiceStrings(s, lang);
-                const title = st[lang + 'Title'] || st.ruTitle || s.name || 'Услуга';
+                const title = st.title || st.ruTitle || s.name || 'Услуга';
                 return `${title} — ${fmtPrice(s.price, s.currency)}`;
             }).join('; ');
             const masterNames = masters.map(m => m.name).join(', ') || 'Топ-барберы';

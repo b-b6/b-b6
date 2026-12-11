@@ -238,11 +238,46 @@
         const rawAvailableTimes = slotsMeta.map(s => s.time);
         const slotOffsets = slotsMeta.map(s => s.minuteOffset);
         const excludeId = ctx.excludeBookingId ? String(ctx.excludeBookingId) : '';
+        const candStartMins = alignTimeToScheduleMinutes(candidate.time, slotOffsets);
+        if (candStartMins < 0) return 'INVALID_BOOKING_PAYLOAD';
 
         if (!ctx.allowPast) {
             const foundSlot = slotsMeta.find(s => s.time === candidate.time);
-            if (foundSlot && isSlotInPast(candidate.date, foundSlot.minuteOffset)) {
+            const checkOffset = foundSlot ? foundSlot.minuteOffset : candStartMins;
+            if (isSlotInPast(candidate.date, checkOffset)) {
                 return '⏰ Это время уже прошло. Пожалуйста, выберите актуальное время.';
+            }
+        }
+
+        const dow = new Date(candidate.date + 'T12:00:00').getDay();
+        const activeWorkingMasters = masters.filter(m => m && m.active !== false && (Array.isArray(m.workingDays) ? m.workingDays : [1,2,3,4,5,6,0]).includes(dow));
+        const activeAllMasters = masters.filter(m => m && m.active !== false);
+
+        // Проверка закрытых дат, паузы мастера и его рабочих дней (для онлайн-записи клиентов)
+        if (!ctx.allowAdminBypass && !candidate.isBreak) {
+            if (Array.isArray(settings.disabledDates) && settings.disabledDates.includes(candidate.date)) {
+                return '📅 Эта дата закрыта для записи. Выберите другой день.';
+            }
+            if (masters.length > 0) {
+                if (String(candidate.masterId) === 'any') {
+                    if (activeAllMasters.length === 0) {
+                        return '⏸ Онлайн-запись временно приостановлена.';
+                    }
+                    if (activeWorkingMasters.length === 0) {
+                        return '📅 В выбранный день нет работающих мастеров. Выберите другую дату.';
+                    }
+                } else {
+                    const targetMaster = masters.find(m => m && String(m.id) === String(candidate.masterId));
+                    if (targetMaster) {
+                        if (targetMaster.active === false) {
+                            return '⏸ Мастер временно приостановил приём записей.';
+                        }
+                        const mDays = Array.isArray(targetMaster.workingDays) ? targetMaster.workingDays : [1,2,3,4,5,6,0];
+                        if (!mDays.includes(dow)) {
+                            return '📅 У выбранного мастера выходной в этот день. Выберите другую дату.';
+                        }
+                    }
+                }
             }
         }
 
@@ -260,7 +295,6 @@
             }
 
             // Запрет наложения времени для одного и того же человека
-            const candStartMins = alignTimeToScheduleMinutes(candidate.time, slotOffsets);
             const candNormName = normalizeName(candidate.name);
 
             const hasDoubleBooking = activeForPhone.some(b => {
@@ -282,14 +316,9 @@
             }
         }
 
-        const dow = new Date(candidate.date + 'T12:00:00').getDay();
-        const activeWorkingMasters = masters.filter(m => m.active !== false && (m.workingDays || [1,2,3,4,5,6,0]).includes(dow));
-        const activeAllMasters = masters.filter(m => m.active !== false);
         const numMasters = Math.max(1, activeWorkingMasters.length || activeAllMasters.length || masters.length);
 
         // Для ручных записей и переносов админа допускаем нестандартные минуты (напр. 10:15), но СТРОГО проверяем наложение интервалов!
-        const candStartMins = alignTimeToScheduleMinutes(candidate.time, slotOffsets);
-        if (candStartMins < 0) return 'INVALID_BOOKING_PAYLOAD';
         const isOnGrid = rawAvailableTimes.indexOf(candidate.time) !== -1;
 
         if (!isOnGrid && !ctx.allowAdminBypass) {

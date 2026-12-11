@@ -970,26 +970,28 @@ window.renderSoloServices = async function () {
         currSelectEl.value = activeCurr;
     }
 
+    const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
     listEl.innerHTML = services.map(s => {
         const title = s.name || (s.strings && s.strings.ru ? s.strings.ru.title : 'Услуга');
         const sCurr = s.currency || activeCurr || 'KGS';
-        const priceVal = s.price || 0;
+        const priceVal = Number(s.price) || 0;
+        const safeId = esc(s.id);
         return `
         <div class="service-item" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; flex-wrap: wrap;">
             <div style="flex: 1; min-width: 140px;">
-                <div style="font-size: 14.5px; font-weight: 800; color: var(--text-main);">${title}</div>
-                <div style="font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 2px;">⏱ ${s.duration || 45} мин</div>
+                <div style="font-size: 14.5px; font-weight: 800; color: var(--text-main);">${esc(title)}</div>
+                <div style="font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 2px;">⏱ ${Number(s.duration) || 45} мин</div>
             </div>
             <div style="display: flex; align-items: center; gap: 6px;">
-                <input type="number" class="form-input" style="width: 85px; padding: 7px 8px; text-align: right; color: var(--gold); font-weight: 800;" value="${priceVal}" onchange="updateSoloServicePrice('${s.id}', this.value)">
-                <select class="form-input" style="width: 90px; padding: 7px 4px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--gold); border-color: rgba(212,175,55,0.35);" onchange="updateSoloServiceCurrency('${s.id}', this.value)">
-                    <option value="KGS" ${sCurr === 'KGS' ? 'selected' : ''}>🇰🇬 сом</option>
-                    <option value="RUB" ${sCurr === 'RUB' ? 'selected' : ''}>🇷🇺 руб</option>
-                    <option value="UZS" ${sCurr === 'UZS' ? 'selected' : ''}>🇺🇿 сум</option>
-                    <option value="KZT" ${sCurr === 'KZT' ? 'selected' : ''}>🇰🇿 ₸</option>
-                    <option value="USD" ${sCurr === 'USD' ? 'selected' : ''}>🇺🇸 $</option>
+                <input type="number" class="form-input" style="width: 85px; padding: 7px 8px; text-align: right; color: var(--gold); font-weight: 800;" value="${priceVal}" onchange="updateSoloServicePrice('${safeId}', this.value)">
+                <select class="form-input" style="width: 90px; padding: 7px 4px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--gold); border-color: rgba(212,175,55,0.35);" onchange="updateSoloServiceCurrency('${safeId}', this.value)">
+                    <option value="KGS" ${sCurr === 'KGS' ? 'selected' : ''}>сом</option>
+                    <option value="UZS" ${sCurr === 'UZS' ? 'selected' : ''}>сум</option>
+                    <option value="KZT" ${sCurr === 'KZT' ? 'selected' : ''}>₸</option>
+                    <option value="RUB" ${sCurr === 'RUB' ? 'selected' : ''}>руб</option>
+                    <option value="USD" ${sCurr === 'USD' ? 'selected' : ''}>$</option>
                 </select>
-                <button class="btn-outline" style="padding: 7px 10px; color: #f87171;" onclick="deleteSoloService('${s.id}')" title="Удалить услугу">🗑</button>
+                <button class="btn-outline" style="padding: 7px 10px; color: #f87171;" onclick="deleteSoloService('${safeId}')" title="Удалить услугу">🗑</button>
             </div>
         </div>
     `;}).join('');
@@ -1020,7 +1022,11 @@ window.addSoloService = async function () {
         duration,
         icon: '✂️',
         strings: {
-            ru: { title: name, desc: 'Индивидуальная работа мастера' }
+            ru: { title: name, desc: 'Индивидуальная работа мастера' },
+            en: { title: name, desc: 'Personal barber service' },
+            uz: { title: name, desc: 'Ustaning shaxsiy xizmati' },
+            kg: { title: name, desc: 'Чебердин жеке кызматы' },
+            kz: { title: name, desc: 'Шебердің жеке қызметі' }
         }
     });
     await window.appDB.saveServices(services);
@@ -2112,18 +2118,25 @@ window.exportSoloBookingsToCSV = async function () {
         return;
     }
 
+    const csvCell = (val) => {
+        let s = String(val == null ? '' : val).replace(/[\r\n]+/g, ' ').replace(/;/g, ',');
+        if (/^[=+\-@]/.test(s)) s = "'" + s;
+        return s;
+    };
+    const defaultCurr = (soloProfile && soloProfile.currency) || (window.BarberCurrency ? window.BarberCurrency.getActive() : 'KGS');
     let csv = '\uFEFF'; // BOM for UTF-8 in Excel
-    csv += 'Дата;Время;Клиент;Телефон;Услуга;Сумма (сом);Статус\n';
+    csv += 'Дата;Время;Клиент;Телефон;Услуга;Сумма;Валюта;Статус\n';
     bookings.forEach(b => {
-        if (b.isBreak) return; // Do not export break records to client accounting
-        const date = b.date || '';
-        const time = b.time || '';
-        const name = (b.name || b.clientName || 'Клиент').replace(/;/g, ' ');
-        const phone = (b.phone || b.clientPhone || '').replace(/;/g, ' ');
-        const service = (b.service || b.serviceName || 'Услуга').replace(/;/g, ' ');
-        const price = b.price || 0;
+        if (!b || b.isBreak) return; // Do not export break records to client accounting
+        const date = csvCell(b.date || '');
+        const time = csvCell(b.time || '');
+        const name = csvCell(b.name || b.clientName || 'Клиент');
+        const phone = csvCell(b.phone || b.clientPhone || '');
+        const service = csvCell(b.service || b.serviceName || 'Услуга');
+        const price = Number(b.price) || 0;
+        const curr = csvCell(b.currency || defaultCurr);
         const status = b.status === 'completed' ? 'Выполнено' : (b.status === 'cancelled' ? 'Отменено' : 'Запланировано');
-        csv += `${date};${time};${name};${phone};${service};${price};${status}\n`;
+        csv += `${date};${time};${name};${phone};${service};${price};${curr};${status}\n`;
     });
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

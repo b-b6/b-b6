@@ -431,36 +431,68 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
         async function fetchAndRender() {
             // Real-time db.js hooks
-            // Track booking count for notification sound
-            let prevBookingCount = store.bookings.length;
+            // Track seen booking IDs (avoid false alarm on own manual bookings or delete+add swaps)
+            const adminKnownBookingIds = new Set();
+            window._adminSuppressedBookingIds = window._adminSuppressedBookingIds || new Set();
             let isFirstLoad = true;
+            let initialHydrated = false;
             
             window.appDB.subscribe('barber_bookings', data => { 
-                store.bookings = data;
+                const arr = Array.isArray(data) ? data : [];
+                store.bookings = arr;
                 
-                // Play notification sound if new booking arrived (not on first load)
-                if (!isFirstLoad && data.length > prevBookingCount && notificationsEnabled) {
-                    playNewBookingAlert(data[data.length - 1]);
+                if (isFirstLoad) {
+                    arr.forEach(b => { if (b && b.id != null) adminKnownBookingIds.add(String(b.id)); });
+                    isFirstLoad = false;
+                } else {
+                    const newlyArrived = arr.filter(b =>
+                        b && !b.isBreak && b.id != null &&
+                        !adminKnownBookingIds.has(String(b.id)) &&
+                        !window._adminSuppressedBookingIds.has(String(b.id))
+                    );
+                    arr.forEach(b => { if (b && b.id != null) adminKnownBookingIds.add(String(b.id)); });
+                    if (newlyArrived.length > 0 && notificationsEnabled) {
+                        playNewBookingAlert(newlyArrived[newlyArrived.length - 1]);
+                    }
                 }
-                prevBookingCount = data.length;
-                isFirstLoad = false;
                 
                 loadAdminData(); 
             });
-            window.appDB.subscribe('barber_services', data => { if(data.length) store.services = data; loadAdminData(); });
-            window.appDB.subscribe('barber_masters', data => { if(data.length) store.masters = data; loadAdminData(); });
-            window.appDB.subscribe('barber_products', data => { if(data.length) store.products = data; loadAdminData(); });
-            window.appDB.subscribe('barber_reviews', data => { store.reviews = data; loadAdminData(); });
+            window.appDB.subscribe('barber_services', data => {
+                if (Array.isArray(data) && (data.length || initialHydrated)) store.services = data;
+                loadAdminData();
+            });
+            window.appDB.subscribe('barber_masters', data => {
+                if (Array.isArray(data) && (data.length || initialHydrated)) store.masters = data;
+                loadAdminData();
+            });
+            window.appDB.subscribe('barber_products', data => {
+                if (Array.isArray(data) && (data.length || initialHydrated || (store.settings && store.settings.productsCleared))) {
+                    store.products = data;
+                }
+                loadAdminData();
+            });
+            window.appDB.subscribe('barber_reviews', data => { store.reviews = Array.isArray(data) ? data : []; loadAdminData(); });
             
+            const setInitial = await window.appDB.getSettings();
+            if (setInitial && typeof setInitial === 'object') {
+                Object.assign(store.settings, setInitial);
+                if (Array.isArray(setInitial.disabledDates)) store.disabledDates = setInitial.disabledDates;
+            }
             store.bookings = await window.appDB.getBookings();
+            store.bookings.forEach(b => { if (b && b.id != null) adminKnownBookingIds.add(String(b.id)); });
             let srv = await window.appDB.getServices();
             if (srv.length) store.services = srv;
             else await window.appDB.saveServices(store.services); // фиксируем дефолтные услуги в базе → клиент видит то же самое
             let mst = await window.appDB.getMasters();
             if (mst.length) store.masters = mst;
             else await window.appDB.saveMasters(store.masters); // фиксируем дефолтных мастеров в базе → клиент видит то же самое
-            let prd = await window.appDB.getProducts(); if(prd.length) store.products = prd;
+            let prd = await window.appDB.getProducts();
+            if (Array.isArray(prd) && (prd.length > 0 || (store.settings && store.settings.productsCleared))) {
+                store.products = prd;
+            }
             store.reviews = await window.appDB.getReviews();
+            initialHydrated = true;
             
             loadAdminData();
             // Обновляем сетку каждую минуту, чтобы прошедшее время блокировалось автоматически
@@ -708,8 +740,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         }
 
         async function changeProductCount(id, delta) {
-            let p = store.products.find(x => x.id === id);
-            if (p) { p.count = Math.max(0, p.count + delta); await window.appDB.saveProducts(store.products); }
+            let p = store.products.find(x => String(x.id) === String(id));
+            if (p) { p.count = Math.max(0, (Number(p.count) || 0) + delta); await window.appDB.saveProducts(store.products); }
         }
 
         function toggleProductPanel(panelId) {
@@ -721,18 +753,33 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             let selEl = document.getElementById('prod_sel_' + bookingId);
             if (!selEl) return;
             let prodId = selEl.value;
-            let prod = store.products.find(p => p.id === prodId);
+            let prod = store.products.find(p => String(p.id) === String(prodId));
             if (!prod) return;
-            if (prod.count <= 0) { alert('Товар закончился на складе!'); return; }
+            if ((Number(prod.count) || 0) <= 0) { alert('Товар закончился на складе!'); return; }
 
-            prod.count -= 1;
+            prod.count = Math.max(0, (Number(prod.count) || 0) - 1);
             await window.appDB.saveProducts(store.products);
 
-            let bIdx = store.bookings.findIndex(b => b.id === bookingId);
-            if (bIdx !== -1) {
-                if (!store.bookings[bIdx].purchases) store.bookings[bIdx].purchases = [];
-                store.bookings[bIdx].purchases.push({ id: prod.id, name: prod.name, sellPrice: prod.sellPrice, buyPrice: prod.buyPrice });
-                await window.appDB.saveBookings(store.bookings);
+            const purchaseItem = {
+                id: prod.id,
+                name: prod.name,
+                sellPrice: Number(prod.sellPrice) || 0,
+                buyPrice: Number(prod.buyPrice) || 0,
+                currency: prod.currency || (store.settings && store.settings.currency) || 'KGS'
+            };
+
+            if (window.appDB && window.appDB.mutateBooking) {
+                store.bookings = await window.appDB.mutateBooking(bookingId, (cur) => ({
+                    ...cur,
+                    purchases: [...(Array.isArray(cur.purchases) ? cur.purchases : []), purchaseItem]
+                }));
+            } else {
+                let bIdx = store.bookings.findIndex(b => String(b.id) === String(bookingId));
+                if (bIdx !== -1) {
+                    if (!store.bookings[bIdx].purchases) store.bookings[bIdx].purchases = [];
+                    store.bookings[bIdx].purchases.push(purchaseItem);
+                    await window.appDB.saveBookings(store.bookings);
+                }
             }
         }
 
@@ -775,7 +822,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             if(myT) {
                 let emEl = document.getElementById('set_new_email');
                 let pinEl = document.getElementById('set_new_pin');
-                if(emEl && !emEl.value) emEl.value = myT.email || '';
+                if(emEl) emEl.value = myT.id || (window.appDB && window.appDB.tenantId) || '';
                 if(pinEl && !pinEl.value) pinEl.value = myT.pin || '';
                 if (!set.shopName && myT.shopName) {
                     set.shopName = myT.shopName;
@@ -794,8 +841,14 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 }
             }
 
-            const dDates = store.disabledDates || [];
-            document.getElementById('disabled-dates-list').innerHTML = dDates.map(d => `<span class="tag">${d} <button onclick="removeDisabledDate('${d}')">&times;</button></span>`).join('');
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
+            const dDates = Array.isArray(set.disabledDates) ? set.disabledDates : (store.disabledDates || []);
+            store.disabledDates = dDates;
+            store.settings.disabledDates = dDates;
+            const dListEl = document.getElementById('disabled-dates-list');
+            if (dListEl) {
+                dListEl.innerHTML = dDates.map(d => `<span class="tag">${esc(d)} <button onclick="removeDisabledDate('${esc(d)}')">&times;</button></span>`).join('');
+            }
             
             // Restore Telegram wizard state
             tgRestoreWizardState();
@@ -1082,7 +1135,6 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             
             try {
                 await window.appDB.saveSettings(store.settings);
-                localStorage.setItem('barber_design_settings', JSON.stringify(store.settings.design));
                 localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
 
                 let tenants = await getVerifiedGlobalTenants();
@@ -1135,7 +1187,6 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             
             try {
                 await window.appDB.saveSettings(store.settings);
-                localStorage.setItem('barber_design_settings', JSON.stringify(store.settings.design));
                 localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
                 if(btn) { let o = btn.innerHTML; btn.innerHTML = '<i data-lucide="check" style="width:18px;height:18px;"></i> Сохранено'; btn.style.background = 'rgba(46,213,115,0.2)'; lucide.createIcons(); setTimeout(() => { btn.innerHTML = o; btn.style.background = ''; lucide.createIcons(); }, 1500); }
             } catch(e) {
@@ -1152,10 +1203,18 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             let tenants = await window.appDB.getGlobalTenants();
             let myT = tenants.find(t => String(t.id) === String(window.appDB.tenantId));
             if(myT) {
-                myT.pin = newPin;
-                await window.appDB.saveGlobalTenants(tenants);
+                if (window.appDB.upsertGlobalTenant) {
+                    await window.appDB.upsertGlobalTenant({ id: myT.id, pin: newPin });
+                } else {
+                    myT.pin = newPin;
+                    await window.appDB.saveGlobalTenants(tenants);
+                }
                 alert('Пароль успешно изменен! Войдите в панель заново.');
                 sessionStorage.removeItem('adminAuth');
+                sessionStorage.removeItem('adminAuthTenantId');
+                if (window.BarberMobileBridge && window.BarberMobileBridge.clearSession) {
+                    try { await window.BarberMobileBridge.clearSession(); } catch (_) {}
+                }
                 location.reload();
             } else {
                 alert('Ошибка: ваш аккаунт не найден в глобальной базе.');
@@ -1227,7 +1286,6 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 localStorage.setItem('telegram_bot_name', botUsername);
                 store.settings.telegram_bot_name = botUsername;
                 await window.appDB.saveSettings(store.settings);
-                localStorage.setItem('barber_design_settings', JSON.stringify(store.settings.design));
                 localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
                 
             } catch(e) {
@@ -1275,7 +1333,6 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                             document.getElementById('set_tg_token').value = fullToken;
                             store.settings.telegram_bot_token = fullToken;
                             await window.appDB.saveSettings(store.settings);
-                localStorage.setItem('barber_design_settings', JSON.stringify(store.settings.design));
                 localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
                             
                             // Show step 3
@@ -1427,7 +1484,6 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             document.getElementById('set_tg_token').value = '';
             store.settings.telegram_bot_token = '';
             await window.appDB.saveSettings(store.settings);
-                localStorage.setItem('barber_design_settings', JSON.stringify(store.settings.design));
                 localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
             
             document.getElementById('tg-step-1').style.display = 'block';
@@ -1458,7 +1514,6 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             store.settings.sms_eskiz_password = document.getElementById('sms_eskiz_password').value;
             store.settings.sms_template = document.getElementById('sms_template').value.trim();
             await window.appDB.saveSettings(store.settings);
-                localStorage.setItem('barber_design_settings', JSON.stringify(store.settings.design));
                 localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
             if(btn) { let o = btn.innerHTML; btn.innerHTML = '<i data-lucide="check" style="width:18px;height:18px;"></i> Сохранено'; btn.style.background = 'rgba(46,213,115,0.2)'; lucide.createIcons(); setTimeout(() => { btn.innerHTML = o; btn.style.background = ''; lucide.createIcons(); }, 1500); }
         }
@@ -1492,39 +1547,37 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             try {
                 token = await getEskizToken(email, password);
             } catch(e) {
-                statusEl.innerHTML = '❌ Eskiz autentifikatsiya xatosi: ' + e.message;
+                statusEl.textContent = '❌ Eskiz autentifikatsiya xatosi: ' + (e && e.message ? e.message : 'Network error');
                 if(btn) btn.disabled = false;
                 return;
             }
             if(!token) {
-                statusEl.innerHTML = '❌ Token olinmadi. Email/parolni tekshiring.';
+                statusEl.textContent = '❌ Token olinmadi. Email/parolni tekshiring.';
                 if(btn) btn.disabled = false;
                 return;
             }
 
-            // Get tomorrow's date string YYYY-MM-DD
+            // Get tomorrow's local date string YYYY-MM-DD (no UTC shift!)
             const tomorrow = new Date();
             tomorrow.setDate(tomorrow.getDate() + 1);
-            const tomorrowStr = tomorrow.toISOString().split('T')[0];
+            const tomorrowStr = window.BookingLogic ? window.BookingLogic.getLocalIsoDate(tomorrow) : tomorrow.toISOString().split('T')[0];
 
             const bookings = await window.appDB.getBookings();
-            const tomorrowBookings = bookings.filter(b => b.date === tomorrowStr && b.phone && b.status !== 'cancelled');
+            const tomorrowBookings = bookings.filter(b => b && !b.isBreak && b.date === tomorrowStr && b.phone && b.status !== 'cancelled');
 
             if(tomorrowBookings.length === 0) {
-                statusEl.innerHTML = `✅ ${tomorrowStr} uchun bron yo'q.`;
+                statusEl.textContent = `✅ ${tomorrowStr} uchun bron yo'q.`;
                 if(btn) btn.disabled = false;
                 return;
             }
 
-            statusEl.innerHTML = `📤 ${tomorrowBookings.length} ta mijozga SMS yuborilmoqda...`;
+            statusEl.textContent = `📤 ${tomorrowBookings.length} ta mijozga SMS yuborilmoqda...`;
             let sent = 0, failed = 0;
 
             for(const b of tomorrowBookings) {
-                // Normalize phone: strip non-digits, ensure starts with 996 (Kyrgyzstan)
-                let phone = (b.phone || '').replace(/\D/g, '');
-                if(phone.startsWith('0')) phone = '996' + phone.slice(1);
-                if(!phone.startsWith('996')) phone = '996' + phone;
-                if(phone.length < 12) { failed++; continue; }
+                // Normalize phone cleanly for Eskiz.uz (Uzbekistan 998) while preserving explicit 998/996/7 prefixes
+                let phone = normalizeEskizPhone(b.phone);
+                if(!phone || phone.length < 11) { failed++; continue; }
 
                 let msg = template
                     .replace('{name}', b.name || '')
@@ -1552,18 +1605,50 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 }
             }
 
-            statusEl.innerHTML = `✅ Yuborildi: ${sent} ta. ❌ Xato: ${failed} ta.`;
+            statusEl.textContent = `✅ Yuborildi: ${sent} ta. ❌ Xato: ${failed} ta.`;
             if(btn) btn.disabled = false;
         }
 
-        function addDisabledDate() {
-            let val = document.getElementById('disable-date-input').value; if(!val) return;
-            if(!store.disabledDates) store.disabledDates = [];
-            if(!store.disabledDates.includes(val)) { store.disabledDates.push(val); localStorage.setItem(DB_DISABLED_DATES, JSON.stringify(store.disabledDates)); renderSettingsTab(); }
+        function normalizeEskizPhone(rawPhone) {
+            let phone = String(rawPhone || '').replace(/\D/g, '');
+            if (!phone) return '';
+            if (phone.startsWith('998') && phone.length === 12) return phone;
+            if (phone.startsWith('996') && phone.length === 12) return phone;
+            if (phone.startsWith('7') && phone.length === 11) return phone;
+            if (phone.startsWith('8') && phone.length === 11) return '7' + phone.slice(1);
+            if (phone.startsWith('0') && phone.length === 10) return '996' + phone.slice(1);
+            if (phone.length === 9) return '998' + phone; // Eskiz.uz is Uzbekistan's gateway: 9-digit local mobile -> 998...
+            return phone;
+        }
+
+        async function addDisabledDate() {
+            let input = document.getElementById('disable-date-input');
+            let val = input ? input.value : '';
+            if (!val) return;
+            const current = Array.isArray(store.settings && store.settings.disabledDates)
+                ? store.settings.disabledDates.slice()
+                : (Array.isArray(store.disabledDates) ? store.disabledDates.slice() : []);
+            if (!current.includes(val)) {
+                current.push(val);
+                current.sort();
+                store.disabledDates = current;
+                store.settings.disabledDates = current;
+                await window.appDB.saveSettings(store.settings);
+                localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
+                renderSettingsTab();
+            }
         }
         function removeDisabledDate(val) {
             showCustomConfirm('Удалить дату из списка?', async () => {
-                store.disabledDates = (store.disabledDates || []).filter(d => d !== val); localStorage.setItem(DB_DISABLED_DATES, JSON.stringify(store.disabledDates)); renderSettingsTab();
+                const current = Array.isArray(store.settings && store.settings.disabledDates)
+                    ? store.settings.disabledDates
+                    : (store.disabledDates || []);
+                const next = current.filter(d => d !== val);
+                store.disabledDates = next;
+                store.settings.disabledDates = next;
+                await window.appDB.saveSettings(store.settings);
+                localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
+                renderSettingsTab();
             });
         }
 
@@ -1589,11 +1674,11 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                         <div class="form-group" style="margin:0; flex: 1; min-width: 130px;">
                             <label>Валюта</label>
                             <select id="curr_${esc(s.id)}" class="form-control" style="appearance:auto; font-weight:700;">
-                                <option value="KGS" ${sCurr==='KGS'?'selected':''}>🇰🇬 сом (KGS)</option>
-                                <option value="RUB" ${sCurr==='RUB'?'selected':''}>🇷🇺 руб (RUB)</option>
-                                <option value="UZS" ${sCurr==='UZS'?'selected':''}>🇺🇿 сум (UZS)</option>
-                                <option value="KZT" ${sCurr==='KZT'?'selected':''}>🇰🇿 ₸ (KZT)</option>
-                                <option value="USD" ${sCurr==='USD'?'selected':''}>🇺🇸 $ (USD)</option>
+                                <option value="KGS" ${sCurr==='KGS'?'selected':''}>сом (KGS)</option>
+                                <option value="UZS" ${sCurr==='UZS'?'selected':''}>сум (UZS)</option>
+                                <option value="KZT" ${sCurr==='KZT'?'selected':''}>₸ (KZT)</option>
+                                <option value="RUB" ${sCurr==='RUB'?'selected':''}>руб (RUB)</option>
+                                <option value="USD" ${sCurr==='USD'?'selected':''}>$ (USD)</option>
                             </select>
                         </div>
                         <div class="form-group" style="margin:0; flex: 1; min-width: 130px;">
@@ -1824,10 +1909,11 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             const old = document.getElementById('booking-toast');
             if (old) old.remove();
             
-            const name = booking.name || 'Клиент';
-            const service = booking.service || '';
-            const time = booking.time || '';
-            const date = booking.date || '';
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
+            const name = esc(booking.name || 'Клиент');
+            const service = esc(booking.service || '');
+            const time = esc(booking.time || '');
+            const date = esc(booking.date || '');
             
             const toast = document.createElement('div');
             toast.id = 'booking-toast';
@@ -2033,12 +2119,32 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             const slotsMeta = BL
                 ? BL.buildRawAvailableTimesWithMeta(settings.openTime, settings.closeTime)
                 : [];
+            const slotOffsets = slotsMeta.map(s => s.minuteOffset);
+
+            // Поддерживаем нестандартные ручные минуты (например 10:15): раскладываем каждую запись в ближайший 30-мин слот-бакет
+            const placedBookingIds = new Set();
+            const bucketMap = {}; // key: `${slotIdx}::${mKey}` -> array of bookings starting in this 30m bucket
+            bookings.forEach(b => {
+                const mKey = String(b.masterId);
+                let targetIdx = slotsMeta.findIndex(s => s.time === b.time);
+                let bStart = (BL && BL.alignTimeToScheduleMinutes)
+                    ? BL.alignTimeToScheduleMinutes(b.time, slotOffsets)
+                    : -1;
+                if (targetIdx === -1 && bStart >= 0 && slotsMeta.length > 0) {
+                    targetIdx = slotsMeta.findIndex(s => bStart >= s.minuteOffset && bStart < s.minuteOffset + 30);
+                }
+                if (targetIdx !== -1) {
+                    const bKey = `${targetIdx}::${mKey}`;
+                    if (!bucketMap[bKey]) bucketMap[bKey] = [];
+                    bucketMap[bKey].push({ booking: b, startMin: bStart >= 0 ? bStart : slotsMeta[targetIdx].minuteOffset });
+                }
+            });
 
             // To handle rowspans, track skip counts per master
             let skipCells = {};
             mastersCopy.forEach(m => skipCells[String(m.id)] = 0);
 
-            slotsMeta.forEach(slotObj => {
+            slotsMeta.forEach((slotObj, slotIdx) => {
                 let ts = slotObj.time;
                 const isPast = BL ? BL.isSlotInPast(gridDate, slotObj.minuteOffset) : false;
                 html += `<tr><td style="color:var(--text-muted); font-size:0.9rem;${isPast ? 'opacity:0.45;' : ''}">${esc(ts)}</td>`;
@@ -2048,30 +2154,40 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                     let mDays = m.workingDays || [1,2,3,4,5,6,0];
                     let isWorking = mDays.includes(dayOfWeek);
 
-                    if (!isWorking) {
-                        html += `<td style="background: rgba(255,255,255,0.02); color: var(--text-muted); opacity: 0.5;">ВЫХОДНОЙ</td>`;
-                        return;
-                    }
-
                     if (skipCells[mKey] > 0) {
                         skipCells[mKey]--;
                         return; // Cell covered by rowspan
                     }
 
-                    let b = bookings.find(x => x.time === ts && String(x.masterId) === mKey);
-                    if (b) {
+                    const bucketItems = bucketMap[`${slotIdx}::${mKey}`] || [];
+                    const primary = bucketItems[0] || null;
+                    if (primary) {
+                        const b = primary.booking;
+                        bucketItems.forEach(it => placedBookingIds.add(String(it.booking.id)));
                         let duration = (BL && BL.getBookingDuration) ? BL.getBookingDuration(b, allServices) : (Number(b.duration) || 60);
-                        let chunks = Math.ceil(duration / 30);
-                        let rowSpan = Math.max(1, chunks);
+                        let endMin = primary.startMin + duration;
+                        let coveredSlots = Math.ceil((endMin - slotObj.minuteOffset) / 30);
+                        let maxRemaining = Math.max(1, slotsMeta.length - slotIdx);
+                        let rowSpan = Math.min(maxRemaining, Math.max(1, coveredSlots));
 
                         skipCells[mKey] = rowSpan - 1;
 
-                        let st = b.status || 'pending';
-                        let bdCol = 'var(--accent)'; let icon = '<i data-lucide="clock" style="width:14px;height:14px;color:var(--accent);"></i>';
-                        if (st === 'completed') { bdCol = '#2ed573'; icon = '<i data-lucide="check-circle" style="width:14px;height:14px;color:#2ed573;"></i>'; }
-                        else if (st === 'in_progress') { bdCol = '#1e90ff'; icon = '<i data-lucide="play-circle" style="width:14px;height:14px;color:#1e90ff;"></i>'; }
+                        const timeBadge = (b.time && b.time !== ts)
+                            ? `<span style="font-size:0.72rem;opacity:0.85;margin-right:3px;">${esc(b.time)}</span>`
+                            : '';
 
-                        html += `<td rowspan="${rowSpan}" draggable="true" ondragstart="dragBooking(event, '${esc(b.id)}')" class="grid-cell-booked timeline-card" style="border-color:${bdCol}; cursor: grab;" ondragend="this.classList.remove('dragging')"><div class="grid-cell-booked-inner" style="display:flex;align-items:center;justify-content:center;gap:4px;">${icon} ${esc(b.name)}</div><div class="grid-cell-booked-sub">${esc(b.service)}</div></td>`;
+                        if (b.isBreak) {
+                            html += `<td rowspan="${rowSpan}" class="grid-cell-booked timeline-card" style="border-color:#94a3b8; background:rgba(148,163,184,0.12);"><div class="grid-cell-booked-inner" style="display:flex;align-items:center;justify-content:center;gap:4px;">☕ ${timeBadge}${esc(b.name || 'Перерыв')}</div><div class="grid-cell-booked-sub">${duration} мин</div></td>`;
+                        } else {
+                            let st = b.status || 'pending';
+                            let bdCol = 'var(--accent)'; let icon = '<i data-lucide="clock" style="width:14px;height:14px;color:var(--accent);"></i>';
+                            if (st === 'completed') { bdCol = '#2ed573'; icon = '<i data-lucide="check-circle" style="width:14px;height:14px;color:#2ed573;"></i>'; }
+                            else if (st === 'in_progress') { bdCol = '#1e90ff'; icon = '<i data-lucide="play-circle" style="width:14px;height:14px;color:#1e90ff;"></i>'; }
+                            const extraCount = bucketItems.length > 1 ? ` <span style="font-size:0.7rem;opacity:0.8;">(+${bucketItems.length - 1})</span>` : '';
+                            html += `<td rowspan="${rowSpan}" draggable="true" ondragstart="dragBooking(event, '${esc(b.id)}')" class="grid-cell-booked timeline-card" style="border-color:${bdCol}; cursor: grab;" ondragend="this.classList.remove('dragging')"><div class="grid-cell-booked-inner" style="display:flex;align-items:center;justify-content:center;gap:4px;">${icon} ${timeBadge}${esc(b.name)}${extraCount}</div><div class="grid-cell-booked-sub">${esc(b.service)}</div></td>`;
+                        }
+                    } else if (!isWorking) {
+                        html += `<td style="background: rgba(255,255,255,0.02); color: var(--text-muted); opacity: 0.5;">ВЫХОДНОЙ</td>`;
                     } else if (isPast) {
                         html += `<td style="color:var(--text-muted); opacity:0.35; font-size:0.8rem; text-align:center;" title="Время прошло">—</td>`;
                     } else {
@@ -2081,6 +2197,15 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
                 html += '</tr>';
             });
+
+            // Показываем записи вне текущего диапазона часов работы (чтобы ни одна бронь не пропадала молча)
+            const unplaced = bookings.filter(b => !placedBookingIds.has(String(b.id)));
+            if (unplaced.length > 0) {
+                const colSpan = mastersCopy.length + 1;
+                const summary = unplaced.map(b => `${esc(b.time || '?')} · ${esc(b.name || 'Клиент')} (${esc(b.masterName || 'Любой')})`).join(' • ');
+                html += `<tr><td colspan="${colSpan}" style="padding:10px 12px; background:rgba(245,158,11,0.1); color:#b45309; font-size:0.82rem; font-weight:600;">⚠️ Записи вне текущих часов сетки: ${summary}</td></tr>`;
+            }
+
             container.innerHTML = html;
             if (window.lucide) try { lucide.createIcons(); } catch (_) {}
         }
@@ -2160,21 +2285,22 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         function renderProductsList(products) {
             const list = document.getElementById('admin-products-list');
             if(!list || !products) return;
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
             list.innerHTML = '';
             products.forEach(p => {
                 list.innerHTML += `<tr style="border-bottom:1px solid var(--border);">
-                    <td style="padding:15px; font-weight:500;">${p.name}</td>
+                    <td style="padding:15px; font-weight:500;">${esc(p.name)}</td>
                     <td style="padding:15px; color:var(--text-muted);">${fmtAdminPrice(p.buyPrice, p.currency)}</td>
                     <td style="padding:15px; color:#2ed573;">${fmtAdminPrice(p.sellPrice, p.currency)}</td>
                     <td style="padding:15px;">
                         <div style="display:flex;align-items:center;gap:8px;">
-                            <button class="btn-danger" style="padding:4px 10px;" onclick="changeProductCount('${p.id}',-1)">−</button>
-                            <span>${p.count}</span>
-                            <button class="btn" style="padding:4px 10px;width:auto;" onclick="changeProductCount('${p.id}',1)">+</button>
+                            <button class="btn-danger" style="padding:4px 10px;" onclick="changeProductCount('${esc(p.id)}',-1)">−</button>
+                            <span>${Number(p.count) || 0}</span>
+                            <button class="btn" style="padding:4px 10px;width:auto;" onclick="changeProductCount('${esc(p.id)}',1)">+</button>
                         </div>
                     </td>
                     <td style="padding:15px;">
-                        <button class="btn-danger" onclick="deleteProduct('${p.id}')">Удалить</button>
+                        <button class="btn-danger" onclick="deleteProduct('${esc(p.id)}')">Удалить</button>
                     </td>
                 </tr>`;
             });
@@ -2195,6 +2321,10 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 count: cnt
             };
             store.products.push(newP);
+            if (store.settings && store.settings.productsCleared) {
+                store.settings.productsCleared = false;
+                await window.appDB.saveSettings(store.settings);
+            }
             await window.appDB.saveProducts(store.products);
             document.getElementById('add_prod_name').value = '';
             document.getElementById('add_prod_buy').value = '';
@@ -2205,8 +2335,12 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
         async function deleteProduct(id) {
             showCustomConfirm('Удалить товар?', async () => {
-                store.products = store.products.filter(p => p.id !== id);
+                store.products = store.products.filter(p => String(p.id) !== String(id));
                 await window.appDB.saveProducts(store.products);
+                if (store.products.length === 0) {
+                    store.settings.productsCleared = true;
+                    await window.appDB.saveSettings(store.settings);
+                }
                 renderProductsList(store.products);
             });
         }
@@ -2228,6 +2362,14 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                     let mObj = (masters || []).find(m => String(m.id) === mId);
                     let share = mObj && mObj.share != null ? (Number(mObj.share) || 0) : 50;
                     mRev[mId].salary += val * (share / 100);
+                    if (Array.isArray(b.purchases) && b.purchases.length) {
+                        const prodShare = mObj && mObj.productShare != null ? (Number(mObj.productShare) || 0) : 0;
+                        b.purchases.forEach(pr => {
+                            const pVal = toAdminBaseAmount(pr.sellPrice, pr.currency || b.currency);
+                            mRev[mId].total += pVal;
+                            mRev[mId].salary += pVal * (prodShare / 100);
+                        });
+                    }
                 }
             });
 
@@ -2288,7 +2430,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
         async function deleteReview(id) {
             showCustomConfirm('Удалить этот отзыв?', async () => {
-                store.reviews = store.reviews.filter(r => r.id !== id);
+                store.reviews = store.reviews.filter(r => String(r.id) !== String(id));
                 await window.appDB.saveReviews(store.reviews);
                 renderAdminReviews(store.reviews);
             });
@@ -2342,6 +2484,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         function renderMastersList(masters) {
             const list = document.getElementById('admin-masters-list');
             if (!list || !masters) return;
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
             if (masters.length === 0) {
                 list.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:20px;">Мастера ещё не добавлены</p>';
                 return;
@@ -2349,9 +2492,13 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             list.innerHTML = masters.map(m => {
                 const isActive = m.active !== false;
                 const borderColor = isActive ? 'var(--accent)' : 'var(--border)';
+                const safeId = esc(m.id);
+                const safeName = esc(m.name || 'Мастер');
+                const safeDesc = esc(m.description || '');
+                const safePhoto = esc(m.photo || '');
                 const ava = m.photo
-                    ? `<img src="${m.photo}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid ${borderColor};flex-shrink:0;">`
-                    : `<div style="width:52px;height:52px;border-radius:50%;background:var(--overlay-mid);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:bold;color:var(--accent);flex-shrink:0;border:2px solid ${borderColor};">${m.name.charAt(0).toUpperCase()}</div>`;
+                    ? `<img src="${safePhoto}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid ${borderColor};flex-shrink:0;">`
+                    : `<div style="width:52px;height:52px;border-radius:50%;background:var(--overlay-mid);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:bold;color:var(--accent);flex-shrink:0;border:2px solid ${borderColor};">${esc((m.name || 'М').charAt(0).toUpperCase())}</div>`;
 
                 const dayPills = DAY_LABELS.map((d, i) => {
                     const on = (m.workingDays || []).includes(i);
@@ -2374,49 +2521,49 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                             ${ava}
                             <div style="min-width:0;">
                                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-                                    <h4 style="margin:0;">${m.name}</h4>
+                                    <h4 style="margin:0;">${safeName}</h4>
                                     ${statusBadge}
                                 </div>
-                                ${m.description ? `<p style="color:var(--text-muted);font-size:0.82rem;margin:0 0 7px;">${m.description}</p>` : ''}
+                                ${m.description ? `<p style="color:var(--text-muted);font-size:0.82rem;margin:0 0 7px;">${safeDesc}</p>` : ''}
                                 <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px;">${dayPills}</div>
-                                <small style="color:var(--text-muted);">Услуги: <b style="color:var(--accent)">${m.share}%</b> &nbsp;|&nbsp; Товары: <b style="color:var(--accent)">${m.productShare || 0}%</b></small>
+                                <small style="color:var(--text-muted);">Услуги: <b style="color:var(--accent)">${Number(m.share) || 0}%</b> &nbsp;|&nbsp; Товары: <b style="color:var(--accent)">${Number(m.productShare) || 0}%</b></small>
                             </div>
                         </div>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0;">
-                            <button class="btn btn-outline" onclick="toggleMasterActive('${m.id}')" style="margin:0;padding:6px 12px;width:auto;font-size:0.8rem;">${isActive ? '⏸ Пауза' : '▶ Активировать'}</button>
-                            <button class="btn btn-outline" onclick="toggleMasterEdit('${m.id}')" style="margin:0;padding:6px 12px;width:auto;font-size:0.8rem;">✏ Изменить</button>
-                            <button class="btn-danger" onclick="deleteMaster('${m.id}')" style="padding:6px 12px;width:auto;font-size:0.8rem;">Удалить</button>
+                            <button class="btn btn-outline" onclick="toggleMasterActive('${safeId}')" style="margin:0;padding:6px 12px;width:auto;font-size:0.8rem;">${isActive ? '⏸ Пауза' : '▶ Активировать'}</button>
+                            <button class="btn btn-outline" onclick="toggleMasterEdit('${safeId}')" style="margin:0;padding:6px 12px;width:auto;font-size:0.8rem;">✏ Изменить</button>
+                            <button class="btn-danger" onclick="deleteMaster('${safeId}')" style="padding:6px 12px;width:auto;font-size:0.8rem;">Удалить</button>
                         </div>
                     </div>
-                    <div id="edit-form-${m.id}" style="display:none;margin-top:15px;padding-top:15px;border-top:1px solid var(--border);">
+                    <div id="edit-form-${safeId}" style="display:none;margin-top:15px;padding-top:15px;border-top:1px solid var(--border);">
                         <div class="flex-row" style="margin-bottom:10px;">
                             <div class="form-group" style="margin:0;flex:2;">
                                 <label style="display:block;margin-bottom:4px;font-size:0.8rem;color:var(--text-muted);">Имя</label>
-                                <input type="text" id="edit_name_${m.id}" class="form-control" value="${m.name}">
+                                <input type="text" id="edit_name_${safeId}" class="form-control" value="${safeName}">
                             </div>
                             <div class="form-group" style="margin:0;flex:1;">
                                 <label style="display:block;margin-bottom:4px;font-size:0.8rem;color:var(--text-muted);">Доля услуги (%)</label>
-                                <input type="number" id="edit_share_${m.id}" class="form-control" value="${m.share}">
+                                <input type="number" id="edit_share_${safeId}" class="form-control" value="${Number(m.share) || 0}">
                             </div>
                             <div class="form-group" style="margin:0;flex:1;">
                                 <label style="display:block;margin-bottom:4px;font-size:0.8rem;color:var(--text-muted);">Доля товары (%)</label>
-                                <input type="number" id="edit_pshare_${m.id}" class="form-control" value="${m.productShare || 0}">
+                                <input type="number" id="edit_pshare_${safeId}" class="form-control" value="${Number(m.productShare) || 0}">
                             </div>
                         </div>
                         <div class="form-group" style="margin-bottom:10px;">
                             <label style="display:block;margin-bottom:4px;font-size:0.8rem;color:var(--text-muted);">Специализация / описание</label>
-                            <input type="text" id="edit_desc_${m.id}" class="form-control" value="${(m.description || '').replace(/"/g, '&quot;')}">
+                            <input type="text" id="edit_desc_${safeId}" class="form-control" value="${safeDesc}">
                         </div>
                         <div class="form-group" style="margin-bottom:10px;">
                             <label style="display:block;margin-bottom:4px;font-size:0.8rem;color:var(--text-muted);">Фото</label>
                             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-                                <input type="text" id="edit_photo_${m.id}" class="form-control" value="${(m.photo || '').replace(/"/g, '&quot;')}" placeholder="Ссылка (URL)" style="flex:1;min-width:150px;">
+                                <input type="text" id="edit_photo_${safeId}" class="form-control" value="${safePhoto}" placeholder="Ссылка (URL)" style="flex:1;min-width:150px;">
                                 <label class="btn btn-outline" style="margin:0;padding:8px 14px;width:auto;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;">
                                     📁 С ПК
-                                    <input type="file" accept="image/*" style="display:none;" onchange="handleMasterPhotoUpload(this,'edit_photo_${m.id}','edit_preview_${m.id}')">
+                                    <input type="file" accept="image/*" style="display:none;" onchange="handleMasterPhotoUpload(this,'edit_photo_${safeId}','edit_preview_${safeId}')">
                                 </label>
                             </div>
-                            ${m.photo ? `<img id="edit_preview_${m.id}" src="${m.photo}" style="margin-top:8px;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);">` : `<img id="edit_preview_${m.id}" style="display:none;margin-top:8px;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);">`}
+                            ${m.photo ? `<img id="edit_preview_${safeId}" src="${safePhoto}" style="margin-top:8px;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);">` : `<img id="edit_preview_${safeId}" style="display:none;margin-top:8px;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);">`}
                         </div>
                         <div style="margin-bottom:12px;">
                             <label style="display:block;margin-bottom:8px;font-size:0.8rem;color:var(--text-muted);">Рабочие дни</label>
@@ -2622,6 +2769,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             };
 
             let savedEntry = newBooking;
+            window._adminSuppressedBookingIds = window._adminSuppressedBookingIds || new Set();
+            window._adminSuppressedBookingIds.add(String(newBooking.id));
             try {
                 const result = await window.appDB.commitNewBooking(newBooking, {
                     masters: store.masters,
@@ -2633,6 +2782,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 store.bookings = result.items;
                 savedEntry = result.entry || newBooking;
             } catch (e) {
+                window._adminSuppressedBookingIds.delete(String(newBooking.id));
                 alert(e.message || 'Этот слот уже занят или данные некорректны.');
                 return;
             }
