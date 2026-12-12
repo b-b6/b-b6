@@ -1356,13 +1356,16 @@ const i18n = {
                     id: String(committedEntry.id || bookingData.id || ''),
                     tenantId: String((window.appDB && window.appDB.tenantId) || ''),
                     shopName: (stNowSave && (stNowSave.shopName || stNowSave.soloMasterName)) || 'Барбершоп',
-                    serviceName: bookingData.serviceName || '',
+                    serviceName: bookingData.serviceRuName || committedEntry.service || '',
                     masterName: bookingData.masterName || '',
+                    price: bookingData.price || 0,
+                    currency: bookingData.currency || (stNowSave && stNowSave.currency) || 'KGS',
+                    isSolo: isSoloBookingMode(),
                     date: bookingData.date || '',
                     time: bookingData.time || '',
                     createdAt: Date.now()
                 };
-                const filteredRec = (Array.isArray(recents) ? recents : []).filter(r => r && r.id !== summaryRec.id);
+                const filteredRec = (Array.isArray(recents) ? recents : []).filter(r => r && String(r.id) !== String(summaryRec.id));
                 filteredRec.unshift(summaryRec);
                 localStorage.setItem('my_recent_bookings', JSON.stringify(filteredRec.slice(0, 12)));
             } catch (e) {}
@@ -1627,9 +1630,16 @@ const i18n = {
                 }
             }
 
-            // 2. Удаляем из истории браузера данного клиента
+            // 2. Удаляем из истории браузера данного клиента (и из my_recent_bookings главного меню)
             let h = getDB(DB_MY_HISTORY).filter(x => String(x) !== String(id));
             saveDB(DB_MY_HISTORY, h);
+            try {
+                const recents = JSON.parse(localStorage.getItem('my_recent_bookings') || '[]');
+                if (Array.isArray(recents)) {
+                    const nextRec = recents.filter(r => r && String(r.id) !== String(id));
+                    localStorage.setItem('my_recent_bookings', JSON.stringify(nextRec));
+                }
+            } catch (e) {}
 
             // 3. Мгновенно обновляем интерфейс
             loadMyBookings();

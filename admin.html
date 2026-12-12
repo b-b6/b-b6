@@ -9,7 +9,7 @@
     <link rel="manifest" href="site.webmanifest">
     <link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/pwa-icon-192.png">
-    <title>Админ Панель — BarberMap KG</title>
+    <title>Админ Панель — BarberMap</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="barbershops_kg.js?v=16"></script>
@@ -18,7 +18,7 @@
     <script src="assets/booking-logic.js?v=11"></script>
     <!-- Import DB Layer & Mobile Bridge -->
     <script src="assets/db.js?v=19"></script>
-    <script src="assets/mobile-bridge.js?v=20"></script>
+    <script src="assets/mobile-bridge.js?v=21"></script>
     <!-- Leaflet Interactive Map for Pinning Barbershop Coordinates -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -48,38 +48,57 @@
         body.auth-locked { overflow: hidden; height: 100dvh; }
         body.auth-locked header.admin-header,
         body.auth-locked main.admin-container { display: none !important; }
+        .admin-more-wrap { position: relative; display: inline-flex; align-items: center; }
+        .admin-more-menu {
+            display: none; position: absolute; top: calc(100% + 6px); right: 0; min-width: 195px;
+            background: #ffffff; border: 1px solid #dce4f0; border-radius: 14px; padding: 6px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14); z-index: 300; flex-direction: column; gap: 3px;
+        }
+        .admin-more-wrap.open .admin-more-menu { display: flex; }
+        .admin-more-menu .tab { width: 100%; text-align: left; border-radius: 9px; padding: 9px 12px; font-size: 0.85rem; }
     </style>
 </head>
 <body class="auth-locked">
     <div id="auth-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#f5f7fb; z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px;">
-        <div class="admin-card" style="width:100%; max-width:420px; text-align:center; padding:26px 22px; box-shadow:0 12px 36px rgba(15,23,42,0.10);">
-            <div style="width:48px;height:48px;border-radius:14px;background:#eff6ff;border:1px solid #bfdbfe;color:#2563eb;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem;margin:0 auto 12px;">🏢</div>
+        <div class="admin-card" style="width:100%; max-width:410px; text-align:center; padding:26px 22px; box-shadow:0 12px 36px rgba(15,23,42,0.10); border-radius:22px;">
+            <div style="width:46px;height:46px;border-radius:13px;background:#eff6ff;border:1px solid #bfdbfe;color:#2563eb;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;margin:0 auto 12px;">🏢</div>
             <h3 style="margin-bottom:4px; color:var(--text-main);">Кабинет салона</h3>
-            <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:14px;">Вход для владельца барбершопа</p>
+            <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:16px;">Войдите, чтобы управлять записями</p>
 
-            <a href="app.html?request_access=owner" style="display:flex; align-items:center; justify-content:center; gap:6px; width:100%; margin-bottom:14px; padding:11px 14px; border-radius:12px; background:#2563eb; color:#ffffff; font-size:0.88rem; font-weight:700; text-decoration:none;">
-                Зарегистрировать салон →
-            </a>
+            <button type="button" id="admin-google-login-btn" onclick="checkAdminGoogleLogin()" style="width:100%; height:44px; border-radius:12px; border:1px solid #dce4f0; background:#ffffff; color:#0f172a; font-family:inherit; font-size:0.88rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:9px; margin-bottom:12px;">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                <span>Войти через Google</span>
+            </button>
+
+            <div style="display:flex; align-items:center; gap:10px; margin:12px 0; color:#94a3b8; font-size:0.78rem; font-weight:600;">
+                <span style="flex:1; height:1px; background:#e5eaf2;"></span>
+                <span>или</span>
+                <span style="flex:1; height:1px; background:#e5eaf2;"></span>
+            </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#f1f5f9; padding:4px; border-radius:11px; margin:4px 0 12px;">
-                <button type="button" id="admin-tab-email" onclick="switchAdminOverlayMode('email')" style="border:none; border-radius:8px; padding:8px 6px; font-size:0.75rem; font-weight:800; cursor:pointer; background:#0f172a; color:#ffffff; white-space:nowrap;">📧 Email и пароль</button>
-                <button type="button" id="admin-tab-pin" onclick="switchAdminOverlayMode('pin')" style="border:none; border-radius:8px; padding:8px 6px; font-size:0.75rem; font-weight:700; cursor:pointer; background:transparent; color:#475569; white-space:nowrap;">🔑 ID и PIN (старый)</button>
+                <button type="button" id="admin-tab-email" onclick="switchAdminOverlayMode('email')" style="border:none; border-radius:8px; padding:8px 6px; font-size:0.78rem; font-weight:800; cursor:pointer; background:#0f172a; color:#ffffff; white-space:nowrap;">Email и пароль</button>
+                <button type="button" id="admin-tab-pin" onclick="switchAdminOverlayMode('pin')" style="border:none; border-radius:8px; padding:8px 6px; font-size:0.78rem; font-weight:700; cursor:pointer; background:transparent; color:#475569; white-space:nowrap;">ID и PIN</button>
             </div>
 
             <div id="admin-email-pane">
                 <input type="email" id="admin-email-login-input" class="form-control" placeholder="salon@gmail.com" autocomplete="email" style="margin-bottom:10px;">
                 <input type="password" id="admin-pass-login-input" class="form-control" placeholder="Пароль" autocomplete="current-password" onkeydown="if(event.key==='Enter')checkAdminEmailLogin()" style="margin-bottom:12px;">
-                <button type="button" id="admin-email-login-btn" class="btn" style="width:100%" onclick="checkAdminEmailLogin()">Войти по Email →</button>
+                <button type="button" id="admin-email-login-btn" class="btn" style="width:100%" onclick="checkAdminEmailLogin()">Войти →</button>
             </div>
 
             <div id="admin-pin-pane" style="display:none;">
-                <input type="text" id="email-input" class="form-control" inputmode="numeric" pattern="[0-9]*" placeholder="Цифровой ID салона (напр. 1001)" oninput="this.value=this.value.replace(/\D/g,'')" style="margin-bottom:10px;">
-                <input type="password" id="pin-input" class="form-control" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="4-значный пароль (4 цифры)" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" style="margin-bottom:12px;">
-                <button type="button" class="btn" style="width:100%" onclick="checkPin()">Войти по ID и PIN</button>
+                <input type="text" id="email-input" class="form-control" inputmode="numeric" pattern="[0-9]*" placeholder="Цифровой ID (напр. 1001)" oninput="this.value=this.value.replace(/\D/g,'')" style="margin-bottom:10px;">
+                <input type="password" id="pin-input" class="form-control" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="4-значный PIN" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" onkeydown="if(event.key==='Enter')checkPin()" style="margin-bottom:12px;">
+                <button type="button" class="btn" style="width:100%" onclick="checkPin()">Войти →</button>
             </div>
 
             <p id="pin-error" style="color:var(--danger); margin-top:12px; display:none; font-size:0.85rem; font-weight:600;">Доступ запрещён: проверьте данные</p>
-            <a href="app.html?switch_role=1" style="display:inline-block; margin-top:14px; font-size:0.84rem; color:var(--accent); text-decoration:none; font-weight:700;">← Назад в меню</a>
+            <div style="display:flex; align-items:center; justify-content:center; gap:14px; margin-top:15px; font-size:0.82rem; font-weight:700;">
+                <a href="app.html?switch_role=1" style="color:var(--text-muted); text-decoration:none;">← В меню</a>
+                <span style="color:#cbd5e1;">·</span>
+                <a href="app.html?request_access=owner" style="color:var(--accent); text-decoration:none;">Создать кабинет</a>
+            </div>
         </div>
     </div>
 
@@ -94,13 +113,18 @@
         <div class="tabs">
             <div class="tab active" onclick="switchAdminTab('bookings', this)" data-i18n="tab_bookings">Записи</div>
             <div class="tab" onclick="switchAdminTab('masters', this)" data-i18n="tab_masters">Мастера</div>
-            <div class="tab" onclick="switchAdminTab('services', this)" data-i18n="tab_services">Услуги и Цены</div>
-            <div class="tab" onclick="switchAdminTab('clients', this)" data-i18n="tab_clients">Клиенты (CRM)</div>
-            <div class="tab" onclick="switchAdminTab('stats', this)" data-i18n="tab_stats">Статистика</div>
-            <div class="tab" onclick="switchAdminTab('products', this)" data-i18n="tab_products">Склад (Товары)</div>
-            <div class="tab" onclick="switchAdminTab('reviews', this)" data-i18n="tab_reviews">Отзывы</div>
-            <div class="tab" onclick="switchAdminTab('coworking', this)" data-i18n="tab_coworking">💺 Аренда кресел</div>
+            <div class="tab" onclick="switchAdminTab('services', this)" data-i18n="tab_services">Услуги</div>
+            <div class="tab" onclick="switchAdminTab('clients', this)" data-i18n="tab_clients">Клиенты</div>
             <div class="tab" onclick="switchAdminTab('settings', this)" data-i18n="tab_settings">Настройки</div>
+            <div class="admin-more-wrap" id="admin-more-wrap">
+                <button type="button" class="tab" id="admin-more-btn" onclick="toggleAdminMoreMenu(event)" style="border:none; font-family:inherit; display:inline-flex; align-items:center; gap:4px;">Ещё ▾</button>
+                <div class="admin-more-menu" id="admin-more-menu">
+                    <div class="tab" onclick="switchAdminTab('stats', this)" data-i18n="tab_stats">Статистика</div>
+                    <div class="tab" onclick="switchAdminTab('products', this)" data-i18n="tab_products">Склад (Товары)</div>
+                    <div class="tab" onclick="switchAdminTab('reviews', this)" data-i18n="tab_reviews">Отзывы</div>
+                    <div class="tab" onclick="switchAdminTab('coworking', this)" data-i18n="tab_coworking">💺 Аренда кресел</div>
+                </div>
+            </div>
         </div>
         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
             <button id="notif-toggle-btn" onclick="toggleNotifications()" style="border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.78rem; font-weight: 700; transition: var(--transition); background: #eff6ff; color: #2563eb;">🔕 ВЫКЛ</button>
@@ -108,7 +132,8 @@
                 <option value="ru">Русский</option><option value="kg">Кыргызча</option><option value="uz">O'zbek</option><option value="kz">Қазақша</option><option value="en">English</option>
             </select>
             <a href="index.html" id="nav-back-to-booking" style="color: #0f172a; text-decoration: none; font-size: 0.8rem; font-weight: 700; white-space:nowrap; padding: 6px 13px; border: 1px solid #dce4f0; border-radius: 999px; background: #f1f5f9;" data-i18n="nav_back">На сайт записи</a>
-            <button onclick="logoutOwnerAccount()" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; padding: 6px 13px; border-radius: 999px; cursor: pointer; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;" title="Выйти в главное меню" data-i18n="menu_btn">← Меню</button>
+            <a href="app.html?client=1" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; padding: 6px 13px; border-radius: 999px; text-decoration: none; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; white-space:nowrap;" title="Перейти в главное меню (сессия сохраняется)" data-i18n="menu_btn">← Меню</a>
+            <button type="button" onclick="confirmOwnerLogout()" style="background: #fff; color: #64748b; border: 1px solid #dce4f0; padding: 6px 11px; border-radius: 999px; cursor: pointer; font-size: 0.78rem; font-weight: 700; white-space:nowrap;" title="Выйти из аккаунта">Выйти</button>
         </div>
     </header>
 
@@ -223,11 +248,13 @@
                 <div style="background: rgba(22,163,74,0.08); border: 1px solid rgba(22,163,74,0.3); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
                     <label style="display:flex; align-items:center; gap:9px; font-weight:700; color:#15803d; cursor:pointer; margin:0; font-size:0.92rem;">
                         <input type="checkbox" id="manual_send_wa" checked style="width:18px; height:18px; accent-color:#16a34a;">
-                        <span>💬 Сактагандан кийин дароо WhatsApp чатка өтүү (кыргызча талон)</span>
+                        <span>💬 Сразу открыть WhatsApp-чат с талоном</span>
                     </label>
                     <select id="manual_wa_lang" class="form-control" style="width:auto; min-width:170px; padding:7px 10px; font-weight:700; appearance:auto;" onchange="try{localStorage.setItem('barber_manual_wa_lang',this.value)}catch(e){}">
-                        <option value="kg" selected>🇰🇬 Кыргызча талон</option>
-                        <option value="ru">🇷🇺 Русский талон</option>
+                        <option value="kg">Кыргызча талон</option>
+                        <option value="ru">Русский талон</option>
+                        <option value="uz">O'zbekcha талон</option>
+                        <option value="kz">Қазақша талон</option>
                     </select>
                 </div>
                 <button class="btn" style="width: auto; padding: 14px 30px; display:inline-flex; align-items:center; gap:8px;" onclick="addManualBooking()"><i data-lucide="file-plus" style="width:18px;height:18px;"></i> Добавить запись</button>
@@ -851,7 +878,7 @@
         </div>
     </main>
 
-    <script src="assets/admin.js?v=16"></script>
+    <script src="assets/admin.js?v=17"></script>
 
     <!-- CUSTOM CONFIRM MODAL HTML structure -->
     <div id="customConfirmModal" class="modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index:999999; display:none; align-items: center; justify-content: center; background: rgba(12,25,44,0.55); backdrop-filter: blur(6px); transition: opacity 0.25s ease; opacity: 0;">

@@ -434,13 +434,14 @@ window.saveSoloProfile = async function (showToast) {
 window.shiftScheduleDate = function (daysDelta) {
     const dateInput = document.getElementById('solo-schedule-date');
     if (!dateInput) return;
-    const cur = dateInput.value ? new Date(dateInput.value) : new Date();
+    const cur = dateInput.value ? new Date(dateInput.value + 'T12:00:00') : new Date();
     cur.setDate(cur.getDate() + daysDelta);
     const yyyy = cur.getFullYear();
     const mm = String(cur.getMonth() + 1).padStart(2, '0');
     const dd = String(cur.getDate()).padStart(2, '0');
     dateInput.value = `${yyyy}-${mm}-${dd}`;
     renderSoloSchedule();
+    if (typeof window.renderSoloWeekStrip === 'function') window.renderSoloWeekStrip();
 };
 
 async function refreshBookingsAndRender() {
@@ -789,7 +790,12 @@ window.openAddBookingModal = async function (prefillTime) {
     if (waLangEl) {
         try {
             const savedWaLang = localStorage.getItem('barber_manual_wa_lang');
-            waLangEl.value = (savedWaLang === 'ru' || savedWaLang === 'kg') ? savedWaLang : 'kg';
+            if (savedWaLang && ['ru', 'kg', 'uz', 'kz'].includes(savedWaLang)) {
+                waLangEl.value = savedWaLang;
+            } else {
+                const activeCurr = window.BarberCurrency ? window.BarberCurrency.getActive() : 'KGS';
+                waLangEl.value = activeCurr === 'UZS' ? 'uz' : (activeCurr === 'KZT' ? 'kz' : 'kg');
+            }
         } catch (e) { waLangEl.value = 'kg'; }
     }
 

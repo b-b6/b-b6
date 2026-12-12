@@ -190,13 +190,20 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         };
 
         async function getVerifiedGlobalTenants() {
-            let tenants = await window.appDB.getGlobalTenants();
+            let tenants = [];
+            try {
+                tenants = await window.appDB.getGlobalTenants();
+            } catch (e) {}
             if (!Array.isArray(tenants) || tenants.length === 0) {
-                tenants = [
+                // Никогда не перезаписываем глобальную облачную базу при сбое сети — отдаём фоллбэк только в память
+                const fallback = [
                     { id: '1001', email: '1001', pin: '1001', role: 'owner', shopName: 'Shine Barbershop', catalogId: 'shine_barbershop', createdAt: new Date().toISOString() },
                     { id: '2001', email: '2001', pin: '2001', role: 'master', shopName: 'Азамат (Top Barber)', createdAt: new Date().toISOString() }
                 ];
-                await window.appDB.saveGlobalTenants(tenants);
+                if (!window.appDB || !window.appDB.useFirebase) {
+                    try { localStorage.setItem('global_saas_tenants', JSON.stringify(fallback)); } catch (_) {}
+                }
+                return fallback;
             }
             return tenants;
         }
@@ -289,6 +296,16 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                     const catId = (tenantRecord && tenantRecord.catalogId) || activeTenantId;
                     window.BarberCurrency.autoSelectByCountry(catId, store.settings.city);
                 }
+                const waLangSelect = document.getElementById('manual_wa_lang');
+                if (waLangSelect) {
+                    const savedWa = localStorage.getItem('barber_manual_wa_lang');
+                    if (savedWa && ['kg', 'ru', 'uz', 'kz'].includes(savedWa)) {
+                        waLangSelect.value = savedWa;
+                    } else {
+                        const activeCurr = window.BarberCurrency ? window.BarberCurrency.getActive() : (store.settings.currency || 'KGS');
+                        waLangSelect.value = activeCurr === 'UZS' ? 'uz' : (activeCurr === 'KZT' ? 'kz' : (currentAdminLang === 'ru' ? 'ru' : 'kg'));
+                    }
+                }
 
                 const resolvedShopName = (store.settings.shopName && store.settings.shopName !== 'Брутальный Барбершоп')
                     ? store.settings.shopName
@@ -361,6 +378,42 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 });
             }
             window.location.href = `admin.html?id=${encodeURIComponent(t.id)}`;
+        }
+
+        async function checkAdminGoogleLogin() {
+            const errEl = document.getElementById('pin-error');
+            const btn = document.getElementById('admin-google-login-btn');
+            if (errEl) errEl.style.display = 'none';
+            const prevHtml = btn ? btn.innerHTML : '';
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ Вход через Google...'; }
+            try {
+                if (!window.appDB || !window.appDB.initPromise) throw new Error('Firebase Auth недоступен');
+                await window.appDB.initPromise;
+                const { getAuth, GoogleAuthProvider, signInWithPopup } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js');
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                const res = await signInWithPopup(getAuth(window.appDB.app), provider);
+                const user = res && res.user ? res.user : null;
+                if (!user || !user.email) throw new Error('Не удалось получить Email из Google');
+                const tenants = await getVerifiedGlobalTenants();
+                const urlParams = new URLSearchParams(window.location.search);
+                const urlTid = urlParams.get('id') || urlParams.get('shop');
+                let matched = window.appDB.resolvePartnerTenant(user, tenants, 'owner', urlTid);
+                if (!matched && window.appDB.isSuperAdminEmail && window.appDB.isSuperAdminEmail(user.email) && urlTid) {
+                    matched = tenants.find(x => String(x.id) === String(urlTid) && (x.role || 'owner') === 'owner');
+                }
+                if (!matched) {
+                    throw new Error('К этому Google-аккаунту ещё не привязан кабинет салона. Создайте кабинет в главном меню.');
+                }
+                await completeAdminOverlayLogin(matched, user);
+            } catch (e) {
+                if (errEl) {
+                    errEl.textContent = (window.appDB && window.appDB.mapAuthError) ? window.appDB.mapAuthError(e) : ((e && e.message) || 'Не удалось войти через Google.');
+                    errEl.style.display = 'block';
+                }
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = prevHtml; }
+            }
         }
 
         async function checkAdminEmailLogin() {
@@ -575,13 +628,49 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
         document.addEventListener('DOMContentLoaded', initAdmin);
 
+        function showAdminNotice(msg, isError) {
+            const old = document.getElementById('admin-inline-toast');
+            if (old) old.remove();
+            const el = document.createElement('div');
+            el.id = 'admin-inline-toast';
+            el.textContent = msg;
+            el.style.cssText = `position:fixed; bottom:84px; right:20px; z-index:99999; background:${isError ? '#c13515' : '#0f172a'}; color:#ffffff; padding:11px 16px; border-radius:12px; font-size:0.86rem; font-weight:700; box-shadow:0 10px 28px rgba(15,23,42,0.22);`;
+            document.body.appendChild(el);
+            setTimeout(() => { if (el.parentElement) el.remove(); }, 2600);
+        }
+
+        function toggleAdminMoreMenu(ev) {
+            if (ev) ev.stopPropagation();
+            const wrap = document.getElementById('admin-more-wrap');
+            if (wrap) wrap.classList.toggle('open');
+        }
+        document.addEventListener('click', () => {
+            const wrap = document.getElementById('admin-more-wrap');
+            if (wrap) wrap.classList.remove('open');
+        });
+
+        function confirmOwnerLogout() {
+            if (typeof showCustomConfirm === 'function') {
+                showCustomConfirm('Выйти из аккаунта салона?', () => logoutOwnerAccount());
+            } else if (confirm('Выйти из аккаунта салона?')) {
+                logoutOwnerAccount();
+            }
+        }
+
         function switchAdminTab(tabName, element) {
             document.querySelectorAll('.admin-header .tab').forEach(t => t.classList.remove('active'));
-            if (element) {
+            const moreWrap = document.getElementById('admin-more-wrap');
+            const moreBtn = document.getElementById('admin-more-btn');
+            if (moreWrap) moreWrap.classList.remove('open');
+            const secondaryTabs = ['stats', 'products', 'reviews', 'coworking'];
+            if (element && !secondaryTabs.includes(tabName)) {
                 element.classList.add('active');
             } else {
                 const topMatch = document.querySelector(`.admin-header .tab[onclick*="switchAdminTab('${tabName}'"]`);
                 if (topMatch) topMatch.classList.add('active');
+            }
+            if (moreBtn && secondaryTabs.includes(tabName)) {
+                moreBtn.classList.add('active');
             }
             document.querySelectorAll('.admin-bnav-btn').forEach(b => {
                 b.classList.toggle('active', b.getAttribute('data-admin-tab') === tabName);
@@ -1772,31 +1861,35 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 s.currency = currEl ? currEl.value : (window.BarberCurrency ? window.BarberCurrency.getActive() : 'KGS');
                 s.duration = parseInt(document.getElementById(`duration_${id}`).value, 10) || 60;
 
-                let curTitle = document.getElementById(`title_ru_${id}`).value;
-                let curDesc = document.getElementById(`desc_ru_${id}`).value;
+                let curTitle = document.getElementById(`title_ru_${id}`).value.trim();
+                let curDesc = document.getElementById(`desc_ru_${id}`).value.trim();
 
                 if(!s.strings) s.strings = {};
-                if(!s.strings.ru) s.strings.ru = { title: "", desc: "" };
+                const oldRuTitle = (s.strings.ru && s.strings.ru.title) || s.name || '';
+                const oldRuDesc = (s.strings.ru && s.strings.ru.desc) || '';
+                const titleChanged = curTitle && curTitle !== oldRuTitle;
+                const descChanged = curDesc !== oldRuDesc;
 
+                if(!s.strings.ru) s.strings.ru = { title: "", desc: "" };
                 s.name = curTitle;
                 s.strings.ru.title = curTitle;
                 s.strings.ru.desc = curDesc;
 
-                // Sync to other languages if they are still empty or default placeholder
-                if (!s.strings.en || s.strings.en.title === "New Service" || s.strings.en.title === "") {
-                    ['en', 'uz', 'kg', 'kz'].forEach(l => {
-                        if(!s.strings[l]) s.strings[l] = {};
+                // Если владелец переименовал услугу — обновляем все локали, чтобы клиенты на KG/UZ/KZ/EN не видели старое название
+                ['en', 'uz', 'kg', 'kz'].forEach(l => {
+                    if (!s.strings[l]) s.strings[l] = {};
+                    if (titleChanged || !s.strings[l].title || s.strings[l].title === 'New Service' || s.strings[l].title === oldRuTitle) {
                         s.strings[l].title = curTitle;
+                    }
+                    if (descChanged || !s.strings[l].desc) {
                         s.strings[l].desc = curDesc;
-                    });
-                }
+                    }
+                });
 
                 await window.appDB.saveServices(store.services);
                 renderManualOptions(store.services, store.masters);
-                alert('✅ Сохранено!');
-                
-                // Re-render to update the header title of the card if it was RU
-                if(currentAdminLang === 'ru') renderServicesEditor();
+                renderServicesEditor();
+                showAdminNotice('✅ Услуга сохранена');
             }
         }
 
@@ -2610,6 +2703,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             await window.appDB.saveMasters(store.masters);
             renderMastersList(store.masters);
             renderManualOptions(store.services, store.masters);
+            renderCalendarGrid();
+            showAdminNotice('✅ Данные мастера сохранены');
         }
 
         async function addMaster() {
@@ -2740,11 +2835,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
             let srv = store.services.find(s => String(s.id) === String(servId));
             let srvName = srv
-                ? ((srv.strings && (srv.strings.kg?.title || srv.strings.ru?.title)) || srv.name || '')
+                ? ((srv.strings && (srv.strings[waLang]?.title || srv.strings.ru?.title || srv.strings.kg?.title)) || srv.name || '')
                 : '';
-            if (waLang === 'ru' && srv && srv.strings && srv.strings.ru && srv.strings.ru.title) {
-                srvName = srv.strings.ru.title;
-            }
             let srvPrice = srv ? srv.price : 0;
             let srvCurrency = (srv && srv.currency) || (store.settings && store.settings.currency) || 'KGS';
             

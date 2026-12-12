@@ -10,7 +10,7 @@
     <link rel="manifest" href="site.webmanifest">
     <link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/pwa-icon-192.png">
-    <title>Кабинет Мастера | BarberMap KG</title>
+    <title>Кабинет Мастера | BarberMap</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1237,13 +1237,15 @@
             <div style="background: #f0fdf4; border: 1px solid rgba(22,163,74,0.3); border-radius: 12px; padding: 10px 12px; margin-top: 8px;">
                 <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; color:#14532d; cursor:pointer; margin:0;">
                     <input type="checkbox" id="mb-send-wa" checked style="width:17px; height:17px; accent-color:#16a34a;">
-                    <span>💬 Сактагандан кийин дароо WhatsApp чатка өтүү</span>
+                    <span>💬 Сразу открыть WhatsApp-чат с талоном</span>
                 </label>
                 <div style="display:flex; align-items:center; gap:8px; margin-top:7px;">
-                    <span style="font-size:11.5px; color:#166534; font-weight:700;">Билдирүү тили:</span>
+                    <span style="font-size:11.5px; color:#166534; font-weight:700;">Язык талона:</span>
                     <select id="mb-wa-lang" class="form-input" style="padding:5px 8px; font-size:12px; font-weight:800; width:auto; flex:1; background:#fff;" onchange="try{localStorage.setItem('barber_manual_wa_lang',this.value)}catch(e){}">
-                        <option value="kg" selected>🇰🇬 Кыргызча (талон)</option>
-                        <option value="ru">🇷🇺 Русский (талон)</option>
+                        <option value="kg">Кыргызча</option>
+                        <option value="ru">Русский</option>
+                        <option value="uz">O'zbekcha</option>
+                        <option value="kz">Қазақша</option>
                     </select>
                 </div>
             </div>
@@ -1434,8 +1436,8 @@
     <script src="barbershops_kz.js?v=14"></script>
     <script src="assets/db.js?v=19"></script>
     <script src="assets/booking-logic.js?v=11"></script>
-    <script src="assets/mobile-bridge.js?v=20"></script>
-    <script src="assets/barber.js?v=22"></script>
+    <script src="assets/mobile-bridge.js?v=21"></script>
+    <script src="assets/barber.js?v=23"></script>
     <script>
         const BARBER_I18N = {
             ru: {

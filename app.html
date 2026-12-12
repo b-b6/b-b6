@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="assets/db.js?v=19"></script>
-    <script src="assets/mobile-bridge.js?v=20"></script>
+    <script src="assets/mobile-bridge.js?v=21"></script>
     <script src="barbershops_kg.js?v=16" defer></script>
     <script src="barbershops_uz.js?v=15" defer></script>
     <script src="barbershops_kz.js?v=14" defer></script>
@@ -869,6 +869,7 @@
         </div>
 
         <div class="hero-stage">
+            <div id="saved-cabinet-return-bar" style="display:none; margin-bottom:12px;"></div>
             <div class="entry-shell-card">
                 <!-- CRYSTAL-CLEAR 1-SECOND ROLE SWITCHER -->
                 <div class="entry-mode-tabs" role="tablist" aria-label="Выбор режима">
@@ -1258,8 +1259,8 @@
 
                 <div class="onb-grid-2" style="margin-bottom:14px;">
                     <div class="form-group" style="margin-bottom:0;">
-                        <label>Цена</label>
-                        <input type="number" id="req-first-service-price" class="inp" value="600" min="50" step="50">
+                        <label>Цена (<span id="req-price-curr-hint">сом</span>)</label>
+                        <input type="number" id="req-first-service-price" class="inp" value="600" min="50" step="50" oninput="this.dataset.userEdited='1'">
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
                         <label>Длительность</label>
@@ -1621,16 +1622,15 @@
             } catch (e) {}
 
             if (!Array.isArray(list) || list.length === 0) {
-                list = [
+                // Защита от перезаписи облачной базы при обрыве интернета: фоллбэк возвращаем только в память
+                const fallback = [
                     { id: '1001', email: '1001', pin: '1001', role: 'owner', shopName: 'Shine Barbershop', catalogId: 'shine_barbershop', createdAt: new Date().toISOString() },
                     { id: '2001', email: '2001', pin: '2001', role: 'master', shopName: 'Азамат (Top Barber)', createdAt: new Date().toISOString() }
                 ];
-                try {
-                    localStorage.setItem('global_saas_tenants', JSON.stringify(list));
-                    if (window.appDB && window.appDB.saveGlobalTenants) {
-                        await window.appDB.saveGlobalTenants(list);
-                    }
-                } catch (e) {}
+                if (!window.appDB || !window.appDB.useFirebase) {
+                    try { localStorage.setItem('global_saas_tenants', JSON.stringify(fallback)); } catch (_) {}
+                }
+                return fallback;
             }
             return list;
         }
@@ -1768,23 +1768,26 @@
             const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
             if (authBar) {
                 if (curUser && curUser.email) {
-                    authBar.innerHTML = `<div class="client-saved-card" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0;">
-                        <div>
+                    authBar.innerHTML = `<div class="client-saved-card" style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:0;">
+                        <div style="min-width:0;">
                             <div style="font-size:13px; font-weight:800; color:var(--navy);">${esc(curUser.displayName || 'Мой аккаунт')}</div>
-                            <div style="font-size:11.5px; color:var(--muted);">${esc(curUser.email)}</div>
+                            <div style="font-size:11.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis;">${esc(curUser.email)}</div>
                         </div>
-                        <span style="font-size:11px; font-weight:700; color:var(--green); background:var(--green-bg); padding:3px 8px; border-radius:999px;">Подключён</span>
+                        <button type="button" onclick="logoutClientHubGoogle()" style="flex:none; background:#fff; border:1px solid var(--line); color:var(--muted); border-radius:9px; padding:5px 10px; font-size:11.5px; font-weight:700; cursor:pointer;">Выйти</button>
                     </div>`;
                 } else {
                     authBar.innerHTML = `<button type="button" class="google-btn-uluto" style="margin-bottom:0;" onclick="loginClientHubGoogle()">
                         <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                        <span>Войти через Google (история и бонусы)</span>
+                        <span>Войти через Google</span>
                     </button>`;
                 }
             }
 
-            // Collect recent client bookings from localStorage across saved shops
+            // Collect upcoming/today client bookings from localStorage (skip past & cancelled)
+            const nowD = new Date();
+            const todayIso = `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, '0')}-${String(nowD.getDate()).padStart(2, '0')}`;
             const items = [];
+            const seenKeys = new Set();
             try {
                 for (let i = 0; i < localStorage.length; i++) {
                     const key = localStorage.key(i) || '';
@@ -1794,10 +1797,17 @@
                         const parsed = JSON.parse(raw);
                         const arr = Array.isArray(parsed) ? parsed : [parsed];
                         arr.forEach(b => {
-                            if (b && (b.serviceName || b.service || b.shopName || b.date)) items.push(b);
+                            if (!b || b.status === 'cancelled' || b.status === 'completed') return;
+                            if (b.date && b.date < todayIso) return;
+                            if (!(b.serviceName || b.service || b.shopName || b.date)) return;
+                            const dedup = b.id ? String(b.id) : `${b.tenantId || ''}_${b.date || ''}_${b.time || ''}`;
+                            if (seenKeys.has(dedup)) return;
+                            seenKeys.add(dedup);
+                            items.push(b);
                         });
                     }
                 }
+                items.sort((a, b) => String((a.date || '') + ' ' + (a.time || '')).localeCompare(String((b.date || '') + ' ' + (b.time || ''))));
             } catch (_) {}
 
             if (listBox) {
@@ -1807,11 +1817,12 @@
                         <div style="font-size:12px; color:var(--muted);">Выберите барбершоп на карте и запишитесь за 30 секунд.</div>
                     </div>`;
                 } else {
-                    listBox.innerHTML = items.slice(0, 4).map(b => {
+                    listBox.innerHTML = items.slice(0, 6).map(b => {
                         const title = esc(b.shopName || b.tenantName || 'Барбершоп');
-                        const srv = esc(b.serviceName || b.service || 'Услуга');
+                        const srv = esc(b.serviceName || b.service || 'Стрижка');
                         const when = esc([b.date, b.time].filter(Boolean).join(' · '));
-                        const href = b.tenantId ? `index.html?id=${encodeURIComponent(b.tenantId)}` : 'barbermap_kg.html';
+                        const soloPart = b.isSolo ? '&solo=1' : '';
+                        const href = b.tenantId ? `index.html?id=${encodeURIComponent(b.tenantId)}${soloPart}` : 'barbermap_kg.html';
                         return `<a href="${href}" class="client-saved-card" style="display:flex; align-items:center; justify-content:space-between; text-decoration:none;">
                             <div>
                                 <div style="font-size:13.5px; font-weight:700; color:var(--navy);">${title}</div>
@@ -1826,6 +1837,40 @@
             modal.classList.add('active');
             if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         }
+
+        async function logoutClientHubGoogle() {
+            try {
+                if (window.appDB && window.appDB.signOutAuth) await window.appDB.signOutAuth();
+            } catch (_) {}
+            openClientHubModal();
+        }
+
+        function renderSavedCabinetReturnBanner() {
+            const bar = document.getElementById('saved-cabinet-return-bar');
+            if (!bar || !window.BarberMobileBridge || !window.BarberMobileBridge.getSession) return;
+            const sess = window.BarberMobileBridge.getSession();
+            if (!sess || !sess.tenantId || !/^\d+$/.test(String(sess.tenantId))) {
+                bar.style.display = 'none';
+                return;
+            }
+            const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
+            const isMaster = sess.role === 'master';
+            const href = isMaster
+                ? `barber.html?id=${encodeURIComponent(sess.tenantId)}`
+                : `admin.html?id=${encodeURIComponent(sess.tenantId)}`;
+            const label = esc(sess.shopName || (isMaster ? `Мастер #${sess.tenantId}` : `Салон #${sess.tenantId}`));
+            bar.style.display = 'block';
+            bar.innerHTML = `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:16px; padding:11px 14px;">
+                <a href="${href}" style="display:flex; align-items:center; gap:9px; text-decoration:none; color:#0f172a; flex:1; min-width:0;">
+                    <span style="font-size:16px;">${isMaster ? '✂️' : '🏢'}</span>
+                    <div style="min-width:0;">
+                        <div style="font-size:12.5px; font-weight:800; color:#1d4ed8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Вернуться в кабинет: ${label} →</div>
+                    </div>
+                </a>
+                <button type="button" onclick="window.BarberMobileBridge.clearSession(); renderSavedCabinetReturnBanner();" style="background:#fff; border:1px solid #bfdbfe; color:#64748b; border-radius:8px; padding:4px 9px; font-size:11px; font-weight:700; cursor:pointer; flex:none;">Выйти</button>
+            </div>`;
+        }
+        window.addEventListener('DOMContentLoaded', renderSavedCabinetReturnBanner);
 
         async function loginClientHubGoogle() {
             try {
@@ -2053,6 +2098,20 @@
                         errEl.style.display = 'block';
                     }
                     return;
+                }
+            }
+            if (targetStep === 3) {
+                const phoneVal = String((document.getElementById('req-phone-input') || {}).value || '').replace(/\D/g, '');
+                const addrVal = String((document.getElementById('req-address-input') || {}).value || '').toLowerCase();
+                const activeCurr = window.BarberCurrency ? window.BarberCurrency.getActive() : 'KGS';
+                const isUz = phoneVal.startsWith('998') || /ташкент|самарканд|бухара|ферган|андижан|наманган|узбекистан|нукус|ургенч/.test(addrVal) || (!phoneVal.startsWith('996') && !phoneVal.startsWith('7') && activeCurr === 'UZS');
+                const isKz = !isUz && (phoneVal.startsWith('7') || /алмат|астан|шымкент|караганд|актобе|казахстан/.test(addrVal) || (!phoneVal.startsWith('996') && activeCurr === 'KZT'));
+                const priceHint = document.getElementById('req-price-curr-hint');
+                const priceInp = document.getElementById('req-first-service-price');
+                if (priceHint) priceHint.textContent = isUz ? 'сум' : (isKz ? '₸' : 'сом');
+                if (priceInp && !priceInp.dataset.userEdited) {
+                    priceInp.value = isUz ? '80000' : (isKz ? '5000' : '600');
+                    priceInp.step = isUz ? '5000' : (isKz ? '500' : '50');
                 }
             }
             goOnbStep(targetStep);
@@ -2806,7 +2865,7 @@
                 const cleanInsta = shopInsta ? (shopInsta.startsWith('@') ? shopInsta : '@' + shopInsta) : 'не указан';
 
                 const rawMessage =
-`Здравствуйте! Я зарегистрировался в BarberMap KG и прошу одобрить доступ в кабинет.
+`Здравствуйте! Я зарегистрировался в BarberMap и прошу одобрить доступ в кабинет.
 
 📧 Email для входа: ${normEmail}
 👤 Роль: ${roleLabel}

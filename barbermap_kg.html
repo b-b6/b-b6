@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>BarberMap — Все барбершопы на карте (Кыргызстан и Узбекистан)</title>
+<title>BarberMap — Все барбершопы на карте (KG · UZ · KZ)</title>
 <meta name="description" content="Интерактивная карта барбершопов: Бишкек, Ташкент, Ош, Самарканд, Бухара. Цены, рейтинги, отзывы и онлайн-запись.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -362,7 +362,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <script src="barbershops_uz.js?v=15"></script>
 <script src="barbershops_kz.js?v=14"></script>
 <script src="assets/db.js?v=19"></script>
-<script src="assets/mobile-bridge.js?v=20"></script>
+<script src="assets/mobile-bridge.js?v=21"></script>
 
 <script>
 (() => {
@@ -1161,7 +1161,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     let rentWhatsappLink = '';
     if (rent) {
       const phoneDigits = String(rent.contactPhone || b.phone || '').replace(/\D+/g, '');
-      const rentText = encodeURIComponent(`Здравствуйте! Увидел в BarberMap KG, что вы сдаёте кресла в коворкинг в ${b.title || b.name || 'вашем барбершопе'}. Подскажите, свободно ли кресло на ближайшие дни?`);
+      const rentText = encodeURIComponent(`Здравствуйте! Увидел в BarberMap, что вы сдаёте кресла в коворкинг в ${b.title || b.name || 'вашем барбершопе'}. Подскажите, свободно ли кресло на ближайшие дни?`);
       if (phoneDigits) {
         rentWhatsappLink = `https://wa.me/${phoneDigits}?text=${rentText}`;
       } else if (b.whatsapp) {

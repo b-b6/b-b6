@@ -151,7 +151,7 @@
             );
         },
 
-        // ─── 4. CUSTOM BARBERSHOP GEOLOCATION SYNC (Admin -> BarberMap KG) ───
+        // ─── 4. CUSTOM BARBERSHOP GEOLOCATION SYNC (Admin -> BarberMap) ───
         getCustomLocationsLocal() {
             try {
                 return JSON.parse(localStorage.getItem(CUSTOM_LOCATIONS_KEY) || '{}');
@@ -737,6 +737,34 @@
                 if (opts.bookingUrl) lines.push(`🔗 Онлайн-запись: ${opts.bookingUrl}`);
                 lines.push('');
                 lines.push('Ждём вас к назначенному времени! 🤝');
+            } else if (lang === 'uz') {
+                lines.push(isGenericName ? 'Assalomu alaykum! ✂️' : `Assalomu alaykum, ${rawName}! ✂️`);
+                lines.push(opts.isSolo
+                    ? `Siz «${shopLabel}» ustasiga yozildingiz:`
+                    : `Siz «${shopLabel}» barbershopiga yozildingiz:`);
+                if (!opts.isSolo && masterName && !/^(любой|istalgan|каалаган)$/i.test(masterName)) {
+                    lines.push(`👤 Usta: ${masterName}`);
+                }
+                if (srvName) lines.push(`💈 Xizmat: ${srvName}${priceText ? ' — ' + priceText : ''}`);
+                if (dateText || timeText) lines.push(`📅 Sana: ${dateText}${timeText ? ' • 🕒 Vaqt: ' + timeText : ''}`);
+                if (locationText) lines.push(`📍 Manzil: ${locationText}`);
+                if (opts.bookingUrl) lines.push(`🔗 Onlayn yozilish: ${opts.bookingUrl}`);
+                lines.push('');
+                lines.push('Belgilangan vaqtda kutamiz! 🤝');
+            } else if (lang === 'kz') {
+                lines.push(isGenericName ? 'Сәлеметсіз бе! ✂️' : `Сәлеметсіз бе, ${rawName}! ✂️`);
+                lines.push(opts.isSolo
+                    ? `Сіз «${shopLabel}» шеберіне жазылдыңыз:`
+                    : `Сіз «${shopLabel}» барбершопына жазылдыңыз:`);
+                if (!opts.isSolo && masterName && !/^(любой|кез келген|каалаган)$/i.test(masterName)) {
+                    lines.push(`👤 Шебер: ${masterName}`);
+                }
+                if (srvName) lines.push(`💈 Қызмет: ${srvName}${priceText ? ' — ' + priceText : ''}`);
+                if (dateText || timeText) lines.push(`📅 Күні: ${dateText}${timeText ? ' • 🕒 Уақыты: ' + timeText : ''}`);
+                if (locationText) lines.push(`📍 Мекенжайы: ${locationText}`);
+                if (opts.bookingUrl) lines.push(`🔗 Онлайн-жазылу: ${opts.bookingUrl}`);
+                lines.push('');
+                lines.push('Белгіленген уақытта күтеміз! 🤝');
             } else {
                 lines.push(isGenericName ? 'Саламатсызбы! ✂️' : `Саламатсызбы, ${rawName}! ✂️`);
                 lines.push(opts.isSolo
@@ -756,7 +784,9 @@
         },
 
         openBookingWhatsAppChat(booking, opts = {}) {
-            const cleanPhone = this.normalizeWhatsAppPhone(booking && (booking.phone || booking.clientPhone), opts.defaultCountryCode || '996');
+            const inferredCode = opts.defaultCountryCode
+                || (opts.lang === 'uz' ? '998' : (opts.lang === 'kz' ? '7' : '996'));
+            const cleanPhone = this.normalizeWhatsAppPhone(booking && (booking.phone || booking.clientPhone), inferredCode);
             const text = this.buildWhatsAppBookingMessage(booking, opts);
             if (!cleanPhone) {
                 return { opened: false, reason: 'no_phone', cleanPhone: '', url: '', text };
