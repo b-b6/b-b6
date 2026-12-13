@@ -360,13 +360,17 @@ const i18n = {
                 const firstMaster = Array.isArray(store.masters) && store.masters[0] ? store.masters[0] : null;
                 const soloPhoto = st.soloMasterPhoto || (firstMaster && firstMaster.photo) || (catShop && (catShop.avatar || catShop.photo)) || '';
 
-                if (badgeTextEl) badgeTextEl.textContent = '● Личная запись к мастеру';
+                if (badgeTextEl) badgeTextEl.textContent = 'Личная запись к мастеру';
                 applyHeaderAvatar(soloPhoto, soloName);
                 document.title = soloName + ' — Онлайн-запись';
                 document.querySelectorAll('[data-i18n="title"]').forEach(el => { el.textContent = soloName; });
                 document.querySelectorAll('[data-i18n="subtitle"]').forEach(el => {
-                    const addrPart = st.address ? `📍 ${st.city ? st.city + ', ' : ''}${st.address} • ` : '';
-                    el.textContent = `${addrPart}✂️ ${soloSpec} • 🕒 ${st.openTime || '10:00'}–${st.closeTime || '21:00'}`;
+                    const rawAddr = String(st.address || '').trim();
+                    const isPlaceholderAddr = !rawAddr || rawAddr === 'Адрес указан на карте' || rawAddr === 'Точка с карты Super Admin';
+                    const locText = isPlaceholderAddr ? String(st.city || '').trim() : [st.city, rawAddr].filter(Boolean).join(', ');
+                    const cleanSpec = String(soloSpec || '').replace(/\s*•\s*/g, ', ').trim();
+                    const hoursText = `${st.openTime || '10:00'}–${st.closeTime || '21:00'}`;
+                    el.textContent = [locText, cleanSpec, hoursText].filter(Boolean).join(' · ');
                 });
 
                 if (step2Pill) step2Pill.style.display = 'none';
@@ -834,9 +838,10 @@ const i18n = {
             document.getElementById('btn-next-3').disabled = !bookingData.time;
         }
 
-        // STEPPER CONTROL (With Solo-Master Mode Support — Skips Step 2 Master Selection)
+        // STEPPER CONTROL (With Solo-Master Mode Support & iOS 27 Directional Slide Animations)
         function nextStep(step) {
             triggerHaptic('light');
+            const prevStep = currentStep;
 
             if (isSoloBookingMode() && step === 2) {
                 if (currentStep === 1) {
@@ -849,8 +854,13 @@ const i18n = {
                 }
             }
 
-            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
-            document.getElementById(`step-${step}`).classList.add('active');
+            const dirClass = step >= prevStep ? 'slide-in-right' : 'slide-in-left';
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active', 'slide-in-right', 'slide-in-left'));
+            const nextEl = document.getElementById(`step-${step}`);
+            if (nextEl) {
+                void nextEl.offsetWidth;
+                nextEl.classList.add('active', dirClass);
+            }
             document.querySelectorAll('.step').forEach(el => {
                 let s = parseInt(el.dataset.step);
                 el.classList.remove('active', 'completed');
@@ -873,6 +883,28 @@ const i18n = {
             if(step === 3) renderDates();
             if(step === 4) updateSummary();
         }
+
+        // iOS-style horizontal swipe-right gesture to return to previous booking step
+        (function initBookingSwipeBack() {
+            let sx = 0, sy = 0, tracking = false;
+            document.addEventListener('touchstart', (e) => {
+                if (!e.touches || e.touches.length !== 1) return;
+                if (e.target.closest('.dates-scroll, input, textarea, select')) return;
+                sx = e.touches[0].clientX;
+                sy = e.touches[0].clientY;
+                tracking = true;
+            }, { passive: true });
+            document.addEventListener('touchend', (e) => {
+                if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+                tracking = false;
+                const dx = e.changedTouches[0].clientX - sx;
+                const dy = Math.abs(e.changedTouches[0].clientY - sy);
+                if (dx > 76 && dy < 44 && currentStep > 1 && currentStep <= 4) {
+                    const prev = (isSoloBookingMode() && currentStep === 3) ? 1 : (currentStep - 1);
+                    nextStep(prev);
+                }
+            }, { passive: true });
+        })();
 
         function updateSummary() {
             const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
@@ -1584,26 +1616,38 @@ const i18n = {
 
                 let statusBadge = '';
                 if (b.status === 'pending_confirmation') {
-                    statusBadge = `<span style="background:rgba(245,158,11,0.18); border:1px solid rgba(245,158,11,0.4); color:#b45309; padding:2px 7px; border-radius:8px; font-size:0.73rem; font-weight:700;">⏳ Ожидает звонка</span>`;
+                    statusBadge = `<span class="reminder-status-pill pending"><span class="dot"></span>Ожидает</span>`;
                 } else if (b.status === 'confirmed') {
-                    statusBadge = `<span style="background:rgba(34,197,94,0.15); border:1px solid rgba(34,197,94,0.3); color:#15803d; padding:2px 7px; border-radius:8px; font-size:0.73rem; font-weight:700;">✅ Подтверждена</span>`;
+                    statusBadge = `<span class="reminder-status-pill confirmed"><span class="dot"></span>Подтверждена</span>`;
                 }
 
                 return `
-                    <div class="my-booking-item" style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; margin-top:8px; background:rgba(255,255,255,0.78); border:1px solid rgba(139,26,43,0.18); border-radius:12px; flex-wrap:wrap;">
-                        <div style="flex:1; min-width:160px;">
-                            <div style="font-weight:700; color:var(--text-main); font-size:0.92rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                                <span>📅 ${esc(dateStr)} в ${esc(b.time)}</span>
-                                ${statusBadge}
+                    <div class="my-booking-item reminder-ticket-row">
+                        <div class="reminder-ticket-top">
+                            <div class="reminder-datetime">
+                                <span class="reminder-date-txt">${esc(dateStr)}</span>
+                                <span class="reminder-time-pill">${esc(b.time)}</span>
                             </div>
-                            <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:2px;">
-                                <span>✂️ ${esc(serviceStr)}</span>${priceStr ? ` • <strong>${esc(priceStr)}</strong>` : ''} • <span>👤 ${esc(masterStr)}</span>
-                            </div>
-                            ${b.name ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:1px;">Клиент: ${esc(b.name)}</div>` : ''}
+                            ${statusBadge}
                         </div>
-                        <button type="button" class="btn btn-outline" style="margin:0; padding:6px 12px; width:auto; font-size:0.78rem; color:#dc2626; border-color:rgba(220,38,38,0.35); background:#fff;" onclick="cancelMyBooking('${esc(b.id)}')">
-                            ✖ ${esc(cancelWord)}
-                        </button>
+                        <div class="reminder-meta-row">
+                            <span class="reminder-meta-chip">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                                <span>${esc(serviceStr)}</span>
+                            </span>
+                            ${priceStr ? `<span class="reminder-price-chip">${esc(priceStr)}</span>` : ''}
+                            <span class="reminder-meta-chip">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <span>${esc(masterStr)}</span>
+                            </span>
+                        </div>
+                        <div class="reminder-ticket-foot">
+                            <span class="reminder-client-lbl">${b.name ? esc(b.name) : ''}</span>
+                            <button type="button" class="reminder-cancel-btn" onclick="cancelMyBooking('${esc(b.id)}')">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                                <span>${esc(cancelWord)}</span>
+                            </button>
+                        </div>
                     </div>
                 `;
             }).join('');

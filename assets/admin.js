@@ -642,12 +642,33 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         function toggleAdminMoreMenu(ev) {
             if (ev) ev.stopPropagation();
             const wrap = document.getElementById('admin-more-wrap');
-            if (wrap) wrap.classList.toggle('open');
+            const btn = document.getElementById('admin-more-btn');
+            const menu = document.getElementById('admin-more-menu');
+            if (!wrap || !btn || !menu) return;
+            const willOpen = !wrap.classList.contains('open');
+            wrap.classList.toggle('open', willOpen);
+            if (willOpen) {
+                const rect = btn.getBoundingClientRect();
+                const menuW = 220;
+                const left = Math.max(12, Math.min(window.innerWidth - menuW - 12, rect.right - menuW));
+                const top = Math.min(window.innerHeight - 210, rect.bottom + 8);
+                menu.style.left = left + 'px';
+                menu.style.top = top + 'px';
+                if (window.lucide) try { lucide.createIcons(); } catch (_) {}
+            }
         }
-        document.addEventListener('click', () => {
+        document.addEventListener('click', (ev) => {
+            const wrap = document.getElementById('admin-more-wrap');
+            if (wrap && !wrap.contains(ev.target)) wrap.classList.remove('open');
+        });
+        window.addEventListener('scroll', () => {
             const wrap = document.getElementById('admin-more-wrap');
             if (wrap) wrap.classList.remove('open');
-        });
+        }, { passive: true });
+        window.addEventListener('resize', () => {
+            const wrap = document.getElementById('admin-more-wrap');
+            if (wrap) wrap.classList.remove('open');
+        }, { passive: true });
 
         function confirmOwnerLogout() {
             if (typeof showCustomConfirm === 'function') {
@@ -2172,6 +2193,25 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             });
         }
 
+        function shiftAdminGridDate(deltaDays) {
+            const BL = window.BookingLogic;
+            const input = document.getElementById('admin-grid-date');
+            if (!input) return;
+            const base = input.value ? new Date(input.value + 'T12:00:00') : new Date();
+            if (isNaN(base.getTime())) return;
+            base.setDate(base.getDate() + deltaDays);
+            input.value = BL ? BL.getLocalIsoDate(base) : base.toISOString().split('T')[0];
+            renderCalendarGrid();
+        }
+
+        function setAdminGridToday() {
+            const BL = window.BookingLogic;
+            const input = document.getElementById('admin-grid-date');
+            if (!input) return;
+            input.value = BL ? BL.getLocalIsoDate(new Date()) : new Date().toISOString().split('T')[0];
+            renderCalendarGrid();
+        }
+
         function renderCalendarGrid() {
             let container = document.getElementById('calendar-grid');
             if (!container) return;
@@ -2189,7 +2229,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             if (gridTitleDateEl) {
                 gridTitleDateEl.innerText = isNaN(viewDateObj.getTime())
                     ? todayObjDate.toLocaleDateString('ru-RU', {day:'numeric', month:'long'})
-                    : viewDateObj.toLocaleDateString('ru-RU', {day:'numeric', month:'long'});
+                    : viewDateObj.toLocaleDateString('ru-RU', {day:'numeric', month:'long', weekday:'short'});
             }
 
             let settings = store.settings;
@@ -2201,12 +2241,21 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             let mastersCopy = [...masters];
             // If any booking is assigned to 'any', add a virtual column for them
             if (bookings.find(b => String(b.masterId) === 'any')) {
-                mastersCopy.push({ id: 'any', name: 'Ожидают распределения', workingDays: [0,1,2,3,4,5,6] });
+                mastersCopy.push({ id: 'any', name: 'Любой мастер', workingDays: [0,1,2,3,4,5,6] });
             }
 
-            let html = '<tr><th style="width: 80px;">Время</th>';
-            mastersCopy.forEach(m => { html += `<th>${esc(m.name)}${m.active === false ? ' <span style="color:#ff6464;font-size:0.7rem;">(пауза)</span>' : ''}</th>`; });
-            html += '</tr>';
+            let html = '<thead><tr><th class="cal-time-col cal-corner">Время</th>';
+            mastersCopy.forEach(m => {
+                const initLetter = esc((m.name || 'М').charAt(0).toUpperCase());
+                const mPhoto = m.photo || m.avatar || '';
+                const ava = mPhoto
+                    ? `<img src="${esc(mPhoto)}" alt="" class="cal-m-ava">`
+                    : `<span class="cal-m-ava cal-m-ava-txt">${initLetter}</span>`;
+                const mCount = bookings.filter(b => String(b.masterId) === String(m.id) && !b.isBreak).length;
+                const pauseTag = m.active === false ? '<span class="cal-m-pause">пауза</span>' : `<span class="cal-m-cnt">${mCount}</span>`;
+                html += `<th class="cal-master-th"><div class="cal-master-head">${ava}<span class="cal-m-name">${esc(m.name)}</span>${pauseTag}</div></th>`;
+            });
+            html += '</tr></thead><tbody>';
 
             // Та же сетка, что видит клиент (поддержка ночных смен 10:00 – 01:00)
             const slotsMeta = BL
@@ -2240,7 +2289,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             slotsMeta.forEach((slotObj, slotIdx) => {
                 let ts = slotObj.time;
                 const isPast = BL ? BL.isSlotInPast(gridDate, slotObj.minuteOffset) : false;
-                html += `<tr><td style="color:var(--text-muted); font-size:0.9rem;${isPast ? 'opacity:0.45;' : ''}">${esc(ts)}</td>`;
+                const isHalfHour = ts.endsWith(':30');
+                html += `<tr class="${isHalfHour ? 'cal-row-half' : 'cal-row-hour'}"><td class="cal-time-col${isHalfHour ? ' half' : ''}${isPast ? ' past' : ''}">${esc(ts)}</td>`;
 
                 mastersCopy.forEach(m => {
                     const mKey = String(m.id);
@@ -2265,26 +2315,26 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
                         skipCells[mKey] = rowSpan - 1;
 
-                        const timeBadge = (b.time && b.time !== ts)
-                            ? `<span style="font-size:0.72rem;opacity:0.85;margin-right:3px;">${esc(b.time)}</span>`
-                            : '';
+                        const timeBadge = `<span class="cal-ev-time">${esc(b.time || ts)}</span>`;
+                        const priceBadge = b.price ? `<span class="cal-ev-price">${esc(fmtAdminPrice(b.price, b.currency))}</span>` : '';
 
                         if (b.isBreak) {
-                            html += `<td rowspan="${rowSpan}" class="grid-cell-booked timeline-card" style="border-color:#94a3b8; background:rgba(148,163,184,0.12);"><div class="grid-cell-booked-inner" style="display:flex;align-items:center;justify-content:center;gap:4px;">☕ ${timeBadge}${esc(b.name || 'Перерыв')}</div><div class="grid-cell-booked-sub">${duration} мин</div></td>`;
+                            html += `<td rowspan="${rowSpan}" class="grid-cell-booked timeline-card cal-ev-break"><div class="cal-ev-top"><i data-lucide="coffee" style="width:13px;height:13px;color:#64748b;flex-shrink:0;"></i>${timeBadge}<span class="grid-cell-booked-inner">${esc(b.name || 'Перерыв')}</span></div><div class="grid-cell-booked-sub">${duration} мин</div></td>`;
                         } else {
                             let st = b.status || 'pending';
-                            let bdCol = 'var(--accent)'; let icon = '<i data-lucide="clock" style="width:14px;height:14px;color:var(--accent);"></i>';
-                            if (st === 'completed') { bdCol = '#2ed573'; icon = '<i data-lucide="check-circle" style="width:14px;height:14px;color:#2ed573;"></i>'; }
-                            else if (st === 'in_progress') { bdCol = '#1e90ff'; icon = '<i data-lucide="play-circle" style="width:14px;height:14px;color:#1e90ff;"></i>'; }
-                            const extraCount = bucketItems.length > 1 ? ` <span style="font-size:0.7rem;opacity:0.8;">(+${bucketItems.length - 1})</span>` : '';
-                            html += `<td rowspan="${rowSpan}" draggable="true" ondragstart="dragBooking(event, '${esc(b.id)}')" class="grid-cell-booked timeline-card" style="border-color:${bdCol}; cursor: grab;" ondragend="this.classList.remove('dragging')"><div class="grid-cell-booked-inner" style="display:flex;align-items:center;justify-content:center;gap:4px;">${icon} ${timeBadge}${esc(b.name)}${extraCount}</div><div class="grid-cell-booked-sub">${esc(b.service)}</div></td>`;
+                            let stClass = 'cal-ev-pending';
+                            let icon = '<i data-lucide="clock" style="width:13px;height:13px;color:#2563eb;flex-shrink:0;"></i>';
+                            if (st === 'completed') { stClass = 'cal-ev-done'; icon = '<i data-lucide="check-circle-2" style="width:13px;height:13px;color:#16a34a;flex-shrink:0;"></i>'; }
+                            else if (st === 'in_progress') { stClass = 'cal-ev-active'; icon = '<i data-lucide="play-circle" style="width:13px;height:13px;color:#0284c7;flex-shrink:0;"></i>'; }
+                            const extraCount = bucketItems.length > 1 ? ` <span class="cal-ev-more">+${bucketItems.length - 1}</span>` : '';
+                            html += `<td rowspan="${rowSpan}" draggable="true" ondragstart="dragBooking(event, '${esc(b.id)}')" class="grid-cell-booked timeline-card ${stClass}" ondragend="this.classList.remove('dragging')"><div class="cal-ev-top">${icon}${timeBadge}<span class="grid-cell-booked-inner">${esc(b.name)}${extraCount}</span></div><div class="cal-ev-foot"><span class="grid-cell-booked-sub">${esc(b.service)}</span>${priceBadge}</div></td>`;
                         }
                     } else if (!isWorking) {
-                        html += `<td style="background: rgba(255,255,255,0.02); color: var(--text-muted); opacity: 0.5;">ВЫХОДНОЙ</td>`;
+                        html += `<td class="cal-cell-off">Вых</td>`;
                     } else if (isPast) {
-                        html += `<td style="color:var(--text-muted); opacity:0.35; font-size:0.8rem; text-align:center;" title="Время прошло">—</td>`;
+                        html += `<td class="cal-cell-past" title="Время прошло">·</td>`;
                     } else {
-                        html += `<td class="grid-cell-empty timeline-cell" onclick="fastBook('${esc(ts)}', '${esc(m.id)}')" ondragover="event.preventDefault()" ondragenter="this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropBooking(event, '${esc(ts)}', '${esc(m.id)}')">+ ${esc(ts)}</td>`;
+                        html += `<td class="grid-cell-empty timeline-cell" onclick="fastBook('${esc(ts)}', '${esc(m.id)}')" ondragover="event.preventDefault()" ondragenter="this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropBooking(event, '${esc(ts)}', '${esc(m.id)}')"><span class="cal-plus">+</span><span class="cal-hover-t">${esc(ts)}</span></td>`;
                     }
                 });
 
@@ -2296,9 +2346,10 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             if (unplaced.length > 0) {
                 const colSpan = mastersCopy.length + 1;
                 const summary = unplaced.map(b => `${esc(b.time || '?')} · ${esc(b.name || 'Клиент')} (${esc(b.masterName || 'Любой')})`).join(' • ');
-                html += `<tr><td colspan="${colSpan}" style="padding:10px 12px; background:rgba(245,158,11,0.1); color:#b45309; font-size:0.82rem; font-weight:600;">⚠️ Записи вне текущих часов сетки: ${summary}</td></tr>`;
+                html += `<tr><td colspan="${colSpan}" style="padding:10px 14px; background:rgba(245,158,11,0.1); color:#b45309; font-size:0.82rem; font-weight:700; text-align:left; border-radius:12px;">Записи вне текущих часов: ${summary}</td></tr>`;
             }
 
+            html += '</tbody>';
             container.innerHTML = html;
             if (window.lucide) try { lucide.createIcons(); } catch (_) {}
         }

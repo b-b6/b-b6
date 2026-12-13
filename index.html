@@ -88,7 +88,7 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="styles/main.css?v=12">
+    <link rel="stylesheet" href="styles/main.css?v=13">
 </head>
 <body>
 
@@ -137,6 +137,7 @@
             <div class="booking-top-nav">
                 <a href="barbermap_kg.html" class="bm-back-link" id="back-to-map-btn" style="font-weight:700;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                    <img src="assets/brand-logo.png" alt="" style="width:20px;height:20px;object-fit:contain;flex-shrink:0;">
                     <span data-i18n="back_to_map">Карта</span>
                 </a>
                 <div class="top-nav-right">
@@ -214,16 +215,18 @@
 
                 <!-- MAIN BOOKING FLOW -->
                 <main class="booking-container" id="booking-main-container">
-                    <!-- MY BOOKING WIDGET -->
-                    <div id="my-booking-widget" style="display:none; background:var(--burgundy-soft); border:1.5px solid var(--burgundy-line); border-radius:var(--radius-md); padding:16px; margin-bottom:20px;">
-                        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <i data-lucide="calendar-check" style="width:18px;height:18px;color:var(--burgundy);"></i>
-                                <h3 style="color:var(--burgundy); margin:0; font-size:0.95rem; font-weight:700;" data-i18n="widget_title">Ваши текущие записи</h3>
+                    <!-- MY BOOKING WIDGET (Single-layer iOS 27 Liquid Glass Ticket) -->
+                    <div id="my-booking-widget" class="booking-reminder-glass" style="display:none;">
+                        <div class="booking-reminder-head">
+                            <div class="booking-reminder-title-wrap">
+                                <span class="booking-reminder-ic">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                </span>
+                                <h3 class="booking-reminder-title" data-i18n="widget_title">Ваши текущие записи</h3>
                             </div>
-                            <button type="button" class="btn btn-outline" style="margin:0; padding:4px 10px; width:auto; font-size:0.75rem;" onclick="document.getElementById('my-booking-widget').style.display='none';" data-i18n="widget_close">Скрыть</button>
+                            <button type="button" class="booking-reminder-hide" onclick="document.getElementById('my-booking-widget').style.display='none';" data-i18n="widget_close">Скрыть</button>
                         </div>
-                        <div id="my-booking-details"></div>
+                        <div id="my-booking-details" class="booking-reminder-list"></div>
                     </div>
 
                     <!-- STEPPER -->
@@ -387,7 +390,7 @@
         </form>
     </div>
 
-    <script src="assets/app.js?v=24"></script>
+    <script src="assets/app.js?v=25"></script>
 
     <script>
     if ('serviceWorker' in navigator) {

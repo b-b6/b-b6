@@ -554,3 +554,418 @@ table td {
 .admin-bnav-btn.active .admin-bnav-ic {
     background: var(--burgundy-soft);
 }
+
+/* ── iOS 27 SECTION HEADERS (Icon Squircles — Zero Wall-of-Text) ── */
+.sec-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 16px;
+}
+
+.sec-head h3 {
+    margin: 0 !important;
+    font-size: 1.15rem;
+    letter-spacing: -0.025em;
+}
+
+.sec-ic {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 10px rgba(15, 23, 42, 0.08);
+}
+
+.sec-ic.blue { background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%); color: #ffffff; }
+.sec-ic.green { background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%); color: #ffffff; }
+.sec-ic.indigo { background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%); color: #ffffff; }
+.sec-ic.amber { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); color: #ffffff; }
+.sec-ic.rose { background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%); color: #ffffff; }
+.sec-ic.slate { background: linear-gradient(180deg, #334155 0%, #0f172a 100%); color: #ffffff; }
+
+/* ── BULLETPROOF TABS + MORE PILL ── */
+.admin-more-pill {
+    border: 1px solid var(--navy-line) !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    color: var(--navy) !important;
+    font-family: var(--font-sans) !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    height: 39px;
+    padding: 0 14px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.admin-more-pill.active,
+.admin-more-wrap.open .admin-more-pill {
+    background: var(--burgundy) !important;
+    border-color: var(--burgundy) !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+    .tabs-shell {
+        order: 3;
+        width: 100%;
+    }
+    .tabs-shell .tabs {
+        flex: 1;
+        order: unset;
+        width: auto;
+    }
+}
+
+/* ── REDESIGNED iOS CALENDAR DAY BOARD (#calendar-grid) ── */
+.cal-board-toolbar {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.cal-board-title-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.cal-board-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.cal-date-stepper {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(241, 245, 249, 0.9);
+    border: 1px solid var(--navy-line);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+}
+
+.cal-step-btn, .cal-today-btn {
+    border: none;
+    background: transparent;
+    color: var(--navy);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 999px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1), background 0.18s ease;
+}
+
+.cal-step-btn { width: 30px; }
+.cal-today-btn { padding: 0 12px; }
+
+.cal-step-btn:hover, .cal-today-btn:hover {
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.cal-step-btn:active, .cal-today-btn:active {
+    transform: scale(0.93);
+}
+
+.cal-date-input {
+    width: auto !important;
+    padding: 6px 12px !important;
+    font-size: 0.82rem !important;
+    border-radius: 999px !important;
+    margin: 0 !important;
+    height: 36px;
+}
+
+.cal-board-scroll {
+    overflow-x: auto;
+    padding: 12px 16px 18px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.cal-board-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 6px 4px;
+    min-width: 580px;
+    table-layout: fixed;
+}
+
+.cal-board-table thead th {
+    background: rgba(248, 250, 252, 0.92) !important;
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    border-radius: 14px !important;
+    padding: 10px 12px !important;
+    text-transform: none !important;
+    letter-spacing: -0.01em !important;
+}
+
+.cal-time-col {
+    width: 68px;
+    min-width: 68px;
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(10px);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem !important;
+    font-weight: 800;
+    color: var(--navy) !important;
+    text-align: center;
+    border-bottom: none !important;
+    padding: 6px 4px !important;
+    border-radius: 10px;
+}
+
+.cal-time-col.half {
+    font-weight: 600;
+    color: var(--text-muted) !important;
+    font-size: 0.74rem !important;
+}
+
+.cal-time-col.past {
+    opacity: 0.42;
+}
+
+.cal-master-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.cal-m-ava {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(37, 99, 235, 0.2);
+}
+
+.cal-m-ava-txt {
+    display: inline-grid;
+    place-items: center;
+    background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    border: none;
+}
+
+.cal-m-name {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cal-m-cnt {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--burgundy);
+    background: var(--burgundy-soft);
+    padding: 2px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.cal-m-pause {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #dc2626;
+    background: #fef2f2;
+    padding: 2px 6px;
+    border-radius: 999px;
+}
+
+.cal-board-table .grid-cell-empty {
+    background: rgba(248, 250, 252, 0.72);
+    border: 1px solid rgba(15, 23, 42, 0.055);
+    border-radius: 11px;
+    padding: 7px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.cal-board-table .grid-cell-empty .cal-plus {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: color 0.16s ease;
+}
+
+.cal-board-table .grid-cell-empty .cal-hover-t {
+    display: none;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--burgundy);
+    margin-left: 3px;
+}
+
+.cal-board-table .grid-cell-empty:hover {
+    background: rgba(239, 246, 255, 0.9);
+    border-color: rgba(37, 99, 235, 0.35);
+}
+
+.cal-board-table .grid-cell-empty:hover .cal-plus {
+    color: var(--burgundy);
+}
+
+.cal-board-table .grid-cell-empty:hover .cal-hover-t {
+    display: inline;
+}
+
+.cal-board-table .grid-cell-empty.drag-over {
+    background: rgba(37, 99, 235, 0.15);
+    border: 1.5px dashed var(--burgundy);
+}
+
+.cal-board-table .grid-cell-booked {
+    border-radius: 13px;
+    padding: 9px 11px !important;
+    text-align: left;
+    vertical-align: top;
+    cursor: grab;
+    border: 1px solid rgba(37, 99, 235, 0.18) !important;
+    border-left: 4px solid #2563eb !important;
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.92) 0%, rgba(255, 255, 255, 0.96) 100%);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.07);
+    transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.2s ease;
+}
+
+.cal-board-table .grid-cell-booked:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.12);
+}
+
+.cal-board-table .cal-ev-done {
+    border-color: rgba(22, 163, 74, 0.2) !important;
+    border-left-color: #16a34a !important;
+    background: linear-gradient(135deg, rgba(236, 253, 245, 0.92) 0%, rgba(255, 255, 255, 0.96) 100%);
+}
+
+.cal-board-table .cal-ev-active {
+    border-color: rgba(2, 132, 199, 0.25) !important;
+    border-left-color: #0284c7 !important;
+    background: linear-gradient(135deg, rgba(224, 242, 254, 0.92) 0%, rgba(255, 255, 255, 0.96) 100%);
+}
+
+.cal-board-table .cal-ev-break {
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    border-left-color: #94a3b8 !important;
+    background: rgba(241, 245, 249, 0.85);
+    cursor: default;
+}
+
+.cal-ev-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.cal-ev-time {
+    font-size: 0.72rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--burgundy);
+    background: rgba(37, 99, 235, 0.1);
+    padding: 1px 6px;
+    border-radius: 6px;
+}
+
+.cal-ev-done .cal-ev-time {
+    color: #15803d;
+    background: rgba(22, 163, 74, 0.12);
+}
+
+.cal-ev-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+.cal-ev-price {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--navy);
+    background: rgba(15, 23, 42, 0.05);
+    padding: 1px 6px;
+    border-radius: 6px;
+}
+
+.cal-ev-more {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--burgundy);
+}
+
+.cal-cell-off {
+    background: rgba(15, 23, 42, 0.025);
+    color: #94a3b8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 10px;
+    border-bottom: none !important;
+}
+
+.cal-cell-past {
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    text-align: center;
+    border-bottom: none !important;
+}
+
+/* ── iOS 27 LIQUID GLASS BUTTON SHEEN & SPRING PHYSICS ── */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.26s cubic-bezier(0.32, 0.72, 0, 1), filter 0.2s ease !important;
+}
+
+.btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, 0.24) 48%, rgba(255, 255, 255, 0) 76%);
+    transform: translateX(-125%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.btn:hover::after {
+    transform: translateX(125%);
+}
+
+.btn:active, .tab:active, .admin-bnav-btn:active {
+    transform: scale(0.965) !important;
+}
+
+@keyframes fadeInTab {
+    from { opacity: 0; transform: translateX(14px) scale(0.992); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+}

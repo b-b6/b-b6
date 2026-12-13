@@ -729,6 +729,38 @@
             background: var(--burgundy-dark);
             transform: translateY(-1px);
         }
+        .uluto-fab:active, .btn-gold:active, .btn-outline:active, .uluto-day-pill:active, .bnav-btn:active {
+            transform: scale(0.955) !important;
+        }
+        .btn-gold, .uluto-fab {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.24s cubic-bezier(0.32, 0.72, 0, 1), filter 0.2s ease !important;
+        }
+        .btn-gold::after, .uluto-fab::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, rgba(255,255,255,0) 18%, rgba(255,255,255,0.26) 48%, rgba(255,255,255,0) 76%);
+            transform: translateX(-125%);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        .btn-gold:hover::after, .uluto-fab:hover::after {
+            transform: translateX(125%);
+        }
+        @keyframes barberSlideRight {
+            from { opacity: 0; transform: translateX(24px) scale(0.99); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes barberSlideLeft {
+            from { opacity: 0; transform: translateX(-24px) scale(0.99); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        .tab-section.slide-right { animation: barberSlideRight 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+        .tab-section.slide-left { animation: barberSlideLeft 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+        .slots-swipe-right { animation: barberSlideRight 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+        .slots-swipe-left { animation: barberSlideLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
 
         /* Modal */
         .modal-backdrop {
@@ -1604,15 +1636,54 @@
             renderSoloWeekStrip();
         }
 
+        const _tabOrder = ['schedule', 'profile', 'services', 'settings'];
+        let _lastSoloTabIdx = 0;
         const _origSwitchSoloTab = window.switchSoloTab;
         if (typeof _origSwitchSoloTab === 'function') {
             window.switchSoloTab = function (tabName, btn) {
+                const nextIdx = _tabOrder.indexOf(tabName);
+                const dirCls = nextIdx >= _lastSoloTabIdx ? 'slide-right' : 'slide-left';
+                if (nextIdx !== -1) _lastSoloTabIdx = nextIdx;
                 _origSwitchSoloTab(tabName, btn);
+                const sec = document.getElementById('tab-' + tabName);
+                if (sec) {
+                    sec.classList.remove('slide-right', 'slide-left');
+                    void sec.offsetWidth;
+                    sec.classList.add(dirCls);
+                }
                 const fab = document.getElementById('solo-fab-add');
                 if (fab) fab.style.display = tabName === 'schedule' ? 'inline-flex' : 'none';
                 if (tabName === 'schedule') renderSoloWeekStrip();
             };
         }
+
+        // Touch swipe left/right on schedule slots to switch day smoothly
+        (function initSoloScheduleSwipe() {
+            let sx = 0, sy = 0, tracking = false;
+            document.addEventListener('touchstart', (e) => {
+                if (!e.touches || e.touches.length !== 1) return;
+                if (!e.target.closest('#solo-slots-container, .uluto-week-card')) return;
+                sx = e.touches[0].clientX;
+                sy = e.touches[0].clientY;
+                tracking = true;
+            }, { passive: true });
+            document.addEventListener('touchend', (e) => {
+                if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+                tracking = false;
+                const dx = e.changedTouches[0].clientX - sx;
+                const dy = Math.abs(e.changedTouches[0].clientY - sy);
+                if (Math.abs(dx) > 64 && dy < 46) {
+                    const delta = dx < 0 ? 1 : -1;
+                    shiftSoloWeek(delta);
+                    const sc = document.getElementById('solo-slots-container');
+                    if (sc) {
+                        sc.classList.remove('slots-swipe-right', 'slots-swipe-left');
+                        void sc.offsetWidth;
+                        sc.classList.add(delta > 0 ? 'slots-swipe-right' : 'slots-swipe-left');
+                    }
+                }
+            }, { passive: true });
+        })();
 
         function changeBarberLang(lang) {
             if (!BARBER_I18N[lang]) lang = 'ru';

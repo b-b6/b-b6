@@ -69,7 +69,8 @@ a{color:inherit}
 #topbar>*{pointer-events:auto;min-width:0;max-width:100%}
 .brand-row{display:none;gap:8px}
 .logo{display:flex;align-items:center;gap:7px;font-weight:800;font-size:17px;letter-spacing:-.03em;text-decoration:none;color:var(--navy);white-space:nowrap;flex-shrink:0}
-.logo .mk{width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(12,25,44,.25);flex-shrink:0}
+.logo .mk{width:34px;height:34px;border-radius:10px;background:linear-gradient(180deg,#ffffff 0%,#f8f6f0 100%);border:1px solid rgba(15,23,42,.08);display:grid;place-items:center;padding:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 12px rgba(15,23,42,.08);flex-shrink:0}
+.logo .mk img{width:100%;height:100%;object-fit:contain;display:block}
 .logo .map-word{color:var(--burgundy)}
 .logo .tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--burgundy-soft);color:var(--burgundy);border:1px solid var(--burgundy-line);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
 .total{display:none;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
@@ -259,6 +260,11 @@ body.dragging .map-ctrls{transition:opacity .2s}
   .modal-card{border-radius:22px;padding-bottom:14px}
   .toast{left:calc(50% + 205px)}
 }
+/* iOS 27 Liquid Glass tactile sheen & detail slide animation */
+@keyframes detailSlideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+#detailView:not([hidden]){animation:detailSlideIn .28s var(--ease)}
+.btn,.fab,.quick-book-link{position:relative;overflow:hidden;transition:transform .24s cubic-bezier(.32,.72,0,1),box-shadow .24s cubic-bezier(.32,.72,0,1),background .18s ease}
+.btn:active,.fab:active,.quick-book-link:active,.card:active{transform:scale(.965)}
 </style>
 </head>
 <body>
@@ -269,7 +275,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
   <header id="topbar">
     <div class="brand-row">
       <a class="logo" href="#" id="logo">
-        <span class="mk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span>
+        <span class="mk"><img src="assets/brand-logo.png" alt="BarberMap"></span>
         Barber<span class="map-word">Map</span><span class="tag" id="logoTag">KG · UZ · KZ</span>
       </a>
       <div style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;flex-shrink:0;">
@@ -743,7 +749,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
   let current = [];
 
   /* ================= map ================= */
-  const map = L.map('map', { zoomControl: false, minZoom: 5, maxZoom: 19 }).setView([42.1, 71.8], 6);
+  const map = L.map('map', { zoomControl: false, minZoom: 3, maxZoom: 19 }).setView([44.2, 69.5], 4);
   L.control.zoom({ position: 'topright' }).addTo(map);
 
   /* 2GIS coverage bounding boxes (major cities with official 2GIS detailed raster tiles) */
@@ -858,12 +864,18 @@ body.dragging .map-ctrls{transition:opacity .2s}
   function fitTo(list, animate = true) {
     if (!list.length) return;
     map.stop();
+    const p = viewPad();
     if (state.country === 'all' && state.city === 'all' && !state.q && state.f.size === 0 && !state.me) {
-      // Frame Central Asia (Bishkek / Tashkent / Almaty core) cleanly without shifting over the Middle East
-      focusOn(42.1, 71.8, isDesktop() ? 6 : 5, animate);
+      // Frame the whole Central Asia overview (KG + UZ + KZ) inside the visible viewport above the sheet
+      const caBounds = L.latLngBounds([[37.8, 56.5], [52.2, 82.0]]);
+      map.fitBounds(caBounds, {
+        paddingTopLeft: p.tl,
+        paddingBottomRight: p.br,
+        maxZoom: isDesktop() ? 5 : 4,
+        animate
+      });
       return;
     }
-    const p = viewPad();
     const bounds = L.latLngBounds(list.map(b => [b.lat, b.lon]));
     if (list.length === 1) {
       focusOn(list[0].lat, list[0].lon, 16, animate);
@@ -880,8 +892,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
     } else {
       const H = window.innerHeight;
       const top = $('#topbar').getBoundingClientRect().bottom;
-      const visH = H - top - sheetH;
-      const offY = Math.round((top + visH / 2) - H / 2);
+      const visH = Math.max(120, H - top - sheetH);
+      const visCenterY = top + visH / 2;
+      const offY = Math.round((H / 2) - visCenterY);
       map.setView([lat, lon], zoom, { animate });
       if (offY) map.panBy([0, offY], { animate });
     }
