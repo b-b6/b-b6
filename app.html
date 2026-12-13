@@ -62,7 +62,10 @@
         body {
             width: 100%;
             min-height: 100dvh;
-            background: radial-gradient(circle at 50% -10%, #eff6ff 0%, #ffffff 55%);
+            background:
+                radial-gradient(900px 460px at 14% -8%, rgba(37, 99, 235, 0.085) 0%, transparent 62%),
+                radial-gradient(760px 420px at 88% 12%, rgba(15, 23, 42, 0.045) 0%, transparent 60%),
+                #f8fafc;
             color: var(--ink);
             font-family: var(--font-sans);
             -webkit-font-smoothing: antialiased;
@@ -70,23 +73,23 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            padding: 18px 20px 40px;
+            padding: 16px 24px 36px;
             overflow-y: auto;
             overflow-x: hidden;
         }
 
         .top-mode-toggle {
-            background: var(--soft);
+            background: #ffffff;
             border: 1px solid var(--line);
-            color: var(--ink);
+            color: var(--ink2);
             font-family: var(--font-sans);
             font-size: 12.5px;
             font-weight: 700;
-            padding: 6px 12px;
+            padding: 7px 14px;
             border-radius: 999px;
             cursor: pointer;
             white-space: nowrap;
-            transition: background 0.15s, border-color 0.15s;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
         }
 
         .top-mode-toggle:hover {
@@ -106,11 +109,11 @@
 
         .app-container {
             width: 100%;
-            max-width: 460px;
+            max-width: 1080px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            min-height: calc(100dvh - 58px);
+            min-height: calc(100dvh - 52px);
             animation: fadeIn 0.24s var(--ease);
         }
 
@@ -119,23 +122,202 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 16px 0 28px;
+            padding: 20px 0 28px;
+        }
+
+        /* ── FLAGSHIP SPLIT LAYOUT (DESKTOP 2-COL / MOBILE ACTION-FIRST) ── */
+        .landing-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(380px, 444px);
+            gap: 52px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-showcase {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-width: 0;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid var(--line);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink2);
+            margin-bottom: 18px;
+        }
+
+        .hero-eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+            flex-shrink: 0;
+        }
+
+        .showcase-title {
+            font-size: clamp(32px, 4.1vw, 48px);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.08;
+            color: var(--navy);
+            margin-bottom: 14px;
+            max-width: 520px;
+        }
+
+        .showcase-sub {
+            font-size: 15.5px;
+            line-height: 1.55;
+            color: var(--muted);
+            font-weight: 500;
+            max-width: 470px;
+            margin-bottom: 22px;
+        }
+
+        .trust-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 26px;
+        }
+
+        .trust-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid var(--line);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--ink2);
+        }
+
+        /* ── VISUAL PREVIEW CARD (SHOWS PRODUCT VALUE IMMEDIATELY ON DESKTOP) ── */
+        .preview-card {
+            width: 100%;
+            max-width: 460px;
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 16px 18px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+
+        .preview-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 13px;
+        }
+
+        .preview-shop-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .preview-ava {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .preview-badge-open {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--green);
+            background: var(--green-bg);
+            padding: 4px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .preview-slots {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+        }
+
+        .preview-slot {
+            text-align: center;
+            padding: 8px 4px;
+            border-radius: 10px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .preview-slot.picked {
+            background: var(--burgundy);
+            border-color: var(--burgundy);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .preview-timeline-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 11px;
+            border-radius: 12px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            margin-bottom: 7px;
+            font-size: 12.5px;
+        }
+
+        .preview-timeline-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .preview-timeline-row.busy {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+        }
+
+        .entry-column {
+            width: 100%;
+            min-width: 0;
         }
 
         .entry-shell-card {
             background: #ffffff;
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            padding: 22px 20px 24px;
-            box-shadow: 0 14px 40px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.03);
+            border: 1px solid #dfe6f0;
+            border-radius: 26px;
+            padding: 24px 22px 24px;
+            box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.03);
         }
 
         .entry-mode-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 4px;
-            background: var(--soft);
-            border: 1px solid var(--line);
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
             border-radius: 14px;
             padding: 4px;
             margin-bottom: 22px;
@@ -161,33 +343,37 @@
         .entry-mode-tab.active {
             background: #ffffff;
             color: var(--navy);
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.09);
+        }
+
+        .entry-mode-tab.active svg {
+            color: var(--burgundy);
         }
 
         .hero-headline {
-            font-size: clamp(23px, 5.6vw, 28px);
+            font-size: clamp(21px, 4.8vw, 24px);
             font-weight: 800;
             letter-spacing: -0.03em;
-            line-height: 1.16;
+            line-height: 1.18;
             color: var(--navy);
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .hero-subline {
             font-size: 13.5px;
             line-height: 1.45;
             color: var(--muted);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             font-weight: 500;
         }
 
         .entry-section-label {
-            font-size: 11.5px;
-            font-weight: 700;
-            letter-spacing: 0.02em;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
             color: var(--muted);
-            margin-bottom: 10px;
+            margin-bottom: 9px;
         }
 
         .entry-foot-link {
@@ -214,10 +400,11 @@
 
         .main-cta-btn {
             width: 100%;
-            height: 52px;
+            height: 54px;
+            padding: 0 18px;
             border: none;
-            border-radius: 15px;
-            background: var(--burgundy);
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             color: #ffffff;
             font-family: var(--font-sans);
             font-size: 15.5px;
@@ -225,18 +412,36 @@
             cursor: pointer;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 9px;
-            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.24);
-            transition: background 0.15s, transform 0.12s;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+            transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), filter 0.14s;
         }
 
         .main-cta-btn:hover {
-            background: var(--burgundy-dark);
+            filter: brightness(1.04);
+            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.34);
+            transform: translateY(-1px);
         }
 
         .main-cta-btn:active {
-            transform: scale(0.99);
+            transform: translateY(0) scale(0.99);
+        }
+
+        .main-cta-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .main-cta-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.18);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
         }
 
         .quick-pills-row {
@@ -247,26 +452,124 @@
         }
 
         .quick-pill-btn {
-            height: 46px;
-            border-radius: 14px;
+            padding: 12px 12px;
+            border-radius: 15px;
             border: 1px solid var(--line);
-            background: #ffffff;
+            background: #f8fafc;
             color: var(--navy);
             font-family: var(--font-sans);
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 13.5px;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
+            gap: 9px;
             text-decoration: none;
-            transition: background 0.15s, border-color 0.15s;
+            text-align: left;
+            transition: background 0.15s, border-color 0.15s, transform 0.12s;
         }
 
         .quick-pill-btn:hover {
-            background: var(--soft);
-            border-color: var(--navy-line);
+            background: #ffffff;
+            border-color: #cbd5e1;
+            transform: translateY(-1px);
+        }
+
+        .quick-pill-ic {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .quick-pill-ic.blue {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .quick-pill-ic.rose {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        .quick-pill-sub {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--muted);
+            margin-top: 1px;
+        }
+
+        .city-jump-bar {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+        }
+
+        .city-jump-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .city-jump-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            color: var(--ink2);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.14s, border-color 0.14s, color 0.14s;
+        }
+
+        .city-jump-pill:hover {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1d4ed8;
+        }
+
+        .role-icon.tint-blue {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .role-icon.tint-navy {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                padding: 12px 16px 32px;
+            }
+            .app-container {
+                max-width: 460px;
+            }
+            .hero-stage {
+                padding: 10px 0 22px;
+            }
+            .landing-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .hero-showcase {
+                display: none;
+            }
+            .entry-shell-card {
+                padding: 20px 18px 22px;
+                border-radius: 22px;
+            }
+            .top-mode-toggle {
+                display: none;
+            }
         }
 
         .partner-auth-card {
@@ -850,15 +1153,17 @@
 <body>
 
     <div class="app-container">
-        <div class="brand-row-top">
+        <header class="brand-row-top">
             <a class="logo" href="barbermap_kg.html">
                 <span class="mk">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
                 </span>
                 Barber<span class="map-word">Map</span>
+                <span class="tag">KG · UZ · KZ</span>
             </a>
             <div style="display:flex; align-items:center; gap:8px;">
-                <select id="lang-select" onchange="changeAppLang(this.value)" style="padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:12px; font-weight:700; cursor:pointer; outline:none;" aria-label="Язык и валюта">
+                <button type="button" id="top-mode-shortcut" class="top-mode-toggle" onclick="toggleEntryMode()" data-i18n="top_for_partners">Для мастеров и салонов →</button>
+                <select id="lang-select" onchange="changeAppLang(this.value)" style="padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:12px; font-weight:700; cursor:pointer; outline:none;" aria-label="Язык и валюта">
                     <option value="ru">RU</option>
                     <option value="kg">KG</option>
                     <option value="uz">UZ</option>
@@ -866,86 +1171,179 @@
                     <option value="en">EN</option>
                 </select>
             </div>
-        </div>
+        </header>
 
-        <div class="hero-stage">
-            <div id="saved-cabinet-return-bar" style="display:none; margin-bottom:12px;"></div>
-            <div class="entry-shell-card">
-                <!-- CRYSTAL-CLEAR 1-SECOND ROLE SWITCHER -->
-                <div class="entry-mode-tabs" role="tablist" aria-label="Выбор режима">
-                    <button type="button" id="entry-tab-client" class="entry-mode-tab active" role="tab" aria-selected="true" onclick="switchEntryView('client')">
-                        <i data-lucide="user" style="width:16px;height:16px;"></i>
-                        <span data-i18n="tab_client">Клиент</span>
-                    </button>
-                    <button type="button" id="entry-tab-partner" class="entry-mode-tab" role="tab" aria-selected="false" onclick="switchEntryView('partner')">
-                        <i data-lucide="scissors" style="width:16px;height:16px;"></i>
-                        <span data-i18n="tab_partner">Мастер / Салон</span>
-                    </button>
-                </div>
-
-                <!-- 1. CLIENT VIEW (INSTANT BOOKING, ZERO FRICTION) -->
-                <div id="client-entry-view">
-                    <h1 class="hero-headline" data-i18n="hero_title">Найдите барбера рядом</h1>
-                    <p class="hero-subline" data-i18n="hero_sub">1 200+ барбершопов и мастеров · онлайн-запись без звонков</p>
-
-                    <button type="button" class="main-cta-btn" onclick="handleClientRole()">
-                        <i data-lucide="map-pin" style="width:19px;height:19px;"></i>
-                        <span data-i18n="role_client_title">Открыть карту</span>
-                    </button>
-
-                    <div class="quick-pills-row">
-                        <button type="button" class="quick-pill-btn" onclick="openClientHubModal()">
-                            <i data-lucide="calendar-check" style="width:17px;height:17px; color:var(--burgundy);"></i>
-                            <span data-i18n="client_my_btn">Мои записи</span>
-                        </button>
-                        <a href="barbermap_kg.html?filter=fav" class="quick-pill-btn">
-                            <i data-lucide="heart" style="width:17px;height:17px; color:#ef4444;"></i>
-                            <span data-i18n="client_fav_btn">Избранное</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 2. PARTNER VIEW (CLEAR CREATE vs SIGN IN — ZERO MODAL MAZE) -->
-                <div id="partner-entry-view" style="display:none;">
-                    <h1 class="hero-headline" data-i18n="biz_title">Кабинет мастера и салона</h1>
-                    <p class="hero-subline" data-i18n="biz_sub">Онлайн-запись, расписание и клиенты в одном месте</p>
-
-                    <div class="entry-section-label" data-i18n="biz_new_label">Создать кабинет</div>
-                    <div class="role-cards" style="gap:9px; margin-bottom:18px;">
-                        <button type="button" class="role-card" onclick="openRequestAccessModal('master')">
-                            <div class="role-icon"><i data-lucide="scissors" style="width:18px;height:18px;"></i></div>
-                            <div class="role-info">
-                                <div class="role-title" data-i18n="biz_master_title">Я частный мастер</div>
-                                <div class="role-desc" data-i18n="biz_master_desc">Личный график и ссылка для записи</div>
-                            </div>
-                            <i data-lucide="chevron-right" class="role-arrow"></i>
-                        </button>
-                        <button type="button" class="role-card" onclick="openRequestAccessModal('owner')">
-                            <div class="role-icon"><i data-lucide="building-2" style="width:18px;height:18px;"></i></div>
-                            <div class="role-info">
-                                <div class="role-title" data-i18n="biz_salon_title">У меня барбершоп</div>
-                                <div class="role-desc" data-i18n="biz_salon_desc">Команда мастеров, касса и учёт</div>
-                            </div>
-                            <i data-lucide="chevron-right" class="role-arrow"></i>
-                        </button>
+        <main class="hero-stage">
+            <div class="landing-grid">
+                <!-- LEFT COLUMN (DESKTOP VISUAL HIERARCHY & LIVE PRODUCT PREVIEW) -->
+                <section class="hero-showcase" aria-label="О сервисе BarberMap">
+                    <div class="hero-eyebrow">
+                        <span class="hero-eyebrow-dot"></span>
+                        <span data-i18n="eyebrow_live">1 200+ барбершопов и мастеров · KG · UZ · KZ</span>
                     </div>
 
-                    <div class="auth-or-line" data-i18n="biz_have_acc">уже есть кабинет? войти</div>
+                    <!-- Client editorial copy -->
+                    <div id="showcase-client-copy">
+                        <h1 class="showcase-title" data-i18n="showcase_client_title">Стрижка без звонков и очередей</h1>
+                        <p class="showcase-sub" data-i18n="showcase_client_sub">Выбирайте проверенного барбера рядом на карте по рейтингу и отзывам — бронируйте свободное окно за 30 секунд.</p>
+                        <div class="trust-chips">
+                            <span class="trust-chip"><i data-lucide="map-pin" style="width:14px;height:14px;color:var(--burgundy);"></i> <span data-i18n="chip_nearby">Карта рядом</span></span>
+                            <span class="trust-chip"><i data-lucide="clock" style="width:14px;height:14px;color:var(--burgundy);"></i> <span data-i18n="chip_fast">Запись за 30 сек</span></span>
+                            <span class="trust-chip"><i data-lucide="shield-check" style="width:14px;height:14px;color:var(--green);"></i> <span data-i18n="chip_reviews">Проверенные отзывы</span></span>
+                        </div>
+                        <div class="preview-card" aria-hidden="true">
+                            <div class="preview-top">
+                                <div class="preview-shop-meta">
+                                    <div class="preview-ava">B</div>
+                                    <div style="min-width:0;">
+                                        <div style="font-size:14px; font-weight:800; color:var(--navy);">Barber Studio · ★ 4.9</div>
+                                        <div style="font-size:12px; color:var(--muted); margin-top:1px;">350 м от вас · Мужская стрижка</div>
+                                    </div>
+                                </div>
+                                <span class="preview-badge-open">Открыто</span>
+                            </div>
+                            <div class="preview-slots">
+                                <div class="preview-slot">11:00</div>
+                                <div class="preview-slot picked">12:30</div>
+                                <div class="preview-slot">14:00</div>
+                                <div class="preview-slot">16:30</div>
+                            </div>
+                        </div>
+                    </div>
 
-                    <div id="partner-google-status" style="display:none; border-radius:12px; padding:10px 12px; margin-bottom:10px; font-size:12.5px; font-weight:600; line-height:1.4;"></div>
+                    <!-- Partner editorial copy (swaps automatically when "Мастер / Салон" is active) -->
+                    <div id="showcase-partner-copy" style="display:none;">
+                        <h1 class="showcase-title" data-i18n="showcase_partner_title">Календарь, который работает на вас</h1>
+                        <p class="showcase-sub" data-i18n="showcase_partner_sub">Личная ссылка для записи, умное расписание без накладок, талоны в WhatsApp и учёт выручки — для мастеров и барбершопов.</p>
+                        <div class="trust-chips">
+                            <span class="trust-chip"><i data-lucide="calendar" style="width:14px;height:14px;color:var(--burgundy);"></i> <span data-i18n="chip_sched">Умный график</span></span>
+                            <span class="trust-chip"><i data-lucide="message-circle" style="width:14px;height:14px;color:var(--green);"></i> <span data-i18n="chip_wa">Талон в WhatsApp</span></span>
+                            <span class="trust-chip"><i data-lucide="qr-code" style="width:14px;height:14px;color:var(--navy);"></i> <span data-i18n="chip_qr">Ссылка и QR</span></span>
+                        </div>
+                        <div class="preview-card" aria-hidden="true">
+                            <div class="preview-top" style="margin-bottom:10px;">
+                                <div style="font-size:13.5px; font-weight:800; color:var(--navy);">Расписание на сегодня</div>
+                                <span class="preview-badge-open">+3 записи онлайн</span>
+                            </div>
+                            <div class="preview-timeline-row busy">
+                                <span><b>11:00</b> · Азамат — Стрижка + борода</span>
+                                <span style="font-weight:800; color:var(--burgundy);">✓</span>
+                            </div>
+                            <div class="preview-timeline-row">
+                                <span style="color:var(--muted);"><b>12:30</b> · Свободное окно</span>
+                                <span style="font-size:11.5px; font-weight:700; color:var(--burgundy);">+ Запись</span>
+                            </div>
+                            <div class="preview-timeline-row busy">
+                                <span><b>14:00</b> · Тимур — Фейд</span>
+                                <span style="font-weight:800; color:var(--green);">WA ✓</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-                    <button type="button" class="google-btn-uluto" onclick="loginPartnerWithGoogle('any')">
-                        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                        <span data-i18n="btn_google_login">Войти через Google</span>
-                    </button>
+                <!-- RIGHT COLUMN (CLEAR 3-TIER ACTION CARD) -->
+                <div class="entry-column">
+                    <div id="saved-cabinet-return-bar" style="display:none; margin-bottom:12px;"></div>
+                    <div class="entry-shell-card">
+                        <!-- CRYSTAL-CLEAR 1-SECOND ROLE SWITCHER -->
+                        <div class="entry-mode-tabs" role="tablist" aria-label="Выбор режима">
+                            <button type="button" id="entry-tab-client" class="entry-mode-tab active" role="tab" aria-selected="true" onclick="switchEntryView('client')">
+                                <i data-lucide="user" style="width:16px;height:16px;"></i>
+                                <span data-i18n="tab_client">Клиент</span>
+                            </button>
+                            <button type="button" id="entry-tab-partner" class="entry-mode-tab" role="tab" aria-selected="false" onclick="switchEntryView('partner')">
+                                <i data-lucide="scissors" style="width:16px;height:16px;"></i>
+                                <span data-i18n="tab_partner">Мастер / Салон</span>
+                            </button>
+                        </div>
 
-                    <button type="button" class="google-btn-uluto" style="margin-bottom:0;" onclick="openUnifiedPartnerLogin()">
-                        <i data-lucide="mail" style="width:17px;height:17px;color:var(--navy);"></i>
-                        <span data-i18n="btn_email_id_login">Войти по почте или ID</span>
-                    </button>
+                        <!-- 1. CLIENT VIEW (3-TIER VISUAL HIERARCHY) -->
+                        <div id="client-entry-view">
+                            <h2 class="hero-headline" data-i18n="hero_title">Найдите барбера рядом</h2>
+                            <p class="hero-subline" data-i18n="hero_sub">Выберите барбершоп на карте и запишитесь за 30 секунд</p>
+
+                            <!-- Tier 1: Dominant Primary Action -->
+                            <button type="button" class="main-cta-btn" onclick="handleClientRole()">
+                                <span class="main-cta-left">
+                                    <span class="main-cta-icon"><i data-lucide="map-pin" style="width:18px;height:18px;"></i></span>
+                                    <span data-i18n="role_client_title">Открыть карту</span>
+                                </span>
+                                <i data-lucide="arrow-right" style="width:19px;height:19px; opacity:0.9;"></i>
+                            </button>
+
+                            <!-- Tier 2: Balanced Quick Secondary Actions -->
+                            <div class="quick-pills-row">
+                                <button type="button" class="quick-pill-btn" onclick="openClientHubModal()">
+                                    <span class="quick-pill-ic blue"><i data-lucide="calendar-check" style="width:17px;height:17px;"></i></span>
+                                    <span>
+                                        <span data-i18n="client_my_btn">Мои записи</span>
+                                        <span class="quick-pill-sub" data-i18n="client_my_sub">Активные</span>
+                                    </span>
+                                </button>
+                                <a href="barbermap_kg.html?filter=fav" class="quick-pill-btn">
+                                    <span class="quick-pill-ic rose"><i data-lucide="heart" style="width:17px;height:17px;"></i></span>
+                                    <span>
+                                        <span data-i18n="client_fav_btn">Избранное</span>
+                                        <span class="quick-pill-sub" data-i18n="client_fav_sub">Сохранённые</span>
+                                    </span>
+                                </a>
+                            </div>
+
+                            <!-- Tier 3: Instant 1-Tap City Shortcuts -->
+                            <div class="city-jump-bar">
+                                <div class="entry-section-label" style="margin-bottom:0;" data-i18n="quick_cities_lbl">Популярные города</div>
+                                <div class="city-jump-pills">
+                                    <a href="barbermap_kg.html?city=%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA" class="city-jump-pill">Бишкек</a>
+                                    <a href="barbermap_kg.html?city=%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82" class="city-jump-pill">Ташкент</a>
+                                    <a href="barbermap_kg.html?city=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B" class="city-jump-pill">Алматы</a>
+                                    <a href="barbermap_kg.html?city=%D0%9E%D1%88" class="city-jump-pill">Ош</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. PARTNER VIEW (CLEAR CREATE vs SIGN IN) -->
+                        <div id="partner-entry-view" style="display:none;">
+                            <h2 class="hero-headline" data-i18n="biz_title">Кабинет мастера и салона</h2>
+                            <p class="hero-subline" data-i18n="biz_sub">Онлайн-запись, расписание и клиенты в одном месте</p>
+
+                            <div class="entry-section-label" data-i18n="biz_new_label">Создать кабинет</div>
+                            <div class="role-cards" style="gap:9px; margin-bottom:18px;">
+                                <button type="button" class="role-card" onclick="openRequestAccessModal('master')">
+                                    <div class="role-icon tint-blue"><i data-lucide="scissors" style="width:18px;height:18px;"></i></div>
+                                    <div class="role-info">
+                                        <div class="role-title" data-i18n="biz_master_title">Я частный мастер</div>
+                                        <div class="role-desc" data-i18n="biz_master_desc">Личный график и ссылка для записи</div>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="role-arrow"></i>
+                                </button>
+                                <button type="button" class="role-card" onclick="openRequestAccessModal('owner')">
+                                    <div class="role-icon tint-navy"><i data-lucide="building-2" style="width:18px;height:18px;"></i></div>
+                                    <div class="role-info">
+                                        <div class="role-title" data-i18n="biz_salon_title">У меня барбершоп</div>
+                                        <div class="role-desc" data-i18n="biz_salon_desc">Команда мастеров, касса и учёт</div>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="role-arrow"></i>
+                                </button>
+                            </div>
+
+                            <div class="auth-or-line" data-i18n="biz_have_acc">уже есть кабинет? войти</div>
+
+                            <div id="partner-google-status" style="display:none; border-radius:12px; padding:10px 12px; margin-bottom:10px; font-size:12.5px; font-weight:600; line-height:1.4;"></div>
+
+                            <button type="button" class="google-btn-uluto" onclick="loginPartnerWithGoogle('any')">
+                                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                                <span data-i18n="btn_google_login">Войти через Google</span>
+                            </button>
+
+                            <button type="button" class="google-btn-uluto" style="margin-bottom:0;" onclick="openUnifiedPartnerLogin()">
+                                <i data-lucide="mail" style="width:17px;height:17px;color:var(--navy);"></i>
+                                <span data-i18n="btn_email_id_login">Войти по почте или ID</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
+        </main>
 
         <div class="gps-status-toast" id="gps-toast"></div>
     </div>
@@ -1337,6 +1735,21 @@
             ru: {
                 tab_client: "Клиент",
                 tab_partner: "Мастер / Салон",
+                top_for_partners: "Для мастеров и салонов →",
+                eyebrow_live: "1 200+ барбершопов и мастеров · KG · UZ · KZ",
+                showcase_client_title: "Стрижка без звонков и очередей",
+                showcase_client_sub: "Выбирайте проверенного барбера рядом на карте по рейтингу и отзывам — бронируйте свободное окно за 30 секунд.",
+                chip_nearby: "Карта рядом",
+                chip_fast: "Запись за 30 сек",
+                chip_reviews: "Проверенные отзывы",
+                showcase_partner_title: "Календарь, который работает на вас",
+                showcase_partner_sub: "Личная ссылка для записи, умное расписание без накладок, талоны в WhatsApp и учёт выручки — для мастеров и барбершопов.",
+                chip_sched: "Умный график",
+                chip_wa: "Талон в WhatsApp",
+                chip_qr: "Ссылка и QR",
+                client_my_sub: "Активные",
+                client_fav_sub: "Сохранённые",
+                quick_cities_lbl: "Популярные города",
                 shops_count: "● 1 218 барбершопов",
                 hero_title: "Найдите барбера рядом",
                 hero_sub: "1 200+ барбершопов и мастеров · онлайн-запись без звонков",
@@ -1388,6 +1801,21 @@
             kg: {
                 tab_client: "Кардар",
                 tab_partner: "Чебер / Салон",
+                top_for_partners: "Чеберлер жана салондор үчүн →",
+                eyebrow_live: "1 200+ барбершоп жана чеберлер · KG · UZ · KZ",
+                showcase_client_title: "Чалуусуз жана кезексиз чач кыркуу",
+                showcase_client_sub: "Картадан жакын чеберди рейтинг жана пикирлер боюнча тандап, 30 секундда бош убакытка жазылыңыз.",
+                chip_nearby: "Жакын карта",
+                chip_fast: "30 сек жазылуу",
+                chip_reviews: "Чыныгы пикирлер",
+                showcase_partner_title: "Сиз үчүн иштеген календарь",
+                showcase_partner_sub: "Жеке жазылуу шилтемеси, акылдуу график, WhatsApp талон жана киреше эсеби — чеберлер жана барбершоптор үчүн.",
+                chip_sched: "Акылдуу график",
+                chip_wa: "WhatsApp талон",
+                chip_qr: "Шилтеме жана QR",
+                client_my_sub: "Активдүү",
+                client_fav_sub: "Сакталган",
+                quick_cities_lbl: "Белгилүү шаарлар",
                 shops_count: "● 1 218 барбершоп",
                 hero_title: "Жакын барберди табыңыз",
                 hero_sub: "1 200+ барбершоп жана чеберлер · чалуусуз онлайн-жазылуу",
@@ -1439,6 +1867,21 @@
             uz: {
                 tab_client: "Mijoz",
                 tab_partner: "Usta / Salon",
+                top_for_partners: "Usta va salonlar uchun →",
+                eyebrow_live: "1 200+ barbershop va ustalar · KG · UZ · KZ",
+                showcase_client_title: "Qo'ng'iroqsiz va navbatsiz soch olish",
+                showcase_client_sub: "Xaritadan reyting va sharhlar bo'yicha yaqin ustani tanlang va 30 soniyada bo'sh vaqtga yoziling.",
+                chip_nearby: "Yaqin xarita",
+                chip_fast: "30 soniyada yozilish",
+                chip_reviews: "Tasdiqlangan sharhlar",
+                showcase_partner_title: "Siz uchun ishlaydigan kalendar",
+                showcase_partner_sub: "Shaxsiy yozilish havolasi, qulay jadval, WhatsApp talon va daromad hisobi — ustalar va barbershoplar uchun.",
+                chip_sched: "Aqlli jadval",
+                chip_wa: "WhatsApp talon",
+                chip_qr: "Havola va QR",
+                client_my_sub: "Faol",
+                client_fav_sub: "Saqlangan",
+                quick_cities_lbl: "Mashhur shaharlar",
                 shops_count: "● 1 218 ta barbershop",
                 hero_title: "Yaqin sartaroshni toping",
                 hero_sub: "1 200+ barbershop va ustalar · qo'ng'iroqsiz onlayn yozilish",
@@ -1490,6 +1933,21 @@
             kz: {
                 tab_client: "Клиент",
                 tab_partner: "Шебер / Салон",
+                top_for_partners: "Шеберлер мен салондарға →",
+                eyebrow_live: "1 200+ барбершоп пен шебер · KG · UZ · KZ",
+                showcase_client_title: "Қоңыраусыз және кезексіз шаш қию",
+                showcase_client_sub: "Картадан рейтингі мен пікірлері бойынша жақын шеберді таңдап, 30 секундта бос уақытқа жазылыңыз.",
+                chip_nearby: "Жақын карта",
+                chip_fast: "30 сек жазылу",
+                chip_reviews: "Расталған пікірлер",
+                showcase_partner_title: "Сіз үшін жұмыс істейтін күнтізбе",
+                showcase_partner_sub: "Жеке жазылу сілтемесі, ақылды кесте, WhatsApp талон және табыс есебі — шеберлер мен барбершоптарға.",
+                chip_sched: "Ақылды кесте",
+                chip_wa: "WhatsApp талон",
+                chip_qr: "Сілтеме және QR",
+                client_my_sub: "Белсенді",
+                client_fav_sub: "Сақталған",
+                quick_cities_lbl: "Танымал қалалар",
                 shops_count: "● 1 218 барбершоп",
                 hero_title: "Жақын барберді табыңыз",
                 hero_sub: "1 200+ барбершоп пен шебер · қоңыраусыз онлайн-жазылу",
@@ -1541,6 +1999,21 @@
             en: {
                 tab_client: "Client",
                 tab_partner: "Barber / Salon",
+                top_for_partners: "For barbers & salons →",
+                eyebrow_live: "1,200+ barbershops & masters · KG · UZ · KZ",
+                showcase_client_title: "Book a haircut without calls or lines",
+                showcase_client_sub: "Find a trusted barber nearby by rating and real reviews — reserve a free time slot in 30 seconds.",
+                chip_nearby: "Nearby map",
+                chip_fast: "30-sec booking",
+                chip_reviews: "Verified reviews",
+                showcase_partner_title: "A calendar that works for you",
+                showcase_partner_sub: "Personal booking link, conflict-free schedule, WhatsApp tickets and revenue tracking — for barbers and shops.",
+                chip_sched: "Smart schedule",
+                chip_wa: "WhatsApp ticket",
+                chip_qr: "Link & QR",
+                client_my_sub: "Active",
+                client_fav_sub: "Saved",
+                quick_cities_lbl: "Popular cities",
                 shops_count: "● 1,218 barbershops",
                 hero_title: "Find a barber nearby",
                 hero_sub: "1,200+ barbershops & masters · instant online booking",
@@ -1645,12 +2118,17 @@
         function switchEntryView(mode) {
             const clientView = document.getElementById('client-entry-view');
             const partnerView = document.getElementById('partner-entry-view');
+            const showClient = document.getElementById('showcase-client-copy');
+            const showPartner = document.getElementById('showcase-partner-copy');
             const tabClient = document.getElementById('entry-tab-client');
             const tabPartner = document.getElementById('entry-tab-partner');
+            const topShortcut = document.getElementById('top-mode-shortcut');
             const isPartner = mode === 'partner';
             currentEntryMode = isPartner ? 'partner' : 'client';
             if (clientView) clientView.style.display = isPartner ? 'none' : 'block';
             if (partnerView) partnerView.style.display = isPartner ? 'block' : 'none';
+            if (showClient) showClient.style.display = isPartner ? 'none' : 'block';
+            if (showPartner) showPartner.style.display = isPartner ? 'block' : 'none';
             if (tabClient) {
                 tabClient.classList.toggle('active', !isPartner);
                 tabClient.setAttribute('aria-selected', isPartner ? 'false' : 'true');
@@ -1658,6 +2136,11 @@
             if (tabPartner) {
                 tabPartner.classList.toggle('active', isPartner);
                 tabPartner.setAttribute('aria-selected', isPartner ? 'true' : 'false');
+            }
+            if (topShortcut) {
+                const dict = APP_I18N[currentAppLang] || APP_I18N.ru;
+                topShortcut.setAttribute('data-i18n', isPartner ? 'back_to_clients' : 'top_for_partners');
+                topShortcut.textContent = isPartner ? (dict.back_to_clients || '← Клиентам') : (dict.top_for_partners || 'Для мастеров и салонов →');
             }
             if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         }

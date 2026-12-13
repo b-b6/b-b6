@@ -1677,6 +1677,16 @@ body.dragging .map-ctrls{transition:opacity .2s}
     const chipSolo = document.getElementById('chip-solo');
     if (chipSolo) chipSolo.classList.add('on');
   }
+  const paramCity = (urlParams.get('city') || '').trim();
+  if (paramCity) {
+    const cityMatch = DATA.find(b => b.city && b.city.toLowerCase() === paramCity.toLowerCase());
+    if (cityMatch) {
+      state.country = cityMatch.countryCode || 'all';
+      state.city = cityMatch.city;
+      document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.toggle('on', c.dataset.country === state.country));
+      renderCityChips();
+    }
+  }
   if (urlParams.get('gps') === '1' && urlParams.get('lat') && urlParams.get('lon')) {
     const lat = parseFloat(urlParams.get('lat'));
     const lon = parseFloat(urlParams.get('lon'));
