@@ -54,62 +54,94 @@ window.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    // STRICT TENANT ISOLATION FOR SOLO MASTER:
-    // Verify that this numeric ID was issued in Super Admin and that the current session is authenticated for this exact ID.
-    let tenants = [];
-    try {
-        tenants = window.appDB && window.appDB.getGlobalTenants
-            ? await window.appDB.getGlobalTenants()
-            : JSON.parse(localStorage.getItem('global_saas_tenants') || '[]');
-    } catch (e) {}
-    if (!Array.isArray(tenants) || tenants.length === 0) {
-        tenants = [
-            { id: '1001', email: '1001', pin: '1001', role: 'owner', shopName: 'Shine Barbershop', catalogId: 'shine_barbershop' },
-            { id: '2001', email: '2001', pin: '2001', role: 'master', shopName: 'Азамат (Top Barber)' }
-        ];
-    }
-
-    const authUser = (window.appDB && window.appDB.getCurrentAuthUser)
-        ? await window.appDB.getCurrentAuthUser(1800)
+    // FAST-PATH INSTANT REVEAL FOR RETURNING AUTHORIZED MASTER:
+    // If local session/sessionStorage + cached tenant list already authorize this exact numeric ID,
+    // unlock UI and paint cached state in < 20ms while cloud sync runs in parallel!
+    let cachedTenants = [];
+    try { cachedTenants = JSON.parse(localStorage.getItem('global_saas_tenants') || '[]'); } catch (_) {}
+    const cachedMasterRec = Array.isArray(cachedTenants)
+        ? cachedTenants.find(t => String(t.id) === tenantId && t.role === 'master')
         : null;
-
-    let masterRecord = tenants.find(t => String(t.id) === tenantId && t.role === 'master');
-    if (!masterRecord && authUser && window.appDB && window.appDB.resolvePartnerTenant) {
-        const resolvedMaster = window.appDB.resolvePartnerTenant(authUser, tenants, 'master', tenantId);
-        if (resolvedMaster && String(resolvedMaster.id) !== tenantId) {
-            window.location.replace(`barber.html?id=${encodeURIComponent(resolvedMaster.id)}`);
-            return;
-        }
-        masterRecord = resolvedMaster;
-    }
-
-    const matchedMasterAuth = Boolean(
-        authUser && masterRecord && window.appDB && window.appDB.matchTenantOwner &&
-        window.appDB.matchTenantOwner(masterRecord, authUser)
-    );
-
-    const isAuthedForThisMaster = Boolean(
-        masterRecord &&
+    const hasLocalSessionAuth = Boolean(
+        cachedMasterRec &&
         /^\d+$/.test(tenantId) &&
         (
-            matchedMasterAuth ||
             (sessionStorage.getItem('barberSoloAuth') === 'true' && sessionStorage.getItem('barberSoloAuthTenantId') === tenantId) ||
             (savedSession && savedSession.role === 'master' && String(savedSession.tenantId) === tenantId)
         )
     );
 
-    if (!isAuthedForThisMaster) {
-        sessionStorage.removeItem('barberSoloAuth');
-        sessionStorage.removeItem('barberSoloAuthTenantId');
-        window.location.replace('app.html?switch_role=1');
-        return;
-    }
+    let masterRecord = cachedMasterRec;
+    if (hasLocalSessionAuth) {
+        sessionStorage.setItem('barberSoloAuth', 'true');
+        sessionStorage.setItem('barberSoloAuthTenantId', tenantId);
+        document.body.classList.remove('auth-pending');
+        // Paint immediately from cache (0 ms delay)
+        hydrateSoloFromCacheSync(masterRecord);
+        const badgeFast = document.getElementById('master-tenant-badge');
+        if (badgeFast) badgeFast.textContent = `ID: ${tenantId}`;
+        renderSoloHeader();
+        renderWorkDaysUI();
+        renderSoloSchedule();
+        renderSoloReviews();
+        if (typeof window.renderSoloWeekStrip === 'function') window.renderSoloWeekStrip();
+    } else {
+        // STRICT TENANT ISOLATION FOR SOLO MASTER (first-time / uncached auth verification)
+        let tenants = [];
+        try {
+            tenants = window.appDB && window.appDB.getGlobalTenants
+                ? await window.appDB.getGlobalTenants()
+                : cachedTenants;
+        } catch (e) {}
+        if (!Array.isArray(tenants) || tenants.length === 0) {
+            tenants = [
+                { id: '1001', email: '1001', pin: '1001', role: 'owner', shopName: 'Shine Barbershop', catalogId: 'shine_barbershop' },
+                { id: '2001', email: '2001', pin: '2001', role: 'master', shopName: 'Азамат (Top Barber)' }
+            ];
+        }
 
-    sessionStorage.setItem('barberSoloAuth', 'true');
-    sessionStorage.setItem('barberSoloAuthTenantId', tenantId);
-    document.body.classList.remove('auth-pending');
-    if (matchedMasterAuth && authUser && !masterRecord.ownerUid && authUser.uid && window.appDB.bindEmailToTenant) {
-        try { masterRecord = await window.appDB.bindEmailToTenant(masterRecord.id, authUser); } catch (_) {}
+        const authUser = (window.appDB && window.appDB.getCurrentAuthUser)
+            ? await window.appDB.getCurrentAuthUser(1800)
+            : null;
+
+        masterRecord = tenants.find(t => String(t.id) === tenantId && t.role === 'master');
+        if (!masterRecord && authUser && window.appDB && window.appDB.resolvePartnerTenant) {
+            const resolvedMaster = window.appDB.resolvePartnerTenant(authUser, tenants, 'master', tenantId);
+            if (resolvedMaster && String(resolvedMaster.id) !== tenantId) {
+                window.location.replace(`barber.html?id=${encodeURIComponent(resolvedMaster.id)}`);
+                return;
+            }
+            masterRecord = resolvedMaster;
+        }
+
+        const matchedMasterAuth = Boolean(
+            authUser && masterRecord && window.appDB && window.appDB.matchTenantOwner &&
+            window.appDB.matchTenantOwner(masterRecord, authUser)
+        );
+
+        const isAuthedForThisMaster = Boolean(
+            masterRecord &&
+            /^\d+$/.test(tenantId) &&
+            (
+                matchedMasterAuth ||
+                (sessionStorage.getItem('barberSoloAuth') === 'true' && sessionStorage.getItem('barberSoloAuthTenantId') === tenantId) ||
+                (savedSession && savedSession.role === 'master' && String(savedSession.tenantId) === tenantId)
+            )
+        );
+
+        if (!isAuthedForThisMaster) {
+            sessionStorage.removeItem('barberSoloAuth');
+            sessionStorage.removeItem('barberSoloAuthTenantId');
+            window.location.replace('app.html?switch_role=1');
+            return;
+        }
+
+        sessionStorage.setItem('barberSoloAuth', 'true');
+        sessionStorage.setItem('barberSoloAuthTenantId', tenantId);
+        document.body.classList.remove('auth-pending');
+        if (matchedMasterAuth && authUser && !masterRecord.ownerUid && authUser.uid && window.appDB.bindEmailToTenant) {
+            try { masterRecord = await window.appDB.bindEmailToTenant(masterRecord.id, authUser); } catch (_) {}
+        }
     }
 
     if (window.BarberMobileBridge && window.BarberMobileBridge.mountPartnerEmailBindBanner) {
@@ -128,11 +160,15 @@ window.addEventListener('DOMContentLoaded', async () => {
         window.BarberMobileBridge.registerPushNotifications(tenantId, 'master');
     }
 
-    await loadSoloStateFromDB(masterRecord);
+    // Parallel cloud boot (cuts 5 sequential round-trips down to 1!)
+    await Promise.all([
+        loadSoloStateFromDB(masterRecord),
+        renderSoloServices(),
+        refreshBookingsAndRender()
+    ]);
     renderSoloHeader();
     renderWorkDaysUI();
-    await renderSoloServices();
-    await refreshBookingsAndRender();
+    renderSoloSchedule();
     syncSoloPushUI();
     renderSoloNotifFeed();
     renderSoloQRCode();
@@ -155,11 +191,46 @@ function mapWorkDaysToNumbers(daysArr) {
     return daysArr.map(d => DAY_CODE_TO_NUM[d]).filter(n => typeof n === 'number');
 }
 
+function hydrateSoloFromCacheSync(masterRecord) {
+    if (!window.appDB || !window.appDB.getCachedSync) return;
+    try {
+        const settings = window.appDB.getCachedSync('barber_settings', {}) || {};
+        const masters = window.appDB.getCachedSync('barber_masters', []) || [];
+        const bks = window.appDB.getCachedSync('barber_bookings', []) || [];
+        const revs = window.appDB.getCachedSync('barber_reviews', []) || [];
+        const srvs = window.appDB.getCachedSync('barber_services', []) || [];
+        const primaryMaster = (Array.isArray(masters) && masters[0]) || { id: 1, name: 'Мастер', spec: 'Барбер' };
+        const defaultName = (masterRecord && masterRecord.shopName) || ('Топ-Мастер #' + (window.appDB.tenantId || '1'));
+        soloProfile = {
+            ...soloProfile,
+            id: primaryMaster.id || 1,
+            name: settings.soloMasterName || (primaryMaster.name && primaryMaster.name !== 'Мастер' ? primaryMaster.name : defaultName),
+            spec: settings.soloMasterSpec || (primaryMaster.spec && primaryMaster.spec !== 'Барбер' ? primaryMaster.spec : soloProfile.spec),
+            photo: settings.soloMasterPhoto || primaryMaster.photo || '',
+            mapAvatar: settings.soloMapAvatar || '',
+            active: settings.soloMasterActive !== undefined ? Boolean(settings.soloMasterActive) : true,
+            workDays: Array.isArray(settings.soloWorkDays) ? settings.soloWorkDays : soloProfile.workDays,
+            workStart: settings.soloWorkStart || settings.workStart || settings.openTime || '10:00',
+            workEnd: settings.soloWorkEnd || settings.workEnd || settings.closeTime || '21:00',
+            commissionPct: Number(settings.soloCommissionPct || primaryMaster.commission || primaryMaster.share || 60),
+            pin: settings.soloPin || settings.adminPin || (masterRecord && masterRecord.pin) || '1111'
+        };
+        if (Object.keys(settings).length) soloSettingsCache = settings;
+        if (Array.isArray(bks)) soloBookingsCache = bks;
+        if (Array.isArray(revs)) soloReviewsCache = revs;
+        if (Array.isArray(srvs)) soloServicesCache = srvs;
+    } catch (_) {}
+}
+
 async function loadSoloStateFromDB(masterRecord) {
     if (!window.appDB) return;
     try {
-        const settings = (await window.appDB.getSettings()) || {};
-        const masters = (await window.appDB.getMasters()) || [];
+        const [rawSettings, rawMasters] = await Promise.all([
+            window.appDB.getSettings().catch(() => ({})),
+            window.appDB.getMasters().catch(() => ([]))
+        ]);
+        const settings = rawSettings || {};
+        const masters = rawMasters || [];
         const primaryMaster = masters[0] || { id: 1, name: 'Мастер', spec: 'Барбер' };
 
         const defaultName = (masterRecord && masterRecord.shopName) || ('Топ-Мастер #' + (window.appDB.tenantId || '1'));
@@ -234,7 +305,9 @@ async function loadSoloStateFromDB(masterRecord) {
         }
 
         if (window.BarberMobileBridge && window.BarberMobileBridge.syncRemoteLocationsToMap) {
-            await window.BarberMobileBridge.syncRemoteLocationsToMap().catch(() => {});
+            window.BarberMobileBridge.syncRemoteLocationsToMap().then(() => {
+                populateSoloMapInputs(soloSettingsCache || settings);
+            }).catch(() => {});
         }
         populateSoloMapInputs(settings);
     } catch (e) {
@@ -491,8 +564,8 @@ function renderSoloUpcomingBanner(dateStr, bookingsOnDate) {
             return `<span style="display:inline-flex; align-items:center; gap:4px; background:#fff; border:1px solid var(--burgundy-line); color:var(--navy); padding:4px 9px; border-radius:8px; font-size:11.5px; font-weight:700;">${doneTag}<b>${cTime}</b> · ${cName} (${cSrv})</span>`;
         }).join('');
         bannerEl.style.display = 'block';
-        bannerEl.innerHTML = `<div style="background:var(--burgundy-soft); border:1px solid var(--burgundy-line); border-radius:12px; padding:10px 12px;">
-            <div style="font-size:12px; font-weight:800; color:var(--burgundy); margin-bottom:6px;">📌 Записи на ${esc(dateStr)} (${clientBookingsOnDate.length}):</div>
+        bannerEl.innerHTML = `<div style="background:var(--burgundy-soft); border:1px solid var(--burgundy-line); border-radius:14px; padding:11px 13px;">
+            <div style="font-size:12px; font-weight:800; color:var(--burgundy); margin-bottom:7px; display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Записи на ${esc(dateStr)} (${clientBookingsOnDate.length}):</div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">${badges}</div>
         </div>`;
         return;
@@ -505,8 +578,8 @@ function renderSoloUpcomingBanner(dateStr, bookingsOnDate) {
     if (futureBookings.length > 0) {
         const nextB = futureBookings[0];
         bannerEl.style.display = 'block';
-        bannerEl.innerHTML = `<div style="background:var(--navy-soft); border:1px solid var(--navy-line); border-radius:12px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <div style="font-size:12px; color:var(--navy); font-weight:700;">📅 На ${esc(dateStr)} записей нет. Ближайшая: <b>${esc(nextB.date)} в ${esc(nextB.time || '')}</b> (${esc(nextB.name || 'Клиент')})</div>
+        bannerEl.innerHTML = `<div style="background:var(--navy-soft); border:1px solid var(--navy-line); border-radius:14px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div style="font-size:12px; color:var(--navy); font-weight:700; display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>На ${esc(dateStr)} записей нет. Ближайшая: <b>${esc(nextB.date)} в ${esc(nextB.time || '')}</b> (${esc(nextB.name || 'Клиент')})</span></div>
             <button type="button" class="btn-outline" style="padding:5px 10px; font-size:11.5px;" onclick="jumpToNotifBooking('${esc(nextB.date)}')">Открыть →</button>
         </div>`;
         return;
@@ -643,14 +716,14 @@ window.renderSoloSchedule = function () {
         if (booking) {
             if (booking.isBreak) {
                 return `
-                    <div class="slot-row" style="background:#fffbeb; border:1px dashed #f59e0b; padding:10px 14px; border-radius:12px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between;">
+                    <div class="slot-row" style="background:rgba(255,251,235,0.88); border:1px dashed #f59e0b; padding:10px 14px; border-radius:14px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between;">
                         <div class="slot-time" style="color:#b45309; font-weight:800; font-size:15px;">${esc(timeStr)}</div>
                         <div class="slot-info" style="display:flex; align-items:center; gap:8px;">
-                            <span style="font-size:13px; font-weight:700; color:#b45309;">☕️ Перерыв / Обед</span>
+                            <span style="font-size:13px; font-weight:700; color:#b45309; display:inline-flex; align-items:center; gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg> Перерыв / Обед</span>
                             <span style="font-size:11px; color:#d97706; background:#fef3c7; border:1px solid #fde68a; padding:2px 7px; border-radius:6px; font-weight:600;">Онлайн закрыто</span>
                         </div>
                         <div class="slot-actions">
-                            <button class="btn-outline" style="padding:6px 11px; font-size:11.5px; border-color:#f59e0b; color:#b45309; background:#fff;" onclick="toggleSoloBreak('${esc(timeStr)}')">✕ Снять</button>
+                            <button class="btn-outline" style="padding:6px 11px; font-size:11.5px; border-color:#f59e0b; color:#b45309; background:#fff;" onclick="toggleSoloBreak('${esc(timeStr)}')">Снять</button>
                         </div>
                     </div>
                 `;
@@ -677,14 +750,14 @@ window.renderSoloSchedule = function () {
                             </span>
                         </div>
                         <div class="slot-service">
-                            ✂️ ${serviceName}${durTag} • 📞 ${clientPhone}
+                            ${serviceName}${durTag} · ${clientPhone}
                         </div>
                     </div>
                     <div class="slot-actions">
-                        ${!isDone ? `<button class="btn-gold" style="padding: 6px 10px; font-size: 11.5px;" onclick="markSoloBookingDone('${esc(booking.id)}')" title="Отметить выполненным">✓ Готово</button>` : `<span style="color: var(--green); font-size: 12px; font-weight: 800;">✓ Оплачено</span>`}
-                        ${cleanPhone ? `<button type="button" class="btn-outline" style="padding: 6px 9px; border-color:rgba(22,163,74,0.45); color:#15803d; font-weight:800;" onclick="openSoloBookingWhatsApp('${esc(booking.id)}')" title="Отправить талон клиенту в WhatsApp">💬 WA</button>` : ''}
-                        <button type="button" class="btn-outline" style="padding: 6px 8px;" onclick="copySoloBookingTicket('${esc(booking.id)}')" title="Скопировать текст талона">📋</button>
-                        <button class="btn-outline" style="padding: 6px 9px; color: #f87171;" onclick="cancelSoloBooking('${esc(booking.id)}')" title="Отменить запись">✕</button>
+                        ${!isDone ? `<button class="btn-gold" style="padding: 6px 10px; font-size: 11.5px;" onclick="markSoloBookingDone('${esc(booking.id)}')" title="Отметить выполненным">Готово</button>` : `<span style="color: var(--green); font-size: 12px; font-weight: 800;">Оплачено</span>`}
+                        ${cleanPhone ? `<button type="button" class="btn-outline" style="padding: 6px 9px; border-color:rgba(22,163,74,0.4); color:#15803d; font-weight:800; display:inline-flex; align-items:center; gap:4px;" onclick="openSoloBookingWhatsApp('${esc(booking.id)}')" title="Отправить талон клиенту в WhatsApp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WA</button>` : ''}
+                        <button type="button" class="btn-outline" style="padding: 6px 8px; display:inline-flex; align-items:center;" onclick="copySoloBookingTicket('${esc(booking.id)}')" title="Скопировать текст талона"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+                        <button type="button" class="btn-outline" style="padding: 6px 8px; color: #ef4444; display:inline-flex; align-items:center;" onclick="cancelSoloBooking('${esc(booking.id)}')" title="Отменить запись"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                     </div>
                 </div>
             `;
@@ -696,13 +769,14 @@ window.renderSoloSchedule = function () {
             const oClient = esc(ongoing.b.name || ongoing.b.clientName || (ongoing.b.isBreak ? 'Перерыв' : 'Клиент'));
             const oUntil = fmtMinsToHHMM(ongoing.endM);
             return `
-                <div class="slot-row booked" style="opacity:0.72; background:#f8fafc;">
+                <div class="slot-row booked" style="opacity:0.75; background:rgba(248,250,252,0.85);">
                     <div class="slot-time" style="color:var(--text-muted);">${esc(timeStr)}</div>
-                    <div class="slot-info" style="display:flex; align-items:center; gap:8px;">
-                        <span style="font-size:12.5px; color:var(--text-muted); font-weight:700;">⏳ Занято до ${esc(oUntil)} (${oClient})</span>
+                    <div class="slot-info" style="display:flex; align-items:center; gap:7px;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span style="font-size:12.5px; color:var(--text-muted); font-weight:700;">Занято до ${esc(oUntil)} (${oClient})</span>
                     </div>
                     <div class="slot-actions">
-                        <span style="font-size:11px; color:var(--text-muted); font-weight:600;">Слот занят</span>
+                        <span style="font-size:11px; color:var(--text-muted); font-weight:600;">Занято</span>
                     </div>
                 </div>
             `;
@@ -716,7 +790,7 @@ window.renderSoloSchedule = function () {
                 </div>
                 <div class="slot-actions" style="display:flex; gap:6px;">
                     <button class="btn-outline" onclick="openAddBookingModal('${esc(timeStr)}')">+ Записать</button>
-                    <button class="btn-outline" style="color:#b45309; border-color:rgba(217,119,6,0.35); padding:6px 9px;" onclick="toggleSoloBreak('${esc(timeStr)}')" title="Поставить перерыв / Обед">☕️</button>
+                    <button class="btn-outline" style="color:#b45309; border-color:rgba(217,119,6,0.32); padding:6px 8px; display:inline-flex; align-items:center;" onclick="toggleSoloBreak('${esc(timeStr)}')" title="Поставить перерыв / Обед"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></button>
                 </div>
             </div>
         `;

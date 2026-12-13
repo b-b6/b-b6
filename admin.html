@@ -10,23 +10,27 @@
     <link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/pwa-icon-192.png">
     <title>Админ Панель — BarberMap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="barbershops_kg.js?v=16"></script>
-    <script src="barbershops_uz.js?v=15"></script>
-    <script src="barbershops_kz.js?v=14"></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
     <script src="assets/booking-logic.js?v=11"></script>
-    <!-- Import DB Layer & Mobile Bridge -->
-    <script src="assets/db.js?v=19"></script>
+    <!-- Import DB Layer & Mobile Bridge (2.1MB country catalogs deferred!) -->
+    <script src="assets/db.js?v=20"></script>
     <script src="assets/mobile-bridge.js?v=21"></script>
+    <script src="barbershops_kg.js?v=16" defer></script>
+    <script src="barbershops_uz.js?v=15" defer></script>
+    <script src="barbershops_kz.js?v=14" defer></script>
     <!-- Leaflet Interactive Map for Pinning Barbershop Coordinates -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <!-- QR Code Generator -->
-    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 
-    <link rel="stylesheet" href="styles/admin.css?v=8">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles/admin.css?v=9">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 
     <script>
         (function() {
@@ -124,12 +128,12 @@
                     <div class="tab" onclick="switchAdminTab('stats', this)" data-i18n="tab_stats">Статистика</div>
                     <div class="tab" onclick="switchAdminTab('products', this)" data-i18n="tab_products">Склад (Товары)</div>
                     <div class="tab" onclick="switchAdminTab('reviews', this)" data-i18n="tab_reviews">Отзывы</div>
-                    <div class="tab" onclick="switchAdminTab('coworking', this)" data-i18n="tab_coworking">💺 Аренда кресел</div>
+                    <div class="tab" onclick="switchAdminTab('coworking', this)" data-i18n="tab_coworking">Аренда кресел</div>
                 </div>
             </div>
         </div>
         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-            <button id="notif-toggle-btn" onclick="toggleNotifications()" style="border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.78rem; font-weight: 700; transition: var(--transition); background: #eff6ff; color: #2563eb;">🔕 ВЫКЛ</button>
+            <button id="notif-toggle-btn" onclick="toggleNotifications()" style="border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.78rem; font-weight: 700; transition: var(--transition); background: #eff6ff; color: #2563eb;">Звук: ВЫКЛ</button>
             <select class="form-control" id="lang-select" onchange="changeLanguage(this.value)" style="width:auto; padding: 6px 24px 6px 12px; border-radius:999px; font-size:0.78rem; height: auto;" aria-label="Язык">
                 <option value="ru">Русский</option><option value="kg">Кыргызча</option><option value="uz">O'zbek</option><option value="kz">Қазақша</option><option value="en">English</option>
             </select>
@@ -250,7 +254,7 @@
                 <div style="background: rgba(22,163,74,0.08); border: 1px solid rgba(22,163,74,0.3); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
                     <label style="display:flex; align-items:center; gap:9px; font-weight:700; color:#15803d; cursor:pointer; margin:0; font-size:0.92rem;">
                         <input type="checkbox" id="manual_send_wa" checked style="width:18px; height:18px; accent-color:#16a34a;">
-                        <span>💬 Сразу открыть WhatsApp-чат с талоном</span>
+                        <span>Сразу открыть WhatsApp-чат с талоном</span>
                     </label>
                     <select id="manual_wa_lang" class="form-control" style="width:auto; min-width:170px; padding:7px 10px; font-weight:700; appearance:auto;" onchange="try{localStorage.setItem('barber_manual_wa_lang',this.value)}catch(e){}">
                         <option value="kg">Кыргызча талон</option>
@@ -288,7 +292,7 @@
                     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
                         <input type="text" id="new_master_photo" class="form-control" placeholder="Ссылка на фото (URL)" style="flex:1;min-width:180px;">
                         <label class="btn btn-outline" style="margin:0;padding:10px 16px;width:auto;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;">
-                            📁 С ПК
+                            <i data-lucide="upload" style="width:15px;height:15px;"></i> С ПК
                             <input type="file" accept="image/*" style="display:none;" onchange="handleMasterPhotoUpload(this,'new_master_photo','new_master_preview')">
                         </label>
                     </div>
@@ -429,7 +433,7 @@
                             <canvas id="qr-canvas" width="200" height="200"></canvas>
                         </div>
                         <div style="flex: 1; min-width: 200px;">
-                            <h4 style="margin: 0 0 8px 0; color: var(--accent);">📱 QR-код для записи</h4>
+                            <h4 style="margin: 0 0 8px 0; color: var(--accent); display:flex; align-items:center; gap:7px;"><i data-lucide="qr-code" style="width:17px;height:17px;"></i> QR-код для записи</h4>
                             <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0 0 15px 0;">
                                 Распечатайте и повесьте на стойку регистрации. Клиенты сканируют → попадают на вашу страницу записи.
                             </p>
@@ -454,10 +458,10 @@
                 <h3>Рабочие часы (Открытие и закрытие салона)</h3>
                 <p style="color: var(--text-muted); margin-bottom: 12px; font-size: 0.9rem;">Выберите время начала и окончания приёма клиентов (шаг слотов записи — 30 минут).</p>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-                    <button type="button" class="btn btn-outline" style="width:auto; padding:6px 12px; font-size:0.78rem; margin:0;" onclick="document.getElementById('set_open').value='09:00'; document.getElementById('set_close').value='20:00';">🕘 09:00 – 20:00</button>
-                    <button type="button" class="btn btn-outline" style="width:auto; padding:6px 12px; font-size:0.78rem; margin:0;" onclick="document.getElementById('set_open').value='10:00'; document.getElementById('set_close').value='21:00';">🕙 10:00 – 21:00 (Стандарт)</button>
-                    <button type="button" class="btn btn-outline" style="width:auto; padding:6px 12px; font-size:0.78rem; margin:0;" onclick="document.getElementById('set_open').value='10:00'; document.getElementById('set_close').value='22:00';">🕙 10:00 – 22:00</button>
-                    <button type="button" class="btn btn-outline" style="width:auto; padding:6px 12px; font-size:0.78rem; margin:0;" onclick="document.getElementById('set_open').value='10:00'; document.getElementById('set_close').value='23:30';">🌙 10:00 – 23:30</button>
+                    <button type="button" class="btn btn-outline" style="width:auto; padding:6px 12px; font-size:0.78rem; margin:0;" onclick="document.getElementById('set_open').value='09:00'; document.getElementById('set_close').value='20:00';">09:00 – 20:00</button>
+                    <button type="button" class="btn btn-outline" style="width:auto; padding:6px 12px; font-size:0.78rem; margin:0;" onclick="document.getElementById('set_open').value='10:00'; document.getElementById('set_close').value='21:00';">10:00 – 21:00 (Стандарт)</button>
+                    <button type="button" class="btn btn-outline" style="width:auto; padding:6px 12px; font-size:0.78rem; margin:0;" onclick="document.getElementById('set_open').value='10:00'; document.getElementById('set_close').value='22:00';">10:00 – 22:00</button>
+                    <button type="button" class="btn btn-outline" style="width:auto; padding:6px 12px; font-size:0.78rem; margin:0;" onclick="document.getElementById('set_open').value='10:00'; document.getElementById('set_close').value='23:30';">10:00 – 23:30</button>
                 </div>
                 <div class="flex-row">
                     <div class="form-group" style="margin: 0; flex: 1;">
@@ -510,8 +514,8 @@
 
             <!-- 3. INTERACTIVE GEOLOCATION PIN MODULE ("ТОЧКА НА КАРТЕ") -->
             <div class="admin-card" id="admin-map-pin-card">
-                <h3 style="display:flex; align-items:center; gap:10px;">
-                    <span style="font-size:1.4rem;">📍</span> Точка на карте (Геометка филиала)
+                <h3 style="display:flex; align-items:center; gap:9px;">
+                    <i data-lucide="map-pin" style="width:20px;height:20px;color:var(--accent);"></i> Точка на карте (Геометка филиала)
                 </h3>
                 <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.9rem;">
                     Укажите точное расположение вашего барбершопа на карте. Сохраненная точка автоматически отобразится на общей карте клиентов.
@@ -519,10 +523,10 @@
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
                     <button type="button" class="btn btn-outline" style="width:auto; padding:11px 18px; display:inline-flex; align-items:center; gap:8px;" onclick="detectAdminLocationGPS()">
-                        📍 Определить мое текущее положение по GPS
+                        <i data-lucide="locate-fixed" style="width:16px;height:16px;"></i> Определить мое текущее положение по GPS
                     </button>
                     <a href="barbermap_kg.html" target="_blank" class="btn btn-outline" style="width:auto; padding:11px 18px; display:inline-flex; align-items:center; gap:8px; text-decoration:none;">
-                        🗺 Открыть общую карту
+                        <i data-lucide="map" style="width:16px;height:16px;"></i> Открыть общую карту
                     </a>
                 </div>
 
@@ -551,7 +555,7 @@
                 </div>
 
                 <button type="button" class="btn" style="width:auto; padding:13px 26px; display:inline-flex; align-items:center; gap:8px;" onclick="saveAdminLocationCoordinates(this)">
-                    💾 Сохранить координаты
+                    <i data-lucide="save" style="width:17px;height:17px;"></i> Сохранить координаты
                 </button>
                 <div id="pin-save-status" style="margin-top:10px; font-size:0.88rem; font-weight:600; color:var(--success); display:none;"></div>
             </div>
@@ -570,7 +574,7 @@
             <!-- 5. ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ (СВЁРНУТЫ ПО УМОЛЧАНИЮ, ЧТОБЫ НЕ ПЕРЕГРУЖАТЬ ЭКРАН) -->
             <details class="admin-card" style="padding:18px 22px;">
                 <summary style="cursor:pointer; font-weight:800; font-size:1rem; color:var(--text-main); list-style:none; display:flex; align-items:center; justify-content:space-between;">
-                    <span>⚙️ Дополнительные настройки (стиль сайта, Telegram, PIN, CSV, SMS)</span>
+                    <span style="display:inline-flex; align-items:center; gap:8px;"><i data-lucide="sliders-horizontal" style="width:17px;height:17px;color:var(--accent);"></i> Дополнительные настройки (стиль сайта, Telegram, PIN, CSV, SMS)</span>
                     <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Раскрыть ▾</span>
                 </summary>
                 <div style="margin-top:18px; display:flex; flex-direction:column; gap:18px;">
@@ -588,13 +592,13 @@
                         <div class="form-group" style="margin-top:16px;">
                             <label data-i18n="label_accent" style="font-weight:600; margin-bottom:6px; display:block;">Фирменный цвет кнопок и акцентов</label>
                             <select id="set_theme_color" class="form-control" style="font-weight:600;">
-                                <option value="#2563eb">💙 Синий Uluto (По умолчанию)</option>
-                                <option value="#111827">🖤 Премиум графит / Черный</option>
-                                <option value="#1d4ed8">🔵 Сапфировый королевский</option>
-                                <option value="#047857">🟢 Изумрудный барбер</option>
-                                <option value="#b45309">🟡 Теплый янтарь / Бронза</option>
-                                <option value="#4338ca">🟣 Глубокий индиго</option>
-                                <option value="#7a1c2d">🍷 Классический бордовый</option>
+                                <option value="#2563eb">Синий Apple (По умолчанию)</option>
+                                <option value="#111827">Премиум графит / Чёрный</option>
+                                <option value="#1d4ed8">Сапфировый королевский</option>
+                                <option value="#047857">Изумрудный барбер</option>
+                                <option value="#b45309">Тёплый янтарь / Бронза</option>
+                                <option value="#4338ca">Глубокий индиго</option>
+                                <option value="#7a1c2d">Классический бордовый</option>
                             </select>
                         </div>
 
@@ -602,7 +606,7 @@
                             <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:12px;">Отображение разделов на сайте:</div>
                             <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; cursor:pointer; padding-bottom:10px; border-bottom:1px solid var(--border);">
                                 <div style="display:flex; align-items:center; gap:10px;">
-                                    <span style="font-size:1.25rem;">🤖</span>
+                                    <i data-lucide="sparkles" style="width:18px;height:18px;color:var(--accent);flex-shrink:0;"></i>
                                     <div>
                                         <div style="font-weight:600; font-size:0.92rem; color:var(--text-main);" data-i18n="mod_ai_title">ИИ-подбор стрижки (AI Vision)</div>
                                         <div style="font-size:0.78rem; color:var(--text-muted);" data-i18n="mod_ai_desc">Интеллектуальный анализ формы лица и стрижек</div>
@@ -612,7 +616,7 @@
                             </label>
                             <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; cursor:pointer; padding-bottom:10px; border-bottom:1px solid var(--border);">
                                 <div style="display:flex; align-items:center; gap:10px;">
-                                    <span style="font-size:1.25rem;">📊</span>
+                                    <i data-lucide="bar-chart-3" style="width:18px;height:18px;color:var(--accent);flex-shrink:0;"></i>
                                     <div>
                                         <div style="font-weight:600; font-size:0.92rem; color:var(--text-main);" data-i18n="mod_stats_title">Блок живой статистики</div>
                                         <div style="font-size:0.78rem; color:var(--text-muted);" data-i18n="mod_stats_desc">Счетчики: мастеров, записей сегодня, рейтинг и клиенты</div>
@@ -622,7 +626,7 @@
                             </label>
                             <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer;">
                                 <div style="display:flex; align-items:center; gap:10px;">
-                                    <span style="font-size:1.25rem;">⭐</span>
+                                    <i data-lucide="star" style="width:18px;height:18px;color:#f59e0b;flex-shrink:0;"></i>
                                     <div>
                                         <div style="font-weight:600; font-size:0.92rem; color:var(--text-main);" data-i18n="mod_reviews_title">Отзывы клиентов</div>
                                         <div style="font-size:0.78rem; color:var(--text-muted);" data-i18n="mod_reviews_desc">Блок реальных оценок и отзывов внизу страницы</div>
@@ -640,8 +644,8 @@
 
                     <!-- TELEGRAM SETUP WIZARD -->
                     <div class="admin-card" id="telegram-setup-card" style="margin:0;">
-                        <h3 style="display:flex; align-items:center; gap:10px;">
-                            <span style="font-size:1.5rem;">🤖</span> Telegram Уведомления
+                        <h3 style="display:flex; align-items:center; gap:9px;">
+                            <i data-lucide="send" style="width:19px;height:19px;color:var(--accent);"></i> Telegram Уведомления
                         </h3>
                         <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">
                             Получайте мгновенные уведомления о новых записях прямо в Telegram. Настройка занимает 2 минуты.
@@ -670,21 +674,21 @@
                                 Откройте своего бота в Telegram и отправьте команду <code>/start</code>, затем нажмите кнопку ниже.
                             </p>
                             <div style="display:flex; gap:10px; flex-wrap: wrap;">
-                                <a id="tg-bot-link" href="#" target="_blank" class="btn btn-outline" style="width: auto; padding: 10px 20px; display:inline-flex; align-items:center; gap:8px; text-decoration:none;">📱 Открыть бота в Telegram</a>
-                                <button class="btn" style="width: auto; padding: 10px 24px;" onclick="tgDetectChatId(this)">🔍 Найти Chat ID</button>
+                                <a id="tg-bot-link" href="#" target="_blank" class="btn btn-outline" style="width: auto; padding: 10px 20px; display:inline-flex; align-items:center; gap:8px; text-decoration:none;">Открыть бота в Telegram</a>
+                                <button class="btn" style="width: auto; padding: 10px 24px;" onclick="tgDetectChatId(this)">Найти Chat ID</button>
                             </div>
                             <div id="tg-detect-status" style="margin-top: 12px; font-size: 0.9rem; color: var(--text-muted);"></div>
                         </div>
                         <div class="tg-step" id="tg-step-3" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 15px; display: none;">
                             <div style="display:flex; align-items:center; gap:10px; margin-bottom: 12px;">
-                                <span style="background: var(--accent); color: #000; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; flex-shrink:0;">3</span>
+                                <span style="background: var(--accent); color: #fff; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; flex-shrink:0;">3</span>
                                 <strong>Готово! Проверьте</strong>
                             </div>
                             <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">Chat ID найден: <strong id="tg-found-chatid" style="color:var(--accent);"></strong></p>
                             <div style="display:flex; gap:10px; flex-wrap: wrap;">
-                                <button class="btn" style="width: auto; padding: 10px 24px;" onclick="tgSendTest(this)">📨 Тестовое сообщение</button>
-                                <button class="btn" style="width: auto; padding: 10px 24px; background: rgba(94, 106, 210, 0.2); color: #7b86e8; border: 1px solid var(--accent);" onclick="tgSendMonthlyReminders(this)">✂️ Напомнить ("Прошел месяц")</button>
-                                <button class="btn btn-outline" style="width: auto; padding: 10px 24px; color: #ff4757; border-color: #ff4757;" onclick="tgDisconnect()">Отключить Telegram</button>
+                                <button class="btn" style="width: auto; padding: 10px 24px;" onclick="tgSendTest(this)">Тестовое сообщение</button>
+                                <button class="btn btn-outline" style="width: auto; padding: 10px 24px;" onclick="tgSendMonthlyReminders(this)">Напомнить («Прошел месяц»)</button>
+                                <button class="btn btn-outline" style="width: auto; padding: 10px 24px; color: #ef4444; border-color: #fecaca;" onclick="tgDisconnect()">Отключить Telegram</button>
                             </div>
                             <div id="tg-monthly-status" style="margin-top: 12px; font-size: 0.9rem; color: var(--text-muted);"></div>
                         </div>
@@ -715,8 +719,8 @@
 
                     <!-- SMS REMINDER CARD -->
                     <div class="admin-card" style="margin:0;">
-                        <h3 style="display:flex; align-items:center; gap:10px;">
-                            <span style="font-size:1.4rem;">📱</span> SMS-напоминания (Eskiz.uz)
+                        <h3 style="display:flex; align-items:center; gap:9px;">
+                            <i data-lucide="smartphone" style="width:19px;height:19px;color:var(--accent);"></i> SMS-напоминания (Eskiz.uz)
                         </h3>
                         <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 0.9rem;">
                             Автоматическая отправка SMS клиентам за 1 день (для салонов в Узбекистане с аккаунтом Eskiz.uz).
@@ -751,7 +755,7 @@
 
             <!-- SESSION LOGOUT CARD -->
             <div class="admin-card" style="border-color: #bfdbfe;">
-                <h3 style="color:#0f172a;">🚪 Выход из аккаунта</h3>
+                <h3 style="color:#0f172a; display:flex; align-items:center; gap:8px;"><i data-lucide="log-out" style="width:19px;height:19px;color:var(--accent);"></i> Выход из аккаунта</h3>
                 <p style="color: var(--text-muted); margin-bottom: 14px; font-size: 0.9rem;">
                     Завершить текущую сессию на этом устройстве и вернуться в главное меню.
                 </p>
@@ -766,14 +770,14 @@
             <div class="admin-card" style="background:linear-gradient(135deg, rgba(12,25,44,0.02) 0%, rgba(2,132,199,0.05) 100%); border:1.5px solid #bae6fd;">
                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
                     <div style="display:flex; align-items:center; gap:12px;">
-                        <div style="width:46px; height:46px; border-radius:14px; background:#0c192c; color:#fff; display:grid; place-items:center; font-size:1.4rem;">💺</div>
+                        <div style="width:46px; height:46px; border-radius:14px; background:#0f172a; color:#fff; display:grid; place-items:center;"><i data-lucide="armchair" style="width:22px;height:22px;"></i></div>
                         <div>
                             <h3 style="margin:0; font-size:1.2rem; color:#0c192c;">Барбер-Коворкинг — Аренда свободных кресел</h3>
                             <p style="margin:2px 0 0; color:var(--text-muted); font-size:0.86rem;">Сдавайте пустующие кресла независимым мастерам города и окупайте аренду помещения</p>
                         </div>
                     </div>
                     <a href="barbermap_kg.html?filter=coworking" target="_blank" rel="noopener" class="btn btn-outline" style="width:auto; padding:8px 16px; font-size:0.82rem; font-weight:800; text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:#fff;">
-                        🗺 Открыть карту коворкинга →
+                        <i data-lucide="map" style="width:15px;height:15px;"></i> Открыть карту коворкинга →
                     </a>
                 </div>
 
@@ -781,7 +785,7 @@
                     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #f1f5f9;">
                         <div>
                             <div style="font-weight:800; font-size:0.95rem; color:#0c192c;">Статус сдачи кресел на карте BarberMap</div>
-                            <div style="font-size:0.82rem; color:var(--text-muted);">Мастера в приложении увидят ваш салон со специальным значком «💺 Свободное кресло»</div>
+                            <div style="font-size:0.82rem; color:var(--text-muted);">Мастера в приложении увидят ваш салон со значком «Свободное кресло»</div>
                         </div>
                         <label style="position:relative; display:inline-block; width:52px; height:28px; cursor:pointer;">
                             <input type="checkbox" id="coworking_enabled" onchange="toggleCoworkingForm(this.checked)" style="opacity:0; width:0; height:0;">
@@ -880,7 +884,7 @@
         </div>
     </main>
 
-    <script src="assets/admin.js?v=17"></script>
+    <script src="assets/admin.js?v=18"></script>
 
     <!-- CUSTOM CONFIRM MODAL HTML structure -->
     <div id="customConfirmModal" class="modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index:999999; display:none; align-items: center; justify-content: center; background: rgba(12,25,44,0.55); backdrop-filter: blur(6px); transition: opacity 0.25s ease; opacity: 0;">

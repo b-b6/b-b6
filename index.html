@@ -23,18 +23,22 @@
         })();
     </script>
 
-    <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Preconnect & Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
 
-    <!-- Core Logic, Barbershops Catalog & Mobile Bridge -->
-    <script src="barbershops_kg.js?v=16"></script>
-    <script src="barbershops_uz.js?v=15"></script>
-    <script src="barbershops_kz.js?v=14"></script>
+    <!-- Core Logic & Mobile Bridge (2.1MB country catalogs deferred so profile renders immediately!) -->
     <script src="assets/booking-logic.js?v=11"></script>
-    <script src="assets/db.js?v=19"></script>
+    <script src="assets/db.js?v=20"></script>
     <script src="assets/mobile-bridge.js?v=21"></script>
+    <script src="barbershops_kg.js?v=16" defer></script>
+    <script src="barbershops_uz.js?v=15" defer></script>
+    <script src="barbershops_kz.js?v=14" defer></script>
 
     <script>
         function triggerHaptic(type = 'light') {
@@ -84,7 +88,7 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="styles/main.css?v=11">
+    <link rel="stylesheet" href="styles/main.css?v=12">
 </head>
 <body>
 
@@ -352,7 +356,7 @@
                             <h2 data-i18n="reviews_public_title" style="margin:0;">Отзывы наших клиентов</h2>
                             <span id="reviews-verified-count-pill" class="reviews-verified-summary" style="display:none;"></span>
                         </div>
-                        <button type="button" class="btn btn-outline" id="btn-open-public-review" style="width:auto; margin:0; padding:8px 14px; font-size:0.84rem; font-weight:700;" onclick="openPublicReviewComposer()">✍️ Оставить отзыв</button>
+                        <button type="button" class="btn btn-outline" id="btn-open-public-review" style="width:auto; margin:0; padding:8px 14px; font-size:0.84rem; font-weight:700; display:inline-flex; align-items:center; gap:6px;" onclick="openPublicReviewComposer()"><i data-lucide="pen-line" style="width:14px;height:14px;"></i> Оставить отзыв</button>
                     </div>
                     <div id="public-review-composer" style="display:none; background: var(--bg-main); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; margin-bottom: 18px; text-align: left;"></div>
                     <div id="reviews-list"></div>
@@ -383,7 +387,7 @@
         </form>
     </div>
 
-    <script src="assets/app.js?v=23"></script>
+    <script src="assets/app.js?v=24"></script>
 
     <script>
     if ('serviceWorker' in navigator) {

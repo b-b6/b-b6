@@ -38,9 +38,9 @@
     --radius-lg: 20px;
     --radius-xl: 24px;
     --radius-pill: 9999px;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-serif: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
-    --transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    --transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -922,35 +922,75 @@ html, body {
 
 body, .app-shell {
     background:
-        radial-gradient(920px 480px at 12% -6%, rgba(37, 99, 235, 0.07) 0%, transparent 62%),
-        radial-gradient(760px 440px at 88% 14%, rgba(217, 119, 6, 0.05) 0%, transparent 60%),
-        #f8fafc !important;
+        radial-gradient(920px 520px at 10% -8%, rgba(37, 99, 235, 0.11) 0%, transparent 62%),
+        radial-gradient(780px 460px at 90% 10%, rgba(14, 165, 233, 0.08) 0%, transparent 60%),
+        radial-gradient(640px 420px at 52% 96%, rgba(99, 102, 241, 0.06) 0%, transparent 64%),
+        #f4f7fb !important;
     color: var(--navy) !important;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
 .sheet-panel {
-    background: #ffffff !important;
-    border: 1px solid #dfe6f0 !important;
-    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.09), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+    background: rgba(255, 255, 255, 0.84) !important;
+    backdrop-filter: saturate(185%) blur(24px) !important;
+    -webkit-backdrop-filter: saturate(185%) blur(24px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 24px 56px rgba(15, 23, 42, 0.09), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
 }
 
 .service-card {
-    background: #ffffff !important;
-    border: 1.5px solid var(--border) !important;
+    background: rgba(255, 255, 255, 0.82) !important;
+    backdrop-filter: saturate(160%) blur(12px) !important;
+    -webkit-backdrop-filter: saturate(160%) blur(12px) !important;
+    border: 1.5px solid rgba(15, 23, 42, 0.075) !important;
     color: var(--navy) !important;
-    border-radius: 16px !important;
-    box-shadow: 0 2px 8px rgba(12, 25, 44, 0.04) !important;
+    border-radius: 17px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 14px rgba(15, 23, 42, 0.04) !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, background 0.2s, box-shadow 0.2s !important;
 }
 
 .service-card:hover {
-    border-color: var(--navy-line) !important;
-    background: var(--navy-soft) !important;
+    border-color: var(--burgundy-line) !important;
+    background: #ffffff !important;
+    transform: translateY(-1.5px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07) !important;
+}
+
+.service-card:active {
+    transform: scale(0.99);
 }
 
 .service-card.selected {
     border-color: var(--burgundy) !important;
     background: var(--burgundy-soft) !important;
-    box-shadow: 0 0 0 1px var(--burgundy) !important;
+    box-shadow: 0 0 0 1px var(--burgundy), 0 8px 22px rgba(37, 99, 235, 0.14) !important;
+}
+
+.service-price, .time-slot, .stat-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Smooth Apple Shimmer Skeleton while uncached profile hydrates */
+@keyframes appleShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+body.profile-hydrating #shop-main-title,
+body.profile-hydrating #shop-main-subtitle {
+    color: transparent !important;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: appleShimmer 1.2s ease-in-out infinite;
+    min-width: 140px;
+}
+.sk-card {
+    height: 76px;
+    border-radius: 17px;
+    border: 1px solid rgba(15, 23, 42, 0.05);
+    background: linear-gradient(90deg, rgba(241,245,249,0.9) 25%, rgba(255,255,255,0.95) 50%, rgba(241,245,249,0.9) 75%);
+    background-size: 200% 100%;
+    animation: appleShimmer 1.25s ease-in-out infinite;
 }
 
 .service-price {
@@ -1047,15 +1087,22 @@ body, .app-shell {
 }
 
 .btn {
-    background: var(--burgundy) !important;
+    background: linear-gradient(180deg, #2b6ef5 0%, #1d57e0 100%) !important;
     color: #ffffff !important;
-    border-radius: 14px !important;
+    border-radius: 15px !important;
     font-weight: 700 !important;
-    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.22) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 20px rgba(37, 99, 235, 0.24) !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, filter 0.2s !important;
 }
 
 .btn:hover:not(:disabled) {
-    background: var(--burgundy-dark) !important;
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 26px rgba(37, 99, 235, 0.3) !important;
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.985);
 }
 
 .btn-secondary {
@@ -1140,9 +1187,10 @@ body, .app-shell {
     width: 100vw !important;
     height: 100dvh !important;
     background:
-        radial-gradient(920px 480px at 12% -6%, rgba(37, 99, 235, 0.07) 0%, transparent 62%),
-        radial-gradient(760px 440px at 88% 14%, rgba(217, 119, 6, 0.05) 0%, transparent 60%),
-        #f8fafc !important;
+        radial-gradient(920px 520px at 10% -8%, rgba(37, 99, 235, 0.11) 0%, transparent 62%),
+        radial-gradient(780px 460px at 90% 10%, rgba(14, 165, 233, 0.08) 0%, transparent 60%),
+        radial-gradient(640px 420px at 52% 96%, rgba(99, 102, 241, 0.06) 0%, transparent 64%),
+        #f4f7fb !important;
     padding: 16px !important;
     overflow: hidden !important;
 }
@@ -1159,10 +1207,12 @@ body, .app-shell {
     max-width: 540px !important;
     height: calc(100dvh - 32px) !important;
     margin: 0 auto !important;
-    background: #ffffff !important;
-    border: 1px solid #dfe6f0 !important;
-    border-radius: 26px !important;
-    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.09), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+    background: rgba(255, 255, 255, 0.84) !important;
+    backdrop-filter: saturate(185%) blur(24px) !important;
+    -webkit-backdrop-filter: saturate(185%) blur(24px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    border-radius: 28px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 24px 56px rgba(15, 23, 42, 0.09), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
     display: flex !important;
     flex-direction: column !important;
     overflow: hidden !important;
@@ -1185,8 +1235,10 @@ body, .app-shell {
     align-items: center;
     justify-content: space-between;
     padding: 10px 16px;
-    background: #ffffff;
-    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
     flex-shrink: 0;
     z-index: 20;
 }

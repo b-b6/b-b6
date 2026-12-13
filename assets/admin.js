@@ -23,7 +23,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         const adminI18n = {
             ru: {
                 admin_title: '<span class="accent-text">Админ</span> Панель',
-                tab_stats: 'Статистика', tab_bookings: 'Записи', tab_masters: 'Мастера', tab_services: 'Услуги и Цены', tab_products: 'Склад (Товары)', tab_clients: 'Клиенты (CRM)', tab_reviews: 'Отзывы', tab_coworking: '💺 Аренда кресел', tab_settings: 'Настройки и Время', nav_back: 'На сайт записи', menu_btn: '← Меню',
+                tab_stats: 'Статистика', tab_bookings: 'Записи', tab_masters: 'Мастера', tab_services: 'Услуги и Цены', tab_products: 'Склад (Товары)', tab_clients: 'Клиенты (CRM)', tab_reviews: 'Отзывы', tab_coworking: 'Аренда кресел', tab_settings: 'Настройки и Время', nav_back: 'На сайт записи', menu_btn: '← Меню',
                 auth_desc: 'Введите email и PIN от владельца системы.', auth_btn: 'Войти', auth_error: 'Неверный Email или PIN',
                 stat_review: 'Обзор бизнеса', stat_t_count: 'Записей на сегодня', stat_t_rev: 'Примерная выручка за сегодня', stat_total_rev: 'Общая выручка всех времен', stat_total_count: 'Всего записей в базе',
                 stat_chart_1: 'Динамика выручки (Последние дни)', stat_chart_2: 'Доля мастеров в выручке (Все время)',
@@ -46,7 +46,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             },
             en: {
                 admin_title: '<span class="accent-text">Admin</span> Panel',
-                tab_stats: 'Stats', tab_bookings: 'Bookings', tab_masters: 'Staff', tab_services: 'Services & Prices', tab_products: 'Inventory', tab_clients: 'Clients (CRM)', tab_reviews: 'Reviews', tab_coworking: '💺 Chair Rental', tab_settings: 'Settings & Time', nav_back: 'To Website', menu_btn: '← Menu',
+                tab_stats: 'Stats', tab_bookings: 'Bookings', tab_masters: 'Staff', tab_services: 'Services & Prices', tab_products: 'Inventory', tab_clients: 'Clients (CRM)', tab_reviews: 'Reviews', tab_coworking: 'Chair Rental', tab_settings: 'Settings & Time', nav_back: 'To Website', menu_btn: '← Menu',
                 auth_desc: 'Enter the system owner\'s email and PIN.', auth_btn: 'Login', auth_error: 'Invalid Email or PIN',
                 stat_review: 'Business Overview', stat_t_count: 'Appointments today', stat_t_rev: 'Estimated revenue today', stat_total_rev: 'Total revenue all time', stat_total_count: 'Total records in database',
                 stat_chart_1: 'Revenue dynamics (Recent days)', stat_chart_2: 'Master revenue share (All time)',
@@ -69,7 +69,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             },
             uz: {
                 admin_title: '<span class="accent-text">Admin</span> Panel',
-                tab_stats: 'Statistika', tab_bookings: 'Yozuvlar', tab_masters: 'Ustalar', tab_services: 'Xizmatlar va Narxlar', tab_products: 'Omborxona', tab_clients: 'Mijozlar (CRM)', tab_reviews: 'Sharhlar', tab_coworking: '💺 Kreslo ijarasi', tab_settings: 'Sozlamalar va Vaqt', nav_back: 'Saytga', menu_btn: '← Menyu',
+                tab_stats: 'Statistika', tab_bookings: 'Yozuvlar', tab_masters: 'Ustalar', tab_services: 'Xizmatlar va Narxlar', tab_products: 'Omborxona', tab_clients: 'Mijozlar (CRM)', tab_reviews: 'Sharhlar', tab_coworking: 'Kreslo ijarasi', tab_settings: 'Sozlamalar va Vaqt', nav_back: 'Saytga', menu_btn: '← Menyu',
                 auth_desc: 'Tizim egasining email va PIN kodini kiriting.', auth_btn: 'Kirish', auth_error: 'Noto\'g\'ri Email yoki PIN',
                 stat_review: 'Biznes ko\'rinishi', stat_t_count: 'Bugungi yozuvlar', stat_t_rev: 'Bugungi taxminiy daromad', stat_total_rev: 'Barcha vaqtdagi umumiy daromad', stat_total_count: 'Bazadagi jami yozuvlar',
                 stat_chart_1: 'Daromad dinamikasi (So\'nggi kunlar)', stat_chart_2: 'Ustalar daromad ulushi (Barcha vaqt)',
@@ -92,7 +92,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             },
             kg: {
                 admin_title: '<span class="accent-text">Админ</span> Панель',
-                tab_stats: 'Статистика', tab_bookings: 'Жазуулар', tab_masters: 'Усталар', tab_services: 'Кызматтар жана Баалар', tab_products: 'Склад', tab_clients: 'Кардарлар (CRM)', tab_reviews: 'Сын-пикирлер', tab_coworking: '💺 Кресло ижарасы', tab_settings: 'Жөндөөлөр', nav_back: 'Сайтка', menu_btn: '← Меню',
+                tab_stats: 'Статистика', tab_bookings: 'Жазуулар', tab_masters: 'Усталар', tab_services: 'Кызматтар жана Баалар', tab_products: 'Склад', tab_clients: 'Кардарлар (CRM)', tab_reviews: 'Сын-пикирлер', tab_coworking: 'Кресло ижарасы', tab_settings: 'Жөндөөлөр', nav_back: 'Сайтка', menu_btn: '← Меню',
                 auth_desc: 'Система ээсинин email жана PIN кодун киргизиңиз.', auth_btn: 'Кирүү', auth_error: 'Туура эмес Email же PIN',
                 stat_review: 'Бизнестин жалпы көрүнүшү', stat_t_count: 'Бүгүнкү жазуулар', stat_t_rev: 'Бүгүнкү болжолдуу киреше', stat_total_rev: 'Бардык убакыттагы жалпы киреше', stat_total_count: 'Базадагы жалпы жазуулар',
                 stat_chart_1: 'Киреше динамикасы (Акыркы күндөр)', stat_chart_2: 'Усталардын киреше үлүшү (Бардык убакыт)',
@@ -115,7 +115,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             },
             kz: {
                 admin_title: '<span class="accent-text">Админ</span> Панелі',
-                tab_stats: 'Статистика', tab_bookings: 'Жазылулар', tab_masters: 'Шеберлер', tab_services: 'Қызметтер мен Бағалар', tab_products: 'Қойма', tab_clients: 'Клиенттер (CRM)', tab_reviews: 'Пікірлер', tab_coworking: '💺 Кресло жалдау', tab_settings: 'Баптаулар', nav_back: 'Сайтқа', menu_btn: '← Мәзір',
+                tab_stats: 'Статистика', tab_bookings: 'Жазылулар', tab_masters: 'Шеберлер', tab_services: 'Қызметтер мен Бағалар', tab_products: 'Қойма', tab_clients: 'Клиенттер (CRM)', tab_reviews: 'Пікірлер', tab_coworking: 'Кресло жалдау', tab_settings: 'Баптаулар', nav_back: 'Сайтқа', menu_btn: '← Мәзір',
                 auth_desc: 'Жүйе иесінің email және PIN кодын енгізіңіз.', auth_btn: 'Кіру', auth_error: 'Қате Email немесе PIN',
                 stat_review: 'Бизнесті шолу', stat_t_count: 'Бүгінгі жазылулар', stat_t_rev: 'Бүгінгі болжамды табыс', stat_total_rev: 'Барлық уақыттағы жалпы табыс', stat_total_count: 'Базадағы жалпы жазылулар',
                 stat_chart_1: 'Табыс динамикасы (Соңғы күндер)', stat_chart_2: 'Шеберлердің табыстағы үлесі',

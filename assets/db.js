@@ -124,39 +124,69 @@ class BarberDB {
         
         try {
             const firebaseInit = (async () => {
-                const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js');
-                const { getFirestore, doc, setDoc, getDoc, onSnapshot, runTransaction } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js');
+                // Parallel ESM load cuts Firebase cold boot time nearly in half
+                const [appMod, fsMod] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js')
+                ]);
+                const { initializeApp } = appMod;
+                const { getFirestore, doc, setDoc, getDoc, onSnapshot, runTransaction } = fsMod;
                 this.fsTools = { doc, setDoc, getDoc, onSnapshot, runTransaction };
                 
                 const config = JSON.parse(configStr);
                 const app = initializeApp(config);
                 this.fs = getFirestore(app);
                 this.app = app;
-                
-                // Verify connection with a test read and sync global tenants for catalogId -> numeric tenantId resolution
-                const testRef = doc(this.fs, `global/saas`);
-                const testSnap = await Promise.race([
-                    getDoc(testRef),
-                    new Promise((_, rej) => setTimeout(() => rej(new Error('Firestore read timeout')), 5000))
-                ]);
-                if (testSnap && testSnap.exists() && Array.isArray(testSnap.data().tenants)) {
-                    const remoteTenants = testSnap.data().tenants;
-                    try { localStorage.setItem('global_saas_tenants', JSON.stringify(remoteTenants)); } catch (e) {}
-                    const resolved = this._resolveTenantIdFromCatalog(this.rawUrlTenant || this.tenantId, this.urlShopName, remoteTenants);
-                    if (resolved && resolved !== this.tenantId) {
-                        this.tenantId = String(resolved);
-                        try { localStorage.setItem('tenant_id', this.tenantId); } catch (e) {}
-                    }
+                this.useFirebase = true;
+
+                // Only block initPromise on global/saas lookup when opening a non-numeric catalog URL
+                // that has not yet been resolved to a numeric tenant ID.
+                const syncGlobalTenants = async () => {
+                    try {
+                        const testRef = doc(this.fs, `global/saas`);
+                        const testSnap = await Promise.race([
+                            getDoc(testRef),
+                            new Promise((_, rej) => setTimeout(() => rej(new Error('Firestore read timeout')), 4500))
+                        ]);
+                        if (testSnap && testSnap.exists() && Array.isArray(testSnap.data().tenants)) {
+                            const remoteTenants = testSnap.data().tenants;
+                            try { localStorage.setItem('global_saas_tenants', JSON.stringify(remoteTenants)); } catch (e) {}
+                            const resolved = this._resolveTenantIdFromCatalog(this.rawUrlTenant || this.tenantId, this.urlShopName, remoteTenants);
+                            if (resolved && resolved !== this.tenantId) {
+                                this.tenantId = String(resolved);
+                                try { localStorage.setItem('tenant_id', this.tenantId); } catch (e) {}
+                            }
+                        }
+                    } catch (_) {}
+                };
+
+                const needsCatalogResolution = Boolean(this.rawUrlTenant) && !/^\d+$/.test(String(this.tenantId || ''));
+                if (needsCatalogResolution) {
+                    await syncGlobalTenants();
+                } else {
+                    syncGlobalTenants();
                 }
                 
-                this.useFirebase = true;
-                console.log("🔥 Firebase SaaS Connected (Tenant:", this.tenantId, ")");
+                console.log("Firebase SaaS Connected (Tenant:", this.tenantId, ")");
             })();
             
             await Promise.race([firebaseInit, timeout]);
         } catch(e) {
             this.useFirebase = false;
             console.warn("⚠️ Firebase offline/timeout. Using localStorage.", e.message);
+        }
+    }
+
+    getCachedSync(type, fallback = null) {
+        try {
+            const raw = localStorage.getItem(`${this.tenantId}_${type}_cache`)
+                || localStorage.getItem(`${this.tenantId}_${type}`)
+                || ((this.tenantId === '1' || this.tenantId === 'markazibarbershop1') ? localStorage.getItem(type) : null);
+            if (!raw) return fallback;
+            const parsed = JSON.parse(raw);
+            return parsed !== null && parsed !== undefined ? parsed : fallback;
+        } catch (e) {
+            return fallback;
         }
     }
 
@@ -242,6 +272,7 @@ class BarberDB {
                 } else {
                     data = (type === this.collections.settings) ? {} : [];
                 }
+                try { localStorage.setItem(`${this.tenantId}_${type}_cache`, JSON.stringify(data)); } catch (e) {}
                 this.listeners.get(type).forEach(cb => cb(data));
             }, (error) => {
                 console.warn('⚠️ onSnapshot error for', type, error.message);

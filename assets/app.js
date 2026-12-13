@@ -406,19 +406,19 @@ const i18n = {
                     const rawCity = String(catShop.city || '').trim();
                     if (rawCity && rawAddr) {
                         const hasCity = rawAddr.toLowerCase().includes(rawCity.toLowerCase());
-                        addrParts.push(hasCity ? `📍 ${rawAddr}` : `📍 ${rawCity}, ${rawAddr}`);
-                    } else if (rawAddr) addrParts.push(`📍 ${rawAddr}`);
-                    else if (rawCity) addrParts.push(`📍 ${rawCity}`);
+                        addrParts.push(hasCity ? rawAddr : `${rawCity}, ${rawAddr}`);
+                    } else if (rawAddr) addrParts.push(rawAddr);
+                    else if (rawCity) addrParts.push(rawCity);
                     // Часы работы берём из настроек админки (приоритет), а не из старого каталога карты
-                    if (st.openTime && st.closeTime) addrParts.push(`🕒 ${st.openTime}–${st.closeTime === '24:00' ? '00:00' : st.closeTime}`);
-                    else if (catShop.hours) addrParts.push(`🕒 ${catShop.hours}`);
-                    if (catShop.phone) addrParts.push(`📞 ${catShop.phone}`);
+                    if (st.openTime && st.closeTime) addrParts.push(`${st.openTime}–${st.closeTime === '24:00' ? '00:00' : st.closeTime}`);
+                    else if (catShop.hours) addrParts.push(catShop.hours);
+                    if (catShop.phone) addrParts.push(catShop.phone);
                     document.querySelectorAll('[data-i18n="subtitle"]').forEach(el => {
-                        el.textContent = addrParts.join(' • ');
+                        el.textContent = addrParts.join(' · ');
                     });
                 } else if (st.address) {
                     document.querySelectorAll('[data-i18n="subtitle"]').forEach(el => {
-                        el.textContent = `📍 ${st.address} • 🕒 ${st.openTime || '10:00'}–${st.closeTime || '21:00'}`;
+                        el.textContent = `${st.address} · ${st.openTime || '10:00'}–${st.closeTime || '21:00'}`;
                     });
                 }
 
@@ -474,14 +474,26 @@ const i18n = {
         }
 
         async function initApp() {
-            // 1. МГНОВЕННЫЙ РЕНДЕР ИЗ КЭША / ДЕФОЛТА (0 мс задержки!)
+            // 1. МГНОВЕННЫЙ РЕНДЕР ИЗ КЭША (_cache ИЛИ localStorage — 0 мс задержки!)
+            let hasCachedSettings = false;
+            let hasCachedServices = false;
             try {
-                const cachedServices = localStorage.getItem(window.appDB.tenantId + '_barber_services');
-                if (cachedServices) { const s = JSON.parse(cachedServices); if(s && s.length) store.services = s; }
-                const cachedMasters = localStorage.getItem(window.appDB.tenantId + '_barber_masters');
-                if (cachedMasters) { const m = JSON.parse(cachedMasters); if(m && m.length) store.masters = m; }
-                const cachedSettings = localStorage.getItem(window.appDB.tenantId + '_barber_settings');
-                if (cachedSettings) { const st = JSON.parse(cachedSettings); if(st && Object.keys(st).length) { store.settings = st; } }
+                const readCache = (type) => (window.appDB && window.appDB.getCachedSync)
+                    ? window.appDB.getCachedSync(type, null)
+                    : JSON.parse(localStorage.getItem(window.appDB.tenantId + '_' + type + '_cache') || localStorage.getItem(window.appDB.tenantId + '_' + type) || 'null');
+                const cachedServices = readCache('barber_services');
+                if (Array.isArray(cachedServices) && cachedServices.length) { store.services = cachedServices; hasCachedServices = true; }
+                const cachedMasters = readCache('barber_masters');
+                if (Array.isArray(cachedMasters) && cachedMasters.length) { store.masters = cachedMasters; }
+                const cachedSettings = readCache('barber_settings');
+                if (cachedSettings && typeof cachedSettings === 'object' && !Array.isArray(cachedSettings) && Object.keys(cachedSettings).length) {
+                    store.settings = cachedSettings;
+                    hasCachedSettings = true;
+                }
+                const cachedBookings = readCache('barber_bookings');
+                if (Array.isArray(cachedBookings) && cachedBookings.length) store.bookings = cachedBookings;
+                const cachedReviews = readCache('barber_reviews');
+                if (Array.isArray(cachedReviews) && cachedReviews.length) store.reviews = cachedReviews;
             } catch(e) {}
 
             // Восстановление имени и телефона клиента из памяти браузера для быстрых повторных записей
@@ -495,24 +507,46 @@ const i18n = {
                 if (typeof validateForm === 'function') validateForm();
             } catch(e) {}
 
-            // Рендерим сразу!
+            // Рендерим сразу (если кэша ещё нет — показываем мягкий Apple-скелетон на услугах вместо ложных дефолтных цен)
             changeLanguage(currentLang);
             applySettings(store.settings);
-            renderServicesUI();
+            const isFirstUncachedLoad = !hasCachedSettings && !hasCachedServices;
+            if (isFirstUncachedLoad) {
+                document.body.classList.add('profile-hydrating');
+                const srvBox = document.getElementById('services-container');
+                if (srvBox) {
+                    srvBox.innerHTML = '<div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div>';
+                }
+            } else {
+                renderServicesUI();
+            }
             renderMastersUI();
             renderLiveStats();
             if (window.lucide) lucide.createIcons();
 
-            // 2. ФОНОВАЯ СИНХРОНИЗАЦИЯ С БАЗОЙ (без зависания интерфейса)
+            // Re-apply catalog metadata once deferred barbershops_*.js scripts finish loading
+            window.addEventListener('load', () => {
+                applySettings(store.settings);
+                if (window.lucide) lucide.createIcons();
+            }, { once: true });
+
+            // 2. БЫСТРАЯ ПАРАЛЛЕЛЬНАЯ СИНХРОНИЗАЦИЯ С БАЗОЙ
+            const clearHydrating = () => {
+                if (document.body.classList.contains('profile-hydrating')) {
+                    document.body.classList.remove('profile-hydrating');
+                    if (currentStep === 1) renderServicesUI();
+                }
+            };
             const initialSyncPromise = (window.appDB.initPromise || Promise.resolve())
                 .then(() => Promise.all([
-                    window.appDB.getBookings().then(b => { if(b && b.length) store.bookings = b; }),
-                    window.appDB.getReviews().then(r => { if(r && r.length) { store.reviews = r; renderPublicReviews(); } }),
-                    window.appDB.getServices().then(s => { if(s && s.length) { store.services = s; if(currentStep===1) renderServicesUI(); } }),
+                    window.appDB.getSettings().then(st => { if(st && Object.keys(st).length) { store.settings = st; } applySettings(store.settings); }),
+                    window.appDB.getServices().then(s => { if(s && s.length) { store.services = s; } document.body.classList.remove('profile-hydrating'); if(currentStep===1) renderServicesUI(); }),
                     window.appDB.getMasters().then(m => { if(m && m.length) { store.masters = m; if(currentStep===2) renderMastersUI(); } }),
-                    window.appDB.getSettings().then(st => { if(st && Object.keys(st).length) { store.settings = st; } applySettings(store.settings); })
+                    window.appDB.getBookings().then(b => { if(b && b.length) store.bookings = b; }),
+                    window.appDB.getReviews().then(r => { if(r && r.length) { store.reviews = r; renderPublicReviews(); } })
                 ]))
                 .then(() => {
+                    clearHydrating();
                     applySettings(store.settings);
                     renderLiveStats();
                     renderPublicReviews();
@@ -520,7 +554,10 @@ const i18n = {
                     if (currentStep === 2) renderMastersUI();
                     if (window.lucide) lucide.createIcons();
                 })
-                .catch(err => console.warn('Background sync error:', err));
+                .catch(err => {
+                    clearHydrating();
+                    console.warn('Background sync error:', err);
+                });
 
             // Подписка на обновления в реальном времени
             window.appDB.subscribe('barber_bookings', data => { store.bookings = data || []; renderLiveStats(); renderPublicReviews(); loadMyBookings(); if(currentStep===3 && bookingData.date) renderTimes(); });
@@ -624,7 +661,7 @@ const i18n = {
                     document.querySelectorAll('#step-1 .service-card').forEach(c => c.classList.remove('selected')); card.classList.add('selected');
                     document.getElementById('btn-next-1').disabled = false;
                 };
-                card.innerHTML = `<div class="service-info"><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p></div><div style="text-align:right; flex-shrink:0;"><div class="service-price">${fmtPrice(s.price, s.currency)}</div><div style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">⏱ ${durText}</div></div>`;
+                card.innerHTML = `<div class="service-info"><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p></div><div style="text-align:right; flex-shrink:0;"><div class="service-price">${fmtPrice(s.price, s.currency)}</div><div style="font-size:0.8rem; color:var(--text-muted); margin-top:6px; display:inline-flex; align-items:center; gap:4px; justify-content:flex-end;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${durText}</div></div>`;
                 list.appendChild(card);
             });
             // если услуга уже выбрана (возврат назад) — разблокируем кнопку
@@ -639,7 +676,7 @@ const i18n = {
             let selMaster = masters.find(m => String(m.id) === String(bookingData.masterId));
             const allMastersPaused = masters.length > 0 && masters.every(m => m && m.active === false);
             if ((selMaster && selMaster.active === false) || (bookingData.masterId === 'any' && allMastersPaused)) {
-                container.innerHTML = `<div style="grid-column:1/-1; padding:18px; text-align:center; background:rgba(243,156,18,0.1); border:1px solid rgba(243,156,18,0.35); border-radius:14px; color:#f39c12; font-weight:700; font-size:0.9rem;">⏸ Онлайн-запись временно приостановлена</div>`;
+                container.innerHTML = `<div style="grid-column:1/-1; padding:18px; text-align:center; background:rgba(243,156,18,0.1); border:1px solid rgba(243,156,18,0.35); border-radius:14px; color:#b45309; font-weight:700; font-size:0.9rem;">Онлайн-запись временно приостановлена</div>`;
                 const tp = document.getElementById('time-picker');
                 if (tp) tp.style.display = 'none';
                 const btn3 = document.getElementById('btn-next-3');

@@ -8,23 +8,26 @@
 <meta name="description" content="Интерактивная карта барбершопов: Бишкек, Ташкент, Ош, Самарканд, Бухара. Цены, рейтинги, отзывы и онлайн-запись.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <style>
 :root{
   --navy:#0f172a; --navy-light:#1e293b; --navy-soft:#f1f5f9; --navy-line:#dce4f0;
   --burgundy:#2563eb; --burgundy-dark:#1d4ed8; --burgundy-light:#3b82f6; --burgundy-soft:#eff6ff; --burgundy-line:#bfdbfe;
-  --ink:var(--navy); --ink2:#243348; --muted:#6c7a8e; --line:#e6ecf2; --soft:#f5f7fa; --bg:#ffffff;
-  --green:#00873d; --green-bg:#ebf7f0; --red:#c13515; --red-bg:#fdf0ed; --blue:#2563eb;
-  --sh:0 6px 24px rgba(12,25,44,.08),0 1px 3px rgba(12,25,44,.05);
-  --sh-lg:0 14px 44px rgba(12,25,44,.14),0 2px 8px rgba(12,25,44,.06);
-  --ease:cubic-bezier(.2,.8,.2,1);
+  --ink:var(--navy); --ink2:#243348; --muted:#64748b; --line:#e5eaf2; --soft:#f4f7fb; --bg:#ffffff;
+  --green:#16a34a; --green-bg:#ecfdf5; --red:#dc2626; --red-bg:#fef2f2; --blue:#2563eb;
+  --sh:0 12px 32px rgba(15,23,42,.08),0 1px 3px rgba(15,23,42,.04);
+  --sh-lg:0 24px 56px rgba(15,23,42,.13),0 4px 12px rgba(15,23,42,.05);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font-display:'Plus Jakarta Sans','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
   --sheet-h:48vh;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;width:100%;max-width:100vw;overflow:hidden;overflow-x:hidden;background:#e9ecef;color:var(--ink);
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{height:100%;width:100%;max-width:100vw;overflow:hidden;overflow-x:hidden;background:#f4f7fb;color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;font-feature-settings:'cv02','cv03','cv04','cv11';-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 a{color:inherit}
@@ -71,8 +74,8 @@ a{color:inherit}
 .logo .tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--burgundy-soft);color:var(--burgundy);border:1px solid var(--burgundy-line);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
 .total{display:none;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
 
-.search{display:flex;align-items:center;gap:8px;height:50px;padding:0 8px 0 10px;background:#fff;border-radius:999px;
-  box-shadow:var(--sh);border:1px solid rgba(12,25,44,.06);transition:border-color .15s,background .15s,box-shadow .15s;min-width:0}
+.search{display:flex;align-items:center;gap:8px;height:50px;padding:0 8px 0 10px;background:rgba(255,255,255,.84);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),var(--sh);border:1px solid rgba(255,255,255,.85);transition:border-color .18s var(--ease),background .18s var(--ease),box-shadow .18s var(--ease);min-width:0}
 .search-back-btn{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--navy);text-decoration:none;background:var(--navy-soft);transition:background .15s,color .15s}
 .search-back-btn:hover{background:var(--burgundy-soft);color:var(--burgundy)}
 .search svg{color:var(--muted);flex:none}
@@ -86,8 +89,10 @@ a{color:inherit}
 .chips-wrap{position:relative;display:flex;align-items:center;min-width:0;max-width:100%;overflow:hidden}
 .chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px;scroll-behavior:smooth;width:100%;min-width:0;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;height:34px;padding:0 13px;border-radius:999px;background:#fff;border:1px solid var(--line);
-  font-size:13.5px;font-weight:500;color:var(--navy);white-space:nowrap;display:inline-flex;align-items:center;gap:5px;transition:all .15s;user-select:none}
+.chip{flex:none;height:34px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.84);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border:1px solid rgba(15,23,42,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(15,23,42,.05);
+  font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap;display:inline-flex;align-items:center;gap:5px;transition:transform .16s var(--ease),background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),box-shadow .18s var(--ease);user-select:none}
+.chip:active{transform:scale(.97)}
 .chip small{color:var(--muted);font-weight:500;font-size:11.5px}
 .chip:hover{border-color:var(--navy-line);background:var(--navy-soft)}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 3px 10px rgba(12,25,44,.2)}
@@ -102,8 +107,8 @@ a{color:inherit}
 .fav-btn.on{border-color:#fda4af;background:#fff1f2;color:#be123c}
 
 /* ---------- Bottom sheet (mobile) ---------- */
-#sheet{position:fixed;z-index:1000;left:0;right:0;bottom:0;height:var(--sheet-h);max-width:100vw;background:#fff;
-  border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.10);display:flex;flex-direction:column;overflow:hidden;
+#sheet{position:fixed;z-index:1000;left:0;right:0;bottom:0;height:var(--sheet-h);max-width:100vw;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);
+  border-top:1px solid rgba(255,255,255,.85);border-radius:26px 26px 0 0;box-shadow:0 -10px 36px rgba(15,23,42,.10);display:flex;flex-direction:column;overflow:hidden;
   transition:height .32s var(--ease)}
 #sheet.dragging{transition:none}
 .handle{flex:none;height:22px;display:grid;place-items:center;touch-action:none;cursor:grab}
@@ -210,7 +215,7 @@ a{color:inherit}
   transition:bottom .32s var(--ease),opacity .2s}
 body.dragging .map-ctrls{transition:opacity .2s}
 .map-ctrls.hide{opacity:0;pointer-events:none}
-.fab{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:var(--sh);display:grid;place-items:center;color:var(--navy);transition:transform .1s,background .15s,color .15s}
+.fab{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),var(--sh);display:grid;place-items:center;color:var(--navy);transition:transform .16s var(--ease),background .18s var(--ease),color .18s var(--ease)}
 .fab:hover{background:var(--navy-soft);color:var(--burgundy)}
 .fab:active{transform:scale(.94)}
 .fab.on{background:var(--navy);color:#fff}
@@ -235,8 +240,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
 /* ---------- Desktop ---------- */
 @media (min-width:900px){
-  #side{position:fixed;z-index:1000;top:16px;left:16px;bottom:16px;width:410px;max-width:410px;background:#fff;border-radius:24px;
-    box-shadow:var(--sh-lg);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(0,0,0,.05)}
+  #side{position:fixed;z-index:1000;top:16px;left:16px;bottom:16px;width:416px;max-width:416px;background:rgba(255,255,255,.84);backdrop-filter:saturate(185%) blur(26px);-webkit-backdrop-filter:saturate(185%) blur(26px);border-radius:26px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),var(--sh-lg);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.88)}
   #topbar{position:static;padding:16px 18px 12px;gap:10px;pointer-events:auto;max-width:100%}
   .brand-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap}
   .search{box-shadow:none;background:var(--soft);border:1px solid transparent;height:46px;padding-left:14px}
@@ -291,10 +296,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
     </label>
     <div class="chips-wrap" style="margin-bottom: 2px;">
       <div class="chips" id="countryChips" style="gap: 6px;">
-        <button class="chip on" data-country="all"><span id="lblCountryAll">🌍 Все страны</span> <small id="cntAll">1218</small></button>
-        <button class="chip" data-country="KG"><span id="lblCountryKG">🇰🇬 Кыргызстан</span> <small id="cntKG">461</small></button>
-        <button class="chip" data-country="UZ"><span id="lblCountryUZ">🇺🇿 Узбекистан</span> <small id="cntUZ">619</small></button>
-        <button class="chip" data-country="KZ"><span id="lblCountryKZ">🇰🇿 Казахстан</span> <small id="cntKZ">138</small></button>
+        <button class="chip on" data-country="all"><span id="lblCountryAll">Все страны</span> <small id="cntAll">1218</small></button>
+        <button class="chip" data-country="KG"><span id="lblCountryKG">Кыргызстан</span> <small id="cntKG">461</small></button>
+        <button class="chip" data-country="UZ"><span id="lblCountryUZ">Узбекистан</span> <small id="cntUZ">619</small></button>
+        <button class="chip" data-country="KZ"><span id="lblCountryKZ">Казахстан</span> <small id="cntKZ">138</small></button>
       </div>
     </div>
     <div class="chips-wrap">
@@ -319,10 +324,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
         </select>
       </div>
       <div class="chips filters" id="filterChips">
-        <button class="chip" data-f="fav" id="chip-fav"><span id="chip-fav-lbl">❤️ Избранное</span> <small id="favChipCnt" hidden></small></button>
+        <button class="chip" data-f="fav" id="chip-fav"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span id="chip-fav-lbl">Избранное</span> <small id="favChipCnt" hidden></small></button>
         <button class="chip" data-f="open" id="chip-open">Открыто сейчас</button>
-        <button class="chip" data-f="solo" id="chip-solo">✂️ Соло-мастера</button>
-        <button class="chip" data-f="coworking" id="chip-coworking">💺 Аренда кресел</button>
+        <button class="chip" data-f="solo" id="chip-solo">Соло-мастера</button>
+        <button class="chip" data-f="coworking" id="chip-coworking">Аренда кресел</button>
         <button class="chip" data-f="top" id="chip-top">Рейтинг 4.5+</button>
         <button class="chip" data-f="popular" id="chip-popular">50+ отзывов</button>
       </div>
@@ -361,7 +366,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <script src="barbershops_kg.js?v=16"></script>
 <script src="barbershops_uz.js?v=15"></script>
 <script src="barbershops_kz.js?v=14"></script>
-<script src="assets/db.js?v=19"></script>
+<script src="assets/db.js?v=20"></script>
 <script src="assets/mobile-bridge.js?v=21"></script>
 
 <script>
@@ -377,19 +382,19 @@ body.dragging .map-ctrls{transition:opacity .2s}
   const MAP_I18N = {
     ru: {
       menu: '← Меню', search_ph: 'Поиск барбершопа, улицы или города',
-      c_all: '🌍 Все страны', c_kg: '🇰🇬 Кыргызстан', c_uz: '🇺🇿 Узбекистан', c_kz: '🇰🇿 Казахстан', all_cities: 'Все города',
+      c_all: 'Все страны', c_kg: 'Кыргызстан', c_uz: 'Узбекистан', c_kz: 'Казахстан', all_cities: 'Все города',
       t_all: 'Все страны', t_kg: 'Весь Кыргызстан', t_uz: 'Весь Узбекистан', t_kz: 'Весь Казахстан',
       s_rec: 'Рекомендуемые', s_rating: 'По рейтингу', s_reviews: 'По отзывам', s_near: 'Ближе ко мне',
-      f_open: 'Открыто сейчас', f_fav: '❤️ Избранное', fav_added: '❤️ Добавлено в избранное', fav_removed: 'Убрано из избранного', empty_fav_b: 'В избранном пока пусто', empty_fav_d: 'Нажмите сердечко ❤️ на карточке любого барбершопа или мастера, чтобы сохранить сюда.', empty_fav_btn: 'Показать все точки', f_solo: '✂️ Соло-мастера', solo_kind: 'Соло-мастер', f_cw: '💺 Аренда кресел', f_top: 'Рейтинг 4.5+', f_pop: '50+ отзывов',
+      f_open: 'Открыто сейчас', f_fav: 'Избранное', fav_added: 'Добавлено в избранное', fav_removed: 'Убрано из избранного', empty_fav_b: 'В избранном пока пусто', empty_fav_d: 'Нажмите на иконку сердца на карточке любого барбершопа или мастера, чтобы сохранить сюда.', empty_fav_btn: 'Показать все точки', f_solo: 'Соло-мастера', solo_kind: 'Соло-мастер', f_cw: 'Аренда кресел', f_top: 'Рейтинг 4.5+', f_pop: '50+ отзывов',
       w_bs: ['барбершоп', 'барбершопа', 'барбершопов'], w_rv: ['отзыв', 'отзыва', 'отзывов'],
       open_24: 'Круглосуточно', open_to: 'Открыто до', closed_to: 'Закрыто до',
-      online_bk: '⚡ Онлайн-запись', catalog_pill: 'Городской каталог', has_cw: '💺 Есть коворкинг',
-      chair_short: '💺 Кресло:', book_short: '✂️ Записаться',
+      online_bk: 'Онлайн-запись', catalog_pill: 'Городской каталог', has_cw: 'Есть коворкинг',
+      chair_short: 'Кресло:', book_short: 'Записаться',
       empty_cw_b: 'Пока нет свободных кресел в аренду', empty_cw_d: 'Точки коворкинга появляются здесь только после того, как владелец салона включит «Аренду кресел» в своём кабинете.', empty_cw_btn: 'Показать все барбершопы',
       empty_b: 'Ничего не найдено', empty_d: 'Попробуйте изменить запрос или сбросить фильтры', empty_btn: 'Сбросить всё',
       back_list: 'К списку', book_online: 'Записаться онлайн', book_wa: 'Записаться (WhatsApp)', book_call: 'Записаться (Звонок)', book_def: 'Записаться', route_btn: 'Маршрут',
       view_maps: 'Смотреть на картах:',
-      cw_title: '💺 Коворкинг / Аренда кресла', cw_free: 'Свободно мест:', cw_desc: 'Барбершоп сдаёт оборудованные места для мастеров со своими клиентами.', cw_hour: 'В час:', cw_day: 'В смену (день):', cw_perks: 'В стоимость аренды входит:', cw_rules: 'Условия:', cw_wa_btn: 'Забронировать кресло (WhatsApp)',
+      cw_title: 'Коворкинг / Аренда кресла', cw_free: 'Свободно мест:', cw_desc: 'Барбершоп сдаёт оборудованные места для мастеров со своими клиентами.', cw_hour: 'В час:', cw_day: 'В смену (день):', cw_perks: 'В стоимость аренды входит:', cw_rules: 'Условия:', cw_wa_btn: 'Забронировать кресло (WhatsApp)',
       claim_t: 'Вы владелец или мастер заведения?', claim_d: 'Подключите бесплатный приём онлайн-записей через Instagram <b>@tu1anow</b>', claim_btn: 'Подключить',
       lbl_addr: 'Адрес', btn_copy: 'Копировать', lbl_hours: 'Часы работы', daily: 'Ежедневно', not_spec: 'Не указаны',
       lbl_phone: 'Телефон', btn_call: 'Позвонить', phone_maps: 'Актуален в 2GIS / Яндекс', wa_chat: 'Онлайн-чат', btn_write: 'Написать', btn_open: 'Открыть',
@@ -398,19 +403,19 @@ body.dragging .map-ctrls{transition:opacity .2s}
     },
     kg: {
       menu: '← Меню', search_ph: 'Барбершоп, көчө же шаар издөө',
-      c_all: '🌍 Бардык өлкөлөр', c_kg: '🇰🇬 Кыргызстан', c_uz: '🇺🇿 Өзбекстан', c_kz: '🇰🇿 Казакстан', all_cities: 'Бардык шаарлар',
+      c_all: 'Бардык өлкөлөр', c_kg: 'Кыргызстан', c_uz: 'Өзбекстан', c_kz: 'Казакстан', all_cities: 'Бардык шаарлар',
       t_all: 'Бардык өлкөлөр', t_kg: 'Бүткүл Кыргызстан', t_uz: 'Бүткүл Өзбекстан', t_kz: 'Бүткүл Казакстан',
       s_rec: 'Сунушталгандар', s_rating: 'Рейтинг боюнча', s_reviews: 'Пикирлер боюнча', s_near: 'Мага жакын',
-      f_open: 'Азыр ачык', f_fav: '❤️ Тандалмалар', fav_added: '❤️ Тандалмаларга кошулду', fav_removed: 'Тандалмалардан өчүрүлдү', empty_fav_b: 'Тандалмалар азырынча бош', empty_fav_d: 'Сактоо үчүн каалаган барбершоптун же чебердин ❤️ белгисин басыңыз.', empty_fav_btn: 'Бардыгын көрсөтүү', f_solo: '✂️ Соло-чеберлер', solo_kind: 'Соло-чебер', f_cw: '💺 Кресло ижарасы', f_top: 'Рейтинг 4.5+', f_pop: '50+ пикир',
+      f_open: 'Азыр ачык', f_fav: 'Тандалмалар', fav_added: 'Тандалмаларга кошулду', fav_removed: 'Тандалмалардан өчүрүлдү', empty_fav_b: 'Тандалмалар азырынча бош', empty_fav_d: 'Сактоо үчүн каалаган барбершоптун же чебердин жүрөкчө белгисин басыңыз.', empty_fav_btn: 'Бардыгын көрсөтүү', f_solo: 'Соло-чеберлер', solo_kind: 'Соло-чебер', f_cw: 'Кресло ижарасы', f_top: 'Рейтинг 4.5+', f_pop: '50+ пикир',
       w_bs: ['барбершоп', 'барбершоп', 'барбершоп'], w_rv: ['пикир', 'пикир', 'пикир'],
       open_24: 'Түнү-күнү ачык', open_to: 'Ачык:', closed_to: 'Жабык, ачылат:',
-      online_bk: '⚡ Онлайн-жазылуу', catalog_pill: 'Шаардык каталог', has_cw: '💺 Коворкинг бар',
-      chair_short: '💺 Кресло:', book_short: '✂️ Жазылуу',
+      online_bk: 'Онлайн-жазылуу', catalog_pill: 'Шаардык каталог', has_cw: 'Коворкинг бар',
+      chair_short: 'Кресло:', book_short: 'Жазылуу',
       empty_cw_b: 'Азырынча ижарага бош креслолор жок', empty_cw_d: 'Салон ээси жеке кабинетинде «Кресло ижарасын» күйгүзгөндөн кийин гана бул жерде көрүнөт.', empty_cw_btn: 'Бардык барбершопторду көрсөтүү',
       empty_b: 'Эч нерсе табылган жок', empty_d: 'Сурамды өзгөртүп же фильтрлерди тазалап көрүңүз', empty_btn: 'Баарын тазалоо',
       back_list: 'Тизмеге', book_online: 'Онлайн жазылуу', book_wa: 'Жазылуу (WhatsApp)', book_call: 'Жазылуу (Чалуу)', book_def: 'Жазылуу', route_btn: 'Маршрут',
       view_maps: 'Карталардан көрүү:',
-      cw_title: '💺 Коворкинг / Кресло ижарасы', cw_free: 'Бош орун:', cw_desc: 'Барбершоп өз кардарлары бар чеберлер үчүн жабдылган орундарды ижарага берет.', cw_hour: 'Саатына:', cw_day: 'Сменасына (күн):', cw_perks: 'Ижара баасына кирет:', cw_rules: 'Шарттары:', cw_wa_btn: 'Кресло брондоо (WhatsApp)',
+      cw_title: 'Коворкинг / Кресло ижарасы', cw_free: 'Бош орун:', cw_desc: 'Барбершоп өз кардарлары бар чеберлер үчүн жабдылган орундарды ижарага берет.', cw_hour: 'Саатына:', cw_day: 'Сменасына (күн):', cw_perks: 'Ижара баасына кирет:', cw_rules: 'Шарттары:', cw_wa_btn: 'Кресло брондоо (WhatsApp)',
       claim_t: 'Сиз салондун ээси же чеберисизби?', claim_d: 'Instagram <b>@tu1anow</b> аркылуу акысыз онлайн-жазылууну кошуңуз', claim_btn: 'Кошуу',
       lbl_addr: 'Дарек', btn_copy: 'Көчүрүү', lbl_hours: 'Иштөө убактысы', daily: 'Күн сайын', not_spec: 'Көрсөтүлгөн эмес',
       lbl_phone: 'Телефон', btn_call: 'Чалуу', phone_maps: '2GIS / Яндекс картада бар', wa_chat: 'Онлайн-чат', btn_write: 'Жазуу', btn_open: 'Ачуу',
@@ -419,19 +424,19 @@ body.dragging .map-ctrls{transition:opacity .2s}
     },
     uz: {
       menu: '← Menyu', search_ph: 'Barbershop, ko\'cha yoki shahar qidirish',
-      c_all: '🌍 Barcha davlatlar', c_kg: '🇰🇬 Qirg\'iziston', c_uz: '🇺🇿 O\'zbekiston', c_kz: '🇰🇿 Qozog\'iston', all_cities: 'Barcha shaharlar',
+      c_all: 'Barcha davlatlar', c_kg: 'Qirg\'iziston', c_uz: 'O\'zbekiston', c_kz: 'Qozog\'iston', all_cities: 'Barcha shaharlar',
       t_all: 'Barcha davlatlar', t_kg: 'Butun Qirg\'iziston', t_uz: 'Butun O\'zbekiston', t_kz: 'Butun Qozog\'iston',
       s_rec: 'Tavsiya etilgan', s_rating: 'Reyting bo\'yicha', s_reviews: 'Sharhlar bo\'yicha', s_near: 'Menga yaqin',
-      f_open: 'Hozir ochiq', f_fav: '❤️ Saralanganlar', fav_added: '❤️ Saralanganlarga qo\'shildi', fav_removed: 'Saralanganlardan olib tashlandi', empty_fav_b: 'Saralanganlar hozircha bo\'sh', empty_fav_d: 'Saqlash uchun istalgan barbershop yoki ustadagi ❤️ belgisini bosing.', empty_fav_btn: 'Barchasini ko\'rsatish', f_solo: '✂️ Solo ustalar', solo_kind: 'Solo usta', f_cw: '💺 Kreslo ijarasi', f_top: 'Reyting 4.5+', f_pop: '50+ sharhlar',
+      f_open: 'Hozir ochiq', f_fav: 'Saralanganlar', fav_added: 'Saralanganlarga qo\'shildi', fav_removed: 'Saralanganlardan olib tashlandi', empty_fav_b: 'Saralanganlar hozircha bo\'sh', empty_fav_d: 'Saqlash uchun istalgan barbershop yoki ustadagi yurak belgisini bosing.', empty_fav_btn: 'Barchasini ko\'rsatish', f_solo: 'Solo ustalar', solo_kind: 'Solo usta', f_cw: 'Kreslo ijarasi', f_top: 'Reyting 4.5+', f_pop: '50+ sharhlar',
       w_bs: ['barbershop', 'barbershop', 'barbershoplar'], w_rv: ['sharh', 'sharh', 'sharhlar'],
       open_24: '24 soat ochiq', open_to: 'Ochiq:', closed_to: 'Yopiq, ochiladi:',
-      online_bk: '⚡ Onlayn yozilish', catalog_pill: 'Shahar katalogi', has_cw: '💺 Kovorking bor',
-      chair_short: '💺 Kreslo:', book_short: '✂️ Yozilish',
+      online_bk: 'Onlayn yozilish', catalog_pill: 'Shahar katalogi', has_cw: 'Kovorking bor',
+      chair_short: 'Kreslo:', book_short: 'Yozilish',
       empty_cw_b: 'Hozircha ijaraga bo\'sh kreslolar yo\'q', empty_cw_d: 'Salon egasi o\'z kabinetida «Kreslo ijarasi»ni yoqqanidan keyin bu yerda paydo bo\'ladi.', empty_cw_btn: 'Barcha barbershoplarni ko\'rsatish',
       empty_b: 'Hech narsa topilmadi', empty_d: 'Qidiruvni o\'zgartiring yoki filtrlarni tozalang', empty_btn: 'Hammasini tozalash',
       back_list: 'Ro\'yxatga', book_online: 'Onlayn yozilish', book_wa: 'Yozilish (WhatsApp)', book_call: 'Yozilish (Qo\'ng\'iroq)', book_def: 'Yozilish', route_btn: 'Marshrut',
       view_maps: 'Xaritalarda ko\'rish:',
-      cw_title: '💺 Kovorking / Kreslo ijarasi', cw_free: 'Bo\'sh joylar:', cw_desc: 'Barbershop o\'z mijozlari bilan ishlovchi ustalar uchun jihozlangan joylarni ijaraga beradi.', cw_hour: 'Soatiga:', cw_day: 'Smenaga (kun):', cw_perks: 'Ijara narxiga kiradi:', cw_rules: 'Shartlar:', cw_wa_btn: 'Kreslo band qilish (WhatsApp)',
+      cw_title: 'Kovorking / Kreslo ijarasi', cw_free: 'Bo\'sh joylar:', cw_desc: 'Barbershop o\'z mijozlari bilan ishlovchi ustalar uchun jihozlangan joylarni ijaraga beradi.', cw_hour: 'Soatiga:', cw_day: 'Smenaga (kun):', cw_perks: 'Ijara narxiga kiradi:', cw_rules: 'Shartlar:', cw_wa_btn: 'Kreslo band qilish (WhatsApp)',
       claim_t: 'Siz salon egasi yoki ustamisiz?', claim_d: 'Instagram <b>@tu1anow</b> orqali bepul onlayn yozilishni ulang', claim_btn: 'Ulash',
       lbl_addr: 'Manzil', btn_copy: 'Nusxalash', lbl_hours: 'Ish vaqti', daily: 'Har kuni', not_spec: 'Ko\'rsatilmagan',
       lbl_phone: 'Telefon', btn_call: 'Qo\'ng\'iroq', phone_maps: '2GIS / Yandex xaritada mavjud', wa_chat: 'Onlayn-chat', btn_write: 'Yozish', btn_open: 'Ochish',
@@ -440,19 +445,19 @@ body.dragging .map-ctrls{transition:opacity .2s}
     },
     kz: {
       menu: '← Мәзір', search_ph: 'Барбершоп, көше немесе қала іздеу',
-      c_all: '🌍 Барлық елдер', c_kg: '🇰🇬 Қырғызстан', c_uz: '🇺🇿 Өзбекстан', c_kz: '🇰🇿 Қазақстан', all_cities: 'Барлық қалалар',
+      c_all: 'Барлық елдер', c_kg: 'Қырғызстан', c_uz: 'Өзбекстан', c_kz: 'Қазақстан', all_cities: 'Барлық қалалар',
       t_all: 'Барлық елдер', t_kg: 'Бүкіл Қырғызстан', t_uz: 'Бүкіл Өзбекстан', t_kz: 'Бүкіл Қазақстан',
       s_rec: 'Ұсынылғандар', s_rating: 'Рейтинг бойынша', s_reviews: 'Пікірлер бойынша', s_near: 'Маған жақын',
-      f_open: 'Қазір ашық', f_fav: '❤️ Таңдаулылар', fav_added: '❤️ Таңдаулыларға қосылды', fav_removed: 'Таңдаулылардан алынды', empty_fav_b: 'Таңдаулылар тізімі бос', empty_fav_d: 'Сақтау үшін кез келген барбершоп немесе шебер картасындағы ❤️ белгісін басыңыз.', empty_fav_btn: 'Барлығын көрсету', f_solo: '✂️ Соло-шеберлер', solo_kind: 'Соло-шебер', f_cw: '💺 Кресло жалдау', f_top: 'Рейтинг 4.5+', f_pop: '50+ пікір',
+      f_open: 'Қазір ашық', f_fav: 'Таңдаулылар', fav_added: 'Таңдаулыларға қосылды', fav_removed: 'Таңдаулылардан алынды', empty_fav_b: 'Таңдаулылар тізімі бос', empty_fav_d: 'Сақтау үшін кез келген барбершоп немесе шебер картасындағы жүрекше белгісін басыңыз.', empty_fav_btn: 'Барлығын көрсету', f_solo: 'Соло-шеберлер', solo_kind: 'Соло-шебер', f_cw: 'Кресло жалдау', f_top: 'Рейтинг 4.5+', f_pop: '50+ пікір',
       w_bs: ['барбершоп', 'барбершоп', 'барбершоп'], w_rv: ['пікір', 'пікір', 'пікір'],
       open_24: 'Тәулік бойы', open_to: 'Ашық:', closed_to: 'Жабық, ашылады:',
-      online_bk: '⚡ Онлайн-жазылу', catalog_pill: 'Қалалық каталог', has_cw: '💺 Коворкинг бар',
-      chair_short: '💺 Кресло:', book_short: '✂️ Жазылу',
+      online_bk: 'Онлайн-жазылу', catalog_pill: 'Қалалық каталог', has_cw: 'Коворкинг бар',
+      chair_short: 'Кресло:', book_short: 'Жазылу',
       empty_cw_b: 'Әзірге жалға берілетін бос креслолар жоқ', empty_cw_d: 'Салон иесі жеке кабинетінде «Кресло жалдау» функциясын қосқаннан кейін осында пайда болады.', empty_cw_btn: 'Барлық барбершоптарды көрсету',
       empty_b: 'Ештеңе табылмады', empty_d: 'Сұранысты өзгертіп немесе сүзгілерді тазалап көріңіз', empty_btn: 'Бәрін тазалау',
       back_list: 'Тізімге', book_online: 'Онлайн жазылу', book_wa: 'Жазылу (WhatsApp)', book_call: 'Жазылу (Қоңырау)', book_def: 'Жазылу', route_btn: 'Бағыт',
       view_maps: 'Карталардан көру:',
-      cw_title: '💺 Коворкинг / Кресло жалдау', cw_free: 'Бос орын:', cw_desc: 'Барбершоп өз клиенттері бар шеберлерге жабдықталған орындарды жалға береді.', cw_hour: 'Сағатына:', cw_day: 'Ауысымға (күн):', cw_perks: 'Жалдау құнына кіреді:', cw_rules: 'Шарттары:', cw_wa_btn: 'Кресло брондау (WhatsApp)',
+      cw_title: 'Коворкинг / Кресло жалдау', cw_free: 'Бос орын:', cw_desc: 'Барбершоп өз клиенттері бар шеберлерге жабдықталған орындарды жалға береді.', cw_hour: 'Сағатына:', cw_day: 'Ауысымға (күн):', cw_perks: 'Жалдау құнына кіреді:', cw_rules: 'Шарттары:', cw_wa_btn: 'Кресло брондау (WhatsApp)',
       claim_t: 'Сіз салон иесі немесе шеберсіз бе?', claim_d: 'Instagram <b>@tu1anow</b> арқылы тегін онлайн-жазылуды қосыңыз', claim_btn: 'Қосу',
       lbl_addr: 'Мекенжай', btn_copy: 'Көшіру', lbl_hours: 'Жұмыс уақыты', daily: 'Күн сайын', not_spec: 'Көрсетілмеген',
       lbl_phone: 'Телефон', btn_call: 'Қоңырау шалу', phone_maps: '2GIS / Яндекс картада бар', wa_chat: 'Онлайн-чат', btn_write: 'Жазу', btn_open: 'Ашу',
@@ -461,19 +466,19 @@ body.dragging .map-ctrls{transition:opacity .2s}
     },
     en: {
       menu: '← Menu', search_ph: 'Search barbershop, street or city',
-      c_all: '🌍 All Countries', c_kg: '🇰🇬 Kyrgyzstan', c_uz: '🇺🇿 Uzbekistan', c_kz: '🇰🇿 Kazakhstan', all_cities: 'All cities',
+      c_all: 'All Countries', c_kg: 'Kyrgyzstan', c_uz: 'Uzbekistan', c_kz: 'Kazakhstan', all_cities: 'All cities',
       t_all: 'All Countries', t_kg: 'All Kyrgyzstan', t_uz: 'All Uzbekistan', t_kz: 'All Kazakhstan',
       s_rec: 'Recommended', s_rating: 'Top Rated', s_reviews: 'Most Reviewed', s_near: 'Nearest to me',
-      f_open: 'Open now', f_fav: '❤️ Favorites', fav_added: '❤️ Added to Favorites', fav_removed: 'Removed from Favorites', empty_fav_b: 'No favorites saved yet', empty_fav_d: 'Tap the ❤️ button on any barbershop or barber card to save it here.', empty_fav_btn: 'Show all shops', f_solo: '✂️ Solo Barbers', solo_kind: 'Solo Barber', f_cw: '💺 Chair Rental', f_top: 'Rating 4.5+', f_pop: '50+ reviews',
+      f_open: 'Open now', f_fav: 'Favorites', fav_added: 'Added to Favorites', fav_removed: 'Removed from Favorites', empty_fav_b: 'No favorites saved yet', empty_fav_d: 'Tap the heart button on any barbershop or barber card to save it here.', empty_fav_btn: 'Show all shops', f_solo: 'Solo Barbers', solo_kind: 'Solo Barber', f_cw: 'Chair Rental', f_top: 'Rating 4.5+', f_pop: '50+ reviews',
       w_bs: ['barbershop', 'barbershops', 'barbershops'], w_rv: ['review', 'reviews', 'reviews'],
       open_24: 'Open 24/7', open_to: 'Open until', closed_to: 'Closed until',
-      online_bk: '⚡ Online Booking', catalog_pill: 'City Directory', has_cw: '💺 Coworking',
-      chair_short: '💺 Chair:', book_short: '✂️ Book',
+      online_bk: 'Online Booking', catalog_pill: 'City Directory', has_cw: 'Coworking',
+      chair_short: 'Chair:', book_short: 'Book',
       empty_cw_b: 'No chairs available for rent yet', empty_cw_d: 'Coworking spots appear here once a salon owner enables "Chair Rental" in their dashboard.', empty_cw_btn: 'Show all barbershops',
       empty_b: 'Nothing found', empty_d: 'Try changing your search query or resetting filters', empty_btn: 'Reset all',
       back_list: 'Back to list', book_online: 'Book Online', book_wa: 'Book (WhatsApp)', book_call: 'Book (Call)', book_def: 'Book Now', route_btn: 'Directions',
       view_maps: 'Open in maps:',
-      cw_title: '💺 Coworking / Chair Rental', cw_free: 'Available chairs:', cw_desc: 'This barbershop rents out equipped stations for independent barbers with their own clients.', cw_hour: 'Per hour:', cw_day: 'Per shift (day):', cw_perks: 'Included in rent:', cw_rules: 'Terms:', cw_wa_btn: 'Book a Chair (WhatsApp)',
+      cw_title: 'Coworking / Chair Rental', cw_free: 'Available chairs:', cw_desc: 'This barbershop rents out equipped stations for independent barbers with their own clients.', cw_hour: 'Per hour:', cw_day: 'Per shift (day):', cw_perks: 'Included in rent:', cw_rules: 'Terms:', cw_wa_btn: 'Book a Chair (WhatsApp)',
       claim_t: 'Are you the salon owner or barber?', claim_d: 'Connect free online booking via Instagram <b>@tu1anow</b>', claim_btn: 'Claim',
       lbl_addr: 'Address', btn_copy: 'Copy', lbl_hours: 'Working hours', daily: 'Daily', not_spec: 'Not specified',
       lbl_phone: 'Phone', btn_call: 'Call', phone_maps: 'Available in 2GIS / Yandex', wa_chat: 'Online chat', btn_write: 'Message', btn_open: 'Open',
