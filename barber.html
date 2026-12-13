@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#f0f4f9">
+    <meta name="theme-color" content="#ffffff">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="site.webmanifest">
@@ -27,7 +27,7 @@
             --burgundy-dark: #1d4ed8;
             --burgundy-soft: #eff6ff;
             --burgundy-line: #bfdbfe;
-            --bg-deep: #f5f7fb;
+            --bg-deep: #f8fafc;
             --bg-panel: #ffffff;
             --bg-card: #f8fafc;
             --border-color: #e5eaf2;
@@ -39,8 +39,8 @@
             --green-bg: #ecfdf5;
             --red: #dc2626;
             --red-bg: #fef2f2;
-            --sh: 0 2px 10px rgba(15, 23, 42, 0.04);
-            --sh-lg: 0 12px 36px rgba(15, 23, 42, 0.12);
+            --sh: 0 6px 22px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
+            --sh-lg: 0 16px 44px rgba(15, 23, 42, 0.12);
         }
 
         * {
@@ -57,7 +57,10 @@
         }
 
         body {
-            background: var(--bg-deep);
+            background:
+                radial-gradient(920px 460px at 12% -6%, rgba(37, 99, 235, 0.065) 0%, transparent 62%),
+                radial-gradient(760px 420px at 88% 12%, rgba(217, 119, 6, 0.045) 0%, transparent 60%),
+                var(--bg-deep);
             color: var(--text-main);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             min-height: 100vh;
@@ -844,7 +847,7 @@
         </div>
         <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
             <button type="button" id="solo-bell-btn" class="bell-btn" onclick="openSoloNotifModal()" title="Уведомления и ПУШ на телефон">
-                🔔
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                 <span id="solo-bell-badge" class="bell-badge" style="display:none;">0</span>
                 <span id="solo-push-dot" class="push-dot"></span>
             </button>
@@ -919,7 +922,7 @@
 
             <div class="panel-card" id="solo-reviews-panel">
                 <div class="panel-head">
-                    <h2>⭐ Отзывы клиентов</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Отзывы клиентов</h2>
                     <span id="solo-reviews-summary" class="push-status-pill off">Пока нет отзывов</span>
                 </div>
                 <div id="solo-reviews-list"></div>
@@ -930,7 +933,7 @@
         <section id="tab-workdays" class="tab-section">
             <div class="panel-card">
                 <div class="panel-head">
-                    <h2>🗓 Мой график и статус</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Мой график и статус</h2>
                 </div>
                 <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
                     Выберите ваши рабочие дни недели. В выходные дни запись к вам автоматически закрыта.
@@ -1017,14 +1020,14 @@
         <section id="tab-services" class="tab-section">
             <div class="panel-card">
                 <div class="panel-head">
-                    <h2>💈 Мои услуги и цены</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg> Мои услуги и цены</h2>
                 </div>
 
                 <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
                     <input type="text" id="new-srv-name" class="form-input" placeholder="Название услуги (напр. Стрижка + Борода)">
                     <div style="display: grid; grid-template-columns: 1fr 140px 85px; gap: 8px;">
                         <input type="number" id="new-srv-price" class="form-input" placeholder="Цена">
-                        <select id="new-srv-curr" class="form-input" style="font-weight: 700; cursor: pointer; background: var(--bg-card); color: var(--gold); border-color: rgba(212,175,55,0.4);" onchange="this.dataset.userChanged='1'">
+                        <select id="new-srv-curr" class="form-input" style="font-weight: 700; cursor: pointer; background: var(--bg-card); color: var(--gold); border-color: var(--burgundy-line);" onchange="this.dataset.userChanged='1'">
                             <option value="KGS">🇰🇬 KGS (сом)</option>
                             <option value="RUB">🇷🇺 RUB (руб)</option>
                             <option value="UZS">🇺🇿 UZS (сум)</option>
@@ -1048,7 +1051,7 @@
         <section id="tab-settings" class="tab-section">
             <div class="panel-card" style="text-align: center;">
                 <div class="panel-head" style="justify-content: center;">
-                    <h2>📱 Личный QR-код мастера (Без выбора мастера)</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg> Личный QR-код мастера (Без выбора мастера)</h2>
                 </div>
                 <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
                     Клиент сканирует этот QR-код и сразу попадает на выбор вашей услуги и времени (шаг выбора мастера пропускается автоматически).
@@ -1069,7 +1072,7 @@
 
             <div class="panel-card">
                 <div class="panel-head">
-                    <h2>⚙️ Профиль соло-мастера</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Профиль соло-мастера</h2>
                 </div>
                 <div style="display:flex; align-items:center; gap:14px; padding:12px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:16px; margin-bottom:14px;">
                     <div id="solo-photo-preview-box" style="width:68px; height:68px; border-radius:16px; background:var(--navy); color:#fff; font-weight:800; font-size:24px; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; border:2px solid var(--burgundy-line);">
@@ -1106,7 +1109,7 @@
             <!-- INTERACTIVE GEOLOCATION PIN FOR BARBERMAP -->
             <div class="panel-card" id="solo-map-pin-card">
                 <div class="panel-head">
-                    <h2>📍 Моя геолокация на карте</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Моя геолокация на карте</h2>
                     <span id="solo-map-status-pill" class="push-status-pill off">Не на карте</span>
                 </div>
                 <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.45;">
@@ -1168,7 +1171,7 @@
             <!-- PUSH & TELEGRAM NOTIFICATIONS -->
             <div class="panel-card">
                 <div class="panel-head">
-                    <h2>🔔 ПУШ-уведомления на телефон</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> ПУШ-уведомления на телефон</h2>
                     <span id="settings-push-summary-pill" class="push-status-pill off">Не настроено</span>
                 </div>
                 <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.45;">
@@ -1217,7 +1220,7 @@
     <!-- Manual Booking Modal -->
     <div class="modal-backdrop" id="manual-booking-modal">
         <div class="modal-box">
-            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 14px; color: var(--gold);">✂️ Новая личная запись</h3>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 14px; color: var(--navy); display:flex; align-items:center; gap:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg> Новая личная запись</h3>
             <div class="form-group">
                 <label>Имя клиента</label>
                 <input type="text" id="mb-client-name" class="form-input" placeholder="Имя клиента">

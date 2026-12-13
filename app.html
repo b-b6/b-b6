@@ -63,8 +63,8 @@
             width: 100%;
             min-height: 100dvh;
             background:
-                radial-gradient(900px 460px at 14% -8%, rgba(37, 99, 235, 0.085) 0%, transparent 62%),
-                radial-gradient(760px 420px at 88% 12%, rgba(15, 23, 42, 0.045) 0%, transparent 60%),
+                radial-gradient(920px 480px at 12% -6%, rgba(37, 99, 235, 0.075) 0%, transparent 62%),
+                radial-gradient(760px 440px at 88% 14%, rgba(217, 119, 6, 0.055) 0%, transparent 60%),
                 #f8fafc;
             color: var(--ink);
             font-family: var(--font-sans);
@@ -204,14 +204,138 @@
             color: var(--ink2);
         }
 
-        /* ── VISUAL PREVIEW CARD (SHOWS PRODUCT VALUE IMMEDIATELY ON DESKTOP) ── */
+        /* ── EDITORIAL BARBERSHOP HERO PHOTO + VISUAL PREVIEW CARD ── */
+        .hero-visual-stack {
+            width: 100%;
+            max-width: 486px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .hero-photo-frame {
+            position: relative;
+            width: 100%;
+            height: 214px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04);
+            background: #1e293b;
+        }
+
+        .hero-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 46%;
+            display: block;
+            transform: scale(1.01);
+            transition: transform 0.5s var(--ease);
+        }
+
+        .hero-photo-frame:hover img {
+            transform: scale(1.04);
+        }
+
+        .hero-photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.18) 45%, rgba(15, 23, 42, 0.78) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 14px 16px;
+        }
+
+        .hero-photo-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .hero-glass-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.56);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-glass-star {
+            color: #fbbf24;
+            font-size: 12.5px;
+        }
+
+        .hero-photo-caption {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            color: #ffffff;
+        }
+
+        .hero-photo-caption-title {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .hero-photo-caption-sub {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.82);
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .mobile-hero-banner {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 92px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            background: #1e293b;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        .mobile-hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 48%;
+            display: block;
+        }
+
+        .mobile-hero-banner-shade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(15, 23, 42, 0.76) 0%, rgba(15, 23, 42, 0.36) 62%, rgba(15, 23, 42, 0.18) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 12px 14px;
+            color: #ffffff;
+        }
+
         .preview-card {
             width: 100%;
-            max-width: 460px;
+            max-width: 486px;
             background: #ffffff;
             border: 1px solid var(--line);
             border-radius: 20px;
-            padding: 16px 18px;
+            padding: 15px 17px;
             box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
         }
 
@@ -563,13 +687,26 @@
             .hero-showcase {
                 display: none;
             }
+            .mobile-hero-banner {
+                display: block;
+            }
             .entry-shell-card {
-                padding: 20px 18px 22px;
-                border-radius: 22px;
+                padding: 18px 18px 22px;
+                border-radius: 24px;
             }
             .top-mode-toggle {
                 display: none;
             }
+        }
+
+        #client-entry-view,
+        #partner-entry-view {
+            animation: viewReveal 0.2s var(--ease);
+        }
+
+        @keyframes viewReveal {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .partner-auth-card {
@@ -1116,8 +1253,8 @@
             justify-content: center;
             gap: 8px;
             margin-top: 12px;
-            box-shadow: 0 4px 14px rgba(122, 28, 45, .28);
-            transition: background 0.15s, transform 0.1s;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.24);
+            transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
         }
 
         .btn-gold:hover {
@@ -1186,27 +1323,38 @@
                     <div id="showcase-client-copy">
                         <h1 class="showcase-title" data-i18n="showcase_client_title">Стрижка без звонков и очередей</h1>
                         <p class="showcase-sub" data-i18n="showcase_client_sub">Выбирайте проверенного барбера рядом на карте по рейтингу и отзывам — бронируйте свободное окно за 30 секунд.</p>
-                        <div class="trust-chips">
+                        <div class="trust-chips" style="margin-bottom: 18px;">
                             <span class="trust-chip"><i data-lucide="map-pin" style="width:14px;height:14px;color:var(--burgundy);"></i> <span data-i18n="chip_nearby">Карта рядом</span></span>
                             <span class="trust-chip"><i data-lucide="clock" style="width:14px;height:14px;color:var(--burgundy);"></i> <span data-i18n="chip_fast">Запись за 30 сек</span></span>
                             <span class="trust-chip"><i data-lucide="shield-check" style="width:14px;height:14px;color:var(--green);"></i> <span data-i18n="chip_reviews">Проверенные отзывы</span></span>
                         </div>
-                        <div class="preview-card" aria-hidden="true">
-                            <div class="preview-top">
-                                <div class="preview-shop-meta">
-                                    <div class="preview-ava">B</div>
-                                    <div style="min-width:0;">
-                                        <div style="font-size:14px; font-weight:800; color:var(--navy);">Barber Studio · ★ 4.9</div>
-                                        <div style="font-size:12px; color:var(--muted); margin-top:1px;">350 м от вас · Мужская стрижка</div>
+                        <div class="hero-visual-stack" aria-hidden="true">
+                            <div class="hero-photo-frame">
+                                <img src="assets/barber-hero.jpg" alt="" loading="eager" decoding="async">
+                                <div class="hero-photo-overlay">
+                                    <div class="hero-photo-top-row">
+                                        <span class="hero-glass-pill"><span class="hero-glass-star">★</span> 4.9 · Top Barbers</span>
+                                        <span class="hero-glass-pill" style="background:rgba(22,163,74,0.82); border-color:rgba(255,255,255,0.22);">Онлайн 24/7</span>
+                                    </div>
+                                    <div class="hero-photo-caption">
+                                        <div>
+                                            <div class="hero-photo-caption-title">Barber Studio · Центр</div>
+                                            <div class="hero-photo-caption-sub">350 м от вас · Стрижка и моделирование бороды</div>
+                                        </div>
                                     </div>
                                 </div>
-                                <span class="preview-badge-open">Открыто</span>
                             </div>
-                            <div class="preview-slots">
-                                <div class="preview-slot">11:00</div>
-                                <div class="preview-slot picked">12:30</div>
-                                <div class="preview-slot">14:00</div>
-                                <div class="preview-slot">16:30</div>
+                            <div class="preview-card">
+                                <div class="preview-top" style="margin-bottom:10px;">
+                                    <div style="font-size:13px; font-weight:800; color:var(--navy);">Ближайшие свободные окна сегодня</div>
+                                    <span class="preview-badge-open">Свободно</span>
+                                </div>
+                                <div class="preview-slots">
+                                    <div class="preview-slot">11:00</div>
+                                    <div class="preview-slot picked">12:30</div>
+                                    <div class="preview-slot">14:00</div>
+                                    <div class="preview-slot">16:30</div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1215,27 +1363,29 @@
                     <div id="showcase-partner-copy" style="display:none;">
                         <h1 class="showcase-title" data-i18n="showcase_partner_title">Календарь, который работает на вас</h1>
                         <p class="showcase-sub" data-i18n="showcase_partner_sub">Личная ссылка для записи, умное расписание без накладок, талоны в WhatsApp и учёт выручки — для мастеров и барбершопов.</p>
-                        <div class="trust-chips">
+                        <div class="trust-chips" style="margin-bottom: 18px;">
                             <span class="trust-chip"><i data-lucide="calendar" style="width:14px;height:14px;color:var(--burgundy);"></i> <span data-i18n="chip_sched">Умный график</span></span>
                             <span class="trust-chip"><i data-lucide="message-circle" style="width:14px;height:14px;color:var(--green);"></i> <span data-i18n="chip_wa">Талон в WhatsApp</span></span>
                             <span class="trust-chip"><i data-lucide="qr-code" style="width:14px;height:14px;color:var(--navy);"></i> <span data-i18n="chip_qr">Ссылка и QR</span></span>
                         </div>
-                        <div class="preview-card" aria-hidden="true">
-                            <div class="preview-top" style="margin-bottom:10px;">
-                                <div style="font-size:13.5px; font-weight:800; color:var(--navy);">Расписание на сегодня</div>
-                                <span class="preview-badge-open">+3 записи онлайн</span>
-                            </div>
-                            <div class="preview-timeline-row busy">
-                                <span><b>11:00</b> · Азамат — Стрижка + борода</span>
-                                <span style="font-weight:800; color:var(--burgundy);">✓</span>
-                            </div>
-                            <div class="preview-timeline-row">
-                                <span style="color:var(--muted);"><b>12:30</b> · Свободное окно</span>
-                                <span style="font-size:11.5px; font-weight:700; color:var(--burgundy);">+ Запись</span>
-                            </div>
-                            <div class="preview-timeline-row busy">
-                                <span><b>14:00</b> · Тимур — Фейд</span>
-                                <span style="font-weight:800; color:var(--green);">WA ✓</span>
+                        <div class="hero-visual-stack" aria-hidden="true">
+                            <div class="preview-card">
+                                <div class="preview-top" style="margin-bottom:10px;">
+                                    <div style="font-size:13.5px; font-weight:800; color:var(--navy);">Расписание на сегодня</div>
+                                    <span class="preview-badge-open">+3 записи онлайн</span>
+                                </div>
+                                <div class="preview-timeline-row busy">
+                                    <span><b>11:00</b> · Азамат — Стрижка + борода</span>
+                                    <span style="font-weight:800; color:var(--burgundy);">✓</span>
+                                </div>
+                                <div class="preview-timeline-row">
+                                    <span style="color:var(--muted);"><b>12:30</b> · Свободное окно</span>
+                                    <span style="font-size:11.5px; font-weight:700; color:var(--burgundy);">+ Запись</span>
+                                </div>
+                                <div class="preview-timeline-row busy">
+                                    <span><b>14:00</b> · Тимур — Фейд</span>
+                                    <span style="font-weight:800; color:var(--green);">WA ✓</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1245,6 +1395,17 @@
                 <div class="entry-column">
                     <div id="saved-cabinet-return-bar" style="display:none; margin-bottom:12px;"></div>
                     <div class="entry-shell-card">
+                        <div class="mobile-hero-banner" aria-hidden="true">
+                            <img src="assets/barber-hero.jpg" alt="" loading="eager" decoding="async">
+                            <div class="mobile-hero-banner-shade">
+                                <div style="display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:#fbbf24; margin-bottom:3px;">
+                                    <span>★ 4.9</span>
+                                    <span style="color:rgba(255,255,255,0.7);">·</span>
+                                    <span style="color:rgba(255,255,255,0.92);">1 200+ мастеров и салонов</span>
+                                </div>
+                                <div style="font-size:14.5px; font-weight:800; letter-spacing:-0.02em;">Онлайн-запись за 30 секунд</div>
+                            </div>
+                        </div>
                         <!-- CRYSTAL-CLEAR 1-SECOND ROLE SWITCHER -->
                         <div class="entry-mode-tabs" role="tablist" aria-label="Выбор режима">
                             <button type="button" id="entry-tab-client" class="entry-mode-tab active" role="tab" aria-selected="true" onclick="switchEntryView('client')">
@@ -1380,7 +1541,7 @@
             <div id="client-hub-auth-bar" style="margin-bottom:14px;"></div>
             <div id="client-hub-bookings-list" style="margin-bottom:14px;"></div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <a href="barbermap_kg.html?filter=fav" class="btn-gold" style="margin-top:0; background:var(--soft); color:var(--navy); border:1px solid var(--line); box-shadow:none; text-decoration:none; font-size:13px;">❤️ Избранное</a>
+                <a href="barbermap_kg.html?filter=fav" class="btn-gold" style="margin-top:0; background:var(--soft); color:var(--navy); border:1px solid var(--line); box-shadow:none; text-decoration:none; font-size:13px;"><i data-lucide="heart" style="width:15px;height:15px;color:#e11d48;"></i> <span>Избранное</span></a>
                 <button type="button" class="btn-gold" style="margin-top:0; font-size:13px;" onclick="handleClientRole()">Найти салон →</button>
             </div>
         </div>
@@ -2342,10 +2503,13 @@
                 ? `barber.html?id=${encodeURIComponent(sess.tenantId)}`
                 : `admin.html?id=${encodeURIComponent(sess.tenantId)}`;
             const label = esc(sess.shopName || (isMaster ? `Мастер #${sess.tenantId}` : `Салон #${sess.tenantId}`));
+            const iconSvg = isMaster
+                ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>'
+                : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>';
             bar.style.display = 'block';
             bar.innerHTML = `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:16px; padding:11px 14px;">
                 <a href="${href}" style="display:flex; align-items:center; gap:9px; text-decoration:none; color:#0f172a; flex:1; min-width:0;">
-                    <span style="font-size:16px;">${isMaster ? '✂️' : '🏢'}</span>
+                    <span style="width:28px;height:28px;border-radius:8px;background:#ffffff;border:1px solid #bfdbfe;display:inline-grid;place-items:center;flex-shrink:0;">${iconSvg}</span>
                     <div style="min-width:0;">
                         <div style="font-size:12.5px; font-weight:800; color:#1d4ed8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Вернуться в кабинет: ${label} →</div>
                     </div>
