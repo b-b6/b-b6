@@ -575,6 +575,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
             let today = BL ? BL.getLocalIsoDate() : new Date().toISOString().split('T')[0];
             let tRev = 0, todayRev = 0, todayCnt = 0;
+            const payTotals = { cash: 0, transfer: 0, card: 0 };
 
             list.innerHTML = '';
             if(sorted.length === 0) { list.innerHTML = `<div class="empty-state">${adminI18n[currentAdminLang].msg_empty_bk}</div>`; }
@@ -603,7 +604,14 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                     const waCleanPhone = (window.BarberMobileBridge && window.BarberMobileBridge.normalizeWhatsAppPhone)
                         ? window.BarberMobileBridge.normalizeWhatsAppPhone(b.phone || '')
                         : '';
-                    list.innerHTML += `<div class="booking-item" style="${isCancelled ? 'opacity: 0.5;' : ''} align-items: stretch; flex-direction: column;"><div style="display: flex; justify-content: space-between; align-items: flex-start;"><div class="booking-details" style="flex: 1;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 5px; flex-wrap:wrap; gap:6px;"><div style="display:flex; align-items:center;"><h4 style="margin:0;">${esc(b.date)} в ${esc(b.time)}</h4>${groupBadge}</div><select onchange="updateBookingStatus('${esc(b.id)}', this.value)" style="background:var(--bg-dark); color:${stColor}; border:1px solid var(--border); padding:4px 8px; border-radius:6px; outline:none; font-size:0.85rem; font-weight:600; cursor:pointer;"><option value="pending_confirmation" style="color:#f59e0b;" ${st === 'pending_confirmation' ? 'selected' : ''}>⏳ Требует звонка</option><option value="pending" style="color:#f1c40f;" ${st === 'pending' || st === 'confirmed' ? 'selected' : ''}>🟡 Ожидается</option><option value="in_progress" style="color:#1e90ff;" ${st === 'in_progress' ? 'selected' : ''}>🔵 В кресле</option><option value="completed" style="color:#2ed573;" ${st === 'completed' ? 'selected' : ''}>🟢 Завершено</option><option value="cancelled" style="color:#ff4757;" ${st === 'cancelled' ? 'selected' : ''}>🔴 Отменено</option></select></div><p><strong style="color: var(--text-main);">КЛИЕНТ:</strong> ${esc(b.name)} (${esc(b.phone || '—')})</p><p><strong style="color: var(--text-main);">УСЛУГА:</strong> ${esc(b.service)} - ${fmtAdminPrice(b.price, b.currency)}</p><p><strong style="color: var(--text-main);">МАСТЕР:</strong> ${esc(b.masterName || 'Любой')}</p></div><div style="display: flex; flex-direction: column; justify-content: flex-end; margin-left: 15px; gap: 6px;">${waCleanPhone ? `<button type="button" class="btn-outline" style="padding:7px 10px; font-size:0.8rem; border-color:#16a34a; color:#15803d; font-weight:700; white-space:nowrap;" onclick="openAdminBookingWhatsApp('${esc(b.id)}')">💬 WhatsApp</button>` : ''}<button class="btn-danger" onclick="deleteBooking('${esc(b.id)}')">Удалить</button></div></div></div>`;
+                    const payOptHtml = isCompleted
+                        ? `<select onchange="setAdminBookingPayment('${esc(b.id)}', this.value)" style="background:var(--bg-dark); border:1px solid var(--border); padding:6px 8px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer;"><option value="cash" ${(b.paymentMethod || 'cash') === 'cash' ? 'selected' : ''}>Наличные</option><option value="transfer" ${b.paymentMethod === 'transfer' ? 'selected' : ''}>Перевод</option><option value="card" ${b.paymentMethod === 'card' ? 'selected' : ''}>Карта</option></select>`
+                        : '';
+                    if (isCompleted) {
+                        const pm = ['cash', 'transfer', 'card'].includes(b.paymentMethod) ? b.paymentMethod : 'cash';
+                        payTotals[pm] += toAdminBaseAmount(b.price, b.currency);
+                    }
+                    list.innerHTML += `<div class="booking-item" style="${isCancelled ? 'opacity: 0.5;' : ''} align-items: stretch; flex-direction: column;"><div style="display: flex; justify-content: space-between; align-items: flex-start;"><div class="booking-details" style="flex: 1;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 5px; flex-wrap:wrap; gap:6px;"><div style="display:flex; align-items:center;"><h4 style="margin:0;">${esc(b.date)} в ${esc(b.time)}</h4>${groupBadge}</div><select onchange="updateBookingStatus('${esc(b.id)}', this.value)" style="background:var(--bg-dark); color:${stColor}; border:1px solid var(--border); padding:4px 8px; border-radius:6px; outline:none; font-size:0.85rem; font-weight:600; cursor:pointer;"><option value="pending_confirmation" style="color:#f59e0b;" ${st === 'pending_confirmation' ? 'selected' : ''}>⏳ Требует звонка</option><option value="pending" style="color:#f1c40f;" ${st === 'pending' || st === 'confirmed' ? 'selected' : ''}>🟡 Ожидается</option><option value="in_progress" style="color:#1e90ff;" ${st === 'in_progress' ? 'selected' : ''}>🔵 В кресле</option><option value="completed" style="color:#2ed573;" ${st === 'completed' ? 'selected' : ''}>🟢 Завершено</option><option value="cancelled" style="color:#ff4757;" ${st === 'cancelled' ? 'selected' : ''}>🔴 Отменено</option></select></div><p><strong style="color: var(--text-main);">КЛИЕНТ:</strong> ${esc(b.name)} (${esc(b.phone || '—')})</p><p><strong style="color: var(--text-main);">УСЛУГА:</strong> ${esc(b.service)} - ${fmtAdminPrice(b.price, b.currency)}</p><p><strong style="color: var(--text-main);">МАСТЕР:</strong> ${esc(b.masterName || 'Любой')}</p></div><div style="display: flex; flex-direction: column; justify-content: flex-end; margin-left: 15px; gap: 6px;">${payOptHtml}${waCleanPhone ? `<button type="button" class="btn-outline" style="padding:7px 10px; font-size:0.8rem; border-color:#16a34a; color:#15803d; font-weight:700; white-space:nowrap;" onclick="openAdminBookingWhatsApp('${esc(b.id)}')">💬 WhatsApp</button>` : ''}<button class="btn-danger" onclick="deleteBooking('${esc(b.id)}')">Удалить</button></div></div></div>`;
                 });
             }
 
@@ -611,6 +619,10 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             let eTodRev = document.getElementById('stat-today-rev'); if(eTodRev) eTodRev.innerText = fmtAdminPrice(todayRev);
             let eCnt = document.getElementById('stat-today-count'); if(eCnt) eCnt.innerText = todayCnt;
             let eTotClass = document.getElementById('stat-total-count'); if(eTotClass) eTotClass.innerText = realBookings.length;
+            const payBox = document.getElementById('admin-payment-breakdown');
+            if (payBox) {
+                payBox.innerHTML = `<span class="pay-chip">Наличные <b>${fmtAdminPrice(payTotals.cash)}</b></span><span class="pay-chip">Перевод <b>${fmtAdminPrice(payTotals.transfer)}</b></span><span class="pay-chip">Карта <b>${fmtAdminPrice(payTotals.card)}</b></span>`;
+            }
 
             renderSalaries(bookings, masters);
             renderProductsList(products);
@@ -906,10 +918,75 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             el.value = v;
         }
 
+        // ═══ PORTFOLIO GALLERY ═══
+        const ADMIN_PORTFOLIO_MAX = 8;
+        function compressAdminPortfolioFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('read'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('img'));
+                    img.onload = () => {
+                        const max = 560;
+                        const ratio = Math.min(1, max / Math.max(img.width, img.height));
+                        const w = Math.max(1, Math.round(img.width * ratio));
+                        const h = Math.max(1, Math.round(img.height * ratio));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', 0.72));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderAdminPortfolioEditor() {
+            const grid = document.getElementById('admin-portfolio-grid');
+            const cnt = document.getElementById('admin-portfolio-count');
+            if (!grid) return;
+            const list = Array.isArray(store.settings && store.settings.portfolio) ? store.settings.portfolio : [];
+            if (cnt) cnt.textContent = `${list.length} / ${ADMIN_PORTFOLIO_MAX}`;
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
+            if (!list.length) {
+                grid.innerHTML = '<div class="portfolio-empty">Добавьте фото работ — клиенты выбирают глазами</div>';
+                return;
+            }
+            grid.innerHTML = list.map(p => `<div class="pf-item"><img src="${esc(p.url)}" alt=""><button type="button" class="pf-del" onclick="deleteAdminPortfolioPhoto('${esc(p.id)}')" aria-label="Удалить"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join('');
+        }
+
+        window.handleAdminPortfolioUpload = async function (input) {
+            if (!input || !input.files) return;
+            const current = Array.isArray(store.settings.portfolio) ? store.settings.portfolio.slice() : [];
+            const files = Array.from(input.files).slice(0, ADMIN_PORTFOLIO_MAX - current.length);
+            if (!files.length) { alert(`Максимум ${ADMIN_PORTFOLIO_MAX} фото.`); input.value = ''; return; }
+            for (let i = 0; i < files.length; i++) {
+                try {
+                    const url = await compressAdminPortfolioFile(files[i]);
+                    current.push({ id: 'p_' + Date.now() + '_' + i, url });
+                } catch (e) {}
+            }
+            store.settings.portfolio = current.slice(0, ADMIN_PORTFOLIO_MAX);
+            await window.appDB.saveSettings(store.settings);
+            try { localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings)); } catch (e) {}
+            input.value = '';
+            renderAdminPortfolioEditor();
+        };
+
+        window.deleteAdminPortfolioPhoto = async function (photoId) {
+            store.settings.portfolio = (Array.isArray(store.settings.portfolio) ? store.settings.portfolio : []).filter(p => String(p.id) !== String(photoId));
+            await window.appDB.saveSettings(store.settings);
+            try { localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings)); } catch (e) {}
+            renderAdminPortfolioEditor();
+        };
+
         // SETTINGS & SCHEDULE
         async function renderSettingsTab() {
             let set = await window.appDB.getSettings();
             Object.assign(store.settings, set);
+            renderAdminPortfolioEditor();
             setTimeSelectValue('set_open', set.openTime, '10:00');
             setTimeSelectValue('set_close', set.closeTime, '21:00');
             document.getElementById('set_tg_token').value = set.telegram_bot_token || '';
@@ -2113,6 +2190,29 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                     <td style="padding: 15px; color: var(--accent); font-weight: 600;">${fmtAdminPrice(c.revenue)}</td>
                 </tr>
             `).join('');
+
+            const dormCard = document.getElementById('admin-dormant-card');
+            const dormList = document.getElementById('admin-dormant-list');
+            const dormBadge = document.getElementById('admin-dormant-badge');
+            const BMB = window.BarberMobileBridge;
+            if (dormCard && dormList && BMB && BMB.findDormantClients) {
+                const dormant = BMB.findDormantClients(bookings, 25);
+                if (!dormant.length) {
+                    dormCard.style.display = 'none';
+                } else {
+                    const dCtx = (typeof getAdminWhatsAppContext === 'function') ? getAdminWhatsAppContext() : {};
+                    dormCard.style.display = '';
+                    if (dormBadge) dormBadge.textContent = String(dormant.length);
+                    dormList.innerHTML = dormant.slice(0, 10).map(c => `
+                        <div class="dormant-row">
+                            <div class="dormant-info">
+                                <div class="dormant-name">${esc(c.name)}</div>
+                                <div class="dormant-sub">${esc(c.phone)} · ${c.daysSince} дн. назад</div>
+                            </div>
+                            <a class="dormant-wa" href="${esc(BMB.buildDormantReminderWhatsAppUrl(c, dCtx))}" target="_blank" rel="noopener">Напомнить в WA</a>
+                        </div>`).join('');
+                }
+            }
         }
 
         function exportToCSV() {
@@ -2800,6 +2900,19 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 renderCalendarGrid();
             });
         }
+
+        async function setAdminBookingPayment(id, method) {
+            const targetId = String(id);
+            const pm = ['cash', 'transfer', 'card'].includes(method) ? method : 'cash';
+            if (window.appDB && window.appDB.mutateBooking) {
+                store.bookings = await window.appDB.mutateBooking(targetId, (b) => ({ ...b, paymentMethod: pm }));
+                loadAdminData();
+            } else {
+                const b = store.bookings.find(x => String(x.id) === targetId);
+                if (b) { b.paymentMethod = pm; await window.appDB.saveBookings(store.bookings); loadAdminData(); }
+            }
+        }
+        window.setAdminBookingPayment = setAdminBookingPayment;
 
         async function updateBookingStatus(id, newStatus) {
             const targetId = String(id);

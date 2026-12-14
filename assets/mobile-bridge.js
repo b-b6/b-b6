@@ -693,6 +693,53 @@
             return normalized;
         },
 
+        findDormantClients(bookings, daysThreshold = 25, refDateIso) {
+            const threshold = Number(daysThreshold) || 25;
+            const BL = (typeof window !== 'undefined') ? window.BookingLogic : null;
+            const todayIso = refDateIso || (BL && BL.getLocalIsoDate ? BL.getLocalIsoDate() : new Date().toISOString().split('T')[0]);
+            const map = {};
+            (Array.isArray(bookings) ? bookings : []).forEach(b => {
+                if (!b || b.isBreak || b.status === 'cancelled') return;
+                const waPhone = this.normalizeWhatsAppPhone(b.phone || b.clientPhone || '');
+                if (!waPhone) return;
+                const date = String(b.date || '');
+                if (!date) return;
+                if (!map[waPhone]) {
+                    map[waPhone] = { name: b.name || b.clientName || 'Клиент', phone: b.phone || b.clientPhone || '', waPhone, lastDate: date, lastService: b.service || '', visits: 0, hasFuture: false };
+                }
+                const c = map[waPhone];
+                c.visits++;
+                if (date >= todayIso) c.hasFuture = true;
+                if (date >= c.lastDate) {
+                    c.lastDate = date;
+                    c.name = b.name || b.clientName || c.name;
+                    c.lastService = b.service || c.lastService;
+                }
+            });
+            const todayMs = Date.parse(todayIso + 'T12:00:00Z');
+            return Object.values(map)
+                .map(c => ({ ...c, daysSince: Math.floor((todayMs - Date.parse(c.lastDate + 'T12:00:00Z')) / 86400000) }))
+                .filter(c => !c.hasFuture && c.daysSince >= threshold)
+                .sort((a, b) => b.daysSince - a.daysSince)
+                .slice(0, 20);
+        },
+
+        buildDormantReminderWhatsAppUrl(client, ctx = {}) {
+            const c = client || {};
+            const lang = ctx.lang || 'ru';
+            const name = c.name || '';
+            const shop = ctx.shopName || 'BarberMap';
+            const link = ctx.bookingUrl ? `\n${ctx.bookingUrl}` : '';
+            const T = {
+                ru: `Здравствуйте, ${name}! Это ${shop}. Прошло уже больше месяца с вашего последнего визита — пора освежить стрижку. Запишитесь на удобное время:${link}`,
+                kg: `Саламатсызбы, ${name}! Бул ${shop}. Акыркы келгениңизге бир айдан ашты — чачты жаңыртууга убакыт болду. Ыңгайлуу убакытка жазылыңыз:${link}`,
+                uz: `Assalomu alaykum, ${name}! Bu ${shop}. Oxirgi tashrifingizdan bir oydan oshdi — soch turmagini yangilash vaqti keldi. Qulay vaqtga yoziling:${link}`,
+                kz: `Сәлеметсіз бе, ${name}! Бұл ${shop}. Соңғы келгеніңізге бір айдан асты — шашты жаңартатын уақыт болды. Ыңғайлы уақытқа жазылыңыз:${link}`,
+                en: `Hi ${name}! This is ${shop}. It's been over a month since your last visit — time for a fresh cut. Book a time that suits you:${link}`
+            };
+            const text = T[lang] || T.ru;
+            return `https://wa.me/${c.waPhone || ''}?text=${encodeURIComponent(text)}`;
+        },
         buildWhatsAppBookingMessage(booking, opts = {}) {
             const b = booking || {};
             const lang = String(opts.lang || 'kg').toLowerCase();

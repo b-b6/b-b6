@@ -17,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest" defer></script>
     <script src="assets/db.js?v=20"></script>
-    <script src="assets/mobile-bridge.js?v=21"></script>
+    <script src="assets/mobile-bridge.js?v=22"></script>
     <script src="barbershops_kg.js?v=16" defer></script>
     <script src="barbershops_uz.js?v=15" defer></script>
     <script src="barbershops_kz.js?v=14" defer></script>
@@ -2529,11 +2529,13 @@
                 }
             }
 
-            // Collect upcoming/today client bookings from localStorage (skip past & cancelled)
+            // Collect upcoming/today AND recent past client bookings from localStorage
             const nowD = new Date();
             const todayIso = `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, '0')}-${String(nowD.getDate()).padStart(2, '0')}`;
             const items = [];
+            const pastItems = [];
             const seenKeys = new Set();
+            const seenPastKeys = new Set();
             try {
                 for (let i = 0; i < localStorage.length; i++) {
                     const key = localStorage.key(i) || '';
@@ -2543,9 +2545,17 @@
                         const parsed = JSON.parse(raw);
                         const arr = Array.isArray(parsed) ? parsed : [parsed];
                         arr.forEach(b => {
-                            if (!b || b.status === 'cancelled' || b.status === 'completed') return;
-                            if (b.date && b.date < todayIso) return;
+                            if (!b || b.status === 'cancelled') return;
                             if (!(b.serviceName || b.service || b.shopName || b.date)) return;
+                            const isPastOrDone = (b.status === 'completed') || (b.date && b.date < todayIso);
+                            if (isPastOrDone) {
+                                const pKey = `${b.tenantId || ''}_${b.serviceKey || b.serviceName || b.service || ''}`;
+                                if (!seenPastKeys.has(pKey) && b.tenantId) {
+                                    seenPastKeys.add(pKey);
+                                    pastItems.push(b);
+                                }
+                                return;
+                            }
                             const dedup = b.id ? String(b.id) : `${b.tenantId || ''}_${b.date || ''}_${b.time || ''}`;
                             if (seenKeys.has(dedup)) return;
                             seenKeys.add(dedup);
@@ -2554,16 +2564,18 @@
                     }
                 }
                 items.sort((a, b) => String((a.date || '') + ' ' + (a.time || '')).localeCompare(String((b.date || '') + ' ' + (b.time || ''))));
+                pastItems.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
             } catch (_) {}
 
             if (listBox) {
+                let html = '';
                 if (items.length === 0) {
-                    listBox.innerHTML = `<div class="client-saved-card" style="text-align:center; padding:18px 14px;">
+                    html += `<div class="client-saved-card" style="text-align:center; padding:18px 14px;">
                         <div style="font-size:13.5px; font-weight:700; color:var(--navy); margin-bottom:4px;">Пока нет активных записей</div>
                         <div style="font-size:12px; color:var(--muted);">Выберите барбершоп на карте и запишитесь за 30 секунд.</div>
                     </div>`;
                 } else {
-                    listBox.innerHTML = items.slice(0, 6).map(b => {
+                    html += items.slice(0, 6).map(b => {
                         const title = esc(b.shopName || b.tenantName || 'Барбершоп');
                         const srv = esc(b.serviceName || b.service || 'Стрижка');
                         const when = esc([b.date, b.time].filter(Boolean).join(' · '));
@@ -2578,6 +2590,25 @@
                         </a>`;
                     }).join('');
                 }
+                if (pastItems.length > 0) {
+                    html += `<div style="margin-top:12px; margin-bottom:6px; font-size:11.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em;">Повторить визит</div>`;
+                    html += pastItems.slice(0, 4).map(b => {
+                        const title = esc(b.shopName || b.tenantName || 'Барбершоп');
+                        const srv = esc(b.serviceName || b.service || 'Стрижка');
+                        const soloPart = b.isSolo ? '&solo=1' : '';
+                        const repSrv = encodeURIComponent(b.serviceKey || b.serviceName || b.service || '');
+                        const repMst = encodeURIComponent(b.masterId || '');
+                        const href = `index.html?id=${encodeURIComponent(b.tenantId)}${soloPart}&repeatService=${repSrv}${repMst ? '&repeatMaster=' + repMst : ''}`;
+                        return `<a href="${href}" class="client-saved-card" style="display:flex; align-items:center; justify-content:space-between; text-decoration:none; gap:10px;">
+                            <div style="min-width:0;">
+                                <div style="font-size:13.5px; font-weight:700; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${title}</div>
+                                <div style="font-size:12px; color:var(--muted); margin-top:2px;">${srv}</div>
+                            </div>
+                            <span style="flex:none; font-size:11.5px; font-weight:800; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:5px 10px; border-radius:999px;">Повторить →</span>
+                        </a>`;
+                    }).join('');
+                }
+                listBox.innerHTML = html;
             }
 
             modal.classList.add('active');

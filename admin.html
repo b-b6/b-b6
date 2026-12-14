@@ -19,7 +19,7 @@
     <script src="assets/booking-logic.js?v=11"></script>
     <!-- Import DB Layer & Mobile Bridge (2.1MB country catalogs deferred!) -->
     <script src="assets/db.js?v=20"></script>
-    <script src="assets/mobile-bridge.js?v=21"></script>
+    <script src="assets/mobile-bridge.js?v=22"></script>
     <script src="barbershops_kg.js?v=16" defer></script>
     <script src="barbershops_uz.js?v=15" defer></script>
     <script src="barbershops_kz.js?v=14" defer></script>
@@ -29,7 +29,7 @@
     <!-- QR Code Generator -->
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 
-    <link rel="stylesheet" href="styles/admin.css?v=10">
+    <link rel="stylesheet" href="styles/admin.css?v=11">
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 
     <script>
@@ -193,6 +193,8 @@
                 </div>
             </div>
             
+            <div id="admin-payment-breakdown" class="pay-breakdown"></div>
+
             <div class="stat-grid" style="margin-top: 30px;">
                 <div class="admin-card">
                     <h4 style="color: var(--accent); margin-bottom: 15px;" data-i18n="stat_chart_1">Динамика выручки (Последние дни)</h4>
@@ -440,6 +442,16 @@
                 <span class="sec-ic blue"><i data-lucide="contact" style="width:17px;height:17px;"></i></span>
                 <h3>Клиенты</h3>
             </div>
+            <div class="admin-card" id="admin-dormant-card" style="display:none;">
+                <div class="sec-head" style="justify-content:space-between;">
+                    <div style="display:flex;align-items:center;gap:11px;">
+                        <span class="sec-ic green"><i data-lucide="message-circle" style="width:17px;height:17px;"></i></span>
+                        <h3>Давно не были (25+ дней)</h3>
+                    </div>
+                    <span id="admin-dormant-badge" class="cal-m-cnt">0</span>
+                </div>
+                <div id="admin-dormant-list"></div>
+            </div>
             <div class="admin-card" style="padding: 0; overflow-x: auto;">
                 <table style="width: 100%; border-collapse: collapse; text-align: left;">
                     <thead>
@@ -503,6 +515,22 @@
 
                 <div class="form-group"><label data-i18n="label_shop_name">Название салона</label><input type="text" id="set_shop_name" class="form-control" placeholder="Мой Барбершоп"></div>
                 <button class="btn" style="margin-top: 4px; width: auto; padding: 10px 20px; display:inline-flex; align-items:center; gap:8px;" onclick="saveSettings(this)"><i data-lucide="check" style="width:17px;height:17px;"></i> <span data-i18n="btn_save_shop">Сохранить</span></button>
+            </div>
+
+            <!-- PORTFOLIO -->
+            <div class="admin-card" id="admin-portfolio-card">
+                <div class="sec-head" style="justify-content:space-between;">
+                    <div style="display:flex;align-items:center;gap:11px;">
+                        <span class="sec-ic indigo"><i data-lucide="images" style="width:17px;height:17px;"></i></span>
+                        <h3>Портфолио работ</h3>
+                    </div>
+                    <span id="admin-portfolio-count" class="cal-m-cnt">0 / 8</span>
+                </div>
+                <div id="admin-portfolio-grid" class="portfolio-editor-grid"></div>
+                <label class="btn" style="width:auto; margin-top:12px; cursor:pointer; display:inline-flex; align-items:center; gap:7px;">
+                    <i data-lucide="plus" style="width:16px;height:16px;"></i> Добавить фото
+                    <input type="file" accept="image/*" multiple style="display:none;" onchange="handleAdminPortfolioUpload(this)">
+                </label>
             </div>
 
             <!-- 2. РАБОЧИЕ ЧАСЫ -->
@@ -932,7 +960,7 @@
         </div>
     </main>
 
-    <script src="assets/admin.js?v=19"></script>
+    <script src="assets/admin.js?v=20"></script>
 
     <!-- CUSTOM CONFIRM MODAL HTML structure -->
     <div id="customConfirmModal" class="modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index:999999; display:none; align-items: center; justify-content: center; background: rgba(12,25,44,0.55); backdrop-filter: blur(6px); transition: opacity 0.25s ease; opacity: 0;">

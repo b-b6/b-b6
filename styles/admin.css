@@ -969,3 +969,19 @@ table td {
     from { opacity: 0; transform: translateX(14px) scale(0.992); }
     to { opacity: 1; transform: translateX(0) scale(1); }
 }
+
+/* ── Portfolio / Dormant / Payments ── */
+.portfolio-editor-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.portfolio-editor-grid .pf-item { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+.portfolio-editor-grid .pf-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portfolio-editor-grid .pf-del { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; border-radius: 50%; border: none; background: rgba(15,23,42,0.72); color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.portfolio-empty { grid-column: 1 / -1; text-align: center; font-size: 0.86rem; color: var(--text-muted); padding: 16px 0; }
+.dormant-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.dormant-row:last-child { border-bottom: none; }
+.dormant-name { font-weight: 800; color: var(--navy); font-size: 0.92rem; }
+.dormant-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+.dormant-wa { flex-shrink: 0; display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 999px; background: rgba(22,163,74,0.1); border: 1px solid rgba(22,163,74,0.35); color: #15803d; font-size: 0.8rem; font-weight: 800; text-decoration: none; }
+.pay-breakdown { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.pay-chip { background: rgba(255,255,255,0.85); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+.pay-chip b { color: var(--navy); margin-left: 4px; }
+@media (max-width: 600px) { .portfolio-editor-grid { grid-template-columns: repeat(3, 1fr); } }

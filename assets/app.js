@@ -267,6 +267,10 @@ const i18n = {
         }
 
         let currentStep = 1;
+        let rescheduleBookingId = null;
+        let _repeatApplied = false;
+        let _portfolioPhotos = [];
+        let _portfolioLbIndex = 0;
         let bookingData = { id: null, masterId: null, masterName: null, serviceKey: null, serviceRuName: null, price: null, duration: 60, date: null, time: null, name: '', phone: '', timestamp: null };
         let bookingFinalizeInProgress = false;
 
@@ -475,6 +479,70 @@ const i18n = {
                 if (revEl) revEl.style.display = des.hideReviews ? 'none' : '';
             }
             if (typeof renderLiveStats === 'function') renderLiveStats();
+            if (typeof renderPortfolioShowcase === 'function') renderPortfolioShowcase(st);
+        }
+
+        function renderPortfolioShowcase(st) {
+            const wrap = document.getElementById('portfolio-showcase-wrap');
+            const strip = document.getElementById('portfolio-strip');
+            const cnt = document.getElementById('portfolio-count-pill');
+            if (!wrap || !strip) return;
+            const list = (st && Array.isArray(st.portfolio)) ? st.portfolio.filter(p => p && p.url).slice(0, 8) : [];
+            _portfolioPhotos = list;
+            if (!list.length) { wrap.style.display = 'none'; return; }
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
+            if (cnt) cnt.textContent = String(list.length);
+            strip.innerHTML = list.map((p, idx) => `<button type="button" class="portfolio-thumb" onclick="openPortfolioLightbox(${idx})"><img src="${esc(p.url)}" alt="Работа ${idx + 1}" loading="lazy"></button>`).join('');
+            wrap.style.display = '';
+        }
+
+        window.openPortfolioLightbox = function (idx) {
+            if (!_portfolioPhotos.length) return;
+            _portfolioLbIndex = ((idx % _portfolioPhotos.length) + _portfolioPhotos.length) % _portfolioPhotos.length;
+            const lb = document.getElementById('portfolio-lightbox');
+            const img = document.getElementById('portfolio-lb-img');
+            if (img) img.src = _portfolioPhotos[_portfolioLbIndex].url;
+            if (lb) lb.style.display = 'flex';
+        };
+        window.stepPortfolioLightbox = function (delta) {
+            if (!_portfolioPhotos.length) return;
+            window.openPortfolioLightbox(_portfolioLbIndex + delta);
+        };
+        window.closePortfolioLightbox = function () {
+            const lb = document.getElementById('portfolio-lightbox');
+            if (lb) lb.style.display = 'none';
+        };
+
+        function tryApplyRepeatUrlParams() {
+            if (_repeatApplied) return;
+            const params = new URLSearchParams(window.location.search);
+            const repSrv = (params.get('repeatService') || '').trim();
+            if (!repSrv) return;
+            const srvs = getServices();
+            if (!srvs || !srvs.length) return;
+            const low = repSrv.toLowerCase();
+            const match = srvs.find(s => String(s.id) === repSrv
+                || String(s.name || '').toLowerCase() === low
+                || String((s.strings && s.strings.ru && s.strings.ru.title) || '').toLowerCase() === low);
+            if (!match) return;
+            _repeatApplied = true;
+            const t = getServiceStrings(match, currentLang);
+            bookingData.serviceKey = match.id;
+            bookingData.price = match.price;
+            bookingData.currency = match.currency || (getSettings().currency) || 'KGS';
+            bookingData.serviceRuName = t.ruTitle;
+            bookingData.duration = match.duration || 45;
+
+            const repMaster = (params.get('repeatMaster') || '').trim();
+            if (isSoloBookingMode()) {
+                Object.assign(bookingData, resolveSoloFallbackMaster());
+            } else {
+                const masters = getMasters().filter(m => m && m.active !== false);
+                const mMatch = repMaster ? masters.find(m => String(m.id) === repMaster || String(m.name || '').toLowerCase() === repMaster.toLowerCase()) : null;
+                bookingData.masterId = mMatch ? mMatch.id : 'any';
+                bookingData.masterName = mMatch ? mMatch.name : 'Любой мастер';
+            }
+            nextStep(3);
         }
 
         async function initApp() {
@@ -526,6 +594,7 @@ const i18n = {
             }
             renderMastersUI();
             renderLiveStats();
+            tryApplyRepeatUrlParams();
             if (window.lucide) lucide.createIcons();
 
             // Re-apply catalog metadata once deferred barbershops_*.js scripts finish loading
@@ -556,6 +625,7 @@ const i18n = {
                     renderPublicReviews();
                     if (currentStep === 1) renderServicesUI();
                     if (currentStep === 2) renderMastersUI();
+                    tryApplyRepeatUrlParams();
                     if (window.lucide) lucide.createIcons();
                 })
                 .catch(err => {
@@ -1365,7 +1435,7 @@ const i18n = {
             // Защита от спам-ботов / флуда (пауза минимум 15 секунд между бронированиями с устройства)
             const lastBookingTime = parseInt(localStorage.getItem('barber_last_booking_time') || '0', 10);
             const now = Date.now();
-            if (now - lastBookingTime < 15000) {
+            if (!rescheduleBookingId && now - lastBookingTime < 15000) {
                 const waitSec = Math.ceil((15000 - (now - lastBookingTime)) / 1000);
                 alert(`Пожалуйста, подождите ${waitSec} сек. перед созданием следующей записи.`);
                 bookingFinalizeInProgress = false;
@@ -1378,45 +1448,112 @@ const i18n = {
                 Object.assign(bookingData, resolveSoloFallbackMaster());
             }
 
-            let myHistory = getDB(DB_MY_HISTORY);
-            
-            bookingData.id = Date.now().toString();
-            bookingData.timestamp = new Date().toISOString();
-            if (activeUserAuth) {
-                bookingData.authUid = activeUserAuth.uid;
-                bookingData.authType = activeUserAuth.type;
-            }
-            
-            let dbEntry = {
-                id: bookingData.id, masterId: bookingData.masterId, masterName: bookingData.masterName,
-                service: bookingData.serviceRuName, serviceKey: bookingData.serviceKey, price: bookingData.price,
-                currency: bookingData.currency || (getSettings().currency) || 'KGS',
-                duration: Number(bookingData.duration) || 60,
-                date: bookingData.date, time: bookingData.time, name: bookingData.name, phone: bookingData.phone, timestamp: bookingData.timestamp,
-                authUid: bookingData.authUid || null, authType: bookingData.authType || 'guest',
-                telegramChatId: (window.telegramUser && window.telegramUser.id) ? window.telegramUser.id : null,
-                telegramUsername: (window.telegramUser && window.telegramUser.username) ? window.telegramUser.username : null,
-                status: 'confirmed'
-            };
+            let committedEntry = null;
+            if (rescheduleBookingId) {
+                const targetId = String(rescheduleBookingId);
+                const candidate = {
+                    date: bookingData.date,
+                    time: bookingData.time,
+                    masterId: bookingData.masterId,
+                    masterName: bookingData.masterName,
+                    serviceKey: bookingData.serviceKey,
+                    duration: Number(bookingData.duration) || 60,
+                    name: bookingData.name,
+                    phone: bookingData.phone
+                };
+                if (window.BookingLogic && window.BookingLogic.validateNewBooking) {
+                    const errMsg = window.BookingLogic.validateNewBooking(store.bookings || [], candidate, {
+                        masters: getMasters(),
+                        services: getServices(),
+                        settings: getSettings(),
+                        excludeBookingId: targetId
+                    });
+                    if (errMsg) {
+                        alert(errMsg === 'SLOT_TAKEN' ? 'Это время уже занято. Выберите другое.' : errMsg);
+                        bookingFinalizeInProgress = false;
+                        if (btnSubmit) validateForm();
+                        return;
+                    }
+                }
+                try {
+                    if (window.appDB && window.appDB.mutateBooking) {
+                        store.bookings = await window.appDB.mutateBooking(targetId, (cur) => {
+                            committedEntry = {
+                                ...cur,
+                                date: bookingData.date,
+                                time: bookingData.time,
+                                masterId: bookingData.masterId,
+                                masterName: bookingData.masterName,
+                                rescheduledAt: new Date().toISOString()
+                            };
+                            return committedEntry;
+                        });
+                    } else {
+                        const existing = (store.bookings || []).find(x => String(x.id) === targetId);
+                        if (existing) {
+                            existing.date = bookingData.date;
+                            existing.time = bookingData.time;
+                            existing.masterId = bookingData.masterId;
+                            existing.masterName = bookingData.masterName;
+                            existing.rescheduledAt = new Date().toISOString();
+                            committedEntry = existing;
+                            await window.appDB.saveBookings(store.bookings);
+                        }
+                    }
+                } catch (err) {
+                    alert(err.message || 'Не удалось перенести запись. Попробуйте другое время.');
+                    bookingFinalizeInProgress = false;
+                    if (btnSubmit) validateForm();
+                    return;
+                }
+                if (!committedEntry) {
+                    committedEntry = { id: targetId, ...candidate, service: bookingData.serviceRuName, price: bookingData.price, currency: bookingData.currency };
+                }
+                bookingData.id = targetId;
+                rescheduleBookingId = null;
+                const rBanner = document.getElementById('reschedule-mode-banner');
+                if (rBanner) rBanner.style.display = 'none';
+            } else {
+                let myHistory = getDB(DB_MY_HISTORY);
 
-            let committedEntry = dbEntry;
-            try {
-                const result = await window.appDB.commitNewBooking(dbEntry, {
-                    masters: getMasters(),
-                    services: getServices(),
-                    settings: getSettings()
-                });
-                store.bookings = result.items;
-                committedEntry = result.entry || result.items.find(x => String(x.id) === String(dbEntry.id)) || dbEntry;
-                localStorage.setItem('barber_last_booking_time', Date.now().toString());
-            } catch (err) {
-                alert(err.message || 'Не удалось записаться. Выберите другое время.');
-                bookingFinalizeInProgress = false;
-                if (btnSubmit) validateForm();
-                return;
-            }
+                bookingData.id = Date.now().toString();
+                bookingData.timestamp = new Date().toISOString();
+                if (activeUserAuth) {
+                    bookingData.authUid = activeUserAuth.uid;
+                    bookingData.authType = activeUserAuth.type;
+                }
 
-            myHistory.push(bookingData.id); saveDB(DB_MY_HISTORY, myHistory);
+                let dbEntry = {
+                    id: bookingData.id, masterId: bookingData.masterId, masterName: bookingData.masterName,
+                    service: bookingData.serviceRuName, serviceKey: bookingData.serviceKey, price: bookingData.price,
+                    currency: bookingData.currency || (getSettings().currency) || 'KGS',
+                    duration: Number(bookingData.duration) || 60,
+                    date: bookingData.date, time: bookingData.time, name: bookingData.name, phone: bookingData.phone, timestamp: bookingData.timestamp,
+                    authUid: bookingData.authUid || null, authType: bookingData.authType || 'guest',
+                    telegramChatId: (window.telegramUser && window.telegramUser.id) ? window.telegramUser.id : null,
+                    telegramUsername: (window.telegramUser && window.telegramUser.username) ? window.telegramUser.username : null,
+                    status: 'confirmed'
+                };
+
+                committedEntry = dbEntry;
+                try {
+                    const result = await window.appDB.commitNewBooking(dbEntry, {
+                        masters: getMasters(),
+                        services: getServices(),
+                        settings: getSettings()
+                    });
+                    store.bookings = result.items;
+                    committedEntry = result.entry || result.items.find(x => String(x.id) === String(dbEntry.id)) || dbEntry;
+                    localStorage.setItem('barber_last_booking_time', Date.now().toString());
+                } catch (err) {
+                    alert(err.message || 'Не удалось записаться. Выберите другое время.');
+                    bookingFinalizeInProgress = false;
+                    if (btnSubmit) validateForm();
+                    return;
+                }
+
+                myHistory.push(bookingData.id); saveDB(DB_MY_HISTORY, myHistory);
+            }
 
             try {
                 const stNowSave = getSettings();
@@ -1426,6 +1563,8 @@ const i18n = {
                     tenantId: String((window.appDB && window.appDB.tenantId) || ''),
                     shopName: (stNowSave && (stNowSave.shopName || stNowSave.soloMasterName)) || 'Барбершоп',
                     serviceName: bookingData.serviceRuName || committedEntry.service || '',
+                    serviceKey: bookingData.serviceKey || committedEntry.serviceKey || '',
+                    masterId: bookingData.masterId || committedEntry.masterId || '',
                     masterName: bookingData.masterName || '',
                     price: bookingData.price || 0,
                     currency: bookingData.currency || (stNowSave && stNowSave.currency) || 'KGS',
@@ -1643,10 +1782,16 @@ const i18n = {
                         </div>
                         <div class="reminder-ticket-foot">
                             <span class="reminder-client-lbl">${b.name ? esc(b.name) : ''}</span>
-                            <button type="button" class="reminder-cancel-btn" onclick="cancelMyBooking('${esc(b.id)}')">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                                <span>${esc(cancelWord)}</span>
-                            </button>
+                            <div class="reminder-actions">
+                                <button type="button" class="reminder-reschedule-btn" onclick="startRescheduleBooking('${esc(b.id)}')">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                                    <span>Перенести</span>
+                                </button>
+                                <button type="button" class="reminder-cancel-btn" onclick="cancelMyBooking('${esc(b.id)}')">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                                    <span>${esc(cancelWord)}</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -1656,6 +1801,50 @@ const i18n = {
             widget.style.display = 'block';
             if (window.lucide) lucide.createIcons();
         }
+
+        window.startRescheduleBooking = function (bookingId) {
+            const b = (store.bookings || []).find(x => String(x.id) === String(bookingId));
+            if (!b) return;
+            if (b.status === 'completed' || b.status === 'cancelled') {
+                alert('Завершённую или отменённую запись нельзя перенести.');
+                return;
+            }
+            rescheduleBookingId = String(b.id);
+            const srv = getServices().find(x => String(x.id) === String(b.serviceKey)) || null;
+            bookingData.serviceKey = b.serviceKey || (srv && srv.id) || null;
+            bookingData.serviceRuName = b.service || (srv && srv.name) || 'Стрижка';
+            bookingData.price = b.price || (srv && srv.price) || 0;
+            bookingData.currency = b.currency || (srv && srv.currency) || (getSettings().currency) || 'KGS';
+            bookingData.duration = Number(b.duration) || (srv && srv.duration) || 60;
+            bookingData.masterId = b.masterId || 'any';
+            bookingData.masterName = b.masterName || 'Любой мастер';
+            bookingData.name = b.name || '';
+            bookingData.phone = b.phone || '';
+            bookingData.date = null;
+            bookingData.time = null;
+
+            const nameEl = document.getElementById('client-name');
+            const phoneEl = document.getElementById('client-phone');
+            if (nameEl && bookingData.name) nameEl.value = bookingData.name;
+            if (phoneEl && bookingData.phone) phoneEl.value = bookingData.phone;
+            if (typeof validateForm === 'function') validateForm();
+
+            const banner = document.getElementById('reschedule-mode-banner');
+            const esc = (v) => window.escapeHTML ? window.escapeHTML(String(v || '')) : String(v || '');
+            if (banner) {
+                banner.innerHTML = `<span>Перенос записи · было: ${esc(b.date)} в ${esc(b.time)}</span><button type="button" onclick="cancelRescheduleMode()">Отмена</button>`;
+                banner.style.display = 'flex';
+            }
+            nextStep(3);
+            const stepBox = document.getElementById('step-3');
+            if (stepBox && stepBox.scrollIntoView) stepBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        window.cancelRescheduleMode = function () {
+            rescheduleBookingId = null;
+            const banner = document.getElementById('reschedule-mode-banner');
+            if (banner) banner.style.display = 'none';
+        };
 
         async function cancelMyBooking(bookingId) {
             let id = bookingId;

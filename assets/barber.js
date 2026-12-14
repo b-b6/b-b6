@@ -264,6 +264,7 @@ async function loadSoloStateFromDB(masterRecord) {
             settingsDirty = true;
         }
         soloSettingsCache = settings;
+        renderSoloPortfolioEditor();
 
         if (!settings.soloMode || !settings.soloMasterName || settingsDirty) {
             const updatedInit = {
@@ -641,10 +642,29 @@ window.renderSoloSchedule = function () {
     const bookings = getSoloBookingsForDate(dateStr);
     renderSoloUpcomingBanner(dateStr, bookings);
 
+    // Period stats (day / week / month)
+    const isoShift = (iso, delta) => {
+        const d = new Date(iso + 'T12:00:00');
+        d.setDate(d.getDate() + delta);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    };
+    const periodMode = (typeof soloStatsPeriod !== 'undefined') ? soloStatsPeriod : 'day';
+    let periodBookings = bookings;
+    if (periodMode === 'week') {
+        const fromIso = isoShift(dateStr, -6);
+        periodBookings = (soloBookingsCache || []).filter(b => b && !b.isBreak && b.date >= fromIso && b.date <= dateStr);
+    } else if (periodMode === 'month') {
+        const ym = dateStr.slice(0, 7);
+        periodBookings = (soloBookingsCache || []).filter(b => b && !b.isBreak && String(b.date || '').startsWith(ym));
+    }
+    if (typeof document.querySelectorAll === 'function') {
+        document.querySelectorAll('#solo-stats-period-bar .period-pill').forEach(p => p.classList.toggle('active', p.dataset.period === periodMode));
+    }
+
     // Update personal stats & commission auto-calculation
     const activeCurr = window.BarberCurrency ? window.BarberCurrency.getActive() : 'KGS';
-    const completedOrActive = bookings.filter(b => b.status !== 'cancelled');
-    const completedCount = bookings.filter(b => b.status === 'completed').length;
+    const completedOrActive = periodBookings.filter(b => b.status !== 'cancelled' && !b.isBreak);
+    const completedCount = periodBookings.filter(b => b.status === 'completed').length;
     const convertSoloPrice = (val, fromCurr, toCurr) => {
         const num = Number(val) || 0;
         if (!num || !window.BarberCurrency) return num;
@@ -664,7 +684,19 @@ window.renderSoloSchedule = function () {
     const fmtSolo = (val, base, short) => window.BarberCurrency ? window.BarberCurrency.format(val, base || 'KGS', short) : (val.toLocaleString('ru-RU') + (short ? ' с' : ' сом'));
 
     if (statCountEl) statCountEl.textContent = String(completedOrActive.length);
-    if (statCompEl) statCompEl.textContent = `${completedCount} завершено`;
+    if (statCompEl) {
+        const payTotals = { cash: 0, transfer: 0, card: 0 };
+        periodBookings.forEach(b => { if (b.status === 'completed' && payTotals[b.paymentMethod] !== undefined) payTotals[b.paymentMethod]++; });
+        const payStr = (payTotals.cash || payTotals.transfer || payTotals.card)
+            ? ` · нал ${payTotals.cash} / перевод ${payTotals.transfer} / карта ${payTotals.card}` : '';
+        statCompEl.textContent = `${completedCount} завершено${payStr}`;
+    }
+    const statLblEl = (typeof document.querySelector === 'function') ? document.querySelector('[data-i18n="stat_t_lbl"]') : null;
+    if (statLblEl) {
+        if (!statLblEl.dataset.origLabel) statLblEl.dataset.origLabel = statLblEl.textContent;
+        statLblEl.textContent = periodMode === 'week' ? 'Записей за 7 дней' : (periodMode === 'month' ? 'Записей за месяц' : statLblEl.dataset.origLabel);
+    }
+    if (typeof renderSoloDormantClients === 'function') renderSoloDormantClients();
     if (statGrossEl) statGrossEl.textContent = fmtSolo(grossSum, activeCurr, true);
     if (statPctEl) statPctEl.textContent = String(pct);
     if (statNetEl) statNetEl.textContent = fmtSolo(netEarnings, activeCurr, true);
@@ -754,7 +786,7 @@ window.renderSoloSchedule = function () {
                         </div>
                     </div>
                     <div class="slot-actions">
-                        ${!isDone ? `<button class="btn-gold" style="padding: 6px 10px; font-size: 11.5px;" onclick="markSoloBookingDone('${esc(booking.id)}')" title="Отметить выполненным">Готово</button>` : `<span style="color: var(--green); font-size: 12px; font-weight: 800;">Оплачено</span>`}
+                        ${!isDone ? `<button class="btn-gold" style="padding: 6px 10px; font-size: 11.5px;" onclick="openSoloPayModal('${esc(booking.id)}')" title="Отметить выполненным">Готово</button>` : `<span style="color: var(--green); font-size: 12px; font-weight: 800;">Оплачено${booking.paymentMethod ? ' · ' + ({ cash: 'нал', transfer: 'перевод', card: 'карта' }[booking.paymentMethod] || '') : ''}</span>`}
                         ${cleanPhone ? `<button type="button" class="btn-outline" style="padding: 6px 9px; border-color:rgba(22,163,74,0.4); color:#15803d; font-weight:800; display:inline-flex; align-items:center; gap:4px;" onclick="openSoloBookingWhatsApp('${esc(booking.id)}')" title="Отправить талон клиенту в WhatsApp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WA</button>` : ''}
                         <button type="button" class="btn-outline" style="padding: 6px 8px; display:inline-flex; align-items:center;" onclick="copySoloBookingTicket('${esc(booking.id)}')" title="Скопировать текст талона"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
                         <button type="button" class="btn-outline" style="padding: 6px 8px; color: #ef4444; display:inline-flex; align-items:center;" onclick="cancelSoloBooking('${esc(booking.id)}')" title="Отменить запись"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
@@ -797,13 +829,133 @@ window.renderSoloSchedule = function () {
     }).join('');
 };
 
-window.markSoloBookingDone = async function (bookingId) {
+let soloStatsPeriod = 'day';
+let soloPayPendingId = null;
+
+window.setSoloStatsPeriod = function (p) {
+    soloStatsPeriod = (p === 'week' || p === 'month') ? p : 'day';
+    renderSoloSchedule();
+};
+
+window.openSoloPayModal = function (bookingId) {
+    soloPayPendingId = bookingId;
+    const m = document.getElementById('solo-pay-modal');
+    if (m) m.classList.add('show');
+};
+window.closeSoloPayModal = function () {
+    soloPayPendingId = null;
+    const m = document.getElementById('solo-pay-modal');
+    if (m) m.classList.remove('show');
+};
+window.confirmSoloPay = async function (method) {
+    const id = soloPayPendingId;
+    window.closeSoloPayModal();
+    if (id) await window.markSoloBookingDone(id, method);
+};
+
+// ================= DORMANT CLIENTS (25+ days) =================
+function renderSoloDormantClients() {
+    const panel = document.getElementById('solo-dormant-panel');
+    const listEl = document.getElementById('solo-dormant-list');
+    const cntEl = document.getElementById('solo-dormant-count');
+    if (!panel || !listEl) return;
+    const BMB = window.BarberMobileBridge;
+    if (!BMB || !BMB.findDormantClients) { panel.style.display = 'none'; return; }
+    const list = BMB.findDormantClients(soloBookingsCache || [], 25);
+    if (!list.length) { panel.style.display = 'none'; return; }
+    const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
+    const lang = (typeof currentBarberLang !== 'undefined' && currentBarberLang) || 'ru';
+    const ctx = { lang, shopName: soloProfile.name || 'BarberMap', bookingUrl: getSoloBookingUrl() };
+    panel.style.display = '';
+    if (cntEl) cntEl.textContent = String(list.length);
+    listEl.innerHTML = list.slice(0, 8).map(c => `
+        <div class="dormant-row">
+            <div class="dormant-info">
+                <div class="dormant-name">${esc(c.name)}</div>
+                <div class="dormant-sub">${esc(c.phone)} · ${c.daysSince} дн. назад</div>
+            </div>
+            <a class="dormant-wa" href="${esc(BMB.buildDormantReminderWhatsAppUrl(c, ctx))}" target="_blank" rel="noopener">Напомнить</a>
+        </div>`).join('');
+}
+window.renderSoloDormantClients = renderSoloDormantClients;
+
+// ================= PORTFOLIO GALLERY =================
+const PORTFOLIO_MAX = 8;
+
+function compressPortfolioFile(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('read'));
+        reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('img'));
+            img.onload = () => {
+                const max = 560;
+                const ratio = Math.min(1, max / Math.max(img.width, img.height));
+                const w = Math.max(1, Math.round(img.width * ratio));
+                const h = Math.max(1, Math.round(img.height * ratio));
+                const canvas = document.createElement('canvas');
+                canvas.width = w; canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL('image/jpeg', 0.72));
+            };
+            img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+function renderSoloPortfolioEditor() {
+    const grid = document.getElementById('solo-portfolio-grid');
+    const cnt = document.getElementById('solo-portfolio-count');
+    if (!grid) return;
+    const list = (soloSettingsCache && Array.isArray(soloSettingsCache.portfolio)) ? soloSettingsCache.portfolio : [];
+    if (cnt) cnt.textContent = `${list.length} / ${PORTFOLIO_MAX}`;
+    if (!list.length) {
+        grid.innerHTML = '<div class="portfolio-empty">Добавьте фото своих работ — клиенты выбирают глазами</div>';
+        return;
+    }
+    const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
+    grid.innerHTML = list.map(p => `<div class="pf-item"><img src="${esc(p.url)}" alt=""><button type="button" class="pf-del" onclick="deleteSoloPortfolioPhoto('${esc(p.id)}')" aria-label="Удалить"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join('');
+}
+window.renderSoloPortfolioEditor = renderSoloPortfolioEditor;
+
+window.handleSoloPortfolioUpload = async function (input) {
+    if (!window.appDB || !input || !input.files) return;
+    const st = (await window.appDB.getSettings()) || soloSettingsCache || {};
+    const current = Array.isArray(st.portfolio) ? st.portfolio.slice() : [];
+    const files = Array.from(input.files).slice(0, PORTFOLIO_MAX - current.length);
+    if (!files.length) { alert(`Максимум ${PORTFOLIO_MAX} фото.`); input.value = ''; return; }
+    for (let i = 0; i < files.length; i++) {
+        try {
+            const url = await compressPortfolioFile(files[i]);
+            current.push({ id: 'p_' + Date.now() + '_' + i, url });
+        } catch (e) {}
+    }
+    st.portfolio = current.slice(0, PORTFOLIO_MAX);
+    soloSettingsCache = st;
+    await window.appDB.saveSettings(st);
+    input.value = '';
+    renderSoloPortfolioEditor();
+};
+
+window.deleteSoloPortfolioPhoto = async function (photoId) {
+    if (!window.appDB) return;
+    const st = (await window.appDB.getSettings()) || soloSettingsCache || {};
+    st.portfolio = (Array.isArray(st.portfolio) ? st.portfolio : []).filter(p => String(p.id) !== String(photoId));
+    soloSettingsCache = st;
+    await window.appDB.saveSettings(st);
+    renderSoloPortfolioEditor();
+};
+
+window.markSoloBookingDone = async function (bookingId, paymentMethod) {
+    const payMethod = ['cash', 'transfer', 'card'].includes(paymentMethod) ? paymentMethod : 'cash';
     if (!window.appDB) return;
     let updatedBooking = null;
     let bookings = [];
     if (window.appDB.mutateBooking) {
         bookings = await window.appDB.mutateBooking(bookingId, (b) => {
-            updatedBooking = { ...b, status: 'completed' };
+            updatedBooking = { ...b, status: 'completed', paymentMethod: payMethod };
             return updatedBooking;
         });
     } else {
@@ -811,6 +963,7 @@ window.markSoloBookingDone = async function (bookingId) {
         const b = bookings.find(x => String(x.id) === String(bookingId));
         if (b) {
             b.status = 'completed';
+            b.paymentMethod = payMethod;
             updatedBooking = b;
             await window.appDB.saveBookings(bookings);
         }
