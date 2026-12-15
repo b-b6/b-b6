@@ -493,66 +493,17 @@ table td {
     }
 
     .admin-container {
-        padding-bottom: 92px;
+        padding-bottom: 102px;
     }
 
-    .admin-bottom-nav {
-        display: flex !important;
+    .admin-bottom-nav.glisse-tabbar {
+        display: inline-flex !important;
     }
 }
 
-/* ── ULUTO MOBILE BOTTOM NAV (ADMIN) ── */
-.admin-bottom-nav {
+/* ── GLISSE MOBILE BOTTOM NAV (ADMIN) ── */
+.admin-bottom-nav.glisse-tabbar {
     display: none;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 66px;
-    background: rgba(255, 255, 255, 0.84);
-    backdrop-filter: saturate(185%) blur(20px);
-    -webkit-backdrop-filter: saturate(185%) blur(20px);
-    border-top: 1px solid rgba(15, 23, 42, 0.06);
-    z-index: 600;
-    justify-content: space-around;
-    align-items: center;
-    padding-bottom: env(safe-area-inset-bottom);
-    box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.06);
-}
-
-.admin-bnav-btn {
-    flex: 1;
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 6px 2px;
-}
-
-.admin-bnav-btn.active {
-    color: var(--burgundy);
-    font-weight: 700;
-}
-
-.admin-bnav-ic {
-    width: 42px;
-    height: 26px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.admin-bnav-btn.active .admin-bnav-ic {
-    background: var(--burgundy-soft);
 }
 
 /* ── iOS 27 SECTION HEADERS (Icon Squircles — Zero Wall-of-Text) ── */

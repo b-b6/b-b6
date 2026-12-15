@@ -19,6 +19,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <link rel="stylesheet" href="assets/glisse-tabbar.css?v=1">
     <style>
         :root {
             --navy: #0f172a;
@@ -541,63 +542,9 @@
             margin-bottom: 8px;
         }
 
-        /* Bottom Navigation Bar */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 720px;
-            height: 68px;
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: saturate(185%) blur(22px);
-            -webkit-backdrop-filter: saturate(185%) blur(22px);
-            border-top: 1px solid rgba(15, 23, 42, 0.06);
-            border-left: 1px solid rgba(255, 255, 255, 0.7);
-            border-right: 1px solid rgba(255, 255, 255, 0.7);
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
+        /* Bottom Navigation Bar (Glisse Liquid Glass Capsule) */
+        .bottom-nav.glisse-tabbar {
             z-index: 200;
-            box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.06);
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-
-        .nav-item {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            color: var(--text-muted);
-            font-size: 11px;
-            font-weight: 600;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 6px 0;
-            transition: color 0.15s;
-        }
-
-        .nav-item.active {
-            color: var(--burgundy);
-            font-weight: 700;
-        }
-
-        .nav-item span.icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 44px;
-            height: 28px;
-            border-radius: 999px;
-            transition: background 0.15s;
-        }
-
-        .nav-item.active span.icon {
-            background: var(--burgundy-soft);
         }
 
         /* Uluto Week Calendar Strip & Floating Add Button (Apple Glass) */
@@ -701,7 +648,7 @@
         .uluto-fab {
             position: fixed;
             right: 16px;
-            bottom: 84px;
+            bottom: 90px;
             z-index: 190;
             background: var(--burgundy);
             color: #ffffff;
@@ -1546,30 +1493,22 @@
         <span data-i18n="btn_add_bk">Запись</span>
     </button>
 
-    <!-- Bottom Navigation (Clean Uluto 4-Tab Bar) -->
-    <nav class="bottom-nav">
-        <button class="nav-item active" data-tab="schedule" onclick="switchSoloTab('schedule', this)">
-            <span class="icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </span>
+    <!-- Bottom Navigation (Glisse Liquid Glass 4-Tab Bar) -->
+    <nav class="bottom-nav glisse-tabbar" aria-label="Разделы">
+        <button class="nav-item glisse-tabbar-item active" data-tab="schedule" onclick="switchSoloTab('schedule', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <span data-i18n="nav_sched">Календарь</span>
         </button>
-        <button class="nav-item" data-tab="workdays" onclick="switchSoloTab('workdays', this)">
-            <span class="icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </span>
+        <button class="nav-item glisse-tabbar-item" data-tab="workdays" onclick="switchSoloTab('workdays', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             <span data-i18n="nav_work">График</span>
         </button>
-        <button class="nav-item" data-tab="services" onclick="switchSoloTab('services', this)">
-            <span class="icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-            </span>
+        <button class="nav-item glisse-tabbar-item" data-tab="services" onclick="switchSoloTab('services', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
             <span data-i18n="nav_srv">Услуги</span>
         </button>
-        <button class="nav-item" data-tab="settings" onclick="switchSoloTab('settings', this)">
-            <span class="icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-            </span>
+        <button class="nav-item glisse-tabbar-item" data-tab="settings" onclick="switchSoloTab('settings', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
             <span data-i18n="nav_qr">Ещё</span>
         </button>
     </nav>
@@ -1578,6 +1517,7 @@
     <script src="assets/booking-logic.js?v=11"></script>
     <script src="assets/mobile-bridge.js?v=22"></script>
     <script src="assets/barber.js?v=25"></script>
+    <script src="assets/glisse-tabbar.js?v=1"></script>
     <script src="barbershops_kg.js?v=16" defer></script>
     <script src="barbershops_uz.js?v=15" defer></script>
     <script src="barbershops_kz.js?v=14" defer></script>

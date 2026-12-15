@@ -1895,3 +1895,13 @@ body.profile-hydrating #shop-main-subtitle {
 .reminder-reschedule-btn { display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(37,99,235,0.26); background: rgba(239,246,255,0.9); color: #1d4ed8; font-family: var(--font-sans); font-size: 0.76rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: transform 0.2s cubic-bezier(0.32,0.72,0,1), background 0.18s ease; }
 .reminder-reschedule-btn:hover { background: #dbeafe; }
 .reminder-reschedule-btn:active { transform: scale(0.94); }
+
+
+/* ── Bottom clearance for floating Glisse TabBar on Booking Page ── */
+.sheet-scroll {
+    padding-bottom: 98px !important;
+}
+
+#ai-chat-btn {
+    bottom: 90px !important;
+}
