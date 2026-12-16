@@ -32,6 +32,7 @@
     <link rel="stylesheet" href="styles/admin.css?v=11">
     <link rel="stylesheet" href="assets/glisse-tabbar.css?v=1">
     <link rel="stylesheet" href="assets/glisse-dialog.css?v=1">
+    <link rel="stylesheet" href="assets/glisse-sidebar.css?v=1">
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 
     <script>
@@ -52,6 +53,7 @@
         input:checked + #coworking-toggle-slider { background-color: #00873d; }
         input:checked + #coworking-toggle-slider:before { transform: translateX(24px); }
         body.auth-locked { overflow: hidden; height: 100dvh; }
+        body.auth-locked .glisse-admin-shell,
         body.auth-locked header.admin-header,
         body.auth-locked main.admin-container { display: none !important; }
         .tabs-shell {
@@ -132,47 +134,110 @@
         </div>
     </div>
 
-    <header class="admin-header">
-        <h2 style="margin: 0; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <span style="width:36px;height:36px;border-radius:11px;background:linear-gradient(180deg,#ffffff 0%,#f8f6f0 100%);border:1px solid rgba(15,23,42,0.08);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),0 4px 12px rgba(15,23,42,0.08);display:inline-grid;place-items:center;padding:3px;">
-                <img src="assets/brand-logo.png" alt="BarberMap" style="width:100%;height:100%;object-fit:contain;">
-            </span>
-            <span>Barber<span style="color:#2563eb;">Map</span> <span class="accent-text">Салон</span></span>
-            <span id="header-shop-name" style="font-size:0.86rem; color:#0f172a; background:#f1f5f9; border:1px solid #dce4f0; padding:3px 10px; border-radius:999px; font-weight:700;"></span>
-        </h2>
-        <div class="tabs-shell">
-            <div class="tabs">
-                <div class="tab active" onclick="switchAdminTab('bookings', this)" data-i18n="tab_bookings">Записи</div>
-                <div class="tab" onclick="switchAdminTab('masters', this)" data-i18n="tab_masters">Мастера</div>
-                <div class="tab" onclick="switchAdminTab('services', this)" data-i18n="tab_services">Услуги</div>
-                <div class="tab" onclick="switchAdminTab('clients', this)" data-i18n="tab_clients">Клиенты</div>
-                <div class="tab" onclick="switchAdminTab('settings', this)" data-i18n="tab_settings">Настройки</div>
-            </div>
-            <div class="admin-more-wrap" id="admin-more-wrap">
-                <button type="button" class="tab admin-more-pill" id="admin-more-btn" onclick="toggleAdminMoreMenu(event)">
-                    <span>Ещё</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div class="admin-more-menu" id="admin-more-menu" role="menu">
-                    <div class="tab" onclick="switchAdminTab('stats', this)" role="menuitem"><i data-lucide="bar-chart-3" style="width:15px;height:15px;"></i><span data-i18n="tab_stats">Статистика</span></div>
-                    <div class="tab" onclick="switchAdminTab('products', this)" role="menuitem"><i data-lucide="package" style="width:15px;height:15px;"></i><span data-i18n="tab_products">Склад</span></div>
-                    <div class="tab" onclick="switchAdminTab('reviews', this)" role="menuitem"><i data-lucide="star" style="width:15px;height:15px;"></i><span data-i18n="tab_reviews">Отзывы</span></div>
-                    <div class="tab" onclick="switchAdminTab('coworking', this)" role="menuitem"><i data-lucide="armchair" style="width:15px;height:15px;"></i><span data-i18n="tab_coworking">Аренда кресел</span></div>
-                </div>
-            </div>
-        </div>
-        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-            <button id="notif-toggle-btn" onclick="toggleNotifications()" style="border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.78rem; font-weight: 700; transition: var(--transition); background: #eff6ff; color: #2563eb;">Звук: ВЫКЛ</button>
-            <select class="form-control" id="lang-select" onchange="changeLanguage(this.value)" style="width:auto; padding: 6px 24px 6px 12px; border-radius:999px; font-size:0.78rem; height: auto;" aria-label="Язык">
-                <option value="ru">Русский</option><option value="kg">Кыргызча</option><option value="uz">O'zbek</option><option value="kz">Қазақша</option><option value="en">English</option>
-            </select>
-            <a href="index.html" id="nav-back-to-booking" style="color: #0f172a; text-decoration: none; font-size: 0.8rem; font-weight: 700; white-space:nowrap; padding: 6px 13px; border: 1px solid #dce4f0; border-radius: 999px; background: #f1f5f9;" data-i18n="nav_back">На сайт записи</a>
-            <a href="app.html?client=1" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; padding: 6px 13px; border-radius: 999px; text-decoration: none; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; white-space:nowrap;" title="Перейти в главное меню (сессия сохраняется)" data-i18n="menu_btn">← Меню</a>
-            <button type="button" onclick="confirmOwnerLogout()" style="background: #fff; color: #64748b; border: 1px solid #dce4f0; padding: 6px 11px; border-radius: 999px; cursor: pointer; font-size: 0.78rem; font-weight: 700; white-space:nowrap;" title="Выйти из аккаунта">Выйти</button>
-        </div>
-    </header>
+    <div class="glisse-admin-shell" id="glisse-admin-shell">
+        <div class="glisse-sb-backdrop" id="glisse-sb-backdrop" onclick="toggleGlisseSidebar(false)"></div>
 
-    <main class="admin-container">
+        <aside class="glisse-sidebar" id="glisse-admin-sidebar" aria-label="Боковая панель">
+            <div class="glisse-sb-head">
+                <div class="glisse-sb-brand">
+                    <span class="glisse-sb-logo">
+                        <img src="assets/brand-logo.png" alt="BarberMap">
+                    </span>
+                    <span class="glisse-sb-brand-name">Barber<span style="color:#2563eb;">Map</span></span>
+                </div>
+                <button type="button" class="glisse-sb-icon-btn" onclick="toggleGlisseSidebar()" title="Свернуть боковую панель" aria-label="Свернуть боковую панель">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                </button>
+            </div>
+
+            <div class="glisse-sb-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="glisse-sb-search" placeholder="Поиск" oninput="filterGlisseSidebar(this.value)" aria-label="Поиск по разделам">
+            </div>
+
+            <nav class="glisse-sb-nav" aria-label="Разделы салона">
+                <div class="glisse-sb-group">
+                    <div class="glisse-sb-group-label">Основное</div>
+                    <button type="button" class="glisse-sb-item active" data-sb-tab="bookings" onclick="switchAdminTab('bookings', this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span data-i18n="tab_bookings">Записи</span>
+                    </button>
+                    <button type="button" class="glisse-sb-item" data-sb-tab="clients" onclick="switchAdminTab('clients', this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span data-i18n="tab_clients">Клиенты</span>
+                    </button>
+                    <button type="button" class="glisse-sb-item" data-sb-tab="stats" onclick="switchAdminTab('stats', this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        <span data-i18n="tab_stats">Статистика</span>
+                    </button>
+                    <button type="button" class="glisse-sb-item" data-sb-tab="masters" onclick="switchAdminTab('masters', this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                        <span data-i18n="tab_masters">Мастера</span>
+                    </button>
+                </div>
+
+                <div class="glisse-sb-group">
+                    <div class="glisse-sb-group-label">Услуги и склад</div>
+                    <button type="button" class="glisse-sb-item" data-sb-tab="services" onclick="switchAdminTab('services', this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                        <span data-i18n="tab_services">Услуги</span>
+                    </button>
+                    <button type="button" class="glisse-sb-item" data-sb-tab="products" onclick="switchAdminTab('products', this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+                        <span data-i18n="tab_products">Склад</span>
+                    </button>
+                    <button type="button" class="glisse-sb-item" data-sb-tab="reviews" onclick="switchAdminTab('reviews', this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span data-i18n="tab_reviews">Отзывы</span>
+                    </button>
+                </div>
+
+                <div class="glisse-sb-group">
+                    <div class="glisse-sb-group-label">Бизнес</div>
+                    <button type="button" class="glisse-sb-item" data-sb-tab="coworking" onclick="switchAdminTab('coworking', this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>
+                        <span data-i18n="tab_coworking">Коворкинг</span>
+                    </button>
+                    <button type="button" class="glisse-sb-item" data-sb-tab="settings" onclick="switchAdminTab('settings', this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span data-i18n="tab_settings">Настройки</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="glisse-sb-footer">
+                <span class="glisse-sb-avatar" id="glisse-sb-avatar">B</span>
+                <div class="glisse-sb-user-meta">
+                    <div class="glisse-sb-shop-name" id="glisse-sb-shop-name">Мой салон</div>
+                    <div class="glisse-sb-shop-sub">Салон · Онлайн</div>
+                </div>
+                <button type="button" class="glisse-sb-icon-btn" onclick="confirmOwnerLogout()" title="Выйти из аккаунта" aria-label="Выйти из аккаунта">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <div class="glisse-admin-main">
+            <header class="admin-header glisse-toolbar">
+                <div class="glisse-toolbar-left">
+                    <button type="button" class="glisse-sb-icon-btn" id="glisse-sb-open-btn" onclick="toggleGlisseSidebar(true)" title="Открыть меню" aria-label="Открыть боковую панель">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                    </button>
+                    <span class="glisse-toolbar-title" id="glisse-toolbar-title">Записи</span>
+                    <span id="header-shop-name" style="font-size:0.8rem; color:#0f172a; background:#f1f5f9; border:1px solid #dce4f0; padding:3px 10px; border-radius:999px; font-weight:700;"></span>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                    <button id="notif-toggle-btn" onclick="toggleNotifications()" style="border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.78rem; font-weight: 700; transition: var(--transition); background: #eff6ff; color: #2563eb;">Звук: ВЫКЛ</button>
+                    <select class="form-control" id="lang-select" onchange="changeLanguage(this.value)" style="width:auto; padding: 6px 24px 6px 12px; border-radius:999px; font-size:0.78rem; height: auto;" aria-label="Язык">
+                        <option value="ru">Русский</option><option value="kg">Кыргызча</option><option value="uz">O'zbek</option><option value="kz">Қазақша</option><option value="en">English</option>
+                    </select>
+                    <a href="index.html" id="nav-back-to-booking" style="color: #0f172a; text-decoration: none; font-size: 0.8rem; font-weight: 700; white-space:nowrap; padding: 6px 13px; border: 1px solid #dce4f0; border-radius: 999px; background: #f1f5f9;" data-i18n="nav_back">На сайт записи</a>
+                    <a href="app.html?client=1" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; padding: 6px 13px; border-radius: 999px; text-decoration: none; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; white-space:nowrap;" title="Перейти в главное меню (сессия сохраняется)" data-i18n="menu_btn">← Меню</a>
+                    <button type="button" onclick="confirmOwnerLogout()" style="background: #fff; color: #64748b; border: 1px solid #dce4f0; padding: 6px 11px; border-radius: 999px; cursor: pointer; font-size: 0.78rem; font-weight: 700; white-space:nowrap;" title="Выйти из аккаунта">Выйти</button>
+                </div>
+            </header>
+
+            <main class="admin-container">
         <!-- STATS -->
         <div id="admin-tab-stats" class="tab-content">
             <h3 style="margin-bottom: 20px;" data-i18n="stat_review">Обзор бизнеса</h3>
@@ -961,8 +1026,11 @@
             </div>
         </div>
     </main>
+        </div>
+    </div>
 
     <script src="assets/admin.js?v=20"></script>
+    <script src="assets/glisse-sidebar.js?v=1"></script>
     <script src="assets/glisse-dialog.js?v=1"></script>
     <!-- Glisse iOS Liquid Glass Mobile Bottom Navigation -->
     <nav class="admin-bottom-nav glisse-tabbar" aria-label="Быстрая навигация">

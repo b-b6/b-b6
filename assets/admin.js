@@ -708,6 +708,9 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             document.querySelectorAll('.admin-bnav-btn').forEach(b => {
                 b.classList.toggle('active', b.getAttribute('data-admin-tab') === tabName);
             });
+            if (typeof window.syncGlisseSidebarActive === 'function') {
+                window.syncGlisseSidebarActive(tabName);
+            }
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             const target = document.getElementById(`admin-tab-${tabName}`);
             if (target) target.classList.add('active');
