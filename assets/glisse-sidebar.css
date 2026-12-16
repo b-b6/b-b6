@@ -391,3 +391,140 @@
         padding: 16px 12px 104px;
     }
 }
+
+/* ── Glisse Liquid Glass Top Toolbar Pills ── */
+.admin-header.glisse-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.glisse-toolbar-sub {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 240px;
+}
+
+.glisse-toolbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.glisse-tb-pill,
+.glisse-tb-select,
+.glisse-tb-icon {
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(244, 248, 255, 0.72) 100%);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    box-shadow:
+        0 2px 8px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 0.79rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+    white-space: nowrap;
+    transition:
+        transform 0.18s cubic-bezier(0.32, 0.72, 0, 1),
+        background 0.16s ease,
+        color 0.16s ease,
+        box-shadow 0.18s ease;
+}
+
+.glisse-tb-icon {
+    width: 34px;
+    padding: 0;
+    color: #64748b;
+}
+
+.glisse-tb-select {
+    padding: 0 10px;
+    outline: none;
+}
+
+.glisse-tb-pill:hover,
+.glisse-tb-select:hover,
+.glisse-tb-icon:hover {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 #ffffff;
+}
+
+.glisse-tb-pill:active,
+.glisse-tb-icon:active {
+    transform: scale(0.94);
+}
+
+.glisse-tb-pill.glisse-tb-accent {
+    background: linear-gradient(180deg, rgba(239, 246, 255, 0.92) 0%, rgba(219, 234, 254, 0.78) 100%);
+    border-color: rgba(37, 99, 235, 0.22);
+    color: #2563eb;
+}
+
+.glisse-tb-pill.glisse-tb-accent:hover {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+#notif-toggle-btn.is-on {
+    background: linear-gradient(180deg, rgba(240, 253, 244, 0.92) 0%, rgba(220, 252, 231, 0.78) 100%);
+    border-color: rgba(22, 163, 74, 0.22);
+    color: #15803d;
+}
+
+#notif-toggle-btn.is-off {
+    color: #64748b;
+}
+
+@media (max-width: 720px) {
+    .glisse-toolbar-sub {
+        display: none;
+    }
+
+    .glisse-tb-pill {
+        padding: 0 10px;
+        font-size: 0.75rem;
+        height: 32px;
+    }
+
+    .glisse-tb-select,
+    .glisse-tb-icon {
+        height: 32px;
+    }
+
+    .glisse-tb-icon {
+        width: 32px;
+    }
+
+    #notif-toggle-btn span,
+    #nav-back-to-booking span {
+        display: none;
+    }
+
+    #notif-toggle-btn,
+    #nav-back-to-booking {
+        width: 32px;
+        padding: 0;
+    }
+}

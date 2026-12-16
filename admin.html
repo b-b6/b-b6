@@ -224,16 +224,27 @@
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
                     </button>
                     <span class="glisse-toolbar-title" id="glisse-toolbar-title">Записи</span>
-                    <span id="header-shop-name" style="font-size:0.8rem; color:#0f172a; background:#f1f5f9; border:1px solid #dce4f0; padding:3px 10px; border-radius:999px; font-weight:700;"></span>
+                    <span id="header-shop-name" class="glisse-toolbar-sub"></span>
                 </div>
-                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                    <button id="notif-toggle-btn" onclick="toggleNotifications()" style="border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.78rem; font-weight: 700; transition: var(--transition); background: #eff6ff; color: #2563eb;">Звук: ВЫКЛ</button>
-                    <select class="form-control" id="lang-select" onchange="changeLanguage(this.value)" style="width:auto; padding: 6px 24px 6px 12px; border-radius:999px; font-size:0.78rem; height: auto;" aria-label="Язык">
-                        <option value="ru">Русский</option><option value="kg">Кыргызча</option><option value="uz">O'zbek</option><option value="kz">Қазақша</option><option value="en">English</option>
+                <div class="glisse-toolbar-actions">
+                    <button type="button" id="notif-toggle-btn" class="glisse-tb-pill" onclick="toggleNotifications()" title="Звуковые уведомления">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                        <span>Звук</span>
+                    </button>
+                    <select class="glisse-tb-select" id="lang-select" onchange="changeLanguage(this.value)" aria-label="Язык">
+                        <option value="ru">RU</option><option value="kg">KG</option><option value="uz">UZ</option><option value="kz">KZ</option><option value="en">EN</option>
                     </select>
-                    <a href="index.html" id="nav-back-to-booking" style="color: #0f172a; text-decoration: none; font-size: 0.8rem; font-weight: 700; white-space:nowrap; padding: 6px 13px; border: 1px solid #dce4f0; border-radius: 999px; background: #f1f5f9;" data-i18n="nav_back">На сайт записи</a>
-                    <a href="app.html?client=1" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; padding: 6px 13px; border-radius: 999px; text-decoration: none; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; white-space:nowrap;" title="Перейти в главное меню (сессия сохраняется)" data-i18n="menu_btn">← Меню</a>
-                    <button type="button" onclick="confirmOwnerLogout()" style="background: #fff; color: #64748b; border: 1px solid #dce4f0; padding: 6px 11px; border-radius: 999px; cursor: pointer; font-size: 0.78rem; font-weight: 700; white-space:nowrap;" title="Выйти из аккаунта">Выйти</button>
+                    <a href="index.html" id="nav-back-to-booking" class="glisse-tb-pill" data-i18n="nav_back" title="Открыть страницу записи">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                        <span>Сайт</span>
+                    </a>
+                    <a href="app.html?client=1" class="glisse-tb-pill glisse-tb-accent" title="Перейти в главное меню (сессия сохраняется)" data-i18n="menu_btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                        <span>Меню</span>
+                    </a>
+                    <button type="button" class="glisse-tb-icon" onclick="confirmOwnerLogout()" title="Выйти из аккаунта" aria-label="Выйти из аккаунта">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
                 </div>
             </header>
 

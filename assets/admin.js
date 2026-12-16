@@ -2064,18 +2064,14 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         function updateNotifButton() {
             const btn = document.getElementById('notif-toggle-btn');
             if (!btn) return;
+            btn.removeAttribute('style');
+            btn.classList.toggle('is-on', !!notificationsEnabled);
+            btn.classList.toggle('is-off', !notificationsEnabled);
             if (notificationsEnabled) {
-                btn.innerHTML = '<i data-lucide="bell" style="width:16px;height:16px;margin-right:4px;position:relative;top:-1px;"></i> ЗВУК ВКЛ';
-                btn.style.background = 'rgba(46,213,115,0.15)';
-                btn.style.color = '#2ed573';
-                btn.style.borderColor = '#2ed57350';
+                btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Звук</span>';
             } else {
-                btn.innerHTML = '<i data-lucide="bell-off" style="width:16px;height:16px;margin-right:4px;position:relative;top:-1px;"></i> ЗВУК ВЫКЛ';
-                btn.style.background = 'rgba(255,71,87,0.1)';
-                btn.style.color = '#ff4757';
-                btn.style.borderColor = '#ff475750';
+                btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg><span>Без звука</span>';
             }
-            lucide.createIcons();
         }
 
         function playNewBookingAlert(booking) {
