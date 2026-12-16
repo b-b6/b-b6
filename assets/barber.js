@@ -980,7 +980,16 @@ window.markSoloBookingDone = async function (bookingId, paymentMethod) {
 
 window.cancelSoloBooking = async function (bookingId) {
     if (!window.appDB) return;
-    if (!confirm('Отменить эту запись?')) return;
+    const ok = window.GlisseDialog
+        ? await window.GlisseDialog.confirm({
+            title: 'Отменить запись?',
+            description: 'Слот освободится для других клиентов. Это действие нельзя отменить.',
+            cancelText: 'Назад',
+            confirmText: 'Отменить запись',
+            destructive: true
+        })
+        : confirm('Отменить эту запись?');
+    if (!ok) return;
     let cancelledBooking = null;
     soloSuppressedAlertIds.add('cancel_' + bookingId);
     soloKnownCancelledIds.add(String(bookingId));
@@ -1937,7 +1946,16 @@ window.copyNtfyTopic = function () {
 
 window.regenerateNtfyTopic = async function () {
     if (!window.appDB) return;
-    if (!confirm('Создать новый секретный канал? Придётся заново подписаться в приложении ntfy.')) return;
+    const ok = window.GlisseDialog
+        ? await window.GlisseDialog.confirm({
+            title: 'Сменить секретный канал?',
+            description: 'Придётся заново подписаться в приложении ntfy.',
+            cancelText: 'Отмена',
+            confirmText: 'Сменить',
+            destructive: true
+        })
+        : confirm('Создать новый секретный канал? Придётся заново подписаться в приложении ntfy.');
+    if (!ok) return;
     const tidStr = String(window.appDB.tenantId || 'master').replace(/[^a-zA-Z0-9_-]/g, '');
     const st = (await window.appDB.getSettings()) || soloSettingsCache || {};
     st.solo_push_topic = `bmap_solo_${tidStr}_${Math.random().toString(36).slice(2, 8)}`;

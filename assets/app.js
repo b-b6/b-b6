@@ -1865,7 +1865,16 @@ const i18n = {
                              : currentLang === 'en' ? 'Are you sure you want to cancel this booking?'
                              : 'Вы уверены, что хотите отменить эту запись?';
 
-            if (!confirm(confirmMsg)) return;
+            const ok = window.GlisseDialog
+                ? await window.GlisseDialog.confirm({
+                    title: currentLang === 'kg' ? 'Жазууну жокко чыгаруу?' : currentLang === 'uz' ? 'Yozuvni bekor qilish?' : currentLang === 'en' ? 'Cancel booking?' : 'Отменить запись?',
+                    description: confirmMsg,
+                    cancelText: currentLang === 'kg' ? 'Артка' : currentLang === 'uz' ? 'Orqaga' : currentLang === 'en' ? 'Keep' : 'Оставить',
+                    confirmText: currentLang === 'kg' ? 'Жокко чыгаруу' : currentLang === 'uz' ? 'Bekor qilish' : currentLang === 'en' ? 'Cancel booking' : 'Отменить',
+                    destructive: true
+                })
+                : confirm(confirmMsg);
+            if (!ok) return;
 
             // 1. Атомарно помечаем 'cancelled' через транзакцию, освобождая временной слот без перезаписи чужих записей
             let cancelledEntry = null;
