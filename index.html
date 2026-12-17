@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#1c1c1e">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="site.webmanifest">
@@ -18,9 +18,27 @@
             const hasId = urlParams.get('id') || urlParams.get('shop') || urlParams.get('tgWebAppStartParam');
             const hasTg = window.location.hash.includes('tgWebAppData') || window.location.hash.includes('tgWebAppStartParam');
             if (!hasId && !hasTg) {
-                window.location.replace('app.html');
+                window.__bmSkipGtag = true;
+                try {
+                    if (document.referrer && document.referrer.indexOf(window.location.hostname) === -1) {
+                        sessionStorage.setItem('bm_entry_ref', document.referrer);
+                    }
+                } catch (e) {}
+                const q = window.location.search || '';
+                window.location.replace('app.html' + q);
             }
         })();
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZW0TBKREBH"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        if (!window.__bmSkipGtag) {
+            gtag('config', 'G-ZW0TBKREBH');
+        }
     </script>
 
     <!-- Preconnect & Fonts -->
@@ -34,7 +52,7 @@
 
     <!-- Core Logic & Mobile Bridge (2.1MB country catalogs deferred so profile renders immediately!) -->
     <script src="assets/booking-logic.js?v=11"></script>
-    <script src="assets/db.js?v=20"></script>
+    <script src="assets/db.js?v=21"></script>
     <script src="assets/mobile-bridge.js?v=22"></script>
     <script src="barbershops_kg.js?v=16" defer></script>
     <script src="barbershops_uz.js?v=15" defer></script>

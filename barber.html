@@ -4,13 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#1c1c1e">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="site.webmanifest">
     <link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/pwa-icon-192.png">
     <title>Кабинет Мастера | BarberMap</title>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZW0TBKREBH"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-ZW0TBKREBH');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
@@ -64,16 +72,21 @@
 
         body {
             background:
-                radial-gradient(920px 520px at 10% -8%, rgba(37, 99, 235, 0.11) 0%, transparent 62%),
-                radial-gradient(780px 460px at 90% 10%, rgba(14, 165, 233, 0.08) 0%, transparent 60%),
-                radial-gradient(640px 420px at 52% 96%, rgba(99, 102, 241, 0.055) 0%, transparent 64%),
-                var(--bg-deep);
+                radial-gradient(920px 520px at 10% -8%, rgba(37, 99, 235, 0.16) 0%, transparent 62%),
+                radial-gradient(780px 460px at 90% 10%, rgba(14, 165, 233, 0.10) 0%, transparent 60%),
+                radial-gradient(640px 420px at 52% 96%, rgba(99, 102, 241, 0.08) 0%, transparent 64%),
+                #1c1c1e;
             color: var(--text-main);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
             font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
             min-height: 100vh;
             padding-bottom: 148px;
             -webkit-font-smoothing: antialiased;
+        }
+        .tab-section > h2,
+        .tab-section > h3,
+        .tab-section > .section-title {
+            color: #f8fafc;
         }
         body.auth-pending {
             overflow: hidden;
@@ -91,14 +104,14 @@
         body.auth-pending #solo-auth-loader {
             position: fixed;
             inset: 0;
-            background: var(--bg-deep);
+            background: #1c1c1e;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 12px;
             z-index: 9999;
-            color: var(--text-muted);
+            color: #e2e8f0;
             font-size: 13px;
             font-weight: 700;
         }
@@ -1514,7 +1527,7 @@
         </button>
     </nav>
 
-    <script src="assets/db.js?v=20"></script>
+    <script src="assets/db.js?v=21"></script>
     <script src="assets/booking-logic.js?v=11"></script>
     <script src="assets/mobile-bridge.js?v=22"></script>
     <script src="assets/barber.js?v=25"></script>
