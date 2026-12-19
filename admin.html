@@ -594,6 +594,12 @@
                                 <button class="btn btn-outline" style="width: auto; padding: 10px 18px; font-size: 0.84rem; display:inline-flex; align-items:center; gap:6px;" onclick="copyBookingLink()">
                                     <i data-lucide="copy" style="width:15px;height:15px;"></i> Ссылка
                                 </button>
+                                <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 16px; font-size: 0.84rem; display:inline-flex; align-items:center; gap:6px;" onclick="window.BarberQRPoster && window.BarberQRPoster.downloadAdmin('poster')">
+                                    <i data-lucide="printer" style="width:15px;height:15px;"></i> Постер на зеркало
+                                </button>
+                                <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 16px; font-size: 0.84rem; display:inline-flex; align-items:center; gap:6px;" onclick="window.BarberQRPoster && window.BarberQRPoster.downloadAdmin('story')">
+                                    <i data-lucide="smartphone" style="width:15px;height:15px;"></i> Для Stories (9:16)
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -1051,6 +1057,7 @@
     <script src="assets/admin.js?v=20"></script>
     <script src="assets/glisse-sidebar.js?v=1"></script>
     <script src="assets/glisse-dialog.js?v=1"></script>
+    <script src="assets/qr-poster.js?v=1"></script>
     <!-- Glisse iOS Liquid Glass Mobile Bottom Navigation -->
     <nav class="admin-bottom-nav glisse-tabbar" aria-label="Быстрая навигация">
         <button type="button" class="admin-bnav-btn glisse-tabbar-item active" data-admin-tab="bookings" onclick="switchAdminTab('bookings')">
