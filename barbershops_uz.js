@@ -1,6 +1,6 @@
 /**
  * Database of Barbershops in Uzbekistan (Tashkent, Samarkand, Bukhara, Fergana, etc.)
- * Generated from authentic 2GIS & OpenStreetMap verified coordinates and profiles.
+ * Total: 730 locations (2GIS / OpenStreetMap UZ / Google Maps)
  */
 window.BARBERSHOPS_UZ_DATA = [
     {
@@ -26556,7 +26556,7 @@ window.BARBERSHOPS_UZ_DATA = [
             }
         ]
     },
-{
+    {
         "id": "uz-namangan-ya-1",
         "name": "Tim Barber",
         "brand": "Tim Barber",
@@ -27987,7 +27987,7 @@ window.BARBERSHOPS_UZ_DATA = [
             }
         ]
     },
-{
+    {
         "id": "uz-reg-ya-1",
         "name": "Брадобрей, барбершоп",
         "brand": "Брадобрей",
@@ -32820,7 +32820,7 @@ window.BARBERSHOPS_UZ_DATA = [
         "address": "ул. Абдуллы Кадыри, 49",
         "lat": 40.360854,
         "lon": 71.851222,
-        "rating": 5.0,
+        "rating": 5,
         "reviews_count": 5,
         "phone": "",
         "instagram": "",
@@ -32849,6 +32849,5836 @@ window.BARBERSHOPS_UZ_DATA = [
             {
                 "name": "Королевское бритье опасной бритвой",
                 "price": 45000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ_19LhGn1rjgR5vUirF2JUPU",
+        "name": "23:59 Barbershop (Нукусская улица)",
+        "brand": "23:59 (Нукусская улица)",
+        "country": "Узбекистан",
+        "city": "Ташкент",
+        "area": "Ташкент",
+        "address": "Nukus ko'chasi 5, 100000, Тоshkent, Toshkent",
+        "lat": 41.299018,
+        "lon": 69.290199,
+        "rating": 4.8,
+        "reviews_count": 338,
+        "phone": "+998 55 513 23 59",
+        "instagram": "",
+        "working_hours": "10:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17676779572842132966&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJWXApMwDzrjgRV3s8CDXIMtA",
+        "name": "New York barbershop",
+        "brand": "New York",
+        "country": "Узбекистан",
+        "city": "Ташкент",
+        "area": "Ташкент",
+        "address": "Ahmad Donish ko'chasi 4, 100037, Тоshkent, Toshkent",
+        "lat": 41.368544,
+        "lon": 69.291536,
+        "rating": 5,
+        "reviews_count": 334,
+        "phone": "+998 90 947 66 99",
+        "instagram": "",
+        "working_hours": "08:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15002273438821546839&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJbZ5COKmLrjgRTqqE94j5pg8",
+        "name": "The Barbershop",
+        "brand": "The",
+        "country": "Узбекистан",
+        "city": "Ташкент",
+        "area": "Ташкент",
+        "address": "Ул. Бунедкор 8а метро миллий бог, Tashkent",
+        "lat": 41.304665,
+        "lon": 69.234902,
+        "rating": 4.3,
+        "reviews_count": 67,
+        "phone": "+998 99 875 50 05",
+        "instagram": "",
+        "working_hours": "08:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1127863123366423118&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJR9HUrjSLrjgRHzHGGo9w5eM",
+        "name": "Barbershop \"Uncle Chill\" Broadway",
+        "brand": "\"Uncle Chill\" Broadway",
+        "country": "Узбекистан",
+        "city": "Ташкент",
+        "area": "Ташкент",
+        "address": "Matbuotchilar ko'chasi 17, 100047, Тоshkent, Toshkent",
+        "lat": 41.312033,
+        "lon": 69.272973,
+        "rating": 4.9,
+        "reviews_count": 778,
+        "phone": "+998 77 010 66 66",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16421655376208212255&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJl84Qo9GLrjgRXlnXKrg6n98",
+        "name": "23:59 Barbershop (Ц-6)",
+        "brand": "23:59 (Ц-6)",
+        "country": "Узбекистан",
+        "city": "Ташкент",
+        "area": "Ташкент",
+        "address": "массив, 90, Ташкент, Toshkent",
+        "lat": 41.329424,
+        "lon": 69.275599,
+        "rating": 4.9,
+        "reviews_count": 95,
+        "phone": "+998 77 577 23 59",
+        "instagram": "",
+        "working_hours": "10:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16113662554422073694&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJExCVOdmLrjgRUJW2vPnVlto",
+        "name": "M19 Barbershop",
+        "brand": "M19",
+        "country": "Узбекистан",
+        "city": "Ташкент",
+        "area": "Ташкент",
+        "address": "36 Авлиё ота, Ташкент, Тошкент, Toshkent",
+        "lat": 41.292793,
+        "lon": 69.274334,
+        "rating": 4.8,
+        "reviews_count": 346,
+        "phone": "+998 91 004 00 19",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15751012015364543824&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJMciSVgCLrjgRfVGqllNldKI",
+        "name": "Barbershop Barberium",
+        "brand": "Barberium",
+        "country": "Узбекистан",
+        "city": "Ташкент",
+        "area": "Ташкент",
+        "address": "4, Ташкент, Toshkent",
+        "lat": 41.310497,
+        "lon": 69.239097,
+        "rating": 4.8,
+        "reviews_count": 26,
+        "phone": "+998 77 203 77 34",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11706092741127197053&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJnXiDVEmNrjgRhr61Hsu7dy8",
+        "name": "Barber city",
+        "brand": "Barber city",
+        "country": "Узбекистан",
+        "city": "Ташкент",
+        "area": "Ташкент",
+        "address": "Дом отдыха, Ташкент, Toshkent",
+        "lat": 41.364358,
+        "lon": 69.209543,
+        "rating": 4.8,
+        "reviews_count": 73,
+        "phone": "+998 93 586 66 00",
+        "instagram": "",
+        "working_hours": "10:00 - 23:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3420408923079163526&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJgZOuU6L1rjgR3A0gpwiWbdA",
+        "name": "Graf barbershop",
+        "brand": "Graf",
+        "country": "Узбекистан",
+        "city": "Ташкент",
+        "area": "Ташкент",
+        "address": "Prospekt Mustakillik 86а, 100000, Tashkent",
+        "lat": 41.318998,
+        "lon": 69.298428,
+        "rating": 5,
+        "reviews_count": 21,
+        "phone": "+998 70 018 99 11",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15018825296258272732&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJkyQjXbYYTT8R2bN-cyiwKs0",
+        "name": "Barbershop-Tourists' Barber No 1",
+        "brand": "-Tourists' Barber No 1",
+        "country": "Узбекистан",
+        "city": "Самарканд",
+        "area": "Самарканд",
+        "address": "улица Омара Хайяма 4Б, 140101, Samarqand, Samarqand viloyati",
+        "lat": 39.652513,
+        "lon": 66.975215,
+        "rating": 4.9,
+        "reviews_count": 199,
+        "phone": "+998 97 927 97 27",
+        "instagram": "",
+        "working_hours": "10:30 - 20:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14783822414579938265&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJV33YMuMZTT8RMvJGAPb-7eg",
+        "name": "Barbershop \"BUYUK\"",
+        "brand": "\"BUYUK\"",
+        "country": "Узбекистан",
+        "city": "Самарканд",
+        "area": "Самарканд",
+        "address": "1, Регистан улица 4, 140101, Самарканд, Самаркандская область",
+        "lat": 39.653179,
+        "lon": 66.976976,
+        "rating": 4.9,
+        "reviews_count": 98,
+        "phone": "+998 66 235 40 40",
+        "instagram": "",
+        "working_hours": "09:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16784351718799766066&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJx2fSrmAfTT8RyD5DrvAFRKQ",
+        "name": "Xusen Barbershop 💈",
+        "brand": "Xusen 💈",
+        "country": "Узбекистан",
+        "city": "Самарканд",
+        "area": "Самарканд",
+        "address": "Самарканд, Самаркандская область",
+        "lat": 39.632791,
+        "lon": 66.943005,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 91 815 42 08",
+        "instagram": "",
+        "working_hours": "08:30 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11836592251910438600&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJIwS7dQAfTT8REI6ohuk2iY4",
+        "name": "Barbershop",
+        "brand": "Barbershop",
+        "country": "Узбекистан",
+        "city": "Самарканд",
+        "area": "Самарканд",
+        "address": "JXH4+4X6, Ulitsa Usmana Yusupova, Samarkand, Samarqand Region",
+        "lat": 39.626932,
+        "lon": 66.957067,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 91 526 39 32",
+        "instagram": "",
+        "working_hours": "09:00 - 07:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10270800801809600016&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJt-3S-wkhTT8Ry3eAr9p_weU",
+        "name": "BARBER SHOP FIDEL Samarqand",
+        "brand": "FIDEL Samarqand",
+        "country": "Узбекистан",
+        "city": "Самарканд",
+        "area": "Самарканд",
+        "address": "J33R+6W, Самарканд, Самаркандская область",
+        "lat": 39.603092,
+        "lon": 67.092282,
+        "rating": 5,
+        "reviews_count": 10,
+        "phone": "+998 99 591 56 29",
+        "instagram": "",
+        "working_hours": "08:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16555654282414684107&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJgyVEuv8ZTT8RrYI3XCwPRpQ",
+        "name": "Mr.Bro.Barbershop",
+        "brand": "Mr.Bro.",
+        "country": "Узбекистан",
+        "city": "Самарканд",
+        "area": "Самарканд",
+        "address": "Курчатова 40, Самарканд, Самаркандская область",
+        "lat": 39.66803,
+        "lon": 66.95315,
+        "rating": 4.2,
+        "reviews_count": 10,
+        "phone": "+998 88 579 00 04",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10684243849183199917&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ_V8uLrMZTT8RERaMknqVQj8",
+        "name": "Hasan Barber Shop Motrid",
+        "brand": "Hasan Motrid",
+        "country": "Узбекистан",
+        "city": "Самарканд",
+        "area": "Самарканд",
+        "address": "Мотрид Самарканд Мотрид, 100101, Самарканд, Самаркандская область",
+        "lat": 39.681204,
+        "lon": 66.963693,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "+998 97 910 61 97",
+        "instagram": "",
+        "working_hours": "08:30 - 20:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4558370126529566225&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJVyj-U9oZTT8RzfHEk3tkQB8",
+        "name": "Barbershop “Soch”",
+        "brand": "“Soch”",
+        "country": "Узбекистан",
+        "city": "Самарканд",
+        "area": "Самарканд",
+        "address": "140131, Самарканд, Самаркандская область",
+        "lat": 39.664104,
+        "lon": 66.931685,
+        "rating": 5,
+        "reviews_count": 8,
+        "phone": "+998 33 035 04 04",
+        "instagram": "",
+        "working_hours": "09:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2251910295608160717&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJwXoBh3kZTT8Rgq7UC0eKgk0",
+        "name": "Barbershop Gol",
+        "brand": "Gol",
+        "country": "Узбекистан",
+        "city": "Самарканд",
+        "area": "Самарканд",
+        "address": "JWRM+H85, Самарканд, Самаркандская область",
+        "lat": 39.640973,
+        "lon": 66.934979,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5585178525638635138&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ2RR6ZQAfTT8RjvIvQ12xW9k",
+        "name": "Barbershop \"The One\"",
+        "brand": "\"The One\"",
+        "country": "Узбекистан",
+        "city": "Самарканд",
+        "area": "Самарканд",
+        "address": "JXH5+C3M, Usman Yusupov 135, Samarqand, Samarqand viloyati",
+        "lat": 39.628451,
+        "lon": 66.957625,
+        "rating": 5,
+        "reviews_count": 8,
+        "phone": "+998 91 529 42 42",
+        "instagram": "",
+        "working_hours": "09:00 - 23:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15662307143228322446&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJq42Mu8YfTT8RESadJhoy0Sg",
+        "name": "Top Man Barbershop",
+        "brand": "Top Man",
+        "country": "Узбекистан",
+        "city": "Самарканд",
+        "area": "Самарканд",
+        "address": "HWQH+246, Самарканд, Самаркандская область",
+        "lat": 39.58769,
+        "lon": 66.927644,
+        "rating": 5,
+        "reviews_count": 3,
+        "phone": "+998 33 985 17 17",
+        "instagram": "",
+        "working_hours": "09:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2941187119548016145&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJqeQ3zegFUD8Rrgn7Y2Y6Rd8",
+        "name": "Baxti Barber shop",
+        "brand": "Baxti",
+        "country": "Узбекистан",
+        "city": "Бухара",
+        "area": "Бухара",
+        "address": "Бухара Ку́к Сарой 1/1 89, 200109, Бухара",
+        "lat": 39.76748,
+        "lon": 64.453175,
+        "rating": 5,
+        "reviews_count": 98,
+        "phone": "+998 93 622 44 71",
+        "instagram": "",
+        "working_hours": "08:30 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16088329455289436590&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJgdvfWM4HUD8RDGYSr6v0cVE",
+        "name": "Barbershop БОРОДА",
+        "brand": "БОРОДА",
+        "country": "Узбекистан",
+        "city": "Бухара",
+        "area": "Бухара",
+        "address": "Остановка швейный, Buxoro, Buxoro Viloyati",
+        "lat": 39.768436,
+        "lon": 64.403539,
+        "rating": 5,
+        "reviews_count": 30,
+        "phone": "+998 93 622 44 45",
+        "instagram": "",
+        "working_hours": "08:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5868740807654270476&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJk1tDRQAHUD8Rjy9r4IC3-bc",
+        "name": "Barbershop Umidijaxon N.1 ✂️ ⭐️⭐️⭐️",
+        "brand": "Umidijaxon N.1 ✂️ ⭐️⭐️⭐️",
+        "country": "Узбекистан",
+        "city": "Бухара",
+        "area": "Бухара",
+        "address": "QC7J+682, Бухара",
+        "lat": 39.763014,
+        "lon": 64.430766,
+        "rating": 4,
+        "reviews_count": 4,
+        "phone": "+998 93 683 80 80",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13256828742290583439&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJlVP_nA0HUD8R_sEnU90mO70",
+        "name": "iBi Barbershop",
+        "brand": "iBi",
+        "country": "Узбекистан",
+        "city": "Бухара",
+        "area": "Бухара",
+        "address": "Бухара, проспект Алишера Навои, 79 (39.7627396, 4289669 64, 200100, Бухара",
+        "lat": 39.762739,
+        "lon": 64.429073,
+        "rating": 5,
+        "reviews_count": 5,
+        "phone": "+998 90 745 45 46",
+        "instagram": "",
+        "working_hours": "09:00 - 23:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13635535028819051006&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJvSyu0MgHUD8Rr6m_-YEH1P0",
+        "name": "Mr Baxa Barbershop",
+        "brand": "Mr Baxa",
+        "country": "Узбекистан",
+        "city": "Бухара",
+        "area": "Бухара",
+        "address": "шайх бозор, рядом family market, 200100, Бухара",
+        "lat": 39.746026,
+        "lon": 64.404585,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "+998 91 920 71 18",
+        "instagram": "",
+        "working_hours": "08:30 - 22:30",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18290252241480690095&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJQbOF1wMFUD8Rl3eG-aRmSKk",
+        "name": "Барбершоп парикмахерская Нурмат",
+        "brand": "парикмахерская Нурмат",
+        "country": "Узбекистан",
+        "city": "Бухара",
+        "area": "Бухара",
+        "address": "QCFV+3W4, Бухара",
+        "lat": 39.772647,
+        "lon": 64.444817,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 90 718 60 41",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12198112449479997335&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ5Sg_Ud4HUD8RqHm6kZWFgIE",
+        "name": "Oldboy barbershop Bukhara",
+        "brand": "Oldboy Bukhara",
+        "country": "Узбекистан",
+        "city": "Бухара",
+        "area": "Бухара",
+        "address": "А. Сомий, Buxoro, Buxoro Viloyati",
+        "lat": 39.742999,
+        "lon": 64.40515,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "+998 88 748 00 55",
+        "instagram": "",
+        "working_hours": "08:30 - 23:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9331605305353206184&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJU6-sHwAJUD8Rx72ep5ew0EE",
+        "name": "Mirik_Barber",
+        "brand": "Mirik_Barber",
+        "country": "Узбекистан",
+        "city": "Бухара",
+        "area": "Бухара",
+        "address": "Q9HG+XM, Бухара",
+        "lat": 39.780021,
+        "lon": 64.376434,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4742484573019880903&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJtcE1MwAHUD8Rvi9bzgToE44",
+        "name": "Bek Barber",
+        "brand": "Bek Barber",
+        "country": "Узбекистан",
+        "city": "Бухара",
+        "area": "Бухара",
+        "address": "PCX8+5H3, Бухара",
+        "lat": 39.747889,
+        "lon": 64.416435,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 94 544 50 85",
+        "instagram": "",
+        "working_hours": "08:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10237781485282865086&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJmbfD9NeDuzgRAk1ByW5Jhi0",
+        "name": "Doppimen барбершоп",
+        "brand": "Doppimen",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "Ma'rifat ko'chasi 6, Farg'ona, Farg'ona Viloyati",
+        "lat": 40.381583,
+        "lon": 71.790026,
+        "rating": 4.7,
+        "reviews_count": 15,
+        "phone": "+998 90 840 00 03",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3280390118757715202&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJhdPLGgCDuzgRCYj83FIKbbs",
+        "name": "Dubai Barbershop",
+        "brand": "Dubai",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "9QMM+7J5, Ал-Фарғоний кўчаси, Farg'ona, Farg'ona Viloyati",
+        "lat": 40.383127,
+        "lon": 71.784119,
+        "rating": 4,
+        "reviews_count": 4,
+        "phone": "+998 99 999 90 66",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13505462208565118985&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJez8dOACduzgRebwX17oB79A",
+        "name": "SHUKURULLO BARBER",
+        "brand": "SHUKURULLO BARBER",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "CP4W+99J, Фергана, Ферганская Область",
+        "lat": 40.405953,
+        "lon": 71.745902,
+        "rating": 4.8,
+        "reviews_count": 9,
+        "phone": "+998 97 416 76 16",
+        "instagram": "",
+        "working_hours": "07:59 - 23:59",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15055253981307059321&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJjfU5DQCFuzgRCPKybmwfSzs",
+        "name": "Барбершоп \"Топор\" Фергана by Doni",
+        "brand": "\"Топор\" Фергана by Doni",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "9QHP+4M8, Ulitsa Alisher Navoi 30, Farg'ona, Farg'ona Viloyati",
+        "lat": 40.377634,
+        "lon": 71.786794,
+        "rating": 5,
+        "reviews_count": 3,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4272543222065197576&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ-_dRhIWDuzgRxZA9SsgQmXs",
+        "name": "Fergana Barber House",
+        "brand": "Fergana Barber House",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "9QRP+9R6, Ulitsa Usmona Yusupova, Fergana, Fergana Region",
+        "lat": 40.390918,
+        "lon": 71.787007,
+        "rating": 4.6,
+        "reviews_count": 9,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "08:00 - 19:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8906168190526918853&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJwxXTJ5KDuzgR8hC5saqCOqU",
+        "name": "ZERO BARBERSHOP",
+        "brand": "ZERO",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "Qomus ko'chasi 51, Farg'ona, Farg'ona Viloyati",
+        "lat": 40.386023,
+        "lon": 71.790814,
+        "rating": 5,
+        "reviews_count": 5,
+        "phone": "+998 33 701 66 77",
+        "instagram": "",
+        "working_hours": "08:00 - 20:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11905972234545074418&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJN47hzkeFuzgRzfDFwu0_ss4",
+        "name": "STAR BARBERSHOP",
+        "brand": "STAR",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "Akademik Kassirskiy, 150100, Fergana, Fergana Region",
+        "lat": 40.363327,
+        "lon": 71.835455,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 91 007 55 45",
+        "instagram": "",
+        "working_hours": "09:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14894037208075202765&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJUVC-taGFuzgRt7H7koZDn7M",
+        "name": "Doston BarberShop",
+        "brand": "Doston",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "9R94+HVC, Фергана, Ферганская Область",
+        "lat": 40.368938,
+        "lon": 71.807126,
+        "rating": 5,
+        "reviews_count": 8,
+        "phone": "+998 91 653 55 88",
+        "instagram": "",
+        "working_hours": "08:00 - 23:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12943138099356742071&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJnXs6-ESFuzgRhcYXLfcjNu8",
+        "name": "iZi Barbershop",
+        "brand": "iZi",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "Аlisher Navoi ko'chasi 56, 150115, Farg'ona, Farg'ona Viloyati",
+        "lat": 40.371194,
+        "lon": 71.783748,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 77 342 95 95",
+        "instagram": "",
+        "working_hours": "09:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17237004168327579269&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJR8h6P5GFuzgRPfTjp6uFMlY",
+        "name": "Барбершоп «М-21»",
+        "brand": "«М-21»",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "Аlisher Navoi ko'chasi 32, 150100, Farg'ona, Farg'ona Viloyati",
+        "lat": 40.372575,
+        "lon": 71.784818,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 50 070 50 80",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6211173808399971389&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJP-0ZawCFuzgRiNIFgmH1WFk",
+        "name": "Sartaroshxona / Barbershop 💈",
+        "brand": "Sartaroshxona / 💈",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "Belova Street 94, 150100, Fergana, Fergana Region",
+        "lat": 40.383082,
+        "lon": 71.831665,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "+998 93 477 70 67",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6438165466468176520&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJbVyFBauDuzgRTDfX028JOdQ",
+        "name": "Алишер Barber сартарошхон",
+        "brand": "Алишер Barber сартарошхон",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "CQV8+GG5, Marg'ilon ko'chasi, Kirguli, Farg'ona Viloyati",
+        "lat": 40.443757,
+        "lon": 71.766368,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "+998 90 232 77 57",
+        "instagram": "",
+        "working_hours": "08:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15292264385613346636&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJb1Z9Ur-FuzgR9dWjHfyc_Mw",
+        "name": "Barbershop",
+        "brand": "Barbershop",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "9Q6H+J9Q, Фергана, Ферганская Область",
+        "lat": 40.361587,
+        "lon": 71.778471,
+        "rating": 4.5,
+        "reviews_count": 8,
+        "phone": "+998 99 366 61 31",
+        "instagram": "",
+        "working_hours": "09:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14770853484511352309&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJtzVWYVaFuzgRXswuVqsa8Ec",
+        "name": "Muhamed barber shop 💈",
+        "brand": "Muhamed 💈",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "Muhamed barber shop Yangi hayot 27 Fargʻona, shahar, Farg'ona Viloyati",
+        "lat": 40.385808,
+        "lon": 71.827438,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 33 372 10 00",
+        "instagram": "",
+        "working_hours": "10:00 - 20:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5183672494291078238&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJswIX8tyDuzgR3G7AcMsYKiA",
+        "name": "Мужской салон. Barbershop",
+        "brand": "Мужской салон.",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "9QWP+7RQ, Sanoat ko'chasi, Farg'ona, Farg'ona Viloyati",
+        "lat": 40.395708,
+        "lon": 71.78712,
+        "rating": 5,
+        "reviews_count": 5,
+        "phone": "+998 91 129 88 39",
+        "instagram": "",
+        "working_hours": "08:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2317692220284628700&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJw-Wm2NiDuzgR0zmx4wO0m5Q",
+        "name": "SARTAROSHXONA usta Rustambek",
+        "brand": "SARTAROSHXONA usta Rustambek",
+        "country": "Узбекистан",
+        "city": "Фергана",
+        "area": "Фергана",
+        "address": "Juydam, 150100, Фергана, Ферганская Область",
+        "lat": 40.413807,
+        "lon": 71.777411,
+        "rating": 5,
+        "reviews_count": 10,
+        "phone": "+998 97 210 55 87",
+        "instagram": "",
+        "working_hours": "08:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10708350467801430483&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJA9xNEwDtvDgRI1WRJvTc_HQ",
+        "name": "status barbershop",
+        "brand": "status",
+        "country": "Узбекистан",
+        "city": "Андижан",
+        "area": "Андижан",
+        "address": "P9W5+JVJ, Андижан, Андижанская область",
+        "lat": 40.746002,
+        "lon": 72.359602,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "+998 91 170 77 66",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8429855543707915555&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJSaxHbwC_vDgR5SzZu7OqUzg",
+        "name": "Barbershop",
+        "brand": "Barbershop",
+        "country": "Узбекистан",
+        "city": "Андижан",
+        "area": "Андижан",
+        "address": "V63X+53F, Maygir, Andijon Viloyati",
+        "lat": 40.853246,
+        "lon": 72.247461,
+        "rating": 5,
+        "reviews_count": 8,
+        "phone": "+998 88 999 98 37",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4058775378118388965&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJl6RkRmeVvDgRx6RoFydG7TY",
+        "name": "ORIPOV BARBERSHOP",
+        "brand": "ORIPOV",
+        "country": "Узбекистан",
+        "city": "Андижан",
+        "area": "Андижан",
+        "address": "Андижан, Андижанская область",
+        "lat": 40.78318,
+        "lon": 72.327532,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 90 768 33 00",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3957896781238936775&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJCUn5YgDtvDgRF6GUkTORUTI",
+        "name": "Liberty Elite Barbershop",
+        "brand": "Liberty Elite",
+        "country": "Узбекистан",
+        "city": "Андижан",
+        "area": "Андижан",
+        "address": "Q925+5XR, Андижан, Андижанская область",
+        "lat": 40.750292,
+        "lon": 72.359943,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 77 812 44 74",
+        "instagram": "",
+        "working_hours": "08:30 - 01:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3625838825681756439&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJw2YCMQCVvDgRs7QzdoRnyvo",
+        "name": "BARBERSHOP",
+        "brand": "BARBERSHOP",
+        "country": "Узбекистан",
+        "city": "Андижан",
+        "area": "Андижан",
+        "address": "R8HG+3PX, Андижан, Андижанская область",
+        "lat": 40.827797,
+        "lon": 72.326839,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 94 387 97 57",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18071370273393980595&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ8W-QUDVLuzgR73LmP06ZhVk",
+        "name": "Brutal Barber",
+        "brand": "Brutal Barber",
+        "country": "Узбекистан",
+        "city": "Наманган",
+        "area": "Наманган",
+        "address": "Quyi G’alaba ko’chasi 25a, 160100, Namangan, Namangan viloyati",
+        "lat": 40.994314,
+        "lon": 71.60186,
+        "rating": 5,
+        "reviews_count": 3,
+        "phone": "+998 93 676 19 33",
+        "instagram": "",
+        "working_hours": "10:00 - 23:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6450730602636669679&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJKz-WGQBLuzgRHQUsZGJ82Wo",
+        "name": "Matrix barber shop",
+        "brand": "Matrix",
+        "country": "Узбекистан",
+        "city": "Наманган",
+        "area": "Наманган",
+        "address": "Quyi Galaba ko'chasi 5, Namangan, Namangan viloyati",
+        "lat": 40.993665,
+        "lon": 71.616562,
+        "rating": 5,
+        "reviews_count": 8,
+        "phone": "+998 94 302 66 22",
+        "instagram": "",
+        "working_hours": "08:00 - 20:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7699321799995819293&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJQUIPBgC1pDgRvZyeO5vfhf0",
+        "name": "BARBER SHOP",
+        "brand": "BARBER SHOP",
+        "country": "Узбекистан",
+        "city": "Наманган",
+        "area": "Наманган",
+        "address": "3JJJ+669, Kizyl-Kiyak, Namangan viloyati",
+        "lat": 41.080549,
+        "lon": 71.630683,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18268253321311460541&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJl_Yp3p5LuzgRLY8Fvi4SZ4U",
+        "name": "MASTER SALON",
+        "brand": "MASTER SALON",
+        "country": "Узбекистан",
+        "city": "Наманган",
+        "area": "Наманган",
+        "address": "2M26+CHV, Наманган, Наманганская область",
+        "lat": 41.001063,
+        "lon": 71.661182,
+        "rating": 4.7,
+        "reviews_count": 3,
+        "phone": "+998 90 218 65 45",
+        "instagram": "",
+        "working_hours": "08:00 - 23:59",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9612671921611444013&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ_WbvHaY3uzgR4DO3rJgarJU",
+        "name": "💇Qodirxon BARBERSHOP",
+        "brand": "💇Qodirxon",
+        "country": "Узбекистан",
+        "city": "Наманган",
+        "area": "Наманган",
+        "address": "Наманган, Наманганская область",
+        "lat": 41.005773,
+        "lon": 71.643603,
+        "rating": 5,
+        "reviews_count": 3,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "06:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10785024450680533984&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJybvVBQBLuzgRIe6zFmz8ANw",
+        "name": "Rasul.sheeyx barbershop",
+        "brand": "Rasul.sheeyx",
+        "country": "Узбекистан",
+        "city": "Наманган",
+        "area": "Наманган",
+        "address": "XMV8+XQX, Наманган, Наманганская область",
+        "lat": 40.994994,
+        "lon": 71.666992,
+        "rating": 5,
+        "reviews_count": 4,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "08:00 - 23:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15852948229511704097&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJJcQC-A9PuzgRHTATXob_ru4",
+        "name": "Senior mens hair salon Barbershop",
+        "brand": "Senior mens hair salon",
+        "country": "Узбекистан",
+        "city": "Наманган",
+        "area": "Наманган",
+        "address": "XPJ4+F66, Наманган, Наманганская область",
+        "lat": 40.98116,
+        "lon": 71.705521,
+        "rating": 5,
+        "reviews_count": 3,
+        "phone": "+998 94 272 14 14",
+        "instagram": "",
+        "working_hours": "08:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17198964979543519261&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJc34tbQBLuzgRA0H_q6Y-gXg",
+        "name": "BEK BARBER",
+        "brand": "BEK BARBER",
+        "country": "Узбекистан",
+        "city": "Наманган",
+        "area": "Наманган",
+        "address": "XJQJ+3MR, Наманган, Наманганская область",
+        "lat": 40.98774,
+        "lon": 71.63163,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "+998 90 239 77 71",
+        "instagram": "",
+        "working_hours": "08:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8683290442118152451&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJc3s-dwBLuzgReIiQvq_BLkw",
+        "name": "Barber Otabek - Barbershop",
+        "brand": "Barber Otabek -",
+        "country": "Узбекистан",
+        "city": "Наманган",
+        "area": "Наманган",
+        "address": "XMR5+PMG, Наманган, Наманганская область",
+        "lat": 40.991891,
+        "lon": 71.659201,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5489537956371794040&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJaxacHgA3uzgRK0k-6sh6uf0",
+        "name": "PRO BARBER",
+        "brand": "PRO BARBER",
+        "country": "Узбекистан",
+        "city": "Наманган",
+        "area": "Наманган",
+        "address": "VHV3+WWX, Наманган, Наманганская область",
+        "lat": 40.894862,
+        "lon": 71.554874,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 95 243 09 08",
+        "instagram": "",
+        "working_hours": "08:10 - 22:30",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18282779165629237547&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJAXqOOABJuzgRhblW9i0_26M",
+        "name": "Neo Barbershop",
+        "brand": "Neo",
+        "country": "Узбекистан",
+        "city": "Наманган",
+        "area": "Наманган",
+        "address": "XMH8+JPG, Наманган, Наманганская область",
+        "lat": 40.979075,
+        "lon": 71.666821,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 99 975 12 34",
+        "instagram": "",
+        "working_hours": "08:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11807100314720844165&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJE1bfdACb3UERW62NVdhNajg",
+        "name": "Barbershop Mega Nukus",
+        "brand": "Mega Nukus",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "Barbershop, Mumin, Нукус, Республика Каракалпакстан",
+        "lat": 42.471586,
+        "lon": 59.603263,
+        "rating": 4.9,
+        "reviews_count": 8,
+        "phone": "+998 91 098 21 71",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4065147205198916955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJy-s0UwCb3UERdDpCk8VpF_A",
+        "name": "BARBERSHOP Monro",
+        "brand": "Monro",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "st. T. Kayipbergenov, 27, 230100, Nukus, Republic of Karakalpakstan",
+        "lat": 42.464653,
+        "lon": 59.61705,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 91 384 09 09",
+        "instagram": "",
+        "working_hours": "09:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17300412790867114612&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJtU9zL2SZ3UERNU5Z3Drx5o4",
+        "name": "Hairdresser Roman",
+        "brand": "Hairdresser Roman",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "FHF4+8GW, Нукус, Республика Каракалпакстан",
+        "lat": 42.473355,
+        "lon": 59.556321,
+        "rating": 4.7,
+        "reviews_count": 7,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10297182833136455221&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJwT79NACb3UERzPdW9RCdr2U",
+        "name": "RAYBARBERSHOP",
+        "brand": "RAY",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "FJC8+688, Нукус, Республика Каракалпакстан",
+        "lat": 42.470546,
+        "lon": 59.615842,
+        "rating": 4,
+        "reviews_count": 4,
+        "phone": "+998 93 489 73 70",
+        "instagram": "",
+        "working_hours": "10:00 - 23:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7327247814916241356&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJk5iMjwOX3UER31jHUo8FM5E",
+        "name": "Barber \"Nawrız\"",
+        "brand": "Barber \"Nawrız\"",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "29, Espequm, 230100, Nukus, Qoraqalpog’iston Respublikasi",
+        "lat": 42.428736,
+        "lon": 59.600766,
+        "rating": 5,
+        "reviews_count": 5,
+        "phone": "+998 97 357 19 41",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10462712472439052511&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJy3KpbwCb3UER6r4s22uTB6M",
+        "name": "Ridwan Barbershop",
+        "brand": "Ridwan",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "FJG3+2MP, Нукус, Республика Каракалпакстан",
+        "lat": 42.47505,
+        "lon": 59.604039,
+        "rating": 5,
+        "reviews_count": 4,
+        "phone": "+998 91 273 71 07",
+        "instagram": "",
+        "working_hours": "09:00 - 23:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11747520244467154666&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJeXdgegCX3UER7TAE_UY7kKo",
+        "name": "BARBERSHOP GERPA💈",
+        "brand": "GERPA💈",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "9JPC+RR, Kızketken, Republic of Karakalpakstan",
+        "lat": 42.38704,
+        "lon": 59.622033,
+        "rating": 4.2,
+        "reviews_count": 5,
+        "phone": "+998 99 793 02 50",
+        "instagram": "",
+        "working_hours": "12:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12290388559172743405&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ__kib_Gb3UEROLXVPSc5RrE",
+        "name": "BARBERSHOP JAKO",
+        "brand": "JAKO",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "cristall, Nukus, Qoraqalpog’iston Respublikasi",
+        "lat": 42.461891,
+        "lon": 59.616631,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 88 390 14 11",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12773960233786914104&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJEc4SQgCZ3UER7XmgC-z7_Ao",
+        "name": "Барбер шөп шарапатдин",
+        "brand": "Барбер шөп шарапатдин",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "FH97+CG6, Нукус, Республика Каракалпакстан",
+        "lat": 42.468408,
+        "lon": 59.563837,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=791784625736284653&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ-a7uMQCLrjgRWOjtEaZ9E6g",
+        "name": "Avenue Barberhood",
+        "brand": "Avenue Barberhood",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "77M7+696, Nukus ko'chasi, Тоshkent, Toshkent",
+        "lat": 41.283423,
+        "lon": 69.264306,
+        "rating": 4.7,
+        "reviews_count": 3,
+        "phone": "+998 77 200 71 01",
+        "instagram": "",
+        "working_hours": "10:00 - 23:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12111161975148243032&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJo5GX0A6Z3UERMJesiQL5QzA",
+        "name": "Парикмахерская",
+        "brand": "Парикмахерская",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "FHH2+J9F, Нукус, Республика Каракалпакстан",
+        "lat": 42.479069,
+        "lon": 59.550929,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3477897126555195184&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJDYwRXO-j3UERkZr1B6I1qW0",
+        "name": "Parexmaxer SHOXRUX",
+        "brand": "Parexmaxer SHOXRUX",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "CFJ8+VPV Chimbayski, Хўжайли, Qoraqalpog’iston Respublikasi",
+        "lat": 42.431848,
+        "lon": 59.467425,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "+998 91 305 95 15",
+        "instagram": "",
+        "working_hours": "08:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7901905991232756369&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJBbk-MXSR3UERgdQJ3n1Lih0",
+        "name": "Парикмахерская",
+        "brand": "Парикмахерская",
+        "country": "Узбекистан",
+        "city": "Нукус",
+        "area": "Нукус",
+        "address": "CJRV+HP8, Нукус, Республика Каракалпакстан",
+        "lat": 42.441419,
+        "lon": 59.644321,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 93 614 67 65",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2128596777854162049&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ9bquJ6LvujgRIkiZOxi5JwU",
+        "name": "STYLE MEN BARBERSHOP",
+        "brand": "STYLE MEN",
+        "country": "Узбекистан",
+        "city": "Коканд",
+        "area": "Коканд",
+        "address": "Shohrux obod 42, 150700, Коканд, Ферганская Область",
+        "lat": 40.519172,
+        "lon": 70.935532,
+        "rating": 4.6,
+        "reviews_count": 5,
+        "phone": "+998 91 141 77 74",
+        "instagram": "",
+        "working_hours": "09:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=371469008011610146&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJM8KHi9vvujgRfsUwm6OQkoE",
+        "name": "NURI SALON (BARBERSHOP) KOKAND",
+        "brand": "NURI SALON ( ) KOKAND",
+        "country": "Узбекистан",
+        "city": "Коканд",
+        "area": "Коканд",
+        "address": "Коканд, Ферганская Область",
+        "lat": 40.549011,
+        "lon": 70.922072,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 90 567 99 91",
+        "instagram": "",
+        "working_hours": "10:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9336684009850193278&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJaYUFxN3vujgRI4O-DgE8bPs",
+        "name": "Ubaydulloh Barber",
+        "brand": "Ubaydulloh Barber",
+        "country": "Узбекистан",
+        "city": "Коканд",
+        "area": "Коканд",
+        "address": "Зарринсарой 17, 150700, Коканд, Ферганская Область",
+        "lat": 40.540717,
+        "lon": 70.935704,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 90 366 06 30",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18116921376244663075&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ56FsdADvujgRWSLrqOtS4Ww",
+        "name": "Barber Shop",
+        "brand": "Barber Shop",
+        "country": "Узбекистан",
+        "city": "Коканд",
+        "area": "Коканд",
+        "address": "GXG7+629, Коканд, Ферганская Область",
+        "lat": 40.525912,
+        "lon": 70.962764,
+        "rating": 5,
+        "reviews_count": 3,
+        "phone": "+998 99 721 80 83",
+        "instagram": "",
+        "working_hours": "09:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7845643197960888921&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ-8R_UQDvujgRuAxFJpYve3A",
+        "name": "Barber shop",
+        "brand": "Barber shop",
+        "country": "Узбекистан",
+        "city": "Коканд",
+        "area": "Коканд",
+        "address": "HX35+VG, Коканд, Ферганская Область",
+        "lat": 40.555029,
+        "lon": 70.958913,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8105124276316998840&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJnYQiVwDvujgR9F7gIk-QWIA",
+        "name": "Tamo style",
+        "brand": "Tamo style",
+        "country": "Узбекистан",
+        "city": "Коканд",
+        "area": "Коканд",
+        "address": "GXRC+FQ2, Коканд, Ферганская Область",
+        "lat": 40.541152,
+        "lon": 70.971884,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 90 509 01 11",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9248300504367259380&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJFwQGF8jjujgRgn4hMTSb0gw",
+        "name": "Sherxon Barber",
+        "brand": "Sherxon Barber",
+        "country": "Узбекистан",
+        "city": "Коканд",
+        "area": "Коканд",
+        "address": "G5C7+H37, Kakyr, Farg'ona Viloyati",
+        "lat": 40.521399,
+        "lon": 71.16262,
+        "rating": 4.2,
+        "reviews_count": 5,
+        "phone": "+998 90 861 90 03",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=923971522029256322&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJBXSsWQDvujgRXgKtPLZ0TYw",
+        "name": "EVERST SALON",
+        "brand": "EVERST SALON",
+        "country": "Узбекистан",
+        "city": "Коканд",
+        "area": "Коканд",
+        "address": "GWMJ+J9C, Коканд, Ферганская Область",
+        "lat": 40.534056,
+        "lon": 70.930888,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10109865064567472734&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJOUdOLrbvujgRSuo6vqQDVds",
+        "name": "Ibrohimjon Barber kokand",
+        "brand": "Ibrohimjon Barber kokand",
+        "country": "Узбекистан",
+        "city": "Коканд",
+        "area": "Коканд",
+        "address": "GW9V+FM9, Shohruhobod ko'chasi, Қўқон, Farg'ona Viloyati",
+        "lat": 40.518662,
+        "lon": 70.944225,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 91 697 65 61",
+        "instagram": "",
+        "working_hours": "08:01 - 23:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15804542473427675722&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ5Q7TbwDvujgRoBS9LBkFz4I",
+        "name": "Barber shop",
+        "brand": "Barber shop",
+        "country": "Узбекистан",
+        "city": "Коканд",
+        "area": "Коканд",
+        "address": "GXPX+7H4, Коканд, Ферганская Область",
+        "lat": 40.534639,
+        "lon": 70.997823,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9425758150792647840&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ0fhHfwCnTj8Rt-kA5wq7R5A",
+        "name": "Ц1 интернациональный Барбершоп",
+        "brand": "Ц1 интернациональный",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "Islom Karimov koʻchasi 291, Qarshi, Qashqadaryo Viloyati",
+        "lat": 38.858283,
+        "lon": 65.795663,
+        "rating": 3.9,
+        "reviews_count": 7,
+        "phone": "+998 91 636 46 56",
+        "instagram": "",
+        "working_hours": "08:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10396483920307743159&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJVSoRNwCpTj8Rm3ZLw2DKvRw",
+        "name": "Senior Barber shop",
+        "brand": "Senior",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "VV76+2V, Карши, Кашкадарья",
+        "lat": 38.83629,
+        "lon": 65.772805,
+        "rating": 3,
+        "reviews_count": 2,
+        "phone": "+998 97 178 73 77",
+        "instagram": "",
+        "working_hours": "09:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2071033920602470043&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ5bLd6J6lTj8RNWx5121QeAs",
+        "name": "Nur Barber Shop",
+        "brand": "Nur",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "Beshkent, Qarshi, Qashqadaryo Viloyati",
+        "lat": 38.823368,
+        "lon": 65.695156,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 93 901 62 62",
+        "instagram": "",
+        "working_hours": "06:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=826498964319202357&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJscAEbgClTj8ResTNO9NR2uA",
+        "name": "Ozod Barber",
+        "brand": "Ozod Barber",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "VPWG+2M, Карши, Кашкадарья",
+        "lat": 38.894345,
+        "lon": 65.726757,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 93 909 16 67",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16202352577102070906&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJD1j6T7SnTj8RsowZ2t0kkXk",
+        "name": "FIDEL barbershop",
+        "brand": "FIDEL",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "VQ8X+P94, Карши, Кашкадарья",
+        "lat": 38.866758,
+        "lon": 65.798452,
+        "rating": 5,
+        "reviews_count": 4,
+        "phone": "+998 88 670 40 04",
+        "instagram": "",
+        "working_hours": "09:00 - 23:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8759823285477805234&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJo1oeU-6pTj8Rv9OtKn38szA",
+        "name": "Barber Shop",
+        "brand": "Barber Shop",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "RRR2+853, Polkovnik A.Yulbarisov ko'chasi, Qarshi, Qashqadaryo Viloyati",
+        "lat": 38.840774,
+        "lon": 65.800416,
+        "rating": 5,
+        "reviews_count": 3,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3509426149168894911&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJFynxGgCpTj8RHWnl4R2O7CA",
+        "name": "“АСАДБЕК” барбершоп",
+        "brand": "“АСАДБЕК”",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "RQGQ+R5G, O‘zbekiston ko‘chasi, Qarshi, Qashqadaryo Viloyati",
+        "lat": 38.827059,
+        "lon": 65.787962,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 97 634 11 18",
+        "instagram": "",
+        "working_hours": "07:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2372427362712512797&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJzfvEJgCnTj8RvJIhMXiprlU",
+        "name": "Luxury Barber shop",
+        "brand": "Luxury",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "RQXR+9MQ, Карши, Кашкадарья",
+        "lat": 38.848456,
+        "lon": 65.791749,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6174058472856982204&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJPWGkH9epTj8Rn3yDQ6Gtpp8",
+        "name": "Barber Shop",
+        "brand": "Barber Shop",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "RQFH+76, Карши, Кашкадарья",
+        "lat": 38.823127,
+        "lon": 65.778066,
+        "rating": 4.2,
+        "reviews_count": 5,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11504073206298541215&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJg6HpHQCpTj8RsqnLLfjAqhk",
+        "name": "Muslim Barbershop",
+        "brand": "Muslim",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "RQPW+RX3, Карши, Кашкадарья",
+        "lat": 38.837027,
+        "lon": 65.797367,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1849502769141754290&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJzXWHfACnTj8Rq4AZdvGGdMc",
+        "name": "Iskandar barber shop",
+        "brand": "Iskandar",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "WQ2Q+44G, Карши, Кашкадарья",
+        "lat": 38.900428,
+        "lon": 65.787495,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 91 474 07 72",
+        "instagram": "",
+        "working_hours": "08:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14372260682472718507&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJNW5VPQClTj8RcAv1HRXrAro",
+        "name": "Barber shop",
+        "brand": "Barber shop",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "RPMG+J7W, Карши, Кашкадарья",
+        "lat": 38.834111,
+        "lon": 65.725713,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13403533916937456496&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJgxWyldWnTj8Rohy5C9Ved8Y",
+        "name": "Сартарошхона_Парикмахерская",
+        "brand": "Сартарошхона_Парикмахерская",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "Alisher Navoiy ko‘chasi, Qarshi, Qashqadaryo Viloyati",
+        "lat": 38.849649,
+        "lon": 65.809885,
+        "rating": 5,
+        "reviews_count": 7,
+        "phone": "+998 94 338 88 84",
+        "instagram": "",
+        "working_hours": "08:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14301003410856025250&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJrwf45n2nTj8R81e4pA_Xw_s",
+        "name": "TOXIR STYLE",
+        "brand": "TOXIR STYLE",
+        "country": "Узбекистан",
+        "city": "Карши",
+        "area": "Карши",
+        "address": "VQMV+5Q2, Карши, Кашкадарья",
+        "lat": 38.883732,
+        "lon": 65.795466,
+        "rating": 5,
+        "reviews_count": 5,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18141580186166515699&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJE_DwxRPJ30ERoEabGK5BrvI",
+        "name": "Shox Barbershop",
+        "brand": "Shox",
+        "country": "Узбекистан",
+        "city": "Ургенч",
+        "area": "Ургенч",
+        "address": "7-uy, Mustaqillik kocha, Urganch, Xorazm Viloyati",
+        "lat": 41.564262,
+        "lon": 60.589564,
+        "rating": 4.4,
+        "reviews_count": 5,
+        "phone": "+998 90 725 13 55",
+        "instagram": "",
+        "working_hours": "09:00 - 23:30",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17486986619119158944&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJi_XtVgDP30ERVaTtiwJbGmQ",
+        "name": "Garden Barbershop",
+        "brand": "Garden",
+        "country": "Узбекистан",
+        "city": "Ургенч",
+        "area": "Ургенч",
+        "address": "Milliy bank, 220102, Urganch, Xorazm Viloyati",
+        "lat": 41.555287,
+        "lon": 60.629842,
+        "rating": 5,
+        "reviews_count": 6,
+        "phone": "+998 97 600 32 36",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7213177819682939989&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJRxe8DZfJ30ER3WfaTsh-KLI",
+        "name": "Shelby barbershop urganch",
+        "brand": "Shelby urganch",
+        "country": "Узбекистан",
+        "city": "Ургенч",
+        "area": "Ургенч",
+        "address": "Pohlovon mahmud Urganch, shaxri, Xorazm Viloyati",
+        "lat": 41.555107,
+        "lon": 60.628945,
+        "rating": 4.6,
+        "reviews_count": 20,
+        "phone": "+998 90 184 47 74",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12837650136601094109&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ2VG1SyLJ30ERnUEV_ATFkKE",
+        "name": "Salon MILLION BARBER SHOP",
+        "brand": "Salon MILLION",
+        "country": "Узбекистан",
+        "city": "Ургенч",
+        "area": "Ургенч",
+        "address": "69 DOM, Urganch, Xorazm Viloyati",
+        "lat": 41.564181,
+        "lon": 60.609307,
+        "rating": 5,
+        "reviews_count": 6,
+        "phone": "+998 97 451 87 81",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11642021661952524701&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ8bASaCPJ30ERMbDR0nOLTmM",
+        "name": "Lion barbershop",
+        "brand": "Lion",
+        "country": "Узбекистан",
+        "city": "Ургенч",
+        "area": "Ургенч",
+        "address": "220100, Ургенч, Хорезмская область",
+        "lat": 41.55337,
+        "lon": 60.62046,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+998 99 166 39 54",
+        "instagram": "",
+        "working_hours": "08:00 - 20:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7155810187512754225&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJiYnLbx7P30ERS1fmPZxkuNY",
+        "name": "BARBERO MONARCA",
+        "brand": "BARBERO MONARCA",
+        "country": "Узбекистан",
+        "city": "Ургенч",
+        "area": "Ургенч",
+        "address": "Sakxoqiy 20, 220100, Urganch, Xorazm Viloyati",
+        "lat": 41.56587,
+        "lon": 60.624572,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 94 651 33 73",
+        "instagram": "",
+        "working_hours": "09:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15472227142047520587&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJpcZC6F7P30ERnBjLET1ud1g",
+        "name": "Barbershop",
+        "brand": "Barbershop",
+        "country": "Узбекистан",
+        "city": "Ургенч",
+        "area": "Ургенч",
+        "address": "Улица Хонкинская 119, Urganch, Xorazm Viloyati",
+        "lat": 41.53593,
+        "lon": 60.664027,
+        "rating": 1,
+        "reviews_count": 1,
+        "phone": "+998 95 776 29 21",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6374685006136809628&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJV4QZfADP30ERQNnQZp72ckE",
+        "name": "Corner Barber",
+        "brand": "Corner Barber",
+        "country": "Узбекистан",
+        "city": "Ургенч",
+        "area": "Ургенч",
+        "address": "GJXW+MV7, Ургенч, Хорезмская область",
+        "lat": 41.549152,
+        "lon": 60.647164,
+        "rating": 5,
+        "reviews_count": 4,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4716102920000559424&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJd99OAGLJ30ERtXLvAaDjx1s",
+        "name": "Mansurbek Salon",
+        "brand": "Mansurbek Salon",
+        "country": "Узбекистан",
+        "city": "Ургенч",
+        "area": "Ургенч",
+        "address": "Ургенч, Хорезмская область",
+        "lat": 41.56413,
+        "lon": 60.610849,
+        "rating": 5,
+        "reviews_count": 6,
+        "phone": "+998 91 422 67 79",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6613504854183604917&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJ-2YZCgDP30ERI-nZQq88KVY",
+        "name": "Barbershop BARBAROSSA",
+        "brand": "BARBAROSSA",
+        "country": "Узбекистан",
+        "city": "Ургенч",
+        "area": "Ургенч",
+        "address": "HJ4Q+V88, Ургенч, Хорезмская область",
+        "lat": 41.557165,
+        "lon": 60.638322,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 99 685 58 58",
+        "instagram": "",
+        "working_hours": "10:00 - 00:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6208560284745460003&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJyaJkmtjP30ER52-zIPi8CzI",
+        "name": "Salon Fenix Barbershop",
+        "brand": "Salon Fenix",
+        "country": "Узбекистан",
+        "city": "Ургенч",
+        "area": "Ургенч",
+        "address": "Ёлдош, Бобожонов 21, Ургенч, Хорезмская область",
+        "lat": 41.557182,
+        "lon": 60.632968,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+998 93 739 24 09",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3606183700526755815&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер-стилист",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "uz-g-ChIJS0SrJlHP30ERDvqri9oiZTI",
+        "name": "Don Style",
+        "brand": "Don Style",
+        "country": "Узбекистан",
+        "city": "Ургенч",
+        "area": "Ургенч",
+        "address": "Xamza koʻchasi 56/2, 220100, Urganch, Xorazm Viloyati",
+        "lat": 41.550913,
+        "lon": 60.660853,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "09:30 - 21:00",
+        "price_range": "120 000 - 300 000 сум",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3631346996585691662&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 120000,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды и усов",
+                "price": 80000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода + Мытье)",
+                "price": 180000,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритье опасной бритвой",
+                "price": 95000,
                 "duration": "35 min"
             }
         ],

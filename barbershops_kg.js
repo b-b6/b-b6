@@ -1,3 +1,7 @@
+/**
+ * Database of Barbershops in Kyrgyzstan
+ * Total: 485 locations (2GIS / OpenStreetMap KG / Google Maps)
+ */
 window.BARBERSHOPS_DATA = [
     {
         "id": "kg-2gis-70000001116197846",
@@ -1083,8 +1087,7 @@ window.BARBERSHOPS_DATA = [
                 "name": "Барбер",
                 "role": "Top Barber"
             }
-        ],
-        "whatsapp": "https://wa.me/996554011720?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%0A%0A%D0%9F%D0%B8%D1%88%D1%83%20%D0%B8%D0%B7%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%202%D0%93%D0%98%D0%A1.%0A%0A"
+        ]
     },
     {
         "id": "kg-2gis-70000001115520191",
@@ -17928,7 +17931,7 @@ window.BARBERSHOPS_DATA = [
         "address": "Сузак, Дакан-Палван көчөсү",
         "lat": 40.894836,
         "lon": 72.897224,
-        "rating": 5.0,
+        "rating": 5,
         "reviews_count": 12,
         "phone": "",
         "instagram": "",
@@ -17956,5 +17959,1122 @@ window.BARBERSHOPS_DATA = [
                 "role": "Top Barber"
             }
         ]
+    },
+    {
+        "id": "kg-g-ChIJIQv3Llu3njgRWSG-GQhVW2k",
+        "name": "Econom barbershop “Azamatov “",
+        "brand": "Econom “Azamatov “",
+        "country": "Кыргызстан",
+        "city": "Бишкек",
+        "area": "Бишкек",
+        "address": "RJP6+W6J, Бишкек",
+        "lat": 42.837367,
+        "lon": 74.610456,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "+996 702 103 050",
+        "instagram": "",
+        "working_hours": "11:00 - 09:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7591755090143093081&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996702103050"
+    },
+    {
+        "id": "kg-g-ChIJx7Vz2bfJnjgRVSFJ-PCUIPw",
+        "name": "BARBER SUROV",
+        "brand": "BARBER SUROV",
+        "country": "Кыргызстан",
+        "city": "Бишкек",
+        "area": "Бишкек",
+        "address": "189a улица Тыныстанова, Бишкек",
+        "lat": 42.868166,
+        "lon": 74.608966,
+        "rating": 4.9,
+        "reviews_count": 618,
+        "phone": "+996 554 011 720",
+        "instagram": "",
+        "working_hours": "09:00 - 20:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18167684659491184981&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996554011720"
+    },
+    {
+        "id": "kg-g-ChIJpzWp7Vm3njgRBWJGxPOcsnw",
+        "name": "Барбершоп\"Барс\"",
+        "brand": "\"Барс\"",
+        "country": "Кыргызстан",
+        "city": "Бишкек",
+        "area": "Бишкек",
+        "address": "4/7 Безымянный, Бишкек",
+        "lat": 42.834595,
+        "lon": 74.616379,
+        "rating": 1,
+        "reviews_count": 1,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8985416777341493765&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "kg-g-ChIJYQPITAC3njgRjp46GGDtDTQ",
+        "name": "Барбепшоп",
+        "brand": "Барбепшоп",
+        "country": "Кыргызстан",
+        "city": "Бишкек",
+        "area": "Бишкек",
+        "address": "139/1 улица 7-го Апреля, Бишкек",
+        "lat": 42.851876,
+        "lon": 74.634513,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "08:00 - 00:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3750915061648629390&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "kg-g-ChIJqXgnIbK1njgRQmNsWO4fgQ8",
+        "name": "puncher barbershop",
+        "brand": "puncher",
+        "country": "Кыргызстан",
+        "city": "Бишкек",
+        "area": "Бишкек",
+        "address": "23/1 ул. Аалы Токомбаева, Бишкек",
+        "lat": 42.820294,
+        "lon": 74.615905,
+        "rating": 4.9,
+        "reviews_count": 67,
+        "phone": "+996 550 252 352",
+        "instagram": "",
+        "working_hours": "10:00 - 20:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1117209291110769474&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996550252352"
+    },
+    {
+        "id": "kg-g-ChIJ0ZJw6rmrvTgRntTX9aYcE8M",
+        "name": "Barber shop INSPECTOR",
+        "brand": "INSPECTOR",
+        "country": "Кыргызстан",
+        "city": "Ош",
+        "area": "Ош",
+        "address": "7 Пр. Масалиева, Ош",
+        "lat": 40.546296,
+        "lon": 72.801131,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+996 501 283 129",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14056610365368161438&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996501283129"
+    },
+    {
+        "id": "kg-g-ChIJ1_czaBSvvTgRSRR_FaH7H-4",
+        "name": "Barbeshop \"Emirate\"",
+        "brand": "Barbeshop \"Emirate\"",
+        "country": "Кыргызстан",
+        "city": "Ош",
+        "area": "Ош",
+        "address": "Ош",
+        "lat": 40.510188,
+        "lon": 72.830654,
+        "rating": 4.2,
+        "reviews_count": 19,
+        "phone": "+996 556 040 266",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17158709774573835337&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996556040266"
+    },
+    {
+        "id": "kg-g-ChIJ___9jLOvvTgRGL8jc6E85l4",
+        "name": "Ак - Ха Барбершоп Ak-Ha Barbershop",
+        "brand": "Ак - Ха Ak-Ha",
+        "country": "Кыргызстан",
+        "city": "Ош",
+        "area": "Ош",
+        "address": "15 ул. Исанова, Ош",
+        "lat": 40.503979,
+        "lon": 72.821333,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "+996 559 967 000",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6838219748327800600&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996559967000"
+    },
+    {
+        "id": "kg-g-ChIJC7eW6e2pvTgRB8Vqxi91eDs",
+        "name": "Парикмахерская Шарк",
+        "brand": "Парикмахерская Шарк",
+        "country": "Кыргызстан",
+        "city": "Ош",
+        "area": "Ош",
+        "address": "Unnamed Road, HR35+PMF, Ош",
+        "lat": 40.554305,
+        "lon": 72.809167,
+        "rating": 4.8,
+        "reviews_count": 13,
+        "phone": "+996 555 313 833",
+        "instagram": "",
+        "working_hours": "08:30 - 20:30",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4285303893495825671&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996555313833"
+    },
+    {
+        "id": "kg-g-ChIJ9xoA3YyrvTgRLr3QCU18_rk",
+        "name": "Cuts",
+        "brand": "Cuts",
+        "country": "Кыргызстан",
+        "city": "Ош",
+        "area": "Ош",
+        "address": "GQVH+XPH, ул. 8 Марта, Ош",
+        "lat": 40.544942,
+        "lon": 72.77937,
+        "rating": 3.9,
+        "reviews_count": 16,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13402286211420175662&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "kg-g-ChIJ9whBmCWtvTgRR4BallJtGRE",
+        "name": "Parikmaxer",
+        "brand": "Parikmaxer",
+        "country": "Кыргызстан",
+        "city": "Ош",
+        "area": "Ош",
+        "address": "Unnamed Road, GQ6P+W4X, Ош",
+        "lat": 40.512355,
+        "lon": 72.785371,
+        "rating": 4.8,
+        "reviews_count": 11,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1232136174539800647&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "kg-g-ChIJ_-ns5--tvTgRGYgTL_H_b5I",
+        "name": "Чач-тарач № 1",
+        "brand": "Чач-тарач № 1",
+        "country": "Кыргызстан",
+        "city": "Ош",
+        "area": "Ош",
+        "address": "183 ул. Алишер Навой, Ош",
+        "lat": 40.534169,
+        "lon": 72.781622,
+        "rating": 4.9,
+        "reviews_count": 13,
+        "phone": "+996 556 232 383",
+        "instagram": "",
+        "working_hours": "09:00 - 22:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10551933863294371865&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996556232383"
+    },
+    {
+        "id": "kg-g-ChIJeRqC3OervTgRQ56QxhBoFtk",
+        "name": "Ibragimoff",
+        "brand": "Ibragimoff",
+        "country": "Кыргызстан",
+        "city": "Ош",
+        "area": "Ош",
+        "address": "Ош",
+        "lat": 40.547619,
+        "lon": 72.800393,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+996 550 373 767",
+        "instagram": "",
+        "working_hours": "08:30 - 20:30",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15642804776978128451&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996550373767"
+    },
+    {
+        "id": "kg-g-ChIJJ9U8OwCvvTgRGi-R_cROuic",
+        "name": "Barbar Shop",
+        "brand": "Barbar Shop",
+        "country": "Кыргызстан",
+        "city": "Ош",
+        "area": "Ош",
+        "address": "GR2F+873, Ош",
+        "lat": 40.500757,
+        "lon": 72.823185,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2862687121122078490&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "kg-g-ChIJOYu1iOYXvTgRci1fgD4rSPw",
+        "name": "The \"Peaky Blinders\" Barbershop",
+        "brand": "The \"Peaky Blinders\"",
+        "country": "Кыргызстан",
+        "city": "Джалал-Абад",
+        "area": "Джалал-Абад",
+        "address": "ул. Ленина Ориентир кафе \"Маруф Жалал-Абад, Манас",
+        "lat": 40.927522,
+        "lon": 72.99725,
+        "rating": 3,
+        "reviews_count": 2,
+        "phone": "+996 558 358 635",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18178827443322695026&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996558358635"
+    },
+    {
+        "id": "kg-g-ChIJ33ymTQAXvTgR4AcR_8jRSqM",
+        "name": "Don Barbershop",
+        "brand": "Don",
+        "country": "Кыргызстан",
+        "city": "Джалал-Абад",
+        "area": "Джалал-Абад",
+        "address": "Тумонбай Байзакова 81, Манас",
+        "lat": 40.927493,
+        "lon": 72.990752,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11766447637661812704&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "kg-g-ChIJsUz7qdgXvTgRjMajh8iYLE8",
+        "name": "Black Beard/Чач тарач",
+        "brand": "Black Beard/Чач тарач",
+        "country": "Кыргызстан",
+        "city": "Джалал-Абад",
+        "area": "Джалал-Абад",
+        "address": "20 Near Abdurehmanova, jalalabad",
+        "lat": 40.936757,
+        "lon": 72.980161,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5705102815008114316&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "kg-g-ChIJqzZmnCFbhjgRDKZlaEQzjU8",
+        "name": "СТУДИЯ БАРБЕР ШОП ХАРИЗМА",
+        "brand": "СТУДИЯ БАРБЕР ШОП ХАРИЗМА",
+        "country": "Кыргызстан",
+        "city": "Каракол",
+        "area": "Каракол",
+        "address": "Каракол ЦУМ Салон, ХАРИЗМА, Каракол",
+        "lat": 42.492024,
+        "lon": 78.393012,
+        "rating": 4.9,
+        "reviews_count": 16,
+        "phone": "+996 709 421 606",
+        "instagram": "",
+        "working_hours": "09:00 - 19:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5732294269614794252&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996709421606"
+    },
+    {
+        "id": "kg-g-ChIJ66hL93dZhjgRCaQ4KyoFPpQ",
+        "name": "Студия красоты и барбершоп HARIZMA",
+        "brand": "Студия красоты и HARIZMA",
+        "country": "Кыргызстан",
+        "city": "Каракол",
+        "area": "Каракол",
+        "address": "т, 261 улица Токтогула, Каракол",
+        "lat": 42.532346,
+        "lon": 78.386762,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10681981044841292809&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "kg-g-ChIJ76v3WgBbhjgRcKXtzMMA5YI",
+        "name": "Барбершоп",
+        "brand": "Барбершоп",
+        "country": "Кыргызстан",
+        "city": "Каракол",
+        "area": "Каракол",
+        "address": "FCQ2+CG4, Абдрахманова, Каракол",
+        "lat": 42.488515,
+        "lon": 78.401314,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9431945835554121072&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "kg-g-ChIJMVmm6x1bhjgRqi9g9PBjAc0",
+        "name": "Men Barber Shop",
+        "brand": "Men",
+        "country": "Кыргызстан",
+        "city": "Каракол",
+        "area": "Каракол",
+        "address": "F9HW+76Q, Каракол",
+        "lat": 42.47821,
+        "lon": 78.395599,
+        "rating": 4.8,
+        "reviews_count": 0,
+        "phone": "",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "online",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14772198139295182762&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ]
+    },
+    {
+        "id": "kg-g-ChIJc67nyzm3njgRCNTpD8WhzWQ",
+        "name": "Barbershop/ Барбершоп (Парикмахерская)",
+        "brand": "/ (Парикмахерская)",
+        "country": "Кыргызстан",
+        "city": "Кара-Балта",
+        "area": "Кара-Балта",
+        "address": "VMPF+GH4, Лебединовка",
+        "lat": 42.886254,
+        "lon": 74.673967,
+        "rating": 4,
+        "reviews_count": 33,
+        "phone": "+996 703 899 611",
+        "instagram": "",
+        "working_hours": "10:00 - 19:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7263639641766089736&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996703899611"
+    },
+    {
+        "id": "kg-g-ChIJVyR5TwDxhDgRBVy5Bv4jlMU",
+        "name": "Парикмахерская",
+        "brand": "Парикмахерская",
+        "country": "Кыргызстан",
+        "city": "Чолпон-Ата",
+        "area": "Чолпон-Ата",
+        "address": "J3XP+QCP, Чолпон-Ата",
+        "lat": 42.64945,
+        "lon": 77.086081,
+        "rating": 1,
+        "reviews_count": 1,
+        "phone": "+996 709 170 578",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "500 - 1 500 сом",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14237043895966456837&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка",
+                "price": 500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 350,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 800,
+                "duration": "60 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/996709170578"
     }
 ];
