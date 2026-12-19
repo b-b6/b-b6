@@ -62,11 +62,26 @@
 
     <!-- Core Logic & Mobile Bridge (2.1MB country catalogs deferred so profile renders immediately!) -->
     <script src="assets/booking-logic.js?v=11"></script>
-    <script src="assets/db.js?v=21"></script>
+    <script src="assets/db.js?v=22"></script>
     <script src="assets/mobile-bridge.js?v=22"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
     <script src="barbershops_kz.js?v=15" defer></script>
+    <script>
+        (function() {
+            try {
+                var p = new URLSearchParams(location.search);
+                var ref = String(p.get('shop') || p.get('id') || '').trim().toLowerCase();
+                var m = ref.match(/^(tj|az|ge|am|ru|by|tr|ae)-/);
+                if (m) {
+                    var s = document.createElement('script');
+                    s.src = 'barbershops_' + m[1] + '.js?v=1';
+                    s.defer = true;
+                    document.head.appendChild(s);
+                }
+            } catch (e) {}
+        })();
+    </script>
 
     <script>
         function triggerHaptic(type = 'light') {

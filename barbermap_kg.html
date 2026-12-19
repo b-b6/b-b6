@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1c1c1e">
-<title>BarberMap — Все барбершопы на карте (KG · UZ · KZ)</title>
+<title>BarberMap — Все барбершопы на карте (11 стран)</title>
 <meta name="description" content="Интерактивная карта барбершопов: Бишкек, Ташкент, Ош, Самарканд, Бухара. Цены, рейтинги, отзывы и онлайн-запись.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BarberMap">
@@ -294,7 +294,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     <div class="brand-row">
       <a class="logo" href="#" id="logo">
         <span class="mk"><img src="assets/brand-logo.png" alt="BarberMap"></span>
-        Barber<span class="map-word">Map</span><span class="tag" id="logoTag">KG · UZ · KZ</span>
+        Barber<span class="map-word">Map</span><span class="tag" id="logoTag">11 стран</span>
       </a>
       <div style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;flex-shrink:0;">
         <span class="total" id="totalLabel"></span>
@@ -320,10 +320,18 @@ body.dragging .map-ctrls{transition:opacity .2s}
     </label>
     <div class="chips-wrap" style="margin-bottom: 2px;">
       <div class="chips" id="countryChips" style="gap: 6px;">
-        <button class="chip on" data-country="all"><span id="lblCountryAll">Все страны</span> <small id="cntAll">1218</small></button>
-        <button class="chip" data-country="KG"><span id="lblCountryKG">Кыргызстан</span> <small id="cntKG">461</small></button>
-        <button class="chip" data-country="UZ"><span id="lblCountryUZ">Узбекистан</span> <small id="cntUZ">619</small></button>
-        <button class="chip" data-country="KZ"><span id="lblCountryKZ">Казахстан</span> <small id="cntKZ">138</small></button>
+        <button class="chip on" data-country="all"><span id="lblCountryAll">Все страны</span> <small id="cntAll">2164</small></button>
+        <button class="chip" data-country="KG"><span id="lblCountryKG">Кыргызстан</span> <small id="cntKG">485</small></button>
+        <button class="chip" data-country="UZ"><span id="lblCountryUZ">Узбекистан</span> <small id="cntUZ">730</small></button>
+        <button class="chip" data-country="KZ"><span id="lblCountryKZ">Казахстан</span> <small id="cntKZ">275</small></button>
+        <button class="chip" data-country="TJ"><span id="lblCountryTJ">Таджикистан</span> <small id="cntTJ">45</small></button>
+        <button class="chip" data-country="AZ"><span id="lblCountryAZ">Азербайджан</span> <small id="cntAZ">42</small></button>
+        <button class="chip" data-country="GE"><span id="lblCountryGE">Грузия</span> <small id="cntGE">38</small></button>
+        <button class="chip" data-country="AM"><span id="lblCountryAM">Армения</span> <small id="cntAM">37</small></button>
+        <button class="chip" data-country="RU"><span id="lblCountryRU">Россия</span> <small id="cntRU">238</small></button>
+        <button class="chip" data-country="BY"><span id="lblCountryBY">Беларусь</span> <small id="cntBY">81</small></button>
+        <button class="chip" data-country="TR"><span id="lblCountryTR">Турция</span> <small id="cntTR">110</small></button>
+        <button class="chip" data-country="AE"><span id="lblCountryAE">ОАЭ</span> <small id="cntAE">83</small></button>
       </div>
     </div>
     <div class="chips-wrap">
@@ -390,7 +398,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <script src="barbershops_kg.js?v=17"></script>
 <script src="barbershops_uz.js?v=16"></script>
 <script src="barbershops_kz.js?v=15"></script>
-<script src="assets/db.js?v=21"></script>
+<script src="assets/catalog-loader.js?v=1"></script>
+<script src="assets/db.js?v=22"></script>
 <script src="assets/mobile-bridge.js?v=22"></script>
 
 <script>
@@ -406,8 +415,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
   const MAP_I18N = {
     ru: {
       menu: '← Меню', search_ph: 'Поиск барбершопа, улицы или города',
-      c_all: 'Все страны', c_kg: 'Кыргызстан', c_uz: 'Узбекистан', c_kz: 'Казахстан', all_cities: 'Все города',
+      c_all: 'Все страны', c_kg: 'Кыргызстан', c_uz: 'Узбекистан', c_kz: 'Казахстан',
+      c_tj: 'Таджикистан', c_az: 'Азербайджан', c_ge: 'Грузия', c_am: 'Армения', c_ru: 'Россия', c_by: 'Беларусь', c_tr: 'Турция', c_ae: 'ОАЭ', all_cities: 'Все города',
       t_all: 'Все страны', t_kg: 'Весь Кыргызстан', t_uz: 'Весь Узбекистан', t_kz: 'Весь Казахстан',
+      t_tj: 'Таджикистан', t_az: 'Азербайджан', t_ge: 'Грузия', t_am: 'Армения', t_ru: 'Россия', t_by: 'Беларусь', t_tr: 'Турция', t_ae: 'ОАЭ',
       s_rec: 'Рекомендуемые', s_rating: 'По рейтингу', s_reviews: 'По отзывам', s_near: 'Ближе ко мне',
       f_open: 'Открыто сейчас', f_fav: 'Избранное', fav_added: 'Добавлено в избранное', fav_removed: 'Убрано из избранного', empty_fav_b: 'В избранном пока пусто', empty_fav_d: 'Нажмите на иконку сердца на карточке любого барбершопа или мастера, чтобы сохранить сюда.', empty_fav_btn: 'Показать все точки', f_solo: 'Соло-мастера', solo_kind: 'Соло-мастер', f_cw: 'Аренда кресел', f_top: 'Рейтинг 4.5+', f_pop: '50+ отзывов',
       w_bs: ['барбершоп', 'барбершопа', 'барбершопов'], w_rv: ['отзыв', 'отзыва', 'отзывов'],
@@ -427,8 +438,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
     },
     kg: {
       menu: '← Меню', search_ph: 'Барбершоп, көчө же шаар издөө',
-      c_all: 'Бардык өлкөлөр', c_kg: 'Кыргызстан', c_uz: 'Өзбекстан', c_kz: 'Казакстан', all_cities: 'Бардык шаарлар',
+      c_all: 'Бардык өлкөлөр', c_kg: 'Кыргызстан', c_uz: 'Өзбекстан', c_kz: 'Казакстан',
+      c_tj: 'Тажикстан', c_az: 'Азербайжан', c_ge: 'Грузия', c_am: 'Армения', c_ru: 'Россия', c_by: 'Беларусь', c_tr: 'Түркия', c_ae: 'БАЭ', all_cities: 'Бардык шаарлар',
       t_all: 'Бардык өлкөлөр', t_kg: 'Бүткүл Кыргызстан', t_uz: 'Бүткүл Өзбекстан', t_kz: 'Бүткүл Казакстан',
+      t_tj: 'Тажикстан', t_az: 'Азербайжан', t_ge: 'Грузия', t_am: 'Армения', t_ru: 'Россия', t_by: 'Беларусь', t_tr: 'Түркия', t_ae: 'БАЭ',
       s_rec: 'Сунушталгандар', s_rating: 'Рейтинг боюнча', s_reviews: 'Пикирлер боюнча', s_near: 'Мага жакын',
       f_open: 'Азыр ачык', f_fav: 'Тандалмалар', fav_added: 'Тандалмаларга кошулду', fav_removed: 'Тандалмалардан өчүрүлдү', empty_fav_b: 'Тандалмалар азырынча бош', empty_fav_d: 'Сактоо үчүн каалаган барбершоптун же чебердин жүрөкчө белгисин басыңыз.', empty_fav_btn: 'Бардыгын көрсөтүү', f_solo: 'Соло-чеберлер', solo_kind: 'Соло-чебер', f_cw: 'Кресло ижарасы', f_top: 'Рейтинг 4.5+', f_pop: '50+ пикир',
       w_bs: ['барбершоп', 'барбершоп', 'барбершоп'], w_rv: ['пикир', 'пикир', 'пикир'],
@@ -448,8 +461,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
     },
     uz: {
       menu: '← Menyu', search_ph: 'Barbershop, ko\'cha yoki shahar qidirish',
-      c_all: 'Barcha davlatlar', c_kg: 'Qirg\'iziston', c_uz: 'O\'zbekiston', c_kz: 'Qozog\'iston', all_cities: 'Barcha shaharlar',
+      c_all: 'Barcha davlatlar', c_kg: 'Qirg\'iziston', c_uz: 'O\'zbekiston', c_kz: 'Qozog\'iston',
+      c_tj: 'Tojikiston', c_az: 'Ozarbayjon', c_ge: 'Gruziya', c_am: 'Armaniston', c_ru: 'Rossiya', c_by: 'Belarus', c_tr: 'Turkiya', c_ae: 'BAA', all_cities: 'Barcha shaharlar',
       t_all: 'Barcha davlatlar', t_kg: 'Butun Qirg\'iziston', t_uz: 'Butun O\'zbekiston', t_kz: 'Butun Qozog\'iston',
+      t_tj: 'Tojikiston', t_az: 'Ozarbayjon', t_ge: 'Gruziya', t_am: 'Armaniston', t_ru: 'Rossiya', t_by: 'Belarus', t_tr: 'Turkiya', t_ae: 'BAA',
       s_rec: 'Tavsiya etilgan', s_rating: 'Reyting bo\'yicha', s_reviews: 'Sharhlar bo\'yicha', s_near: 'Menga yaqin',
       f_open: 'Hozir ochiq', f_fav: 'Saralanganlar', fav_added: 'Saralanganlarga qo\'shildi', fav_removed: 'Saralanganlardan olib tashlandi', empty_fav_b: 'Saralanganlar hozircha bo\'sh', empty_fav_d: 'Saqlash uchun istalgan barbershop yoki ustadagi yurak belgisini bosing.', empty_fav_btn: 'Barchasini ko\'rsatish', f_solo: 'Solo ustalar', solo_kind: 'Solo usta', f_cw: 'Kreslo ijarasi', f_top: 'Reyting 4.5+', f_pop: '50+ sharhlar',
       w_bs: ['barbershop', 'barbershop', 'barbershoplar'], w_rv: ['sharh', 'sharh', 'sharhlar'],
@@ -469,8 +484,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
     },
     kz: {
       menu: '← Мәзір', search_ph: 'Барбершоп, көше немесе қала іздеу',
-      c_all: 'Барлық елдер', c_kg: 'Қырғызстан', c_uz: 'Өзбекстан', c_kz: 'Қазақстан', all_cities: 'Барлық қалалар',
+      c_all: 'Барлық елдер', c_kg: 'Қырғызстан', c_uz: 'Өзбекстан', c_kz: 'Қазақстан',
+      c_tj: 'Тәжікстан', c_az: 'Әзербайжан', c_ge: 'Грузия', c_am: 'Армения', c_ru: 'Ресей', c_by: 'Беларусь', c_tr: 'Түркия', c_ae: 'БАӘ', all_cities: 'Барлық қалалар',
       t_all: 'Барлық елдер', t_kg: 'Бүкіл Қырғызстан', t_uz: 'Бүкіл Өзбекстан', t_kz: 'Бүкіл Қазақстан',
+      t_tj: 'Тәжікстан', t_az: 'Әзербайжан', t_ge: 'Грузия', t_am: 'Армения', t_ru: 'Ресей', t_by: 'Беларусь', t_tr: 'Түркия', t_ae: 'БАӘ',
       s_rec: 'Ұсынылғандар', s_rating: 'Рейтинг бойынша', s_reviews: 'Пікірлер бойынша', s_near: 'Маған жақын',
       f_open: 'Қазір ашық', f_fav: 'Таңдаулылар', fav_added: 'Таңдаулыларға қосылды', fav_removed: 'Таңдаулылардан алынды', empty_fav_b: 'Таңдаулылар тізімі бос', empty_fav_d: 'Сақтау үшін кез келген барбершоп немесе шебер картасындағы жүрекше белгісін басыңыз.', empty_fav_btn: 'Барлығын көрсету', f_solo: 'Соло-шеберлер', solo_kind: 'Соло-шебер', f_cw: 'Кресло жалдау', f_top: 'Рейтинг 4.5+', f_pop: '50+ пікір',
       w_bs: ['барбершоп', 'барбершоп', 'барбершоп'], w_rv: ['пікір', 'пікір', 'пікір'],
@@ -490,8 +507,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
     },
     en: {
       menu: '← Menu', search_ph: 'Search barbershop, street or city',
-      c_all: 'All Countries', c_kg: 'Kyrgyzstan', c_uz: 'Uzbekistan', c_kz: 'Kazakhstan', all_cities: 'All cities',
+      c_all: 'All Countries', c_kg: 'Kyrgyzstan', c_uz: 'Uzbekistan', c_kz: 'Kazakhstan',
+      c_tj: 'Tajikistan', c_az: 'Azerbaijan', c_ge: 'Georgia', c_am: 'Armenia', c_ru: 'Russia', c_by: 'Belarus', c_tr: 'Turkey', c_ae: 'UAE', all_cities: 'All cities',
       t_all: 'All Countries', t_kg: 'All Kyrgyzstan', t_uz: 'All Uzbekistan', t_kz: 'All Kazakhstan',
+      t_tj: 'Tajikistan', t_az: 'Azerbaijan', t_ge: 'Georgia', t_am: 'Armenia', t_ru: 'Russia', t_by: 'Belarus', t_tr: 'Turkey', t_ae: 'UAE',
       s_rec: 'Recommended', s_rating: 'Top Rated', s_reviews: 'Most Reviewed', s_near: 'Nearest to me',
       f_open: 'Open now', f_fav: 'Favorites', fav_added: 'Added to Favorites', fav_removed: 'Removed from Favorites', empty_fav_b: 'No favorites saved yet', empty_fav_d: 'Tap the heart button on any barbershop or barber card to save it here.', empty_fav_btn: 'Show all shops', f_solo: 'Solo Barbers', solo_kind: 'Solo Barber', f_cw: 'Chair Rental', f_top: 'Rating 4.5+', f_pop: '50+ reviews',
       w_bs: ['barbershop', 'barbershops', 'barbershops'], w_rv: ['review', 'reviews', 'reviews'],
@@ -549,10 +568,32 @@ body.dragging .map-ctrls{transition:opacity .2s}
     const o = +m[1] * 60 + +m[2], c = +m[3] * 60 + +m[4];
     return { o, c, os: m[1].padStart(2, '0') + ':' + m[2], cs: m[3].padStart(2, '0') + ':' + m[4], h24: o === c || (o === 0 && c >= 1439) };
   }
+  const COUNTRY_FLAGS = {
+    KG: '🇰🇬', UZ: '🇺🇿', KZ: '🇰🇿', TJ: '🇹🇯', AZ: '🇦🇿', GE: '🇬🇪',
+    AM: '🇦🇲', RU: '🇷🇺', BY: '🇧🇾', TR: '🇹🇷', AE: '🇦🇪'
+  };
+  const COUNTRY_UTC = {
+    KG: 6, UZ: 5, KZ: 5, TJ: 5, AZ: 4, GE: 4, AM: 4, AE: 4, RU: 3, BY: 3, TR: 3
+  };
+  const COUNTRY_NAMES_RU = {
+    KG: 'Кыргызстан', UZ: 'Узбекистан', KZ: 'Казахстан', TJ: 'Таджикистан',
+    AZ: 'Азербайджан', GE: 'Грузия', AM: 'Армения', RU: 'Россия',
+    BY: 'Беларусь', TR: 'Турция', AE: 'ОАЭ'
+  };
+  const COUNTRY_BY_NAME = {
+    'Кыргызстан': 'KG', 'Узбекистан': 'UZ', 'Казахстан': 'KZ',
+    'Таджикистан': 'TJ', 'Азербайджан': 'AZ', 'Грузия': 'GE',
+    'Армения': 'AM', 'Россия': 'RU', 'Беларусь': 'BY', 'Турция': 'TR', 'ОАЭ': 'AE'
+  };
+  const DIAL_PREFIX = {
+    KG: '996', UZ: '998', KZ: '7', TJ: '992', AZ: '994', GE: '995',
+    AM: '374', RU: '7', BY: '375', TR: '90', AE: '971'
+  };
+  const ALL_CODES = ['KG', 'UZ', 'KZ', 'TJ', 'AZ', 'GE', 'AM', 'RU', 'BY', 'TR', 'AE'];
   function localMinutesForShop(b) {
     const d = new Date();
     const cc = b && b.countryCode;
-    const offset = (cc === 'UZ' || cc === 'KZ') ? 5 : 6;
+    const offset = COUNTRY_UTC[cc] != null ? COUNTRY_UTC[cc] : 6;
     const t = (d.getUTCHours() + offset) % 24;
     return t * 60 + d.getUTCMinutes();
   }
@@ -708,10 +749,18 @@ body.dragging .map-ctrls{transition:opacity .2s}
         const n = splitName(b.name);
         const rating = +b.rating || 0, reviews = +(b.reviews ?? b.reviews_count) || 0;
         const shortTitle = n.title.replace(/barbershop|барбершоп|мужская парикмахерская/ig, '').trim() || n.title;
-        const isKz = b.country === 'Казахстан' || ['Алматы', 'Астана', 'Шымкент', 'Караганда', 'Актобе', 'Тараз', 'Павлодар', 'Атырау', 'Актау', 'Костанай', 'Семей'].includes(b.city);
-        const isUz = b.country === 'Узбекистан' || ['Ташкент', 'Самарканд', 'Бухара', 'Фергана', 'Андижан', 'Наманган', 'Коканд', 'Чирчик', 'Алмалык', 'Навои', 'Карши', 'Нукус', 'Ургенч', 'Термез'].includes(b.city);
-        const country = isKz ? 'Казахстан' : (isUz ? 'Узбекистан' : 'Кыргызстан');
-        const countryCode = isKz ? 'KZ' : (isUz ? 'UZ' : 'KG');
+        const rawIdLower = String(b.id || '').toLowerCase();
+        let countryCode = COUNTRY_BY_NAME[b.country] || '';
+        if (!countryCode) {
+          const idPrefixMatch = rawIdLower.match(/^(kg|uz|kz|tj|az|ge|am|ru|by|tr|ae)-/);
+          if (idPrefixMatch) countryCode = idPrefixMatch[1].toUpperCase();
+        }
+        if (!countryCode) {
+          if (['Алматы', 'Астана', 'Шымкент', 'Караганда', 'Актобе', 'Тараз', 'Павлодар', 'Атырау', 'Актау', 'Костанай', 'Семей', 'Уральск', 'Усть-Каменогорск', 'Кызылорда', 'Туркестан'].includes(b.city)) countryCode = 'KZ';
+          else if (['Ташкент', 'Самарканд', 'Бухара', 'Фергана', 'Андижан', 'Наманган', 'Коканд', 'Чирчик', 'Алмалык', 'Навои', 'Карши', 'Нукус', 'Ургенч', 'Термез'].includes(b.city)) countryCode = 'UZ';
+          else countryCode = 'KG';
+        }
+        const country = COUNTRY_NAMES_RU[countryCode] || 'Кыргызстан';
         const rawInsta = String(b.instagram || b.instaHandle || '').trim();
         let waUrl = b.whatsapp || '';
         if (!waUrl && /^https?:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(rawInsta)) {
@@ -719,9 +768,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
         }
         if (!waUrl && b.phone) {
           let d = String(b.phone).replace(/\D/g, '');
-          if (d.startsWith('0') && d.length === 10) d = '996' + d.slice(1);
-          else if (d.startsWith('87') && d.length === 11) d = '7' + d.slice(1);
-          else if (d.length === 9) d = (countryCode === 'UZ' ? '998' : (countryCode === 'KZ' ? '7' : '996')) + d;
+          if (d.startsWith('0') && d.length === 10 && countryCode === 'KG') d = '996' + d.slice(1);
+          else if (d.startsWith('87') && d.length === 11 && countryCode === 'KZ') d = '7' + d.slice(1);
+          else if (d.length === 9 && DIAL_PREFIX[countryCode]) d = DIAL_PREFIX[countryCode] + d;
           if (d.length >= 10) waUrl = `https://wa.me/${d}`;
         }
         let cleanInsta = '';
@@ -1052,7 +1101,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     const st = statusOf(b);
     const dist = d != null ? d : (state.me ? distKm(state.me, b) : null);
     const metaParts = [b.kind, (state.city === 'all' || d != null) ? b.city : null, dist != null ? fmtDist(dist) : null];
-    if (state.country === 'all') metaParts.push(b.countryCode === 'UZ' ? '🇺🇿 UZ' : (b.countryCode === 'KZ' ? '🇰🇿 KZ' : '🇰🇬 KG'));
+    if (state.country === 'all') metaParts.push(`${COUNTRY_FLAGS[b.countryCode] || '🌍'} ${b.countryCode}`);
     const meta = metaParts.filter(Boolean).join(' · ');
     const targetId = resolveBookingTargetId(b);
     const partner = isPartnerTenant(b);
@@ -1121,9 +1170,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
     el.scrollTop = 0;
     const n = list.length;
     let defTitle = tr('t_all');
-    if (state.country === 'UZ') defTitle = tr('t_uz');
-    else if (state.country === 'KZ') defTitle = tr('t_kz');
-    else if (state.country === 'KG') defTitle = tr('t_kg');
+    if (state.country !== 'all') {
+      defTitle = tr('t_' + state.country.toLowerCase()) || COUNTRY_NAMES_RU[state.country] || tr('t_all');
+    }
     $('#listTitle').textContent = state.city === 'all' ? defTitle : state.city;
     const extras = [];
     if (state.q.trim()) extras.push(`«${state.q.trim()}»`);
@@ -1148,16 +1197,25 @@ body.dragging .map-ctrls{transition:opacity .2s}
   }
 
   function updateCountryCounters() {
-    const total = DATA.length;
-    const kgCount = DATA.filter(b => b.countryCode === 'KG').length;
-    const uzCount = DATA.filter(b => b.countryCode === 'UZ').length;
-    const kzCount = DATA.filter(b => b.countryCode === 'KZ').length;
-    if ($('#cntAll')) $('#cntAll').textContent = total;
-    if ($('#cntKG')) $('#cntKG').textContent = kgCount;
-    if ($('#cntUZ')) $('#cntUZ').textContent = uzCount;
-    if ($('#cntKZ')) $('#cntKZ').textContent = kzCount;
+    const counts = {};
+    ALL_CODES.forEach(cc => { counts[cc] = 0; });
+    DATA.forEach(b => {
+      if (counts[b.countryCode] != null) counts[b.countryCode]++;
+    });
+    const loader = window.BarberCatalogLoader;
+    let displayTotal = 0;
+    ALL_CODES.forEach(cc => {
+      let c = counts[cc] || 0;
+      if (loader && loader.LAZY_COUNTRIES && loader.LAZY_COUNTRIES[cc] && !loader.isLoaded(cc)) {
+        c = loader.LAZY_COUNTRIES[cc].count || 0;
+      }
+      displayTotal += c;
+      const el = $('#cnt' + cc);
+      if (el) el.textContent = c;
+    });
+    if ($('#cntAll')) $('#cntAll').textContent = displayTotal;
     if ($('#totalLabel')) {
-      const activeTotal = state.country === 'all' ? total : (state.country === 'KG' ? kgCount : (state.country === 'UZ' ? uzCount : kzCount));
+      const activeTotal = state.country === 'all' ? displayTotal : (counts[state.country] || 0);
       $('#totalLabel').textContent = `${activeTotal} ${plural(activeTotal, W_BS)}`;
     }
   }
@@ -1439,17 +1497,35 @@ body.dragging .map-ctrls{transition:opacity .2s}
   bindDrag($('#listHead'));
 
   /* ================= events ================= */
-  $('#countryChips').addEventListener('click', e => {
+  $('#countryChips').addEventListener('click', async e => {
     const b = e.target.closest('button[data-country]');
     if (!b) return;
     const country = b.dataset.country;
     if (state.country === country) return;
+    const loader = window.BarberCatalogLoader;
+    if (country !== 'all' && loader && loader.LAZY_COUNTRIES && loader.LAZY_COUNTRIES[country] && !loader.isLoaded(country)) {
+      const lbl = b.querySelector('span');
+      const prevTxt = lbl ? lbl.textContent : '';
+      b.disabled = true;
+      if (lbl) lbl.textContent = `${prevTxt}…`;
+      try {
+        await loader.loadCountry(country);
+        buildCatalogData();
+      } catch (err) {
+        toast('Не удалось загрузить каталог страны');
+        if (lbl) lbl.textContent = prevTxt;
+        b.disabled = false;
+        return;
+      }
+      if (lbl) lbl.textContent = prevTxt;
+      b.disabled = false;
+    }
     state.country = country;
     state.city = 'all';
     document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.remove('on'));
     b.classList.add('on');
     const logoTag = $('#logoTag');
-    if (logoTag) logoTag.textContent = country === 'all' ? 'KG · UZ · KZ' : country;
+    if (logoTag) logoTag.textContent = country === 'all' ? '11 стран' : country;
     if (window.BarberCurrency && country !== 'all') {
       window.BarberCurrency.autoSelectByCountry(country);
     }
@@ -1462,6 +1538,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
       focusOn(42.876, 74.588, 12);
     } else if (country === 'KZ') {
       focusOn(43.238, 76.889, 11);
+    } else if (loader && loader.LAZY_COUNTRIES && loader.LAZY_COUNTRIES[country]) {
+      const ctr = loader.LAZY_COUNTRIES[country].center;
+      focusOn(ctr[0], ctr[1], ctr[2]);
     } else {
       focusOn(42.1, 71.8, isDesktop() ? 6 : 5);
     }
@@ -1669,9 +1748,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
     if ($('#btnBackMenu')) $('#btnBackMenu').textContent = tr('menu');
     if ($('#q')) $('#q').placeholder = tr('search_ph');
     if ($('#lblCountryAll')) $('#lblCountryAll').textContent = tr('c_all');
-    if ($('#lblCountryKG')) $('#lblCountryKG').textContent = tr('c_kg');
-    if ($('#lblCountryUZ')) $('#lblCountryUZ').textContent = tr('c_uz');
-    if ($('#lblCountryKZ')) $('#lblCountryKZ').textContent = tr('c_kz');
+    ALL_CODES.forEach(cc => {
+      const el = $('#lblCountry' + cc);
+      if (el) el.textContent = tr('c_' + cc.toLowerCase());
+    });
     if ($('#optSortRec')) $('#optSortRec').textContent = tr('s_rec');
     if ($('#optSortRating')) $('#optSortRating').textContent = tr('s_rating');
     if ($('#optSortReviews')) $('#optSortReviews').textContent = tr('s_reviews');
@@ -1739,6 +1819,17 @@ body.dragging .map-ctrls{transition:opacity .2s}
   }
 
   const hashId = decodeURIComponent(location.hash.slice(1));
+  const paramCountry = (urlParams.get('country') || '').trim().toUpperCase();
+  const paramShop = (urlParams.get('shop') || '').trim();
+  const lazyTarget = (() => {
+    const loader = window.BarberCatalogLoader;
+    if (!loader) return null;
+    if (paramCountry && loader.LAZY_COUNTRIES[paramCountry] && !loader.isLoaded(paramCountry)) return paramCountry;
+    const fromShop = loader.detectCountryFromShopId(paramShop || hashId);
+    if (fromShop && !loader.isLoaded(fromShop)) return fromShop;
+    return null;
+  })();
+
   if (hashId && byId.has(hashId)) {
     const b = byId.get(hashId);
     if (b && b.countryCode) {
@@ -1748,6 +1839,23 @@ body.dragging .map-ctrls{transition:opacity .2s}
     }
     apply(false);
     select(hashId, false);
+  } else if (lazyTarget) {
+    apply(true, false);
+    window.BarberCatalogLoader.loadCountry(lazyTarget).then(() => {
+      buildCatalogData();
+      state.country = lazyTarget;
+      document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.toggle('on', c.dataset.country === lazyTarget));
+      renderCityChips();
+      const targetId = paramShop || hashId;
+      if (targetId && byId.has(targetId)) {
+        apply(false);
+        select(targetId, false);
+      } else {
+        apply(true);
+        const ctr = window.BarberCatalogLoader.LAZY_COUNTRIES[lazyTarget].center;
+        if (ctr) focusOn(ctr[0], ctr[1], ctr[2]);
+      }
+    }).catch(() => {});
   } else {
     apply(true, false);
   }

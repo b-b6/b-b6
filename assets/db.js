@@ -1545,7 +1545,7 @@ const db = new BarberDB();
 window.appDB = db;
 
 // ═══════════════════════════════════════════════════════════
-// UNIFIED LANGUAGE + 5-CURRENCY ENGINE (KGS, UZS, KZT, RUB, USD)
+// UNIFIED LANGUAGE + MULTI-CURRENCY ENGINE (12 currencies)
 // Auto-detection on entry + 1 unified selector (Lang + Currency)
 // ═══════════════════════════════════════════════════════════
 window.BarberCurrency = (function() {
@@ -1553,18 +1553,32 @@ window.BarberCurrency = (function() {
         KGS: { code: 'KGS', symbol: 'сом', short: 'с', flag: '🇰🇬', label: '🇰🇬 KGS', fullLabel: '🇰🇬 KGS (сом)', rateFromKGS: 1, step: 10 },
         UZS: { code: 'UZS', symbol: 'сум', short: 'сум', flag: '🇺🇿', label: '🇺🇿 UZS', fullLabel: '🇺🇿 UZS (сум)', rateFromKGS: 145, step: 1000 },
         KZT: { code: 'KZT', symbol: '₸', short: '₸', flag: '🇰🇿', label: '🇰🇿 KZT', fullLabel: '🇰🇿 KZT (₸)', rateFromKGS: 5.8, step: 50 },
-        RUB: { code: 'RUB', symbol: 'руб', short: '₽', flag: '🇷🇺', label: '🇷🇺 RUB', fullLabel: '🇷🇺 RUB (руб)', rateFromKGS: 1.1, step: 10 },
+        TJS: { code: 'TJS', symbol: 'с.', short: 'с.', flag: '🇹🇯', label: '🇹🇯 TJS', fullLabel: '🇹🇯 TJS (с.)', rateFromKGS: 0.125, step: 5 },
+        AZN: { code: 'AZN', symbol: '₼', short: '₼', flag: '🇦🇿', label: '🇦🇿 AZN', fullLabel: '🇦🇿 AZN (₼)', rateFromKGS: 0.0195, step: 1 },
+        GEL: { code: 'GEL', symbol: '₾', short: '₾', flag: '🇬🇪', label: '🇬🇪 GEL', fullLabel: '🇬🇪 GEL (₾)', rateFromKGS: 0.031, step: 1 },
+        AMD: { code: 'AMD', symbol: '֏', short: '֏', flag: '🇦🇲', label: '🇦🇲 AMD', fullLabel: '🇦🇲 AMD (֏)', rateFromKGS: 4.45, step: 100 },
+        RUB: { code: 'RUB', symbol: '₽', short: '₽', flag: '🇷🇺', label: '🇷🇺 RUB', fullLabel: '🇷🇺 RUB (₽)', rateFromKGS: 1.1, step: 10 },
+        BYN: { code: 'BYN', symbol: 'BYN', short: 'BYN', flag: '🇧🇾', label: '🇧🇾 BYN', fullLabel: '🇧🇾 BYN', rateFromKGS: 0.037, step: 1 },
+        TRY: { code: 'TRY', symbol: '₺', short: '₺', flag: '🇹🇷', label: '🇹🇷 TRY', fullLabel: '🇹🇷 TRY (₺)', rateFromKGS: 0.4, step: 10 },
+        AED: { code: 'AED', symbol: 'AED', short: 'AED', flag: '🇦🇪', label: '🇦🇪 AED', fullLabel: '🇦🇪 AED', rateFromKGS: 0.042, step: 5 },
         USD: { code: 'USD', symbol: '$', short: '$', flag: '🇺🇸', label: '🇺🇸 USD', fullLabel: '🇺🇸 USD ($)', rateFromKGS: 1 / 87.5, step: 0.5 }
     };
 
     const UZ_CITIES = ['Ташкент', 'Самарканд', 'Бухара', 'Фергана', 'Андижан', 'Наманган', 'Коканд', 'Чирчик', 'Алмалык', 'Навои', 'Карши', 'Нукус', 'Ургенч', 'Термез'];
-    const KZ_CITIES = ['Алматы', 'Астана', 'Шымкент', 'Караганда', 'Актобе', 'Тараз', 'Павлодар', 'Атырау', 'Актау', 'Костанай', 'Семей'];
+    const KZ_CITIES = ['Алматы', 'Астана', 'Шымкент', 'Караганда', 'Актобе', 'Тараз', 'Павлодар', 'Атырау', 'Актау', 'Костанай', 'Семей', 'Уральск', 'Усть-Каменогорск', 'Кызылорда', 'Туркестан'];
 
     function detectTimezoneCountryCurr() {
         try {
             const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
             if (tz.includes('tashkent') || tz.includes('samarkand')) return 'UZS';
             if (tz.includes('almaty') || tz.includes('qyzylorda') || tz.includes('aqtobe') || tz.includes('aqtau') || tz.includes('atyrau') || tz.includes('oral') || tz.includes('qostanay')) return 'KZT';
+            if (tz.includes('dushanbe')) return 'TJS';
+            if (tz.includes('baku')) return 'AZN';
+            if (tz.includes('tbilisi')) return 'GEL';
+            if (tz.includes('yerevan')) return 'AMD';
+            if (tz.includes('minsk')) return 'BYN';
+            if (tz.includes('istanbul')) return 'TRY';
+            if (tz.includes('dubai')) return 'AED';
             if (tz.includes('bishkek')) return 'KGS';
         } catch (e) {}
         return 'KGS';
@@ -1576,6 +1590,14 @@ window.BarberCurrency = (function() {
         const cty = String((shopOrId && shopOrId.city) || city || '');
         if (idStr.startsWith('uz-') || ctry.includes('узбек') || ctry === 'uz' || UZ_CITIES.includes(cty)) return 'UZS';
         if (idStr.startsWith('kz-') || ctry.includes('казах') || ctry === 'kz' || KZ_CITIES.includes(cty)) return 'KZT';
+        if (idStr.startsWith('tj-') || ctry.includes('таджик') || ctry === 'tj') return 'TJS';
+        if (idStr.startsWith('az-') || ctry.includes('азерб') || ctry === 'az') return 'AZN';
+        if (idStr.startsWith('ge-') || ctry.includes('груз') || ctry === 'ge') return 'GEL';
+        if (idStr.startsWith('am-') || ctry.includes('армен') || ctry === 'am') return 'AMD';
+        if (idStr.startsWith('ru-') || ctry.includes('росс') || ctry === 'ru') return 'RUB';
+        if (idStr.startsWith('by-') || ctry.includes('белар') || ctry === 'by') return 'BYN';
+        if (idStr.startsWith('tr-') || ctry.includes('турц') || ctry === 'tr') return 'TRY';
+        if (idStr.startsWith('ae-') || ctry.includes('оаэ') || ctry.includes('эмират') || ctry === 'ae') return 'AED';
         if (idStr.startsWith('kg-') || ctry.includes('кыргыз') || ctry === 'kg') return 'KGS';
         return null;
     }
@@ -1614,7 +1636,7 @@ window.BarberCurrency = (function() {
     function getActive() {
         const saved = localStorage.getItem('barber_currency');
         if (saved && CURRENCIES[saved]) {
-            if (saved === 'RUB' && localStorage.getItem('barber_currency_manual') !== '1') {
+            if (saved === 'RUB' && localStorage.getItem('barber_currency_manual') !== '1' && localStorage.getItem('barber_currency_shop') !== 'RU') {
                 return detectTimezoneCountryCurr() || 'KGS';
             }
             return saved;
@@ -1674,6 +1696,11 @@ window.BarberCurrency = (function() {
         const curLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
         const targetCurr = shopCurr || (curLang === 'en' ? 'USD' : detectTimezoneCountryCurr()) || 'KGS';
         localStorage.setItem('barber_currency', targetCurr);
+        if (shopCurr === 'RUB') {
+            localStorage.setItem('barber_currency_shop', 'RU');
+        } else {
+            localStorage.removeItem('barber_currency_shop');
+        }
         updateUnifiedSelectLabels();
         return targetCurr;
     }
