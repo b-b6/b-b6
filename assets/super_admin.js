@@ -165,6 +165,10 @@
                 try { _saRequestsUnsub(); } catch (_) {}
                 _saRequestsUnsub = null;
             }
+            if (typeof _saViewsUnsub === 'function') {
+                try { _saViewsUnsub(); } catch (_) {}
+                _saViewsUnsub = null;
+            }
             if (window.appDB && window.appDB.signOutAuth) {
                 try { await window.appDB.signOutAuth(); } catch (_) {}
             }
@@ -230,6 +234,15 @@
                     renderAccessRequestsList(reqs);
                 }).then(unsub => {
                     _saRequestsUnsub = unsub;
+                }).catch(() => {});
+            }
+            updateIgnoreBrowserBtnUI();
+            await refreshSiteViews();
+            if (window.appDB && window.appDB.subscribeSiteViewsStats && !_saViewsUnsub) {
+                window.appDB.subscribeSiteViewsStats((data) => {
+                    renderSiteViewsStats(data);
+                }).then(unsub => {
+                    _saViewsUnsub = unsub;
                 }).catch(() => {});
             }
         }
@@ -1199,4 +1212,245 @@
                 statusEl.textContent = '❌ Xato: ' + e.message;
             }
         }
+
+        // ═══ SITE VIEWS & ANALYTICS DASHBOARD ═══
+        let _saViewsUnsub = null;
+
+        const SA_PAGE_LABELS = {
+            app: '🏠 Главная / Вход (app.html)',
+            map: '🗺 Карта барбершопов',
+            booking: '📅 Запись в салон / к мастеру',
+            ai_style: '✂️ AI Подбор стрижки',
+            admin: '🏢 Кабинет салона (admin)',
+            barber: '💈 Кабинет мастера (barber)'
+        };
+
+        const SA_SOURCE_LABELS = {
+            instagram: '📸 Instagram',
+            telegram: '✈️ Telegram',
+            whatsapp: '💬 WhatsApp',
+            google: '🔍 Google Поиск',
+            yandex: '🔎 Яндекс',
+            tiktok: '🎵 TikTok',
+            facebook: '📘 Facebook',
+            internal: '🔁 Переход внутри сайта',
+            referral: '🔗 Внешняя ссылка',
+            direct: '🌐 Прямой заход'
+        };
+
+        const SA_DEVICE_LABELS = {
+            iPhone: '📱 iPhone',
+            iPad: '📱 iPad',
+            Android: '🤖 Android',
+            Desktop: '💻 ПК / Ноутбук'
+        };
+
+        function updateIgnoreBrowserBtnUI() {
+            const btn = document.getElementById('sa-ignore-browser-btn');
+            if (!btn) return;
+            const ignored = window.appDB && window.appDB.isAnalyticsIgnoredLocal && window.appDB.isAnalyticsIgnoredLocal();
+            if (ignored) {
+                btn.style.background = '#fef2f2';
+                btn.style.borderColor = '#fecaca';
+                btn.style.color = '#b91c1c';
+                btn.innerHTML = `<i data-lucide="eye-off" style="width:16px;"></i> Этот браузер исключён (вкл. обратно)`;
+            } else {
+                btn.style.background = '';
+                btn.style.borderColor = '';
+                btn.style.color = '';
+                btn.innerHTML = `<i data-lucide="eye-off" style="width:16px;"></i> Не считать этот браузер`;
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleIgnoreBrowserAnalytics() {
+            if (!window.appDB || !window.appDB.setAnalyticsIgnoredLocal) return;
+            const next = !window.appDB.isAnalyticsIgnoredLocal();
+            window.appDB.setAnalyticsIgnoredLocal(next);
+            updateIgnoreBrowserBtnUI();
+        }
+
+        async function refreshSiteViews() {
+            if (!window.appDB || !window.appDB.getSiteViewsStats) return;
+            try {
+                const data = await window.appDB.getSiteViewsStats();
+                renderSiteViewsStats(data);
+            } catch (e) {
+                console.warn('refreshSiteViews error:', e);
+            }
+        }
+        window.refreshSiteViews = refreshSiteViews;
+        window.toggleIgnoreBrowserAnalytics = toggleIgnoreBrowserAnalytics;
+
+        function resolveAnalyticsTenantLabel(tenantId) {
+            if (!tenantId) return '—';
+            const clean = String(tenantId).trim();
+            const foundT = (window.tenants || []).find(t => String(t.id) === clean || String(t.catalogId || '') === clean);
+            if (foundT && foundT.shopName) return `${foundT.shopName} (#${clean})`;
+            if (Array.isArray(window.BARBERSHOPS_DATA)) {
+                const cat = window.BARBERSHOPS_DATA.find(b => String(b.id) === clean);
+                if (cat && cat.name) return `${cat.name} (${clean})`;
+            }
+            return `ID ${clean}`;
+        }
+
+        function renderBarRows(containerId, entries, emptyText) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            if (!Array.isArray(entries) || entries.length === 0) {
+                el.innerHTML = `<div class="sa-an-sub">${emptyText || 'Пока нет данных'}</div>`;
+                return;
+            }
+            const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
+            const maxVal = Math.max(1, ...entries.map(x => Number(x.value) || 0));
+            el.innerHTML = entries.map(item => {
+                const val = Number(item.value) || 0;
+                const pct = Math.max(3, Math.round((val / maxVal) * 100));
+                const subHtml = item.sub ? ` <span class="sa-an-sub">(${esc(item.sub)})</span>` : '';
+                return `
+                    <div class="sa-bar-row">
+                        <div class="sa-bar-label" title="${esc(item.label)}">${esc(item.label)}</div>
+                        <div class="sa-bar-track"><div class="sa-bar-fill" style="width:${pct}%"></div></div>
+                        <div class="sa-bar-val">${val}${subHtml}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatKgTimeLabel(isoStr) {
+            if (!isoStr) return '—';
+            const ts = Date.parse(isoStr);
+            if (isNaN(ts)) return '—';
+            const kg = new Date(ts + 6 * 3600 * 1000);
+            const dd = String(kg.getUTCDate()).padStart(2, '0');
+            const mm = String(kg.getUTCMonth() + 1).padStart(2, '0');
+            const hh = String(kg.getUTCHours()).padStart(2, '0');
+            const min = String(kg.getUTCMinutes()).padStart(2, '0');
+            return `${dd}.${mm} ${hh}:${min}`;
+        }
+
+        function renderSiteViewsStats(data) {
+            const summary = (data && data.summary) ? data.summary : {};
+            const recent = (data && Array.isArray(data.recent)) ? data.recent : [];
+            const daysMap = (summary.days && typeof summary.days === 'object') ? summary.days : {};
+            const pagesMap = (summary.pages && typeof summary.pages === 'object') ? summary.pages : {};
+            const sourcesMap = (summary.sources && typeof summary.sources === 'object') ? summary.sources : {};
+            const devicesMap = (summary.devices && typeof summary.devices === 'object') ? summary.devices : {};
+            const tenantsMap = (summary.tenants && typeof summary.tenants === 'object') ? summary.tenants : {};
+
+            const getDayKeyOffset = (offsetDays) => {
+                const d = new Date(Date.now() - offsetDays * 86400 * 1000);
+                return (window.appDB && window.appDB._getKgDateKey)
+                    ? window.appDB._getKgDateKey(d)
+                    : new Date(d.getTime() + 6 * 3600 * 1000).toISOString().slice(0, 10);
+            };
+
+            const todayKey = getDayKeyOffset(0);
+            const todayRow = daysMap[todayKey] || {};
+            const pvToday = Number(todayRow.views) || 0;
+            const uvToday = Number(todayRow.uniques) || 0;
+            const pvTotal = Number(summary.totalViews) || 0;
+            const uvTotal = Number(summary.totalUniqueVisitors) || 0;
+
+            let pv7d = 0;
+            for (let i = 0; i < 7; i++) {
+                pv7d += Number((daysMap[getDayKeyOffset(i)] || {}).views) || 0;
+            }
+            let pv30d = 0;
+            for (let i = 0; i < 30; i++) {
+                pv30d += Number((daysMap[getDayKeyOffset(i)] || {}).views) || 0;
+            }
+
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = String(val);
+            };
+
+            setText('st-views-today', pvToday);
+            setText('st-views-total', pvTotal);
+            setText('sa-views-badge', pvToday);
+            setText('sa-pv-today', pvToday);
+            setText('sa-uv-today', uvToday);
+            setText('sa-pv-7d', pv7d);
+            setText('sa-pv-30d', pv30d);
+            setText('sa-pv-total', pvTotal);
+            setText('sa-uv-total', uvTotal);
+
+            // Last 14 days breakdown
+            const dayEntries = [];
+            for (let i = 0; i < 14; i++) {
+                const k = getDayKeyOffset(i);
+                const row = daysMap[k] || {};
+                const v = Number(row.views) || 0;
+                const u = Number(row.uniques) || 0;
+                const label = i === 0 ? `Сегодня (${k.slice(5)})` : (i === 1 ? `Вчера (${k.slice(5)})` : k.slice(5).split('-').reverse().join('.'));
+                dayEntries.push({
+                    label,
+                    value: v,
+                    sub: `${u} уник.`
+                });
+            }
+            renderBarRows('sa-an-days', dayEntries, 'Пока нет данных по дням');
+
+            // Pages breakdown
+            const pageEntries = Object.entries(pagesMap)
+                .map(([k, v]) => ({ label: SA_PAGE_LABELS[k] || k, value: Number(v) || 0 }))
+                .filter(x => x.value > 0)
+                .sort((a, b) => b.value - a.value);
+            renderBarRows('sa-an-pages', pageEntries, 'Просмотры страниц появятся после первых визитов');
+
+            // Sources breakdown
+            const sourceEntries = Object.entries(sourcesMap)
+                .map(([k, v]) => ({ label: SA_SOURCE_LABELS[k] || k, value: Number(v) || 0 }))
+                .filter(x => x.value > 0)
+                .sort((a, b) => b.value - a.value);
+            renderBarRows('sa-an-sources', sourceEntries, 'Источники появятся после переходов');
+
+            // Devices breakdown
+            const deviceEntries = Object.entries(devicesMap)
+                .map(([k, v]) => ({ label: SA_DEVICE_LABELS[k] || k, value: Number(v) || 0 }))
+                .filter(x => x.value > 0)
+                .sort((a, b) => b.value - a.value);
+            renderBarRows('sa-an-devices', deviceEntries, 'Нет данных об устройствах');
+
+            // Top salons/masters
+            const tenantEntries = Object.entries(tenantsMap)
+                .map(([k, v]) => ({ label: resolveAnalyticsTenantLabel(k), value: Number(v) || 0 }))
+                .filter(x => x.value > 0)
+                .sort((a, b) => b.value - a.value)
+                .slice(0, 10);
+            renderBarRows('sa-an-tenants', tenantEntries, 'Пока нет открытых страниц салонов/мастеров');
+
+            // Recent 25 visits
+            const tbody = document.getElementById('sa-an-recent-list');
+            if (tbody) {
+                const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
+                if (recent.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:32px; color:var(--text-muted);">Ожидаем первые просмотры...</td></tr>`;
+                } else {
+                    tbody.innerHTML = recent.map(item => {
+                        const pageTxt = SA_PAGE_LABELS[item.page] || item.page || '—';
+                        const srcTxt = SA_SOURCE_LABELS[item.source] || item.source || '—';
+                        const devTxt = SA_DEVICE_LABELS[item.device] || item.device || '—';
+                        const salonTxt = item.tenantId ? resolveAnalyticsTenantLabel(item.tenantId) : '—';
+                        const userTxt = item.userLabel || 'Гость';
+                        const isAuth = userTxt !== 'Гость';
+                        const userBadge = isAuth
+                            ? `<span class="badge-status on">${esc(userTxt)}</span>`
+                            : `<span class="badge-status">${esc(userTxt)}</span>`;
+                        return `
+                            <tr>
+                                <td style="white-space:nowrap; color:var(--text-muted); font-size:0.84rem;">${esc(formatKgTimeLabel(item.ts))}</td>
+                                <td style="font-weight:700;">${esc(pageTxt)}</td>
+                                <td style="font-size:0.84rem;">${esc(salonTxt)}</td>
+                                <td>${userBadge}</td>
+                                <td style="font-size:0.84rem;">${esc(srcTxt)}</td>
+                                <td style="font-size:0.84rem;">${esc(devTxt)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
 

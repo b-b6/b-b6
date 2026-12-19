@@ -130,8 +130,8 @@ class BarberDB {
                     import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js')
                 ]);
                 const { initializeApp } = appMod;
-                const { getFirestore, doc, setDoc, getDoc, onSnapshot, runTransaction } = fsMod;
-                this.fsTools = { doc, setDoc, getDoc, onSnapshot, runTransaction };
+                const { getFirestore, doc, setDoc, getDoc, onSnapshot, runTransaction, increment } = fsMod;
+                this.fsTools = { doc, setDoc, getDoc, onSnapshot, runTransaction, increment };
                 
                 const config = JSON.parse(configStr);
                 const app = initializeApp(config);
@@ -168,6 +168,7 @@ class BarberDB {
                 }
                 
                 console.log("Firebase SaaS Connected (Tenant:", this.tenantId, ")");
+                setTimeout(() => { this.trackSitePageView(); }, 350);
             })();
             
             await Promise.race([firebaseInit, timeout]);
@@ -1272,6 +1273,271 @@ class BarberDB {
             console.warn('⚠️ syncClientFavorites failed:', e.message);
             return localItems;
         }
+    }
+
+    // ================= SITE VIEW & ANALYTICS TRACKING (FIRESTORE + GA4) =================
+
+    _getKgDateKey(dateObj) {
+        const d = dateObj instanceof Date ? dateObj : new Date();
+        return new Date(d.getTime() + 6 * 3600 * 1000).toISOString().slice(0, 10);
+    }
+
+    isAnalyticsIgnoredLocal() {
+        try {
+            return localStorage.getItem('bm_analytics_ignore') === '1';
+        } catch (_) {
+            return false;
+        }
+    }
+
+    setAnalyticsIgnoredLocal(ignored) {
+        try {
+            if (ignored) localStorage.setItem('bm_analytics_ignore', '1');
+            else localStorage.removeItem('bm_analytics_ignore');
+        } catch (_) {}
+        return this.isAnalyticsIgnoredLocal();
+    }
+
+    _isAnalyticsBot() {
+        try {
+            if (this.isAnalyticsIgnoredLocal()) return true;
+            if (typeof navigator !== 'undefined') {
+                if (navigator.webdriver) return true;
+                const ua = navigator.userAgent || '';
+                if (/bot|crawl|spider|slurp|facebookexternalhit|facebot|lighthouse|headlesschrome|prerender|phantomjs|pagespeed|mediapartners|adsbot|bingpreview|telegrambot|twitterbot|discordbot|vkshare|applebot|yandex|semrush|ahrefs|bytespider|gptbot/i.test(ua)) {
+                    return true;
+                }
+            }
+        } catch (_) {}
+        return false;
+    }
+
+    _detectPageKey() {
+        try {
+            const path = (window.location.pathname || '').toLowerCase();
+            const rawFile = path.split('/').filter(Boolean).pop() || 'index.html';
+            const file = rawFile.replace(/\.html$/, '');
+            if (file === 'super_admin' || file === 'book') return null;
+            if (file === 'index' || file === '') {
+                const sp = new URLSearchParams(window.location.search);
+                const hasTarget = sp.get('id') || sp.get('shop') || sp.get('tgWebAppStartParam')
+                    || window.location.hash.includes('tgWebAppData')
+                    || window.location.hash.includes('tgWebAppStartParam');
+                return hasTarget ? 'booking' : null;
+            }
+            if (file === 'app') return 'app';
+            if (file === 'barbermap_kg') return 'map';
+            if (file === 'ai_style') return 'ai_style';
+            if (file === 'admin') return 'admin';
+            if (file === 'barber') return 'barber';
+            return file.replace(/[^a-z0-9_-]/g, '_') || 'other';
+        } catch (_) {
+            return 'other';
+        }
+    }
+
+    _detectTrafficSource() {
+        try {
+            const sp = new URLSearchParams(window.location.search);
+            const utm = String(sp.get('utm_source') || '').trim().toLowerCase();
+            const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+            let ref = '';
+            try {
+                ref = sessionStorage.getItem('bm_entry_ref') || document.referrer || '';
+                sessionStorage.removeItem('bm_entry_ref');
+            } catch (_) {
+                ref = document.referrer || '';
+            }
+            const refLower = String(ref).toLowerCase();
+
+            if (utm === 'ig' || utm.includes('instagram') || /instagram/i.test(ua) || refLower.includes('instagram.com')) return 'instagram';
+            if (utm === 'tg' || utm.includes('telegram') || (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) || window.location.hash.includes('tgWebAppData') || refLower.includes('t.me') || refLower.includes('telegram.')) return 'telegram';
+            if (utm === 'wa' || utm.includes('whatsapp') || refLower.includes('wa.me') || refLower.includes('whatsapp.com')) return 'whatsapp';
+            if (utm.includes('tiktok') || refLower.includes('tiktok.com')) return 'tiktok';
+            if (utm.includes('google') || refLower.includes('google.')) return 'google';
+            if (utm.includes('yandex') || refLower.includes('yandex.') || refLower.includes('ya.ru')) return 'yandex';
+            if (utm.includes('fb') || utm.includes('facebook') || refLower.includes('facebook.com') || sp.get('fbclid')) return 'facebook';
+            if (utm) return utm.replace(/[^a-z0-9_-]/g, '_').slice(0, 24) || 'utm';
+            if (refLower) {
+                try {
+                    const refHost = new URL(ref).hostname.toLowerCase();
+                    if (refHost === window.location.hostname.toLowerCase()) return 'internal';
+                    return 'referral';
+                } catch (_) {
+                    return 'referral';
+                }
+            }
+            return 'direct';
+        } catch (_) {
+            return 'direct';
+        }
+    }
+
+    _detectDeviceType() {
+        try {
+            const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+            if (/iPhone|iPod/i.test(ua)) return 'iPhone';
+            if (/iPad/i.test(ua)) return 'iPad';
+            if (/Android/i.test(ua)) return 'Android';
+            return 'Desktop';
+        } catch (_) {
+            return 'Desktop';
+        }
+    }
+
+    _resolveVisitorIdentity(pageKey) {
+        try {
+            if (this.auth && this.auth.currentUser) {
+                const u = this.auth.currentUser;
+                return String(u.email || u.displayName || 'Google User').slice(0, 64);
+            }
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) {
+                const tu = window.Telegram.WebApp.initDataUnsafe.user;
+                const tgLabel = tu.username ? ('@' + tu.username) : [tu.first_name, tu.last_name].filter(Boolean).join(' ');
+                if (tgLabel) return String(tgLabel).slice(0, 64);
+            }
+            if (pageKey === 'admin' || pageKey === 'barber') {
+                const sess = window.BarberMobileBridge && window.BarberMobileBridge.getSession ? window.BarberMobileBridge.getSession() : null;
+                if (sess && (sess.shopName || sess.masterName)) {
+                    return String(sess.shopName || sess.masterName).slice(0, 64);
+                }
+            }
+        } catch (_) {}
+        return 'Гость';
+    }
+
+    async trackSitePageView() {
+        if (this._pageViewTracked) return;
+        const pageKey = this._detectPageKey();
+        if (!pageKey || this._isAnalyticsBot()) return;
+        if (!this.useFirebase || !this.fs || !this.fsTools || !this.fsTools.increment) return;
+
+        const sp = new URLSearchParams(window.location.search);
+        const rawUrlTenant = (sp.get('id') || sp.get('shop') || this.rawUrlTenant || '').trim();
+        const isTenantPage = (pageKey === 'booking' || pageKey === 'admin' || pageKey === 'barber');
+        const activeTenant = isTenantPage ? String(rawUrlTenant || this.tenantId || '').trim() : '';
+        const safeTenantKey = (activeTenant && activeTenant !== 'markazibarbershop1')
+            ? activeTenant.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 48)
+            : '';
+
+        // Deduplicate quick reloads within 10s on the same page + tenant
+        const dedupKey = `bm_pv_ts_${pageKey}_${safeTenantKey || 'root'}`;
+        try {
+            const prevTs = Number(sessionStorage.getItem(dedupKey) || 0);
+            if (prevTs && (Date.now() - prevTs) < 10000) return;
+            sessionStorage.setItem(dedupKey, String(Date.now()));
+        } catch (_) {}
+
+        this._pageViewTracked = true;
+
+        const dayKey = this._getKgDateKey();
+        const source = this._detectTrafficSource();
+        const device = this._detectDeviceType();
+        let isNewEver = false;
+        let isNewToday = false;
+        try {
+            isNewEver = localStorage.getItem('bm_pv_seen_ever') !== '1';
+            isNewToday = localStorage.getItem('bm_pv_seen_day') !== dayKey;
+        } catch (_) {}
+
+        const inc = this.fsTools.increment;
+        const summaryRef = this.fsTools.doc(this.fs, 'global', 'site_views');
+        const payload = {
+            totalViews: inc(1),
+            updatedAt: new Date().toISOString(),
+            days: {
+                [dayKey]: {
+                    views: inc(1),
+                    ...(isNewToday ? { uniques: inc(1) } : {})
+                }
+            },
+            pages: { [pageKey]: inc(1) },
+            sources: { [source]: inc(1) },
+            devices: { [device]: inc(1) }
+        };
+        if (isNewEver) payload.totalUniqueVisitors = inc(1);
+        if (safeTenantKey) payload.tenants = { [safeTenantKey]: inc(1) };
+
+        try {
+            await this.fsTools.setDoc(summaryRef, payload, { merge: true });
+            try {
+                localStorage.setItem('bm_pv_seen_ever', '1');
+                localStorage.setItem('bm_pv_seen_day', dayKey);
+            } catch (_) {}
+        } catch (e) {
+            console.warn('⚠️ trackSitePageView failed:', e.message);
+        }
+
+        if (typeof window.gtag === 'function' && safeTenantKey && pageKey === 'booking') {
+            try {
+                window.gtag('event', 'view_salon', { salon_id: safeTenantKey, traffic_source: source });
+            } catch (_) {}
+        }
+
+        try {
+            if (!this.auth || !this.auth.currentUser) {
+                try { await this.getCurrentAuthUser(600); } catch (_) {}
+            }
+            const recentRef = this.fsTools.doc(this.fs, 'global', 'site_views_recent');
+            const userLabel = this._resolveVisitorIdentity(pageKey);
+            const entry = {
+                ts: new Date().toISOString(),
+                day: dayKey,
+                page: pageKey,
+                source,
+                device,
+                tenantId: safeTenantKey || '',
+                userLabel
+            };
+            await this.fsTools.runTransaction(this.fs, async (tx) => {
+                const snap = await tx.get(recentRef);
+                const prev = (snap.exists() && Array.isArray(snap.data().items)) ? snap.data().items : [];
+                const next = [entry, ...prev].slice(0, 25);
+                tx.set(recentRef, { items: next, updatedAt: entry.ts });
+            });
+        } catch (_) {}
+    }
+
+    async getSiteViewsStats() {
+        await this.initPromise;
+        if (!this.useFirebase || !this.fs || !this.fsTools) {
+            return { summary: null, recent: [] };
+        }
+        try {
+            const sumRef = this.fsTools.doc(this.fs, 'global', 'site_views');
+            const recRef = this.fsTools.doc(this.fs, 'global', 'site_views_recent');
+            const [sumSnap, recSnap] = await Promise.all([
+                this.fsTools.getDoc(sumRef),
+                this.fsTools.getDoc(recRef)
+            ]);
+            return {
+                summary: sumSnap.exists() ? sumSnap.data() : null,
+                recent: (recSnap.exists() && Array.isArray(recSnap.data().items)) ? recSnap.data().items : []
+            };
+        } catch (e) {
+            console.warn('⚠️ getSiteViewsStats failed:', e.message);
+            return { summary: null, recent: [] };
+        }
+    }
+
+    async subscribeSiteViewsStats(callback) {
+        await this.initPromise;
+        if (!this.useFirebase || !this.fs || !this.fsTools) return () => {};
+        const state = { summary: null, recent: [] };
+        const sumRef = this.fsTools.doc(this.fs, 'global', 'site_views');
+        const recRef = this.fsTools.doc(this.fs, 'global', 'site_views_recent');
+        const unsub1 = this.fsTools.onSnapshot(sumRef, (snap) => {
+            state.summary = snap.exists() ? snap.data() : null;
+            callback({ ...state });
+        }, (e) => console.warn('⚠️ subscribeSiteViews summary error:', e.message));
+        const unsub2 = this.fsTools.onSnapshot(recRef, (snap) => {
+            state.recent = (snap.exists() && Array.isArray(snap.data().items)) ? snap.data().items : [];
+            callback({ ...state });
+        }, (e) => console.warn('⚠️ subscribeSiteViews recent error:', e.message));
+        return () => {
+            try { unsub1(); } catch (_) {}
+            try { unsub2(); } catch (_) {}
+        };
     }
 }
 

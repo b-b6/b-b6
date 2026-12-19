@@ -9,17 +9,23 @@
         (function() {
             var params = new URLSearchParams(window.location.search);
             var rawId = (params.get('id') || params.get('shop') || '').trim();
+            try {
+                if (document.referrer && document.referrer.indexOf(window.location.hostname) === -1) {
+                    sessionStorage.setItem('bm_entry_ref', document.referrer);
+                }
+            } catch (e) {}
             if (!rawId) {
-                window.location.replace('app.html');
+                var qStr = params.toString();
+                window.location.replace('app.html' + (qStr ? ('?' + qStr) : ''));
                 return;
             }
-            var solo = params.get('solo') ? '&solo=1' : '';
-            var shopName = params.get('shopName') ? '&shopName=' + encodeURIComponent(params.get('shopName')) : '';
             try {
                 localStorage.setItem('barber_deferred_deeplink_id', rawId);
                 localStorage.setItem('tenant_id', rawId);
             } catch (e) {}
-            window.location.replace('index.html?id=' + encodeURIComponent(rawId) + solo + shopName);
+            params.delete('shop');
+            params.set('id', rawId);
+            window.location.replace('index.html?' + params.toString());
         })();
     </script>
     <style>
