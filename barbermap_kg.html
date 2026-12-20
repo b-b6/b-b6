@@ -91,9 +91,14 @@ a{color:inherit}
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.40));
   user-select:none;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0}
 .cl-img{display:block;pointer-events:none;-webkit-user-drag:none;object-fit:contain}
-.cl-sm .cl-img{width:38px;height:38px}
-.cl-md .cl-img{width:44px;height:44px}
-.cl-lg .cl-img{width:50px;height:50px}
+.cl-sm .cl-img{width:34px;height:34px}
+.cl-md .cl-img{width:40px;height:40px}
+.cl-lg .cl-img{width:46px;height:46px}
+.cl-country{flex-direction:column;gap:0}
+.cl-cc{margin-top:-5px;padding:1px 6px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.03em;line-height:1.25;
+  color:#f5f5f7;background:rgba(28,28,30,.88);border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 2px 6px rgba(0,0,0,.38);pointer-events:none}
 .cl-badge{position:absolute;top:-4px;right:-7px;height:18px;min-width:18px;padding:0 5px;border-radius:999px;
   display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
   font-size:10px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;
@@ -378,13 +383,13 @@ body.dragging .map-ctrls{transition:opacity .2s}
     </label>
     <div class="chips-wrap" style="margin-bottom: 2px;">
       <div class="chips" id="countryChips" role="group" aria-label="Страны" style="gap: 6px;">
-        <button type="button" class="chip on" data-country="KG" title="Кыргызстан" aria-label="Кыргызстан">
-          <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#E8112D"/><circle cx="12" cy="8" r="3.6" fill="none" stroke="#FFEF00" stroke-width="1.4" stroke-dasharray="1.1 1.1"/><circle cx="12" cy="8" r="2.2" fill="#E8112D" stroke="#FFEF00" stroke-width="1"/><path d="M10.4 7.2c1 .5 2.2.5 3.2 0M10.4 8.8c1-.5 2.2-.5 3.2 0" stroke="#FFEF00" stroke-width=".6" fill="none"/></svg>
-          <small id="cntKG">485</small>
-        </button>
-        <button type="button" class="chip" data-country="all" title="Все страны" aria-label="Все страны">
+        <button type="button" class="chip on" data-country="all" title="Все страны" aria-label="Все страны">
           <svg class="flag-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
           <small id="cntAll">13925</small>
+        </button>
+        <button type="button" class="chip" data-country="KG" title="Кыргызстан" aria-label="Кыргызстан">
+          <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#E8112D"/><circle cx="12" cy="8" r="3.6" fill="none" stroke="#FFEF00" stroke-width="1.4" stroke-dasharray="1.1 1.1"/><circle cx="12" cy="8" r="2.2" fill="#E8112D" stroke="#FFEF00" stroke-width="1"/><path d="M10.4 7.2c1 .5 2.2.5 3.2 0M10.4 8.8c1-.5 2.2-.5 3.2 0" stroke="#FFEF00" stroke-width=".6" fill="none"/></svg>
+          <small id="cntKG">485</small>
         </button>
         <button type="button" class="chip" data-country="UZ" title="Узбекистан" aria-label="Узбекистан">
           <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#0099B5"/><rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/><rect y="10.67" width="24" height="5.33" fill="#1EB53A"/><rect y="4.9" width="24" height=".7" fill="#CE1126"/><rect y="10.4" width="24" height=".7" fill="#CE1126"/><circle cx="4.3" cy="2.6" r="1.4" fill="#FFFFFF"/><circle cx="4.9" cy="2.6" r="1.2" fill="#0099B5"/><circle cx="7.3" cy="1.8" r=".4" fill="#FFFFFF"/><circle cx="8.6" cy="1.8" r=".4" fill="#FFFFFF"/><circle cx="7.3" cy="3.1" r=".4" fill="#FFFFFF"/><circle cx="8.6" cy="3.1" r=".4" fill="#FFFFFF"/><circle cx="9.9" cy="3.1" r=".4" fill="#FFFFFF"/></svg>
@@ -949,7 +954,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
   buildCatalogData();
 
-  const state = { country: 'KG', city: 'all', q: '', f: new Set(), sort: 'rec', sel: null, me: null, view: 'list' };
+  const state = { country: 'all', city: 'all', q: '', f: new Set(), sort: 'rec', sel: null, me: null, view: 'list' };
   let current = [];
 
   /* ================= map ================= */
@@ -958,7 +963,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     zoomSnap: 0.5, zoomDelta: 0.75, wheelPxPerZoomLevel: 90, wheelDebounceTime: 40,
     zoomAnimation: true, fadeAnimation: true, markerZoomAnimation: true,
     inertiaDeceleration: 2400
-  }).setView([41.4, 74.7], 6.5);
+  }).setView([44.0, 60.0], 3.5);
   L.control.zoom({ position: 'topright' }).addTo(map);
 
   /* 2GIS coverage bounding boxes (major cities with official 2GIS detailed raster tiles) */
@@ -1034,7 +1039,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     chunkedLoading: true, chunkInterval: 220, chunkDelay: 8,
     showCoverageOnHover: false, zoomToBoundsOnClick: false,
     animate: true, animateAddingMarkers: false,
-    maxClusterRadius: z => z <= 3 ? 38 : z <= 5 ? 50 : z <= 9 ? 54 : z <= 13 ? 46 : 36,
+    maxClusterRadius: z => z <= 7 ? 84 : z <= 10 ? 74 : z <= 13 ? 62 : z <= 15 ? 52 : 40,
     disableClusteringAtZoom: 16, spiderfyOnMaxZoom: true,
     iconCreateFunction: c => {
       const n = c.getChildCount();
@@ -1074,6 +1079,71 @@ body.dragging .map-ctrls{transition:opacity .2s}
   });
   map.addLayer(cluster);
 
+  /* Level 1: Clean 11-country overview (exactly 1 non-overlapping 3D building per country at low zoom) */
+  const COUNTRY_OVERVIEW_COORDS = {
+    RU: [57.5, 52.0],
+    KZ: [48.6, 67.5],
+    KG: [41.8, 76.4],
+    UZ: [41.5, 62.8],
+    TJ: [38.0, 70.6],
+    BY: [53.9, 27.6],
+    TR: [39.0, 35.2],
+    GE: [42.8, 42.8],
+    AZ: [40.6, 49.6],
+    AM: [39.4, 44.6],
+    AE: [24.6, 54.4]
+  };
+  const countryOverviewLayer = L.layerGroup();
+  function isCountryOverviewMode() {
+    return state.country === 'all'
+      && state.city === 'all'
+      && !state.q.trim()
+      && state.f.size === 0
+      && !state.me
+      && map.getZoom() <= 5.5;
+  }
+  function getCountryCount(cc) {
+    const loader = window.BarberCatalogLoader;
+    if (loader && loader.LAZY_COUNTRIES && loader.LAZY_COUNTRIES[cc] && !loader.isLoaded(cc)) {
+      return loader.LAZY_COUNTRIES[cc].count || 0;
+    }
+    let n = 0;
+    for (let i = 0; i < DATA.length; i++) if (DATA[i].countryCode === cc) n++;
+    return n;
+  }
+  function renderCountryOverview() {
+    countryOverviewLayer.clearLayers();
+    ALL_CODES.forEach(cc => {
+      const coords = COUNTRY_OVERVIEW_COORDS[cc];
+      if (!coords) return;
+      const n = getCountryCount(cc);
+      if (!n) return;
+      const tier = n < 100 ? 'cl-sm' : n < 600 ? 'cl-md' : 'cl-lg';
+      const label = tr('c_' + cc.toLowerCase());
+      const icon = L.divIcon({
+        className: 'cl-wrap',
+        iconSize: [0, 0],
+        html: `<div class="cl cl-country ${tier}" title="${esc(label)} · ${n}"><img class="cl-img" src="assets/barbershop-3d-pin.png?v=2" alt="" draggable="false" decoding="async"><span class="cl-badge">${fmtClusterCount(n)}</span><span class="cl-cc">${cc}</span></div>`
+      });
+      const m = L.marker(coords, { icon, keyboard: false, riseOnHover: true, zIndexOffset: n >= 1000 ? 300 : n >= 400 ? 200 : 100 });
+      m.on('click', () => selectCountry(cc));
+      countryOverviewLayer.addLayer(m);
+    });
+  }
+  function syncMapLayerMode() {
+    if (isCountryOverviewMode()) {
+      if (map.hasLayer(cluster)) map.removeLayer(cluster);
+      renderCountryOverview();
+      if (!map.hasLayer(countryOverviewLayer)) map.addLayer(countryOverviewLayer);
+    } else {
+      if (map.hasLayer(countryOverviewLayer)) map.removeLayer(countryOverviewLayer);
+      if (!map.hasLayer(cluster)) map.addLayer(cluster);
+    }
+  }
+  map.on('zoomend', () => {
+    syncMapLayerMode();
+  });
+
   const markers = new Map();
   const pinIcon = (b, sel) => L.divIcon({
     className: 'pin-wrap', iconSize: [0, 0],
@@ -1105,6 +1175,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
       return m;
     });
     cluster.addLayers(layers);
+    syncMapLayerMode();
   }
   function addNewMarkersIncremental(list) {
     const newLayers = [];
@@ -1130,13 +1201,14 @@ body.dragging .map-ctrls{transition:opacity .2s}
     map.stop();
     const p = viewPad();
     if (state.country === 'all' && state.city === 'all' && !state.q && state.f.size === 0 && !state.me) {
-      // Frame the 11 countries cleanly above the bottom sheet without zooming out to world oceans
-      const caBounds = L.latLngBounds([[27.0, 32.0], [58.0, 86.0]]);
+      // Frame all 11 countries cleanly above the bottom sheet
+      const caBounds = L.latLngBounds([[24.0, 27.0], [60.0, 86.0]]);
       const tl = isDesktop() ? p.tl : [10, $('#topbar').getBoundingClientRect().bottom + 4];
       const br = isDesktop() ? p.br : [10, sheetH + 4];
       const opts = { paddingTopLeft: tl, paddingBottomRight: br, maxZoom: isDesktop() ? 4 : 3.5 };
       if (animate) map.flyToBounds(caBounds, { ...opts, duration: 0.6, easeLinearity: 0.25 });
       else map.fitBounds(caBounds, { ...opts, animate: false });
+      syncMapLayerMode();
       return;
     }
     const bounds = L.latLngBounds(list.map(b => [b.lat, b.lon]));
@@ -1701,33 +1773,30 @@ body.dragging .map-ctrls{transition:opacity .2s}
   bindDrag($('#listHead'));
 
   /* ================= events ================= */
-  $('#countryChips').addEventListener('click', async e => {
-    const b = e.target.closest('button[data-country]');
-    if (!b) return;
-    const country = b.dataset.country;
-    if (state.country === country) return;
+  async function selectCountry(country) {
+    if (!country || state.country === country) return;
+    const b = document.querySelector(`#countryChips button[data-country="${country}"]`);
     const loader = window.BarberCatalogLoader;
     if (country !== 'all' && loader && loader.LAZY_COUNTRIES && loader.LAZY_COUNTRIES[country] && !loader.isLoaded(country)) {
-      const lbl = b.querySelector('span');
-      const prevTxt = lbl ? lbl.textContent : '';
-      b.disabled = true;
-      if (lbl) lbl.textContent = `${prevTxt}…`;
+      if (b) b.disabled = true;
+      toast(`Загружаем ${tr('c_' + country.toLowerCase())}…`);
       try {
         await loader.loadCountry(country);
         buildCatalogData();
       } catch (err) {
         toast('Не удалось загрузить каталог страны');
-        if (lbl) lbl.textContent = prevTxt;
-        b.disabled = false;
+        if (b) b.disabled = false;
         return;
       }
-      if (lbl) lbl.textContent = prevTxt;
-      b.disabled = false;
+      if (b) b.disabled = false;
     }
     state.country = country;
     state.city = 'all';
     document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.remove('on'));
-    b.classList.add('on');
+    if (b) {
+      b.classList.add('on');
+      b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
     const logoTag = $('#logoTag');
     if (logoTag) logoTag.textContent = country === 'all' ? '11 стран' : country;
     if (window.BarberCurrency && country !== 'all') {
@@ -1736,9 +1805,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     renderCityChips();
     if (state.view === 'detail') closeDetail();
     apply(true);
-    if (country === 'all') {
-      loadVisibleLazyCountries(true);
-    } else if (country === 'UZ') {
+    if (country === 'UZ') {
       focusOn(41.311, 69.279, 11);
     } else if (country === 'KG') {
       focusOn(41.4, 74.7, isDesktop() ? 7 : 6.5);
@@ -1748,6 +1815,11 @@ body.dragging .map-ctrls{transition:opacity .2s}
       const ctr = loader.LAZY_COUNTRIES[country].center;
       focusOn(ctr[0], ctr[1], ctr[2]);
     }
+  }
+  $('#countryChips').addEventListener('click', e => {
+    const b = e.target.closest('button[data-country]');
+    if (!b) return;
+    selectCountry(b.dataset.country);
   });
 
   $('#cityChips').addEventListener('click', e => {
@@ -2086,11 +2158,12 @@ body.dragging .map-ctrls{transition:opacity .2s}
     apply(true, false);
   }
 
-  // Auto-load lazy country catalogs in background on initial open and when panning/zooming in "All Countries" mode
+  // Auto-load lazy country catalogs on demand when zoomed past country overview (zoom > 5.5) in "All Countries" mode
   let _vpLoadTimer = null;
   let _vpLoading = false;
   async function loadVisibleLazyCountries(forceAll = false) {
     if (_vpLoading || state.country !== 'all') return;
+    if (!forceAll && isCountryOverviewMode()) return;
     const loader = window.BarberCatalogLoader;
     if (!loader || !loader.LAZY_COUNTRIES) return;
     const b = map.getBounds();
@@ -2119,6 +2192,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
           current = filtered();
           renderList(current);
           addNewMarkersIncremental(current);
+          syncMapLayerMode();
         } else {
           apply(false, false);
         }
@@ -2132,9 +2206,6 @@ body.dragging .map-ctrls{transition:opacity .2s}
     clearTimeout(_vpLoadTimer);
     _vpLoadTimer = setTimeout(() => loadVisibleLazyCountries(false), 220);
   });
-  if (state.country === 'all' && !hashId && !lazyTarget) {
-    setTimeout(() => loadVisibleLazyCountries(true), 80);
-  }
 
   // Sync remote custom map locations and tenant bindings from Firebase in background
   window.addEventListener('barber-favorites-changed', () => {
