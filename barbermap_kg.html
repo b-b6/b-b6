@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/barbershop-3d-pin.png?v=2">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <style>
@@ -90,9 +91,9 @@ a{color:inherit}
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.40));
   user-select:none;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0}
 .cl-img{display:block;pointer-events:none;-webkit-user-drag:none;object-fit:contain}
-.cl-sm .cl-img{width:36px;height:36px}
-.cl-md .cl-img{width:42px;height:42px}
-.cl-lg .cl-img{width:48px;height:48px}
+.cl-sm .cl-img{width:38px;height:38px}
+.cl-md .cl-img{width:44px;height:44px}
+.cl-lg .cl-img{width:50px;height:50px}
 .cl-badge{position:absolute;top:-4px;right:-7px;height:18px;min-width:18px;padding:0 5px;border-radius:999px;
   display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
   font-size:10px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;
@@ -106,8 +107,8 @@ a{color:inherit}
 .cl:hover{transform:translate(-50%,-72%) translateY(-4px) scale(1.12);filter:drop-shadow(0 12px 16px rgba(0,0,0,.52))}
 .cl:active{transform:translate(-50%,-72%) scale(.92);transition-duration:.08s}
 
-/* Match Leaflet zoom buttons to Liquid Glass controls */
-.leaflet-control-zoom{border:0!important;box-shadow:none!important;margin-top:12px!important;margin-right:12px!important;display:flex;flex-direction:column;gap:6px}
+/* Match Leaflet zoom buttons to Liquid Glass controls (hidden on mobile to avoid overlapping #topbar) */
+.leaflet-control-zoom{display:none;border:0!important;box-shadow:none!important;margin-top:12px!important;margin-right:12px!important;flex-direction:column;gap:6px}
 .leaflet-control-zoom a{width:34px!important;height:34px!important;line-height:32px!important;border-radius:11px!important;
   background:rgba(28,28,30,.76)!important;color:#f5f5f7!important;font-size:17px!important;font-weight:600!important;
   border:1px solid rgba(255,255,255,.15)!important;
@@ -329,7 +330,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
   .handle{display:none}
   .list-head{padding-top:14px}
   .map-ctrls{right:16px;bottom:56px!important}
-  .leaflet-control-zoom{display:block}
+  .leaflet-control-zoom{display:flex;flex-direction:column;gap:6px}
   .leaflet-top.leaflet-right{top:10px;right:6px}
   .modal{align-items:center}
   .modal-card{border-radius:22px;padding-bottom:14px}
@@ -953,11 +954,11 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
   /* ================= map ================= */
   const map = L.map('map', {
-    zoomControl: false, minZoom: 3, maxZoom: 19,
+    zoomControl: false, minZoom: 2, maxZoom: 19,
     zoomSnap: 0.5, zoomDelta: 0.75, wheelPxPerZoomLevel: 90, wheelDebounceTime: 40,
     zoomAnimation: true, fadeAnimation: true, markerZoomAnimation: true,
     inertiaDeceleration: 2400
-  }).setView([44.2, 69.5], 4);
+  }).setView([46.0, 62.0], 3);
   L.control.zoom({ position: 'topright' }).addTo(map);
 
   /* 2GIS coverage bounding boxes (major cities with official 2GIS detailed raster tiles) */
@@ -1030,7 +1031,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
   const fmtClusterCount = n => n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n);
   const cluster = L.markerClusterGroup({
-    chunkedLoading: true, chunkInterval: 150, chunkDelay: 20,
+    chunkedLoading: true, chunkInterval: 220, chunkDelay: 8,
     showCoverageOnHover: false, zoomToBoundsOnClick: false,
     animate: true, animateAddingMarkers: false,
     maxClusterRadius: z => z <= 5 ? 68 : z <= 9 ? 58 : z <= 13 ? 48 : 38,
@@ -1039,7 +1040,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
       const n = c.getChildCount();
       const tier = n < 20 ? 'cl-sm' : n < 200 ? 'cl-md' : 'cl-lg';
       return L.divIcon({
-        html: `<div class="cl ${tier}" title="${n} барбершопов"><img class="cl-img" src="assets/barbershop-3d-pin.png?v=1" alt="" draggable="false" decoding="async"><span class="cl-badge">${fmtClusterCount(n)}</span></div>`,
+        html: `<div class="cl ${tier}" title="${n} барбершопов"><img class="cl-img" src="assets/barbershop-3d-pin.png?v=2" alt="" draggable="false" decoding="async"><span class="cl-badge">${fmtClusterCount(n)}</span></div>`,
         className: 'cl-wrap',
         iconSize: [0, 0]
       });
@@ -1093,9 +1094,29 @@ body.dragging .map-ctrls{transition:opacity .2s}
     if (!m || !b || m._sel === sel) return;
     m._sel = sel; m.setIcon(pinIcon(b, sel)); m.setZIndexOffset(sel ? 1000 : 0);
   }
+  const clusteredIds = new Set();
   function renderMarkers(list) {
     cluster.clearLayers();
-    cluster.addLayers(list.map(b => { const m = markerFor(b); setPinSel(b.id, b.id === state.sel); return m; }));
+    clusteredIds.clear();
+    const layers = list.map(b => {
+      clusteredIds.add(b.id);
+      const m = markerFor(b);
+      setPinSel(b.id, b.id === state.sel);
+      return m;
+    });
+    cluster.addLayers(layers);
+  }
+  function addNewMarkersIncremental(list) {
+    const newLayers = [];
+    for (let i = 0; i < list.length; i++) {
+      const b = list[i];
+      if (clusteredIds.has(b.id)) continue;
+      clusteredIds.add(b.id);
+      const m = markerFor(b);
+      setPinSel(b.id, b.id === state.sel);
+      newLayers.push(m);
+    }
+    if (newLayers.length) cluster.addLayers(newLayers);
   }
 
   /* visible area (map minus panel / sheet / top bar) */
@@ -1109,9 +1130,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
     map.stop();
     const p = viewPad();
     if (state.country === 'all' && state.city === 'all' && !state.q && state.f.size === 0 && !state.me) {
-      // Frame the whole Central Asia overview (KG + UZ + KZ) inside the visible viewport above the sheet
-      const caBounds = L.latLngBounds([[37.8, 56.5], [52.2, 82.0]]);
-      const opts = { paddingTopLeft: p.tl, paddingBottomRight: p.br, maxZoom: isDesktop() ? 5 : 4 };
+      // Frame the broad 11-country overview inside the visible viewport above the sheet
+      const caBounds = L.latLngBounds([[23.5, 27.0], [62.5, 104.0]]);
+      const opts = { paddingTopLeft: p.tl, paddingBottomRight: p.br, maxZoom: isDesktop() ? 4 : 3 };
       if (animate) map.flyToBounds(caBounds, { ...opts, duration: 0.6, easeLinearity: 0.25 });
       else map.fitBounds(caBounds, { ...opts, animate: false });
       return;
@@ -2083,7 +2104,13 @@ body.dragging .map-ctrls{transition:opacity .2s}
         if (results.some(r => r.status === 'fulfilled' && r.value)) {
           buildCatalogData();
           renderCityChips();
-          apply(false, false);
+          if (state.country === 'all' && state.city === 'all' && !state.q && state.f.size === 0) {
+            current = filtered();
+            renderList(current);
+            addNewMarkersIncremental(current);
+          } else {
+            apply(false, false);
+          }
         }
       } finally {
         _vpLoading = false;
@@ -2109,12 +2136,33 @@ body.dragging .map-ctrls{transition:opacity .2s}
         }
       }
       if (window.BarberMobileBridge && window.BarberMobileBridge.syncRemoteLocationsToMap) {
+        const prevIds = new Set(DATA.map(x => x.id));
+        const prevCount = DATA.length;
+        const prevCustomSig = JSON.stringify(
+          window.BarberMobileBridge.getCustomLocationsLocal
+            ? window.BarberMobileBridge.getCustomLocationsLocal()
+            : {}
+        );
         await window.BarberMobileBridge.syncRemoteLocationsToMap();
-        markers.clear();
-        buildCatalogData();
-        $('#totalLabel').textContent = `${DATA.length} ${plural(DATA.length, W_BS)}`;
-        renderCityChips();
-        apply(false, false);
+        const nextCustomSig = JSON.stringify(
+          window.BarberMobileBridge.getCustomLocationsLocal
+            ? window.BarberMobileBridge.getCustomLocationsLocal()
+            : {}
+        );
+        const customChanged = nextCustomSig !== prevCustomSig;
+        if (customChanged) {
+          buildCatalogData();
+          $('#totalLabel').textContent = `${DATA.length} ${plural(DATA.length, W_BS)}`;
+          renderCityChips();
+          const hasNewOnly = DATA.length >= prevCount && Array.from(prevIds).every(id => byId.has(id));
+          if (hasNewOnly && state.country === 'all' && state.city === 'all' && !state.q && state.f.size === 0) {
+            current = filtered();
+            renderList(current);
+            addNewMarkersIncremental(current);
+          } else {
+            apply(false, false);
+          }
+        }
         const hId = decodeURIComponent(location.hash.slice(1));
         if (hId && !state.sel && byId.has(hId)) {
           const hb = byId.get(hId);
