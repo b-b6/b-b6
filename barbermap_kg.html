@@ -161,10 +161,21 @@ a{color:inherit}
 .chip.on small{color:rgba(28,28,30,.68)}
 #cityChips .chip{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 8px rgba(0,0,0,.20);border-color:rgba(255,255,255,.12)}
 #cityChips .chip.on{border-color:#f5f5f7;background:#f5f5f7;color:#1c1c1e}
+#filterChips{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;overflow:visible}
+#filterChips .chip{height:38px;min-width:0;padding:0;border-radius:14px;justify-content:center;position:relative;color:#e5e5ea;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 8px rgba(0,0,0,.20)}
+#filterChips .chip svg{width:18px;height:18px;flex:none;transition:transform .18s var(--ease)}
+#filterChips .chip:hover svg{transform:scale(1.08)}
 #filterChips .chip:hover{border-color:rgba(248,113,113,.42);background:rgba(220,38,38,.20);color:#fca5a5}
 #filterChips .chip.on{background:linear-gradient(135deg,rgba(239,68,68,.92) 0%,rgba(185,28,28,.95) 100%);border-color:rgba(255,255,255,.28);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 4px 14px rgba(220,38,38,.36)}
-#filterChips .chip.on small{color:rgba(255,255,255,.82)}
-#chip-fav.on{background:#be123c;border-color:rgba(255,255,255,.28);color:#fff}
+#filterChips .chip.on svg{transform:scale(1.04)}
+#filterChips .chip.on small{color:#fff}
+#chip-fav.on{background:linear-gradient(135deg,rgba(225,29,72,.94) 0%,rgba(159,18,57,.96) 100%);border-color:rgba(255,255,255,.28);color:#fff}
+#favChipCnt{position:absolute;top:-4px;right:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+  background:#dc2626;color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center;
+  border:1.5px solid #1c1c1e;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#favChipCnt[hidden]{display:none}
 .fav-btn{width:32px;height:32px;flex:none;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#a1a1aa;display:inline-grid;place-items:center;transition:all .15s;cursor:pointer;padding:0}
 .fav-btn:hover{border-color:rgba(251,113,133,.45);background:rgba(225,29,72,.20);color:#fda4af}
 .fav-btn.on{border-color:rgba(251,113,133,.50);background:rgba(225,29,72,.24);color:#fb7185}
@@ -399,13 +410,26 @@ body.dragging .map-ctrls{transition:opacity .2s}
           <option value="near" id="optSortNear">Ближе ко мне</option>
         </select>
       </div>
-      <div class="chips filters" id="filterChips">
-        <button class="chip" data-f="fav" id="chip-fav"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span id="chip-fav-lbl">Избранное</span> <small id="favChipCnt" hidden></small></button>
-        <button class="chip" data-f="open" id="chip-open">Открыто сейчас</button>
-        <button class="chip" data-f="solo" id="chip-solo">Соло-мастера</button>
-        <button class="chip" data-f="coworking" id="chip-coworking">Аренда кресел</button>
-        <button class="chip" data-f="top" id="chip-top">Рейтинг 4.5+</button>
-        <button class="chip" data-f="popular" id="chip-popular">50+ отзывов</button>
+      <div class="chips filters" id="filterChips" role="group" aria-label="Фильтры">
+        <button type="button" class="chip" data-f="fav" id="chip-fav" title="Избранное" aria-label="Избранное" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <small id="favChipCnt" hidden></small>
+        </button>
+        <button type="button" class="chip" data-f="open" id="chip-open" title="Открыто сейчас" aria-label="Открыто сейчас" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </button>
+        <button type="button" class="chip" data-f="solo" id="chip-solo" title="Соло-мастера" aria-label="Соло-мастера" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
+        </button>
+        <button type="button" class="chip" data-f="coworking" id="chip-coworking" title="Аренда кресел" aria-label="Аренда кресел" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2M19 18v2"/></svg>
+        </button>
+        <button type="button" class="chip" data-f="top" id="chip-top" title="Рейтинг 4.5+" aria-label="Рейтинг 4.5+" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        </button>
+        <button type="button" class="chip" data-f="popular" id="chip-popular" title="50+ отзывов" aria-label="50+ отзывов" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+        </button>
       </div>
       <div id="list" class="list"></div>
     </div>
@@ -1512,7 +1536,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     if (!b) return;
     if (!current.some(x => x.id === id)) {
       state.city = b.city; state.q = ''; $('#q').value = ''; $('#qClear').hidden = true; state.f.clear();
-      document.querySelectorAll('#filterChips .chip').forEach(c => c.classList.remove('on'));
+      document.querySelectorAll('#filterChips .chip').forEach(c => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
       renderCityChips(); apply(false);
     }
     if (state.sel && state.sel !== id) setPinSel(state.sel, false);
@@ -1689,7 +1713,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
       state.f.add(f);
     }
     document.querySelectorAll('#filterChips .chip[data-f]').forEach(c => {
-      c.classList.toggle('on', state.f.has(c.dataset.f));
+      const on = state.f.has(c.dataset.f);
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     if (state.view === 'detail') closeDetail();
     apply(true);
@@ -1804,7 +1830,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     state.country = 'all'; state.city = 'all'; state.q = ''; state.f.clear();
     $('#q').value = ''; $('#qClear').hidden = true;
     document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.toggle('on', c.dataset.country === 'all'));
-    document.querySelectorAll('#filterChips .chip').forEach(c => c.classList.remove('on'));
+    document.querySelectorAll('#filterChips .chip').forEach(c => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
     if (state.view === 'detail') closeDetail();
     renderCityChips(); apply(true);
   }
@@ -1876,12 +1902,19 @@ body.dragging .map-ctrls{transition:opacity .2s}
     if ($('#optSortRating')) $('#optSortRating').textContent = tr('s_rating');
     if ($('#optSortReviews')) $('#optSortReviews').textContent = tr('s_reviews');
     if ($('#optSortNear')) $('#optSortNear').textContent = tr('s_near');
-    if ($('#chip-fav-lbl')) $('#chip-fav-lbl').textContent = tr('f_fav');
-    if ($('#chip-open')) $('#chip-open').textContent = tr('f_open');
-    if ($('#chip-solo')) $('#chip-solo').textContent = tr('f_solo');
-    if ($('#chip-coworking')) $('#chip-coworking').textContent = tr('f_cw');
-    if ($('#chip-top')) $('#chip-top').textContent = tr('f_top');
-    if ($('#chip-popular')) $('#chip-popular').textContent = tr('f_pop');
+    const setChipLabel = (id, key) => {
+      const el = $(id);
+      if (!el) return;
+      const lbl = tr(key);
+      el.setAttribute('title', lbl);
+      el.setAttribute('aria-label', lbl);
+    };
+    setChipLabel('#chip-fav', 'f_fav');
+    setChipLabel('#chip-open', 'f_open');
+    setChipLabel('#chip-solo', 'f_solo');
+    setChipLabel('#chip-coworking', 'f_cw');
+    setChipLabel('#chip-top', 'f_top');
+    setChipLabel('#chip-popular', 'f_pop');
     updateFavChipCount();
     if ($('#routeModalTitle')) $('#routeModalTitle').textContent = tr('route_title');
     if ($('#routeClose')) $('#routeClose').textContent = tr('btn_cancel');
@@ -1901,17 +1934,17 @@ body.dragging .map-ctrls{transition:opacity .2s}
   if (urlParams.get('filter') === 'fav') {
     state.f.add('fav');
     const chipFav = document.getElementById('chip-fav');
-    if (chipFav) chipFav.classList.add('on');
+    if (chipFav) { chipFav.classList.add('on'); chipFav.setAttribute('aria-pressed', 'true'); }
   }
   if (urlParams.get('filter') === 'coworking') {
     state.f.add('coworking');
     const chipCoworking = document.getElementById('chip-coworking');
-    if (chipCoworking) chipCoworking.classList.add('on');
+    if (chipCoworking) { chipCoworking.classList.add('on'); chipCoworking.setAttribute('aria-pressed', 'true'); }
   }
   if (urlParams.get('filter') === 'solo') {
     state.f.add('solo');
     const chipSolo = document.getElementById('chip-solo');
-    if (chipSolo) chipSolo.classList.add('on');
+    if (chipSolo) { chipSolo.classList.add('on'); chipSolo.setAttribute('aria-pressed', 'true'); }
   }
   const paramCity = (urlParams.get('city') || '').trim();
   if (paramCity) {
