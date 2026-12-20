@@ -86,22 +86,23 @@ a{color:inherit}
   animation:clPopIn .24s cubic-bezier(.22,1,.36,1) both;
   transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,background .2s ease;
   user-select:none;-webkit-tap-highlight-color:transparent}
-.cl-dot{width:5px;height:5px;border-radius:50%;flex:none;background:#d97706;box-shadow:0 0 0 2px rgba(217,119,6,.18)}
+.cl-dot{width:5px;height:5px;border-radius:50%;flex:none;background:#dc2626;box-shadow:0 0 0 2px rgba(220,38,38,.20)}
 .cl-sm{height:22px;padding:0 8px;font-size:11px;color:#18181b;
-  background:rgba(255,255,255,.72);border:1px solid rgba(24,24,27,.10);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 10px rgba(15,23,42,.10)}
-.cl-md{height:25px;padding:0 9px;font-size:11.5px;color:#18181b;
-  background:rgba(255,251,245,.76);border:1px solid rgba(180,83,9,.22);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 12px rgba(15,23,42,.12)}
-.cl-md .cl-dot{background:#b45309;box-shadow:0 0 0 2px rgba(180,83,9,.18)}
+  background:rgba(255,255,255,.74);border:1px solid rgba(220,38,38,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.88),0 3px 10px rgba(15,23,42,.10)}
+.cl-md{height:25px;padding:0 9px;font-size:11.5px;color:#991b1b;
+  background:rgba(254,242,242,.78);border:1px solid rgba(220,38,38,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.88),0 4px 12px rgba(220,38,38,.14)}
+.cl-md .cl-dot{background:#dc2626;box-shadow:0 0 0 2px rgba(220,38,38,.22)}
 .cl-lg{height:28px;padding:0 10px;font-size:12px;color:#fff;
-  background:rgba(24,24,27,.72);border:1px solid rgba(255,255,255,.42);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 16px rgba(15,23,42,.22)}
-.cl-lg .cl-dot{background:#fbbf24;box-shadow:0 0 0 2px rgba(251,191,36,.28)}
+  background:linear-gradient(135deg,rgba(220,38,38,.78) 0%,rgba(153,27,27,.82) 100%);
+  border:1px solid rgba(255,255,255,.46);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(185,28,28,.28)}
+.cl-lg .cl-dot{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.28)}
 .cl:hover{transform:translate(-50%,-50%) translateY(-2px) scale(1.06)}
-.cl-sm:hover{background:rgba(255,255,255,.86);box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(15,23,42,.14)}
-.cl-md:hover{background:rgba(255,251,245,.88);box-shadow:inset 0 1px 0 #fff,0 7px 18px rgba(180,83,9,.18)}
-.cl-lg:hover{background:rgba(24,24,27,.84);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 22px rgba(15,23,42,.30)}
+.cl-sm:hover{background:rgba(255,255,255,.88);box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(220,38,38,.16)}
+.cl-md:hover{background:rgba(254,242,242,.92);box-shadow:inset 0 1px 0 #fff,0 7px 18px rgba(220,38,38,.22)}
+.cl-lg:hover{background:linear-gradient(135deg,rgba(220,38,38,.90) 0%,rgba(153,27,27,.92) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 8px 22px rgba(185,28,28,.36)}
 .cl:active{transform:translate(-50%,-50%) scale(.93);transition-duration:.08s}
 
 /* Match Leaflet zoom buttons to Liquid Glass controls */
