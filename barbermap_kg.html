@@ -954,11 +954,11 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
   /* ================= map ================= */
   const map = L.map('map', {
-    zoomControl: false, minZoom: 2, maxZoom: 19,
+    zoomControl: false, minZoom: 2.5, maxZoom: 19,
     zoomSnap: 0.5, zoomDelta: 0.75, wheelPxPerZoomLevel: 90, wheelDebounceTime: 40,
     zoomAnimation: true, fadeAnimation: true, markerZoomAnimation: true,
     inertiaDeceleration: 2400
-  }).setView([46.0, 62.0], 3);
+  }).setView([45.5, 60.0], 3.5);
   L.control.zoom({ position: 'topright' }).addTo(map);
 
   /* 2GIS coverage bounding boxes (major cities with official 2GIS detailed raster tiles) */
@@ -1034,7 +1034,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     chunkedLoading: true, chunkInterval: 220, chunkDelay: 8,
     showCoverageOnHover: false, zoomToBoundsOnClick: false,
     animate: true, animateAddingMarkers: false,
-    maxClusterRadius: z => z <= 5 ? 68 : z <= 9 ? 58 : z <= 13 ? 48 : 38,
+    maxClusterRadius: z => z <= 3 ? 38 : z <= 5 ? 50 : z <= 9 ? 54 : z <= 13 ? 46 : 36,
     disableClusteringAtZoom: 16, spiderfyOnMaxZoom: true,
     iconCreateFunction: c => {
       const n = c.getChildCount();
@@ -1130,9 +1130,11 @@ body.dragging .map-ctrls{transition:opacity .2s}
     map.stop();
     const p = viewPad();
     if (state.country === 'all' && state.city === 'all' && !state.q && state.f.size === 0 && !state.me) {
-      // Frame the broad 11-country overview inside the visible viewport above the sheet
-      const caBounds = L.latLngBounds([[23.5, 27.0], [62.5, 104.0]]);
-      const opts = { paddingTopLeft: p.tl, paddingBottomRight: p.br, maxZoom: isDesktop() ? 4 : 3 };
+      // Frame the 11 countries cleanly above the bottom sheet without zooming out to world oceans
+      const caBounds = L.latLngBounds([[27.0, 32.0], [58.0, 86.0]]);
+      const tl = isDesktop() ? p.tl : [10, $('#topbar').getBoundingClientRect().bottom + 4];
+      const br = isDesktop() ? p.br : [10, sheetH + 4];
+      const opts = { paddingTopLeft: tl, paddingBottomRight: br, maxZoom: isDesktop() ? 4 : 3.5 };
       if (animate) map.flyToBounds(caBounds, { ...opts, duration: 0.6, easeLinearity: 0.25 });
       else map.fitBounds(caBounds, { ...opts, animate: false });
       return;
@@ -1303,7 +1305,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     const st = statusOf(b);
     const dist = d != null ? d : (state.me ? distKm(state.me, b) : null);
     const metaParts = [b.kind, (state.city === 'all' || d != null) ? b.city : null, dist != null ? fmtDist(dist) : null];
-    if (state.country === 'all') metaParts.push(`${COUNTRY_FLAGS[b.countryCode] || '🌍'} ${b.countryCode}`);
+    if (state.country === 'all') metaParts.push(b.countryCode);
     const meta = metaParts.filter(Boolean).join(' · ');
     const targetId = resolveBookingTargetId(b);
     const partner = isPartnerTenant(b);
@@ -2075,48 +2077,55 @@ body.dragging .map-ctrls{transition:opacity .2s}
     apply(true, false);
   }
 
-  // Auto-load lazy country catalogs in background when panning/zooming over them in "All Countries" mode
+  // Auto-load lazy country catalogs in background on initial open and when panning/zooming in "All Countries" mode
   let _vpLoadTimer = null;
   let _vpLoading = false;
+  async function loadVisibleLazyCountries(forceAll = false) {
+    if (_vpLoading || state.country !== 'all') return;
+    const loader = window.BarberCatalogLoader;
+    if (!loader || !loader.LAZY_COUNTRIES) return;
+    const b = map.getBounds();
+    const s = b.getSouth(), w = b.getWest(), n = b.getNorth(), e = b.getEast();
+    const toLoad = [];
+    for (const cc of Object.keys(loader.LAZY_COUNTRIES)) {
+      if (loader.isLoaded(cc)) continue;
+      if (forceAll) {
+        toLoad.push(cc);
+        continue;
+      }
+      const bb = loader.LAZY_COUNTRIES[cc].bbox;
+      if (!bb) continue;
+      if (bb[2] >= s && bb[0] <= n && bb[3] >= w && bb[1] <= e) {
+        toLoad.push(cc);
+      }
+    }
+    if (!toLoad.length) return;
+    _vpLoading = true;
+    try {
+      const results = await Promise.allSettled(toLoad.map(cc => loader.loadCountry(cc)));
+      if (results.some(r => r.status === 'fulfilled' && r.value)) {
+        buildCatalogData();
+        renderCityChips();
+        if (state.country === 'all' && state.city === 'all' && !state.q && state.f.size === 0) {
+          current = filtered();
+          renderList(current);
+          addNewMarkersIncremental(current);
+        } else {
+          apply(false, false);
+        }
+      }
+    } finally {
+      _vpLoading = false;
+    }
+  }
   map.on('moveend', () => {
     if (state.country !== 'all') return;
     clearTimeout(_vpLoadTimer);
-    _vpLoadTimer = setTimeout(async () => {
-      if (_vpLoading || state.country !== 'all') return;
-      const loader = window.BarberCatalogLoader;
-      if (!loader || !loader.LAZY_COUNTRIES) return;
-      const b = map.getBounds();
-      const s = b.getSouth(), w = b.getWest(), n = b.getNorth(), e = b.getEast();
-      const toLoad = [];
-      for (const cc of Object.keys(loader.LAZY_COUNTRIES)) {
-        if (loader.isLoaded(cc)) continue;
-        const bb = loader.LAZY_COUNTRIES[cc].bbox;
-        if (!bb) continue;
-        // [minLat, minLon, maxLat, maxLon] intersects map bounds
-        if (bb[2] >= s && bb[0] <= n && bb[3] >= w && bb[1] <= e) {
-          toLoad.push(cc);
-        }
-      }
-      if (!toLoad.length) return;
-      _vpLoading = true;
-      try {
-        const results = await Promise.allSettled(toLoad.map(cc => loader.loadCountry(cc)));
-        if (results.some(r => r.status === 'fulfilled' && r.value)) {
-          buildCatalogData();
-          renderCityChips();
-          if (state.country === 'all' && state.city === 'all' && !state.q && state.f.size === 0) {
-            current = filtered();
-            renderList(current);
-            addNewMarkersIncremental(current);
-          } else {
-            apply(false, false);
-          }
-        }
-      } finally {
-        _vpLoading = false;
-      }
-    }, 280);
+    _vpLoadTimer = setTimeout(() => loadVisibleLazyCountries(false), 220);
   });
+  if (state.country === 'all' && !hashId && !lazyTarget) {
+    setTimeout(() => loadVisibleLazyCountries(true), 80);
+  }
 
   // Sync remote custom map locations and tenant bindings from Firebase in background
   window.addEventListener('barber-favorites-changed', () => {
