@@ -78,36 +78,33 @@ a{color:inherit}
 .pin.solo{background:rgba(28,28,30,.92);color:#fff;border:1.5px solid #fbbf24;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 16px rgba(0,0,0,.40)}
 .pin.solo .pr{color:#fbbf24}
 .pin.solo.sel{background:var(--burgundy);border-color:#fff}
-/* ---------- Liquid Glass cluster capsules & smooth spring motion ---------- */
+/* ---------- 3D Barbershop cluster landmarks & smooth spring motion ---------- */
 @keyframes clPopIn{
-  0%{opacity:0;transform:translate(-50%,-50%) scale(.78)}
-  100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  0%{opacity:0;transform:translate(-50%,-72%) scale(.72)}
+  100%{opacity:1;transform:translate(-50%,-72%) scale(1)}
 }
 .cl-wrap{overflow:visible!important}
-.cl{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;gap:4px;
-  border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.02em;cursor:pointer;
-  -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);
-  animation:clPopIn .24s cubic-bezier(.22,1,.36,1) both;
-  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,background .2s ease;
-  user-select:none;-webkit-tap-highlight-color:transparent}
-.cl-dot{width:5px;height:5px;border-radius:50%;flex:none;background:#dc2626;box-shadow:0 0 0 2px rgba(220,38,38,.20)}
-.cl-sm{height:22px;padding:0 8px;font-size:11px;color:#18181b;
-  background:rgba(255,255,255,.74);border:1px solid rgba(220,38,38,.18);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.88),0 3px 10px rgba(15,23,42,.10)}
-.cl-md{height:25px;padding:0 9px;font-size:11.5px;color:#991b1b;
-  background:rgba(254,242,242,.78);border:1px solid rgba(220,38,38,.30);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.88),0 4px 12px rgba(220,38,38,.14)}
-.cl-md .cl-dot{background:#dc2626;box-shadow:0 0 0 2px rgba(220,38,38,.22)}
-.cl-lg{height:28px;padding:0 10px;font-size:12px;color:#fff;
-  background:linear-gradient(135deg,rgba(220,38,38,.78) 0%,rgba(153,27,27,.82) 100%);
-  border:1px solid rgba(255,255,255,.46);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(185,28,28,.28)}
-.cl-lg .cl-dot{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.28)}
-.cl:hover{transform:translate(-50%,-50%) translateY(-2px) scale(1.06)}
-.cl-sm:hover{background:rgba(255,255,255,.88);box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(220,38,38,.16)}
-.cl-md:hover{background:rgba(254,242,242,.92);box-shadow:inset 0 1px 0 #fff,0 7px 18px rgba(220,38,38,.22)}
-.cl-lg:hover{background:linear-gradient(135deg,rgba(220,38,38,.90) 0%,rgba(153,27,27,.92) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 8px 22px rgba(185,28,28,.36)}
-.cl:active{transform:translate(-50%,-50%) scale(.93);transition-duration:.08s}
+.cl{position:absolute;left:0;top:0;transform:translate(-50%,-72%);display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;animation:clPopIn .26s cubic-bezier(.22,1,.36,1) both;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),filter .22s ease;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.40));
+  user-select:none;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0}
+.cl-img{display:block;pointer-events:none;-webkit-user-drag:none;object-fit:contain}
+.cl-sm .cl-img{width:36px;height:36px}
+.cl-md .cl-img{width:42px;height:42px}
+.cl-lg .cl-img{width:48px;height:48px}
+.cl-badge{position:absolute;top:-4px;right:-7px;height:18px;min-width:18px;padding:0 5px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+  font-size:10px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;
+  color:#fff;-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 3px 8px rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.30)}
+.cl-sm .cl-badge{background:rgba(28,28,30,.86)}
+.cl-md .cl-badge{background:rgba(185,28,28,.90)}
+.cl-lg .cl-badge{height:20px;min-width:22px;padding:0 6px;font-size:10.5px;
+  background:linear-gradient(135deg,rgba(239,68,68,.95) 0%,rgba(153,27,27,.96) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 4px 12px rgba(185,28,28,.45)}
+.cl:hover{transform:translate(-50%,-72%) translateY(-4px) scale(1.12);filter:drop-shadow(0 12px 16px rgba(0,0,0,.52))}
+.cl:active{transform:translate(-50%,-72%) scale(.92);transition-duration:.08s}
 
 /* Match Leaflet zoom buttons to Liquid Glass controls */
 .leaflet-control-zoom{border:0!important;box-shadow:none!important;margin-top:12px!important;margin-right:12px!important;display:flex;flex-direction:column;gap:6px}
@@ -1041,9 +1038,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
     iconCreateFunction: c => {
       const n = c.getChildCount();
       const tier = n < 20 ? 'cl-sm' : n < 200 ? 'cl-md' : 'cl-lg';
-      const dot = '<span class="cl-dot" aria-hidden="true"></span>';
       return L.divIcon({
-        html: `<div class="cl ${tier}" title="${n} барбершопов">${dot}<span>${fmtClusterCount(n)}</span></div>`,
+        html: `<div class="cl ${tier}" title="${n} барбершопов"><img class="cl-img" src="assets/barbershop-3d-pin.png?v=1" alt="" draggable="false" decoding="async"><span class="cl-badge">${fmtClusterCount(n)}</span></div>`,
         className: 'cl-wrap',
         iconSize: [0, 0]
       });
