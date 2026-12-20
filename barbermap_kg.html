@@ -378,13 +378,13 @@ body.dragging .map-ctrls{transition:opacity .2s}
     </label>
     <div class="chips-wrap" style="margin-bottom: 2px;">
       <div class="chips" id="countryChips" role="group" aria-label="Страны" style="gap: 6px;">
-        <button type="button" class="chip on" data-country="all" title="Все страны" aria-label="Все страны">
-          <svg class="flag-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-          <small id="cntAll">13925</small>
-        </button>
-        <button type="button" class="chip" data-country="KG" title="Кыргызстан" aria-label="Кыргызстан">
+        <button type="button" class="chip on" data-country="KG" title="Кыргызстан" aria-label="Кыргызстан">
           <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#E8112D"/><circle cx="12" cy="8" r="3.6" fill="none" stroke="#FFEF00" stroke-width="1.4" stroke-dasharray="1.1 1.1"/><circle cx="12" cy="8" r="2.2" fill="#E8112D" stroke="#FFEF00" stroke-width="1"/><path d="M10.4 7.2c1 .5 2.2.5 3.2 0M10.4 8.8c1-.5 2.2-.5 3.2 0" stroke="#FFEF00" stroke-width=".6" fill="none"/></svg>
           <small id="cntKG">485</small>
+        </button>
+        <button type="button" class="chip" data-country="all" title="Все страны" aria-label="Все страны">
+          <svg class="flag-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <small id="cntAll">13925</small>
         </button>
         <button type="button" class="chip" data-country="UZ" title="Узбекистан" aria-label="Узбекистан">
           <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#0099B5"/><rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/><rect y="10.67" width="24" height="5.33" fill="#1EB53A"/><rect y="4.9" width="24" height=".7" fill="#CE1126"/><rect y="10.4" width="24" height=".7" fill="#CE1126"/><circle cx="4.3" cy="2.6" r="1.4" fill="#FFFFFF"/><circle cx="4.9" cy="2.6" r="1.2" fill="#0099B5"/><circle cx="7.3" cy="1.8" r=".4" fill="#FFFFFF"/><circle cx="8.6" cy="1.8" r=".4" fill="#FFFFFF"/><circle cx="7.3" cy="3.1" r=".4" fill="#FFFFFF"/><circle cx="8.6" cy="3.1" r=".4" fill="#FFFFFF"/><circle cx="9.9" cy="3.1" r=".4" fill="#FFFFFF"/></svg>
@@ -949,7 +949,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
   buildCatalogData();
 
-  const state = { country: 'all', city: 'all', q: '', f: new Set(), sort: 'rec', sel: null, me: null, view: 'list' };
+  const state = { country: 'KG', city: 'all', q: '', f: new Set(), sort: 'rec', sel: null, me: null, view: 'list' };
   let current = [];
 
   /* ================= map ================= */
@@ -958,7 +958,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     zoomSnap: 0.5, zoomDelta: 0.75, wheelPxPerZoomLevel: 90, wheelDebounceTime: 40,
     zoomAnimation: true, fadeAnimation: true, markerZoomAnimation: true,
     inertiaDeceleration: 2400
-  }).setView([45.5, 60.0], 3.5);
+  }).setView([41.4, 74.7], 6.5);
   L.control.zoom({ position: 'topright' }).addTo(map);
 
   /* 2GIS coverage bounding boxes (major cities with official 2GIS detailed raster tiles) */
@@ -1736,17 +1736,17 @@ body.dragging .map-ctrls{transition:opacity .2s}
     renderCityChips();
     if (state.view === 'detail') closeDetail();
     apply(true);
-    if (country === 'UZ') {
+    if (country === 'all') {
+      loadVisibleLazyCountries(true);
+    } else if (country === 'UZ') {
       focusOn(41.311, 69.279, 11);
     } else if (country === 'KG') {
-      focusOn(42.876, 74.588, 12);
+      focusOn(41.4, 74.7, isDesktop() ? 7 : 6.5);
     } else if (country === 'KZ') {
       focusOn(43.238, 76.889, 11);
     } else if (loader && loader.LAZY_COUNTRIES && loader.LAZY_COUNTRIES[country]) {
       const ctr = loader.LAZY_COUNTRIES[country].center;
       focusOn(ctr[0], ctr[1], ctr[2]);
-    } else {
-      focusOn(42.1, 71.8, isDesktop() ? 6 : 5);
     }
   });
 
@@ -2037,6 +2037,15 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
   const hashId = decodeURIComponent(location.hash.slice(1));
   const paramCountry = (urlParams.get('country') || '').trim().toUpperCase();
+  if (paramCountry === 'ALL') {
+    state.country = 'all';
+    document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.toggle('on', c.dataset.country === 'all'));
+    renderCityChips();
+  } else if (paramCountry === 'KG' || paramCountry === 'UZ' || paramCountry === 'KZ') {
+    state.country = paramCountry;
+    document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.toggle('on', c.dataset.country === paramCountry));
+    renderCityChips();
+  }
   const paramShop = (urlParams.get('shop') || '').trim();
   const lazyTarget = (() => {
     const loader = window.BarberCatalogLoader;
