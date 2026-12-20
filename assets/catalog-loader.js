@@ -46,9 +46,9 @@ window.BarberCatalogLoader = (function() {
     },
     RU: {
       code: 'RU',
-      file: 'barbershops_ru.js?v=1',
+      file: 'barbershops_ru.js?v=2',
       varName: 'BARBERSHOPS_RU_DATA',
-      count: 238,
+      count: 539,
       flag: '🇷🇺',
       countryName: 'Россия',
       utcOffset: 3,

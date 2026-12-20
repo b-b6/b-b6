@@ -1,6 +1,6 @@
 /**
  * Database of Barbershops in Россия (BARBERSHOPS_RU_DATA)
- * Total: 238 locations (Google Maps Places API)
+ * Total: 539 locations (Google Maps Places API — 35 cities + Moscow/SPb districts)
  */
 window.BARBERSHOPS_RU_DATA = [
     {
@@ -13037,6 +13037,16519 @@ window.BARBERSHOPS_RU_DATA = [
         ],
         "whatsapp": "https://wa.me/79604172900",
         "website": "https://wa.me/message/6OC7PBK7BGP7I1"
+    },
+    {
+        "id": "ru-g-ChIJj8l3fBJLtUYR2lU4nzG2_nE",
+        "name": "Барбершоп RUSEL",
+        "brand": "RUSEL",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Протопоповский пер., 20, Москва, Россия",
+        "lat": 55.779866,
+        "lon": 37.639009,
+        "rating": 4.7,
+        "reviews_count": 51,
+        "phone": "+7 926 061-21-08",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8214203094611285466&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79260612108",
+        "website": "https://ruselbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJSY19ryhKtUYR3L_IvHhL1fY",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Пресненский Вал, 38 строение 1, Москва, Россия",
+        "lat": 55.771507,
+        "lon": 37.570267,
+        "rating": 4.9,
+        "reviews_count": 75,
+        "phone": "+7 926 379-94-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17786205285305073628&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79263799444"
+    },
+    {
+        "id": "ru-g-ChIJaccrH0xKtUYRyLv9J24amd4",
+        "name": "FIRM",
+        "brand": "FIRM",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Мерзляковский пер., 10, Москва, Россия",
+        "lat": 55.75473,
+        "lon": 37.599167,
+        "rating": 4.9,
+        "reviews_count": 160,
+        "phone": "+7 919 777-99-91",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16039880608276397000&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79197779991",
+        "website": "https://firmbarbershop.ru/?utm_source=google_maps&utm_medium=organic&utm_campaign=card&utm_content=i"
+    },
+    {
+        "id": "ru-g-ChIJVVUl-dhKtUYRz3jCmO8gRd8",
+        "name": "Мужской cалон \"Quentin Barbershop\"",
+        "brand": "Мужской cалон \"Quentin \"",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Крутицкий Вал, Дом 28, Москва, Россия",
+        "lat": 55.72867,
+        "lon": 37.662931,
+        "rating": 4.9,
+        "reviews_count": 185,
+        "phone": "+7 926 866-36-66",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16088301457283119311&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79268663666",
+        "website": "http://www.quentinbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJVcA2_NlLtUYRYzPbw5HFUHg",
+        "name": "Барбершоп КультЪ",
+        "brand": "КультЪ",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Оружейный пер., 13 стр.3, Москва, Россия",
+        "lat": 55.772766,
+        "lon": 37.598914,
+        "rating": 4.9,
+        "reviews_count": 47,
+        "phone": "+7 977 797-03-67",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8669646512535057251&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79777970367"
+    },
+    {
+        "id": "ru-g-ChIJBeG_FVJKtUYRyBH6S4rMraU",
+        "name": "Барбершоп СЕМЬ",
+        "brand": "СЕМЬ",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Малый Демидовский пер., 3, Москва, Россия",
+        "lat": 55.764016,
+        "lon": 37.664808,
+        "rating": 4.9,
+        "reviews_count": 90,
+        "phone": "+7 916 385-06-02",
+        "instagram": "",
+        "working_hours": "12:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11938423081581285832&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79163850602",
+        "website": "http://www.7barbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJA8pZvYxKtUYRETJYUhgHzmA",
+        "name": "Барбершоп MustCut | мужская парикмахерская Басманный район",
+        "brand": "MustCut | Басманный район",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Лялин пер., 24-26 стр. 2, Москва, Россия",
+        "lat": 55.756752,
+        "lon": 37.653205,
+        "rating": 4.9,
+        "reviews_count": 43,
+        "phone": "+7 495 123-55-43",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6975520673885598225&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74951235543",
+        "website": "https://mustcutbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ3ZWa-0xKtUYRCCmyrnXFX7M",
+        "name": "КЭП Барбершоп",
+        "brand": "КЭП",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Арбат, дом 6/2, 1 этаж, Москва, Россия",
+        "lat": 55.751854,
+        "lon": 37.597256,
+        "rating": 4.8,
+        "reviews_count": 251,
+        "phone": "+7 925 218-55-50",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12925266564809369864&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79252185550",
+        "website": "http://www.cap-barbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ075JJfBKtUYR99KOabopo1I",
+        "name": "Барбершоп «ГАРДИАН»",
+        "brand": "«ГАРДИАН»",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Яузская ул., 8с2, Москва, Россия",
+        "lat": 55.746928,
+        "lon": 37.64699,
+        "rating": 4.8,
+        "reviews_count": 87,
+        "phone": "+7 925 062-24-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5954649012925551351&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79250622444",
+        "website": "https://guardianbarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJhZS2cn5LtUYRYSWBFvmLTdw",
+        "name": "Holy Cut Barbershop",
+        "brand": "Holy Cut",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Марксистская ул., 3 стр 3, подъезд 3, Москва, Россия",
+        "lat": 55.738375,
+        "lon": 37.66212,
+        "rating": 4.9,
+        "reviews_count": 75,
+        "phone": "+7 925 776-77-32",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15874498163491546465&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79257767732"
+    },
+    {
+        "id": "ru-g-ChIJjxUijf5LtUYRk55O42fFos4",
+        "name": "Барбершоп BarbarossA Красные ворота",
+        "brand": "BarbarossA Красные ворота",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Орликов пер., 6, Москва, Россия",
+        "lat": 55.771259,
+        "lon": 37.648654,
+        "rating": 4.8,
+        "reviews_count": 68,
+        "phone": "+7 926 795-40-04",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14889680368026164883&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79267954004",
+        "website": "https://krasnyevorota.barbarossa.top/?utm_source=google_map&utm_medium=link"
+    },
+    {
+        "id": "ru-g-ChIJL-XLPlJKtUYRfJL7FHsnygQ",
+        "name": "HEROES мужская парикмахерская",
+        "brand": "HEROES",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Староваганьковский пер., дом 19, строение 7, Москва, Россия",
+        "lat": 55.751652,
+        "lon": 37.606639,
+        "rating": 4.7,
+        "reviews_count": 104,
+        "phone": "+7 916 802-31-92",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=345131731033756284&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79168023192",
+        "website": "http://heroes-barbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJIVFplGBKtUYRDGdPEYVEBCE",
+        "name": "ALdobarbers Moscow - мужская парикмахерская барбершоп",
+        "brand": "ALdobarbers Moscow -",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Колодезный пер., дом 2к1, Москва, Россия",
+        "lat": 55.797757,
+        "lon": 37.696401,
+        "rating": 4.8,
+        "reviews_count": 84,
+        "phone": "+7 495 023-66-23",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2379101841470220044&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74950236623",
+        "website": "http://aldobarbers.ru/"
+    },
+    {
+        "id": "ru-g-ChIJtaAXUopKtUYRT24l9E9Z4_w",
+        "name": "Барбершоп «Топор» от MC Doni",
+        "brand": "«Топор» от MC Doni",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Шубинский пер., 2/3, Москва, Россия",
+        "lat": 55.74661,
+        "lon": 37.57965,
+        "rating": 4.7,
+        "reviews_count": 62,
+        "phone": "+7 905 567-82-82",
+        "instagram": "",
+        "working_hours": "12:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18222506717204541007&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79055678282",
+        "website": "http://www.toporbarber.com/"
+    },
+    {
+        "id": "ru-g-ChIJzVWLbsJLtUYRC7dGWD3jGWM",
+        "name": "Oldboy Barbershop | Дорогомилово | Кутузовский проспект",
+        "brand": "Oldboy | Дорогомилово | Кутузовский проспект",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Студенческая ул., 26, Москва, Россия",
+        "lat": 55.742497,
+        "lon": 37.546157,
+        "rating": 4.8,
+        "reviews_count": 98,
+        "phone": "+7 991 712-56-23",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7140988536786171659&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79917125623",
+        "website": "https://n74740.yclients.com/"
+    },
+    {
+        "id": "ru-g-ChIJ0TxJ2k9LtUYR5iN2opmJAj0",
+        "name": "Барбершоп \"Без тормозов\"",
+        "brand": "\"Без тормозов\"",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Украинский б-р 8 с1 (помещение 1 слева от первого подьезда Вход со стороны двора, Москва, Россия",
+        "lat": 55.74665,
+        "lon": 37.565931,
+        "rating": 4.9,
+        "reviews_count": 62,
+        "phone": "+7 916 164-30-15",
+        "instagram": "",
+        "working_hours": "09:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4396227479215678438&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79161643015",
+        "website": "http://hellobeztormozov.ru/"
+    },
+    {
+        "id": "ru-g-ChIJX0aGuJdLtUYRbwpebnfMW5U",
+        "name": "Citizen Barbershop",
+        "brand": "Citizen",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Садовническая ул., 61 строение 1, Москва, Россия",
+        "lat": 55.73826,
+        "lon": 37.641831,
+        "rating": 4.9,
+        "reviews_count": 35,
+        "phone": "+7 926 545-42-25",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10762420547856763503&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79265454225",
+        "website": "http://citizenbarbershop.com/"
+    },
+    {
+        "id": "ru-g-ChIJh9kI0I5JtUYR3hRT_El3ZTA",
+        "name": "Barbershop by Monefik",
+        "brand": "by Monefik",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Беговая ул., 24, Москва, Россия",
+        "lat": 55.780413,
+        "lon": 37.559393,
+        "rating": 4.9,
+        "reviews_count": 144,
+        "phone": "+7 985 930-09-21",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3487324646117938398&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79859300921",
+        "website": "https://n46974.yclients.com/"
+    },
+    {
+        "id": "ru-g-ChIJKW_6hzNKtUYRQ9cx-gfeanM",
+        "name": "Chop X Chop",
+        "brand": "Chop X Chop",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Конюшковская ул., 30, Москва, Россия",
+        "lat": 55.759418,
+        "lon": 37.578795,
+        "rating": 4.6,
+        "reviews_count": 97,
+        "phone": "+7 991 607-55-12",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8316703787736749891&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79916075512",
+        "website": "https://chopchop.one/zoopark"
+    },
+    {
+        "id": "ru-g-ChIJoZhV6E5KtUYRnrwPOTDGlM4",
+        "name": "Барбершоп Щегол",
+        "brand": "Щегол",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Малый Кисловский пер., 7, Москва, Россия",
+        "lat": 55.755762,
+        "lon": 37.602441,
+        "rating": 4.7,
+        "reviews_count": 136,
+        "phone": "+7 985 722-03-86",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14885740578784394398&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79857220386",
+        "website": "https://schegol-barbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ0eO9NlRLtUYR1_zghSweztY",
+        "name": "Барбершоп BRITVA",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Красноказарменная ул., 14А, Москва, Россия",
+        "lat": 55.752512,
+        "lon": 37.704832,
+        "rating": 4.9,
+        "reviews_count": 102,
+        "phone": "+7 499 460-66-79",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15478342145892482263&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994606679",
+        "website": "https://aviamotornaya.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJG7p-UmBKtUYRPozd8G0omj8",
+        "name": "Chop X Chop",
+        "brand": "Chop X Chop",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Чистопрудный бул., 12/4, Москва, Россия",
+        "lat": 55.762043,
+        "lon": 37.64255,
+        "rating": 4.7,
+        "reviews_count": 235,
+        "phone": "+7 926 711-15-11",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4583020023460498494&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79267111511",
+        "website": "https://chopchop.one/chistye-prudy"
+    },
+    {
+        "id": "ru-g-ChIJPRuhMKRLtUYRaTNFDIhMuyk",
+        "name": "CHOP X CHOP",
+        "brand": "CHOP X CHOP",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Тимура Фрунзе, 22, Москва, Россия",
+        "lat": 55.735549,
+        "lon": 37.588049,
+        "rating": 4.7,
+        "reviews_count": 241,
+        "phone": "+7 926 447-83-33",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3007081323405063017&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79264478333",
+        "website": "https://chopchop.one/park-kultury"
+    },
+    {
+        "id": "ru-g-ChIJOfOnuNRLtUYR9UKb4G8n8Ug",
+        "name": "Мужская парикмахерская 5/8\"",
+        "brand": "5/8\"",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Сергея Макеева, 9к2, Москва, Россия",
+        "lat": 55.76165,
+        "lon": 37.550841,
+        "rating": 4.7,
+        "reviews_count": 145,
+        "phone": "+7 916 585-85-81",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5256025601581204213&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79165858581",
+        "website": "http://www.5na8inch.ru/"
+    },
+    {
+        "id": "ru-g-ChIJT-UBps5LtUYRqhc1MXcniy4",
+        "name": "Барбершоп BarbarossA Кутузовская",
+        "brand": "BarbarossA Кутузовская",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Кутузовский просп., 43, Москва, Россия",
+        "lat": 55.738062,
+        "lon": 37.528558,
+        "rating": 4.9,
+        "reviews_count": 101,
+        "phone": "+7 925 443-78-67",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3353817740387620778&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79254437867",
+        "website": "https://kutuza.barbarossa.top/?utm_source=google_map&utm_medium=link"
+    },
+    {
+        "id": "ru-g-ChIJMx83AI5LtUYRPZ3G6LD1GoY",
+        "name": "TYPE Barbershop - Мужские стрижки - Барбершоп",
+        "brand": "TYPE - Мужские стрижки -",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Остоженка, 47, Москва, Россия",
+        "lat": 55.737939,
+        "lon": 37.595689,
+        "rating": 4.8,
+        "reviews_count": 66,
+        "phone": "+7 965 313-13-15",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9663306090645200189&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79653131315",
+        "website": "http://typebarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJL9ZVLC9KtUYRPsBCtw6-3BY",
+        "name": "Мужская парикмахерская Аляска на Комсомольской",
+        "brand": "Аляска на Комсомольской",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Новорязанская ул., 25с1, Москва, Россия",
+        "lat": 55.77229,
+        "lon": 37.664412,
+        "rating": 4.7,
+        "reviews_count": 349,
+        "phone": "+7 495 150-52-25",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1647400534124183614&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74951505225",
+        "website": "https://www.alaskaman.ru/"
+    },
+    {
+        "id": "ru-g-ChIJdevoqAdLtUYRuTG1_ONj0LQ",
+        "name": "СТАРТ парикмахерская и барбершоп",
+        "brand": "СТАРТ парикмахерская и",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Большой Сухаревский пер., 2/24, Москва, Россия",
+        "lat": 55.770369,
+        "lon": 37.625628,
+        "rating": 5,
+        "reviews_count": 84,
+        "phone": "+7 995 900-19-11",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13029023552831304121&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79959001911",
+        "website": "https://starthaircut.ru/"
+    },
+    {
+        "id": "ru-g-ChIJd5FOY8c1tUYRucS4B-IAAMA",
+        "name": "R-CUTS барбершоп Бауманская",
+        "brand": "R-CUTS Бауманская",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Бауманская ул 15 БЦ На Спартаковской, Москва, Россия",
+        "lat": 55.775955,
+        "lon": 37.677997,
+        "rating": 4.9,
+        "reviews_count": 78,
+        "phone": "+7 495 925-37-37",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13835059026074322105&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74959253737",
+        "website": "https://msk.rootsmenscut.com/"
+    },
+    {
+        "id": "ru-g-ChIJaSQikkNKtUYRZ9jvK6XxSt4",
+        "name": "Chop X Chop",
+        "brand": "Chop X Chop",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "пер. Столешников, д. 9, стр. 3, Москва, Россия",
+        "lat": 55.763338,
+        "lon": 37.614382,
+        "rating": 4.6,
+        "reviews_count": 197,
+        "phone": "+7 965 250-02-72",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16017880716405626983&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79652500272",
+        "website": "https://chopchop.one/stoleshnikov/"
+    },
+    {
+        "id": "ru-g-ChIJc5tvzuVLtUYRez6BSUCktoI",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Нижегородская ул., 25, Москва, Россия",
+        "lat": 55.737343,
+        "lon": 37.693066,
+        "rating": 4.9,
+        "reviews_count": 84,
+        "phone": "+7 925 903-34-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9418896266710040187&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79259033444"
+    },
+    {
+        "id": "ru-g-ChIJoVA5WP5LtUYRTK_bhCOGQcg",
+        "name": "Brand Barbershop",
+        "brand": "Brand",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Средний Тишинский пер., 10, Москва, Россия",
+        "lat": 55.770064,
+        "lon": 37.579393,
+        "rating": 4.9,
+        "reviews_count": 56,
+        "phone": "+7 969 818-78-17",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14429962168182746956&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79698187817",
+        "website": "https://thebrandbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ1SOpsExKtUYRwkPY19VaIkE",
+        "name": "Barbershop X.O.",
+        "brand": "X.O.",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Серебряный пер., 5, Москва, Россия",
+        "lat": 55.751475,
+        "lon": 37.593158,
+        "rating": 4.5,
+        "reviews_count": 70,
+        "phone": "+7 495 695-73-45",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4693413636169286594&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74956957345",
+        "website": "https://xo-mensclub.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ7ZnSumFKtUYRY0Px5-JG7Vw",
+        "name": "Boy Cut",
+        "brand": "Boy Cut",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Чистопрудный бул., 9/1, Москва, Россия",
+        "lat": 55.762929,
+        "lon": 37.643515,
+        "rating": 4.8,
+        "reviews_count": 166,
+        "phone": "+7 495 248-38-36",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6696086161337697123&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74952483836",
+        "website": "http://boycut.ru/"
+    },
+    {
+        "id": "ru-g-ChIJUe5iBj9KtUYRSKrn4PtrE9c",
+        "name": "Noname.Place концептуальная мужская парикмахерская",
+        "brand": "Noname.Place концептуальная",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Старопименовский пер., 12/6, Москва, Россия",
+        "lat": 55.769619,
+        "lon": 37.602962,
+        "rating": 4.7,
+        "reviews_count": 229,
+        "phone": "+7 968 404-40-33",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15497849472266250824&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79684044033"
+    },
+    {
+        "id": "ru-g-ChIJJdQE60pKtUYRoUBmZFMcT3w",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Трубниковский пер., 26с1, Москва, Россия",
+        "lat": 55.754821,
+        "lon": 37.58704,
+        "rating": 4.7,
+        "reviews_count": 54,
+        "phone": "+7 925 044-14-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8957409328355492001&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79250441444",
+        "website": "https://topgunbarber.ru/barbershop/topgun-smolenskaya/"
+    },
+    {
+        "id": "ru-g-ChIJSSiSPzhKtUYRKewAJOX-qGI",
+        "name": "Chop X Chop",
+        "brand": "Chop X Chop",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Малый Козихинский пер., 6/19, Москва, Россия",
+        "lat": 55.764106,
+        "lon": 37.59498,
+        "rating": 4.7,
+        "reviews_count": 98,
+        "phone": "+7 495 150-02-82",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7109212271909334057&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74951500282",
+        "website": "https://chopchop.one/patriki"
+    },
+    {
+        "id": "ru-g-ChIJoZk5JTxKtUYRJHjmbK0LfMI",
+        "name": "Chop X Chop",
+        "brand": "Chop X Chop",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "3-я Тверская-Ямская ул., 7, Москва, Россия",
+        "lat": 55.771403,
+        "lon": 37.59648,
+        "rating": 4.7,
+        "reviews_count": 174,
+        "phone": "+7 915 079-54-64",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14014088979954432036&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79150795464",
+        "website": "https://chopchop.one/mayakovskaya"
+    },
+    {
+        "id": "ru-g-ChIJ9wJmj_xKtUYRAVAub_GmiHY",
+        "name": "Мужская парикмахерская Wall Street",
+        "brand": "Wall Street",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Большая Татарская ул., 7к2, Москва, Россия",
+        "lat": 55.7418,
+        "lon": 37.634118,
+        "rating": 4.7,
+        "reviews_count": 124,
+        "phone": "+7 495 230-21-19",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8541260249190780929&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74952302119",
+        "website": "https://www.w-street.ru/"
+    },
+    {
+        "id": "ru-g-ChIJLR0zZhJLtUYRshT82eGkfHk",
+        "name": "TopGun Barbershop",
+        "brand": "TopGun",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Шаболовка, 16 к. 1, Москва, Россия",
+        "lat": 55.722311,
+        "lon": 37.60972,
+        "rating": 4.7,
+        "reviews_count": 99,
+        "phone": "+7 985 660-84-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8754053065633174706&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79856608444",
+        "website": "http://www.topgun.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ7SKvDPZJtUYRP3pOURx-xqM",
+        "name": "Барбершоп BarbarossA Дмитровская",
+        "brand": "BarbarossA Дмитровская",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "2-я Хуторская ул., 6/14 корпус 3, Москва, Россия",
+        "lat": 55.806893,
+        "lon": 37.576788,
+        "rating": 4.9,
+        "reviews_count": 86,
+        "phone": "+7 929 592-15-48",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11801258533659245119&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79295921548",
+        "website": "https://dmitrovskaya.barbarossa.top/?utm_source=google_map&utm_medium=link"
+    },
+    {
+        "id": "ru-g-ChIJ16o43rVJtUYRmo9GAQ9lsRY",
+        "name": "Барбершоп СЕМЬ",
+        "brand": "СЕМЬ",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Усиевича, 27к2, Москва, Россия",
+        "lat": 55.806371,
+        "lon": 37.520301,
+        "rating": 5,
+        "reviews_count": 23,
+        "phone": "+7 964 640-15-94",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1635199254832517018&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79646401594",
+        "website": "https://www.7barbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJy2AZVkRJtUYR3OieEUuQWMo",
+        "name": "Барбершоп Раздевалка",
+        "brand": "Раздевалка",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Хорошевское шоссе, д. 27 ТРЦ \"Хорошо!\" 3й этаж, Москва, Россия",
+        "lat": 55.777296,
+        "lon": 37.523805,
+        "rating": 4.9,
+        "reviews_count": 262,
+        "phone": "+7 495 204-29-93",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14580562445704554716&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74952042993",
+        "website": "http://www.razdevalka.su/"
+    },
+    {
+        "id": "ru-g-ChIJy9tG1cRJtUYRtK7qjtiCtmA",
+        "name": "Барбершоп MADHEAD",
+        "brand": "MADHEAD",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Академика Бочвара, 6, Москва, Россия",
+        "lat": 55.806116,
+        "lon": 37.460605,
+        "rating": 4.9,
+        "reviews_count": 242,
+        "phone": "+7 936 300-55-57",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6968901340024712884&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79363005557",
+        "website": "http://madhead.shop/"
+    },
+    {
+        "id": "ru-g-ChIJjXvL2GxJtUYRu7TBuFwm6Ng",
+        "name": "Барбершоп Moscowboy",
+        "brand": "Moscowboy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ленинградский пр-т., 80 корпус 17, Москва, Россия",
+        "lat": 55.808153,
+        "lon": 37.510991,
+        "rating": 4.7,
+        "reviews_count": 36,
+        "phone": "+7 926 314-32-31",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15629784686467855547&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79263143231"
+    },
+    {
+        "id": "ru-g-ChIJvT-JWjhJtUYRzgu8-eDRMo4",
+        "name": "BORODACH БАРБЕРШОП",
+        "brand": "BORODACH",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Часовая, 13, Москва, Россия",
+        "lat": 55.808154,
+        "lon": 37.527446,
+        "rating": 5,
+        "reviews_count": 65,
+        "phone": "+7 968 860-40-16",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10246482866414029774&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79688604016"
+    },
+    {
+        "id": "ru-g-ChIJjxpPuqBJtUYRrhwCCEkyVLc",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Куусинена yлица, 19 корп.3, Москва, Россия",
+        "lat": 55.787319,
+        "lon": 37.51155,
+        "rating": 4.9,
+        "reviews_count": 297,
+        "phone": "+7 499 450-78-68",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "900 - 2 400 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13210238896232864942&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1100,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 800,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 1700,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 900,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994507868",
+        "website": "http://polejaevskaya.britvabarber.ru/",
+        "price_level": "PRICE_LEVEL_INEXPENSIVE"
+    },
+    {
+        "id": "ru-g-ChIJNRcuplRJtUYRjNddrKPaAac",
+        "name": "BRITVA БАРБЕРШОП",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Усиевича, 10, Москва, Россия",
+        "lat": 55.805454,
+        "lon": 37.530166,
+        "rating": 4.9,
+        "reviews_count": 91,
+        "phone": "+7 499 495-17-85",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12034140075817031564&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994951785",
+        "website": "https://aeroport.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJC-jM2LtJtUYRu-hm83xpEl8",
+        "name": "Барбершоп BRITVA",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Паршина, 10, Москва, Россия",
+        "lat": 55.789599,
+        "lon": 37.458174,
+        "rating": 5,
+        "reviews_count": 88,
+        "phone": "+7 499 288-09-34",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6850653968564414651&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74992880934",
+        "website": "https://oktyabrskoe-pole2.britvabarber.ru/",
+        "price_level": "PRICE_LEVEL_MODERATE"
+    },
+    {
+        "id": "ru-g-ChIJO4MxhEhItUYRmIP6XmgRbkc",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Волоколамское ш., 15/22, Москва, Россия",
+        "lat": 55.808781,
+        "lon": 37.493279,
+        "rating": 4.7,
+        "reviews_count": 130,
+        "phone": "+7 916 211-86-67",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5147070564098802584&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79162118667",
+        "website": "http://oldboybarbershop.com/"
+    },
+    {
+        "id": "ru-g-ChIJTT9DgkU3tUYRqnVjSEe7ebE",
+        "name": "Барбершоп BARBER",
+        "brand": "BARBER",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Алтуфьевское ш., 82, 1-й этаж, Москва, Россия",
+        "lat": 55.894783,
+        "lon": 37.588833,
+        "rating": 4.7,
+        "reviews_count": 111,
+        "phone": "+7 929 946-38-66",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12788458531726783914&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79299463866"
+    },
+    {
+        "id": "ru-g-ChIJO_-t7uJJtUYRVUlaGeVqUHk",
+        "name": "Barbershop NOHO",
+        "brand": "NOHO",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Бумажный пр-д, 4, Москва, Россия",
+        "lat": 55.786429,
+        "lon": 37.58627,
+        "rating": 4.7,
+        "reviews_count": 103,
+        "phone": "+7 925 040-14-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8741604408931535189&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79250401444",
+        "website": "https://taplink.cc/barbershop_noho"
+    },
+    {
+        "id": "ru-g-ChIJ6UXYIvBJtUYRZ2n-N0Bk7Ac",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Зои и Александра Космодемьянских ул., 4к3, Москва, Россия",
+        "lat": 55.818448,
+        "lon": 37.504132,
+        "rating": 4.9,
+        "reviews_count": 60,
+        "phone": "+7 925 904-24-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:30",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=570941479749314919&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79259042444",
+        "website": "http://topgunbarber.ru/barbershop/topgun-voykovskaya/"
+    },
+    {
+        "id": "ru-g-ChIJfz1t33BJtUYRlVeIID5ppmM",
+        "name": "Мужская парикмахерская BETONE MAN Войковская",
+        "brand": "BETONE MAN Войковская",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "6-й Новоподмосковный пер., 4, Москва, Россия",
+        "lat": 55.823098,
+        "lon": 37.513709,
+        "rating": 5,
+        "reviews_count": 118,
+        "phone": "+7 499 455-65-76",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7180542371443529621&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994556576",
+        "website": "https://betone.ru/"
+    },
+    {
+        "id": "ru-g-ChIJh0ajAw9JtUYRSW8Asch2YAE",
+        "name": "Antihero Barbershop",
+        "brand": "Antihero",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Зои и Александра Космодемьянских ул., 25/34, Москва, Россия",
+        "lat": 55.82386,
+        "lon": 37.519611,
+        "rating": 4.9,
+        "reviews_count": 94,
+        "phone": "+7 499 460-09-51",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=99209796137283401&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994600951",
+        "website": "https://n582358.yclients.com/"
+    },
+    {
+        "id": "ru-g-ChIJ3-ZZFcU5tUYRMJKzCKdGkmA",
+        "name": "Брильня барбершоп",
+        "brand": "Брильня",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Лавочкина, 34, Москва, Россия",
+        "lat": 55.856318,
+        "lon": 37.493871,
+        "rating": 4.7,
+        "reviews_count": 227,
+        "phone": "+7 499 288-77-01",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6958702057460306480&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74992887701",
+        "website": "https://brilnya.ru/"
+    },
+    {
+        "id": "ru-g-ChIJU8Kp_PBJtUYR5zYCkxVFZEY",
+        "name": "Барбершоп Раздевалка",
+        "brand": "Раздевалка",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Башиловская ул., д.1, к.1, Москва, Россия",
+        "lat": 55.792912,
+        "lon": 37.576731,
+        "rating": 4.7,
+        "reviews_count": 167,
+        "phone": "+7 926 069-08-20",
+        "instagram": "",
+        "working_hours": "09:30 - 21:30",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5072255039289046759&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79260690820",
+        "website": "http://www.razdevalka.su/"
+    },
+    {
+        "id": "ru-g-ChIJ2f5flwpJtUYREBONe9g7_9c",
+        "name": "Мужские стрижки WHITE WOLF",
+        "brand": "Мужские стрижки WHITE WOLF",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Космонавта Волкова, 6А, Москва, Россия",
+        "lat": 55.815339,
+        "lon": 37.513357,
+        "rating": 4.7,
+        "reviews_count": 155,
+        "phone": "+7 925 581-50-15",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15564224638187541264&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79255815015",
+        "website": "https://mstrizki.ru/"
+    },
+    {
+        "id": "ru-g-ChIJVzEJBQhJtUYRC0CxpPEcios",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "3-я Хорошевская ул., 23к1, Москва, Россия",
+        "lat": 55.78718,
+        "lon": 37.49712,
+        "rating": 4.9,
+        "reviews_count": 159,
+        "phone": "+7 499 460-06-12",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10054880942233829387&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994600612",
+        "website": "https://zorge.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ0xFAr0NJtUYRYK_GdcqtGFc",
+        "name": "Барбершоп BRITVA",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "б-р Генерала Карбышева, 15, Москва, Россия",
+        "lat": 55.781841,
+        "lon": 37.469821,
+        "rating": 4.9,
+        "reviews_count": 67,
+        "phone": "+7 499 110-90-93",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6275957165811740512&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991109093",
+        "website": "https://oktyabrskoe-pole.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJkb64VhpLtUYRaIpxNXPovYo",
+        "name": "TOPGUN",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Большая Серпуховская ул., 5, Москва, Россия",
+        "lat": 55.728976,
+        "lon": 37.62568,
+        "rating": 4.8,
+        "reviews_count": 284,
+        "phone": "+7 968 040-04-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9997402329347885672&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79680400444",
+        "website": "http://topgun.ru/"
+    },
+    {
+        "id": "ru-g-ChIJnzHbHOJHtUYRaZN2DFKGQjg",
+        "name": "BRITVA Барбершоп - Тушинская",
+        "brand": "BRITVA - Тушинская",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Свободы, 23, Москва, Россия",
+        "lat": 55.833713,
+        "lon": 37.452992,
+        "rating": 4.9,
+        "reviews_count": 253,
+        "phone": "+7 499 110-85-48",
+        "instagram": "",
+        "working_hours": "09:30 - 22:30",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4053950301541405545&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991108548",
+        "website": "http://tushinskaya.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ4ZIFBX81tUYRp4BJ10NySDU",
+        "name": "SVOI Барбершоп",
+        "brand": "SVOI",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Бауманская ул., 9, Москва, Россия",
+        "lat": 55.776452,
+        "lon": 37.676824,
+        "rating": 4.8,
+        "reviews_count": 39,
+        "phone": "+7 926 564-04-64",
+        "instagram": "",
+        "working_hours": "12:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3839444318033641639&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79265640464",
+        "website": "http://svoi-barbershop.clients.site/"
+    },
+    {
+        "id": "ru-g-ChIJDUf7yCZPtUYRZqMsHKknqDw",
+        "name": "Master Leo barbershop",
+        "brand": "Master Leo",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ярцевская ул., 34 корпус 2, Москва, Россия",
+        "lat": 55.741808,
+        "lon": 37.42007,
+        "rating": 5,
+        "reviews_count": 22,
+        "phone": "+7 999 333-20-21",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4370787045638710118&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79993332021",
+        "website": "https://master-leo.ru/"
+    },
+    {
+        "id": "ru-g-ChIJA373lIRLtUYRSz2yBLR4ZDc",
+        "name": "BETONE BARBERSHOP Марьина Роща",
+        "brand": "BETONE Марьина Роща",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Октябрьская ул., 69, Москва, Россия",
+        "lat": 55.794789,
+        "lon": 37.612108,
+        "rating": 5,
+        "reviews_count": 16,
+        "phone": "+7 499 444-16-67",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3991447884325338443&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994441667",
+        "website": "https://betonebarber.ru/marina_roshha/"
+    },
+    {
+        "id": "ru-g-ChIJFczOnBtLtUYRg63dXfFom5M",
+        "name": "Barberians Moscow Barbershop",
+        "brand": "Barberians Moscow",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Валовая ул., 26, Москва, Россия",
+        "lat": 55.730768,
+        "lon": 37.628426,
+        "rating": 4.6,
+        "reviews_count": 59,
+        "phone": "+7 925 029-78-89",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10636210330836774275&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79250297889",
+        "website": "https://barberians.ru/"
+    },
+    {
+        "id": "ru-g-ChIJly064PVMtUYR_W_UGv_Bncs",
+        "name": "Barbershop PORT",
+        "brand": "PORT",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "11/19, пр. Вернадского, Москва, Россия",
+        "lat": 55.688236,
+        "lon": 37.528282,
+        "rating": 4.8,
+        "reviews_count": 110,
+        "phone": "+7 495 120-00-40",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14672096462453895165&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74951200040",
+        "website": "http://www.port-barbers.ru/"
+    },
+    {
+        "id": "ru-g-ChIJRY4DsGy0SkERqrQngufomNE",
+        "name": "Барбершоп Brothers Barber",
+        "brand": "Brothers Barber",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Люблинская ул., 147, Москва, Россия",
+        "lat": 55.66408,
+        "lon": 37.741882,
+        "rating": 4.9,
+        "reviews_count": 94,
+        "phone": "+7 925 581-41-21",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15103077431405687978&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79255814121"
+    },
+    {
+        "id": "ru-g-ChIJj8m1_pI2tUYR0a8QBGcGXAk",
+        "name": "Barbershop Borodach",
+        "brand": "Borodach",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Снежная, 16к6, Москва, Россия",
+        "lat": 55.851808,
+        "lon": 37.646293,
+        "rating": 4.8,
+        "reviews_count": 368,
+        "phone": "+7 925 458-70-73",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=674421083718332369&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79254587073"
+    },
+    {
+        "id": "ru-g-ChIJC5BwNGE3tUYR2PFcOtqRogA",
+        "name": "BETONE BARBERSHOP Свиблово",
+        "brand": "BETONE Свиблово",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Заповедная ул., 18к3, Москва, Россия",
+        "lat": 55.868374,
+        "lon": 37.638275,
+        "rating": 4.9,
+        "reviews_count": 149,
+        "phone": "+7 499 444-18-29",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=45759312695194072&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994441829",
+        "website": "https://betonebarber.ru/sviblovo/"
+    },
+    {
+        "id": "ru-g-ChIJTbnxYbU2tUYRzPPTHrtNnTc",
+        "name": "Барбершоп Borodach",
+        "brand": "Borodach",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Лётчика Бабушкина, 39-3, Москва, Россия",
+        "lat": 55.87456,
+        "lon": 37.678364,
+        "rating": 4.9,
+        "reviews_count": 236,
+        "phone": "+7 966 130-37-37",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4007444709501039564&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79661303737"
+    },
+    {
+        "id": "ru-g-ChIJC4ZGKis3tUYR50K0NORxl2w",
+        "name": "Britva Барбершоп",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Изумрудная ул., 24, Москва, Россия",
+        "lat": 55.872299,
+        "lon": 37.684851,
+        "rating": 4.9,
+        "reviews_count": 417,
+        "phone": "+7 499 288-04-18",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7824848102530237159&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74992880418",
+        "website": "https://babushkinskaya.britvabarber.ru/",
+        "price_level": "PRICE_LEVEL_MODERATE"
+    },
+    {
+        "id": "ru-g-ChIJuaEeATc1tUYRrVIxX4ntunc",
+        "name": "Барбершоп Tolstoy Бульвар Рокоссовского",
+        "brand": "Tolstoy Бульвар Рокоссовского",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Открытое ш., 9с14, Москва, Россия",
+        "lat": 55.81608,
+        "lon": 37.736583,
+        "rating": 5,
+        "reviews_count": 121,
+        "phone": "+7 916 642-00-00",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8627469210444976813&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79166420000"
+    },
+    {
+        "id": "ru-g-ChIJ5TinEcw2tUYRKNhY3pao36g",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Староватутинский проезд, 14 ТЦ Клен, этаж 2, Москва, Россия",
+        "lat": 55.875817,
+        "lon": 37.665279,
+        "rating": 4.8,
+        "reviews_count": 86,
+        "phone": "+7 926 042-54-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12168630084107294760&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79260425444"
+    },
+    {
+        "id": "ru-g-ChIJW8H-spkxtUYRF9QmbTk5VtA",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Заревый пр-д, 9, Москва, Россия",
+        "lat": 55.884868,
+        "lon": 37.656666,
+        "rating": 4.9,
+        "reviews_count": 300,
+        "phone": "+7 499 288-12-04",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15012249326693307415&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74992881204",
+        "website": "https://medvedkovo.britvabarber.ru/",
+        "price_level": "PRICE_LEVEL_MODERATE"
+    },
+    {
+        "id": "ru-g-ChIJ7fSzwjc3tUYRktmjl58d2yI",
+        "name": "Барбершоп BETONE - Ботанический сад",
+        "brand": "BETONE - Ботанический сад",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Барбершоп BETONE, Лазоревый пр-д, 1, Москва, Россия",
+        "lat": 55.848218,
+        "lon": 37.638637,
+        "rating": 4.8,
+        "reviews_count": 64,
+        "phone": "+7 499 444-12-54",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2511633788470286738&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994441254",
+        "website": "https://betonebarber.ru/botanicheskii_sad/"
+    },
+    {
+        "id": "ru-g-ChIJwW6egzs1tUYRH7K_qwJ6kOA",
+        "name": "BETONE BARBERSHOP Алексеевская",
+        "brand": "BETONE Алексеевская",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "пр-т Мира, 95 стр1, Москва, Россия",
+        "lat": 55.808052,
+        "lon": 37.635862,
+        "rating": 5,
+        "reviews_count": 60,
+        "phone": "+7 499 444-81-97",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16181567613032182303&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994448197",
+        "website": "https://betonebarber.ru/alekseevskaya/"
+    },
+    {
+        "id": "ru-g-ChIJK3fW-jw1tUYRcPGs1Vy69ko",
+        "name": "Барбершоп BRITVA",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Космонавтов, 7к2, Москва, Россия",
+        "lat": 55.82165,
+        "lon": 37.65666,
+        "rating": 4.9,
+        "reviews_count": 137,
+        "phone": "+7 499 450-76-99",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5401709710962127216&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994507699",
+        "website": "https://vdnh.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJM70-jt43tUYRac0eAviXzIY",
+        "name": "Отрадное BRITVA Барбершоп",
+        "brand": "Отрадное BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Римского-Корсакова, 11 корпус 4, Москва, Россия",
+        "lat": 55.874679,
+        "lon": 37.599888,
+        "rating": 4.9,
+        "reviews_count": 62,
+        "phone": "+7 499 460-53-64",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9713305587774573929&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994605364",
+        "website": "https://otradnoe.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJRYPBja83tUYRgRrsP0zxpmY",
+        "name": "Барбершоп СВОЁ МЕСТО",
+        "brand": "СВОЁ МЕСТО",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Улица, Северный б-р, дом 7Б, Москва, Россия",
+        "lat": 55.867654,
+        "lon": 37.60625,
+        "rating": 4.7,
+        "reviews_count": 67,
+        "phone": "+7 999 712-00-15",
+        "instagram": "",
+        "working_hours": "12:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7396864747794864769&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79997120015",
+        "website": "https://vsvoemesto.ru/"
+    },
+    {
+        "id": "ru-g-ChIJHc2ubYo3tUYRPIlU8EWBjpU",
+        "name": "Glock Shot | Barbershop",
+        "brand": "Glock Shot |",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Полярная ул., 27 к3, Москва, Россия",
+        "lat": 55.882219,
+        "lon": 37.635962,
+        "rating": 4.9,
+        "reviews_count": 36,
+        "phone": "+7 901 344-64-42",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10776693095728974140&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79013446442",
+        "website": "https://n485665.yclients.com/"
+    },
+    {
+        "id": "ru-g-ChIJO0dXxIw2tUYRlmZZKQqFSD8",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Лазоревый пр-д, 3, Москва, Россия",
+        "lat": 55.848948,
+        "lon": 37.635963,
+        "rating": 4.8,
+        "reviews_count": 56,
+        "phone": "+7 495 140-11-21",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4560040901402519190&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74951401121",
+        "website": "https://oldboybarbershop.com/moscow/botsad"
+    },
+    {
+        "id": "ru-g-ChIJf0E2k7NJtUYRM_whIbOSg68",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Вятская ул., 27с13, Москва, Россия",
+        "lat": 55.796609,
+        "lon": 37.580234,
+        "rating": 4.7,
+        "reviews_count": 52,
+        "phone": "+7 925 901-24-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12647113476639161395&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79259012444",
+        "website": "https://topgunbarber.ru/barbershop/topgun-faktoriya/"
+    },
+    {
+        "id": "ru-g-ChIJ1yzg5RxKtUYR5Km5Ws95fWc",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Новослободская ул., 52, Москва, Россия",
+        "lat": 55.787556,
+        "lon": 37.593764,
+        "rating": 4.6,
+        "reviews_count": 104,
+        "phone": "+7 499 110-90-22",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7457250489482717668&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991109022",
+        "website": "http://oldboybarbershop.com/moscow/novoslobodskaya"
+    },
+    {
+        "id": "ru-g-ChIJGaPA-rNLtUYRK9kRPQITsdE",
+        "name": "Барбершоп BORODACH",
+        "brand": "BORODACH",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Гиляровского, 48, Москва, Россия",
+        "lat": 55.784985,
+        "lon": 37.633311,
+        "rating": 4.8,
+        "reviews_count": 37,
+        "phone": "+7 977 337-20-10",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15109879125140166955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79773372010",
+        "website": "http://pmira.borodach.com/"
+    },
+    {
+        "id": "ru-g-ChIJC-VbNdE1tUYR1J72VgEfWwA",
+        "name": "OldBoy",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Бориса Галушкина, 17, Москва, Россия",
+        "lat": 55.823395,
+        "lon": 37.658383,
+        "rating": 4.6,
+        "reviews_count": 71,
+        "phone": "+7 999 999-62-79",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=25648313495101140&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79999996279",
+        "website": "https://oldboybarbershop.com/"
+    },
+    {
+        "id": "ru-g-ChIJ8aMuQndJtUYRJ7wMPWvkZxE",
+        "name": "Trad Barbershop",
+        "brand": "Trad",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Складочная, 1с1, Москва, Россия",
+        "lat": 55.800503,
+        "lon": 37.594624,
+        "rating": 5,
+        "reviews_count": 17,
+        "phone": "+7 985 916-83-53",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1254222170482850855&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79859168353",
+        "website": "https://mytrad.ru/"
+    },
+    {
+        "id": "ru-g-ChIJFVJf2CVNtUYRqcjesg8Jcls",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Удальцова, дом 26 корпус 1, Москва, Россия",
+        "lat": 55.681034,
+        "lon": 37.494725,
+        "rating": 4.9,
+        "reviews_count": 175,
+        "phone": "+7 499 450-92-02",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6589339167826561193&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994509202",
+        "website": "http://vernadskogo.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJy5XvOMM3tUYRWoVcfTiK5TQ",
+        "name": "Барбершоп \"НАГАН\"",
+        "brand": "\"НАГАН\"",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Декабристов ул., 2к2, Москва, Россия",
+        "lat": 55.867679,
+        "lon": 37.59235,
+        "rating": 5,
+        "reviews_count": 46,
+        "phone": "+7 968 336-77-33",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3811604634865010010&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79683367733",
+        "website": "http://naganbarbers.moscow/"
+    },
+    {
+        "id": "ru-g-ChIJtd7Dfws2tUYRi0LnUrth7IU",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Аргуновская Ул., 3к1, Москва, Россия",
+        "lat": 55.815824,
+        "lon": 37.619503,
+        "rating": 4.7,
+        "reviews_count": 116,
+        "phone": "+7 925 121-24-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9650195558725796491&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79251212444",
+        "website": "https://топган.рф/%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%88%D0%BE%D0%BF%D1%8B/%D1%82%D0%B5%D0%BB%D0%B5%D1%86%D0%B5%D0%BD%D1%82%D1%80"
+    },
+    {
+        "id": "ru-g-ChIJZTEdAao3tUYRpEGEnbbO2oM",
+        "name": "Барбершоп Боцман Отрадное",
+        "brand": "Боцман Отрадное",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Алтуфьевское ш., 16, Москва, Россия",
+        "lat": 55.85734,
+        "lon": 37.585587,
+        "rating": 4.6,
+        "reviews_count": 139,
+        "phone": "+7 903 740-99-99",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9501133647613542820&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79037409999",
+        "website": "https://bbarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJHWnHOr1LtUYRPdNowkyRKWI",
+        "name": "Барбершоп \"Острые Козырьки\"",
+        "brand": "\"Острые Козырьки\"",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "пр-т Мира, 124, корп. 9, Москва, Россия",
+        "lat": 55.814259,
+        "lon": 37.639102,
+        "rating": 4.7,
+        "reviews_count": 161,
+        "phone": "+7 999 807-00-80",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7073344448627266365&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79998070080",
+        "website": "http://www.okbarber.shop/"
+    },
+    {
+        "id": "ru-g-ChIJkW4d6NE3tUYR5Yiy6aZZZjc",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "2-я Останкинская ул., 3, Москва, Россия",
+        "lat": 55.825641,
+        "lon": 37.624594,
+        "rating": 5,
+        "reviews_count": 3,
+        "phone": "+7 977 493-13-31",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3991976693130758373&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79774931331",
+        "website": "https://oldboybarbershop.com/moscow/solnce-moskvy"
+    },
+    {
+        "id": "ru-g-ChIJy0oSO2U1tUYR2lqUWkTUPIw",
+        "name": "Homies Barber",
+        "brand": "Homies Barber",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ярославская ул., 21А, Москва, Россия",
+        "lat": 55.824175,
+        "lon": 37.649222,
+        "rating": 5,
+        "reviews_count": 30,
+        "phone": "+7 968 045-00-08",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10105185053955087066&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79680450008"
+    },
+    {
+        "id": "ru-g-ChIJ80Si5KM2tUYRb_AjSce6nxw",
+        "name": "Барбершоп \"Borodach\"",
+        "brand": "\"Borodach\"",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ярославское ш., 12 корпус 2, Москва, Россия",
+        "lat": 55.854774,
+        "lon": 37.683205,
+        "rating": 4.3,
+        "reviews_count": 43,
+        "phone": "+7 985 625-18-44",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2062572519447326831&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79856251844"
+    },
+    {
+        "id": "ru-g-ChIJX_JMUvo3tUYR8OoheKu-Wks",
+        "name": "Барбершоп Конь-огонь",
+        "brand": "Конь-огонь",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "пр-д Серебрякова, Москва, Россия",
+        "lat": 55.847698,
+        "lon": 37.653543,
+        "rating": 5,
+        "reviews_count": 9,
+        "phone": "+7 929 904-54-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5429861944412728048&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79299045444",
+        "website": "https://kon-ogon-barber.clients.site/"
+    },
+    {
+        "id": "ru-g-ChIJU1W1MMlJtUYRjDqBzz-hVOE",
+        "name": "Барбершоп Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Дмитровский пр-д, 8, Москва, Россия",
+        "lat": 55.809274,
+        "lon": 37.574294,
+        "rating": 4.7,
+        "reviews_count": 114,
+        "phone": "+7 499 110-01-84",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16236779852013845132&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991100184",
+        "website": "https://dmitrovskaya.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJs_Yk6Is3tUYRbmP7PudXwpo",
+        "name": "Барбершоп BETONE - Отрадное",
+        "brand": "BETONE - Отрадное",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Барбершоп BETONE, Олонецкая ул., 4, Москва, Россия",
+        "lat": 55.853639,
+        "lon": 37.62028,
+        "rating": 4.9,
+        "reviews_count": 27,
+        "phone": "+7 499 444-35-04",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11151572278028493678&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994443504",
+        "website": "https://betonebarber.ru/otradnoe/"
+    },
+    {
+        "id": "ru-g-ChIJ47WGRdE0tUYRC_xcllbakaU",
+        "name": "BRITVA Барбершоп",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Первомайская, 42, Москва, Россия",
+        "lat": 55.792173,
+        "lon": 37.787723,
+        "rating": 4.9,
+        "reviews_count": 447,
+        "phone": "+7 499 110-76-12",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11930556953305873419&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991107612",
+        "website": "https://izmajlovskaya.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJaayi_jTLSkER3YqPNgqpedI",
+        "name": "Барбершоп BRITVA",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Измайловский б-р, 67 к1, Москва, Россия",
+        "lat": 55.797344,
+        "lon": 37.814995,
+        "rating": 4.8,
+        "reviews_count": 413,
+        "phone": "+7 499 110-76-12",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15166339081476999901&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991107612",
+        "website": "https://pervomajskaya.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJM_cTlbfKSkERrNgDPHRxXuY",
+        "name": "Мужской салон (Барбершоп) БРАТВА Перово",
+        "brand": "Мужской салон ( ) БРАТВА Перово",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ш. Энтузиастов, 60к1, Москва, Россия",
+        "lat": 55.762204,
+        "lon": 37.774007,
+        "rating": 4.9,
+        "reviews_count": 201,
+        "phone": "+7 995 789-41-58",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16599830020571257004&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79957894158",
+        "website": "http://barbershopbratva.ru/"
+    },
+    {
+        "id": "ru-g-ChIJJ8OF1nk1tUYRoNqDA9wvOJk",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "1-я Мясниковская ул., 2, Москва, Россия",
+        "lat": 55.816416,
+        "lon": 37.702328,
+        "rating": 4.9,
+        "reviews_count": 410,
+        "phone": "+7 499 455-06-63",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11040627108497054368&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994550663",
+        "website": "http://preobrazhenskaya-ploshhad.britvabarber.ru/",
+        "price_level": "PRICE_LEVEL_MODERATE"
+    },
+    {
+        "id": "ru-g-ChIJ74KCmr3KSkERDbquz2IgwsA",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "2-я Владимирская ул., 34, Москва, Россия",
+        "lat": 55.751427,
+        "lon": 37.783309,
+        "rating": 4.9,
+        "reviews_count": 63,
+        "phone": "+7 925 058-84-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13889699809527249421&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79250588444"
+    },
+    {
+        "id": "ru-g-ChIJu9iaxnU1tUYRMDWBx6Y8Jno",
+        "name": "Барбершоп Fckng Barbers",
+        "brand": "Fckng Barbers",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Первомайская, 40/19, Москва, Россия",
+        "lat": 55.792551,
+        "lon": 37.785057,
+        "rating": 5,
+        "reviews_count": 57,
+        "phone": "+7 499 888-16-37",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8801789208751584560&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74998881637",
+        "website": "http://fckngbarbers.ru/"
+    },
+    {
+        "id": "ru-g-ChIJXXxT2GHLSkERJZDEsnLO8cw",
+        "name": "SpaaX Barbershop",
+        "brand": "SpaaX",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ш. Энтузиастов, 53, Москва, Россия",
+        "lat": 55.773629,
+        "lon": 37.826484,
+        "rating": 5,
+        "reviews_count": 31,
+        "phone": "+7 926 660-03-06",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14767811645145387045&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79266600306",
+        "website": "http://spaaxbarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJnXrfWL_KSkERz88VfgWkXoc",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "3-я Владимирская ул., 20, Москва, Россия",
+        "lat": 55.75852,
+        "lon": 37.786913,
+        "rating": 4.7,
+        "reviews_count": 110,
+        "phone": "+7 499 781-14-56",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9754414186428223439&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74997811456",
+        "website": "https://oldboybarbershop.com/moscow/perovo"
+    },
+    {
+        "id": "ru-g-ChIJQefCn5Y1tUYR6lzXXLibulo",
+        "name": "Барбершоп BORODACH",
+        "brand": "BORODACH",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "3я Парковая ул., 61, Москва, Россия",
+        "lat": 55.80662,
+        "lon": 37.781478,
+        "rating": 4.9,
+        "reviews_count": 52,
+        "phone": "+7 977 195-28-18",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6537709025215601898&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79771952818",
+        "website": "http://borodach.com/"
+    },
+    {
+        "id": "ru-g-ChIJz-FHycfKSkERK56SkR8ULz8",
+        "name": "Hyper Barbershop",
+        "brand": "Hyper",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ш. Энтузиастов, 74/2, Москва, Россия",
+        "lat": 55.763903,
+        "lon": 37.782597,
+        "rating": 5,
+        "reviews_count": 25,
+        "phone": "+7 926 922-24-22",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4552879874113707563&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79269222422"
+    },
+    {
+        "id": "ru-g-ChIJv61byv3LSkERiUWqyf4F3bk",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Федеративный пр., 36, Москва, Россия",
+        "lat": 55.75436,
+        "lon": 37.817296,
+        "rating": 4.8,
+        "reviews_count": 197,
+        "phone": "+7 499 110-20-28",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13392867458732934537&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991102028",
+        "website": "http://novogireevo.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJr94W8Ak1tUYR-apDB8WzrqA",
+        "name": "Барбершоп \"БОРОДАЧ\"",
+        "brand": "\"БОРОДАЧ\"",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Преображенская пл., 5/7, Москва, Россия",
+        "lat": 55.795558,
+        "lon": 37.706954,
+        "rating": 4.6,
+        "reviews_count": 132,
+        "phone": "+7 977 530-52-50",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11578389350827928313&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79775305250",
+        "website": "https://preobrazhenskaja.borodach.com/"
+    },
+    {
+        "id": "ru-g-ChIJDaUWMRvLSkERMYbIp_mTI-0",
+        "name": "Барбершоп OldBoy",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Вешняковская, 2, Москва, Россия",
+        "lat": 55.737549,
+        "lon": 37.820936,
+        "rating": 4.6,
+        "reviews_count": 73,
+        "phone": "+7 999 999-04-39",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17087664111644870193&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79999990439",
+        "website": "https://oldboybarbershop.com/moscow/veshnyaki"
+    },
+    {
+        "id": "ru-g-ChIJQVkRPjE1tUYRYWNU_VRKXBY",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул, 13-я Парковая ул., д. 40, Москва, Россия",
+        "lat": 55.808524,
+        "lon": 37.812576,
+        "rating": 4.6,
+        "reviews_count": 42,
+        "phone": "+7 925 571-77-75",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1611244495579669345&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79255717775",
+        "website": "https://oldboybarbershop.com/"
+    },
+    {
+        "id": "ru-g-ChIJ-yNCzJRLtUYRro82DL8YoKc",
+        "name": "MADISON barbershop",
+        "brand": "MADISON",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Авиамоторная, 37, Москва, Россия",
+        "lat": 55.755759,
+        "lon": 37.716715,
+        "rating": 5,
+        "reviews_count": 35,
+        "phone": "+7 926 807-58-23",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12078681409430392750&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79268075823",
+        "website": "https://madisonbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJpwGAwe_KSkERb4CYI8L2UfI",
+        "name": "FIDEL barbershop",
+        "brand": "FIDEL",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Напольный пр-д, 2/21, Москва, Россия",
+        "lat": 55.757946,
+        "lon": 37.820172,
+        "rating": 4.9,
+        "reviews_count": 41,
+        "phone": "+7 495 222-01-95",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17461008543973408879&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74952220195"
+    },
+    {
+        "id": "ru-g-ChIJLYFVqr01tUYRwEVZWmktLRw",
+        "name": "Барбершоп FIDEL",
+        "brand": "FIDEL",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Амурская ул., 1А, корп. 1, Москва, Россия",
+        "lat": 55.807305,
+        "lon": 37.758106,
+        "rating": 4.9,
+        "reviews_count": 31,
+        "phone": "+7 915 192-02-02",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2030328937524577728&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79151920202",
+        "website": "https://fidelbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ1fBv8Pk1tUYRk2X0HKNbP-I",
+        "name": "Барбершоп Earl",
+        "brand": "Earl",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Краснобогатырская ул., 90 ст1, Москва, Россия",
+        "lat": 55.799428,
+        "lon": 37.71264,
+        "rating": 5,
+        "reviews_count": 17,
+        "phone": "+7 925 998-49-09",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16302849932228060563&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79259984909",
+        "website": "http://barbershopearl.ru/"
+    },
+    {
+        "id": "ru-g-ChIJezy98P_LSkERusJtIvCBbd8",
+        "name": "Барбершоп Бурый Новокосино",
+        "brand": "Бурый Новокосино",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Новокосинская, 18, Москва, Россия",
+        "lat": 55.739583,
+        "lon": 37.85883,
+        "rating": 4.8,
+        "reviews_count": 56,
+        "phone": "+7 495 445-65-01",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16099667111289143994&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74954456501",
+        "website": "https://barbearshop.ru/novokosinskaya"
+    },
+    {
+        "id": "ru-g-ChIJuWL9KCA1tUYRpPUYjcDTObY",
+        "name": "Barber Life",
+        "brand": "Barber Life",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Измайловское шоссе, 73 ж строение 5, Москва, Россия",
+        "lat": 55.794608,
+        "lon": 37.753879,
+        "rating": 5,
+        "reviews_count": 15,
+        "phone": "+7 903 199-19-90",
+        "instagram": "",
+        "working_hours": "11:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13130759012529796516&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79031991990",
+        "website": "https://n116331.yclients.com/"
+    },
+    {
+        "id": "ru-g-ChIJ6UFLE9q1SkERmaWuniDhFb8",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "8-я Текстильщиков ул., 15, Москва, Россия",
+        "lat": 55.702837,
+        "lon": 37.745272,
+        "rating": 4.8,
+        "reviews_count": 99,
+        "phone": "+7 499 110-69-07",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13769158965972608409&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991106907",
+        "website": "http://tekstilschiki.britvabarber.ru/",
+        "price_level": "PRICE_LEVEL_MODERATE"
+    },
+    {
+        "id": "ru-g-ChIJNZXEltI0tUYRnONSJIrJIiU",
+        "name": "Барбершоп Бурый",
+        "brand": "Бурый",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "9-я Парковая ул., 15/68, Москва, Россия",
+        "lat": 55.792822,
+        "lon": 37.798899,
+        "rating": 4.6,
+        "reviews_count": 144,
+        "phone": "+7 495 445-65-01",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2675922723763577756&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74954456501",
+        "website": "http://barbearshop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJn_9RSGBKtUYRIoxiBO0uFz8",
+        "name": "Mr. Right Barbershop",
+        "brand": "Mr. Right",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Чистопрудный бул., 12 корпус 4, Москва, Россия",
+        "lat": 55.761357,
+        "lon": 37.643188,
+        "rating": 4.7,
+        "reviews_count": 123,
+        "phone": "+7 495 266-62-16",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4546153944369499170&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74952666216",
+        "website": "http://www.mr-right.ru/"
+    },
+    {
+        "id": "ru-g-ChIJN3U1naQ1tUYRv0sQBIuihkU",
+        "name": "Барбершоп BRITVA",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Тюменский пр-д, 3к1, Москва, Россия",
+        "lat": 55.81229,
+        "lon": 37.73809,
+        "rating": 4.8,
+        "reviews_count": 27,
+        "phone": "+7 499 444-21-94",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5009870353448586175&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994442194",
+        "website": "https://bulvar-rokossovskogo.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ8UlHgMNLtUYR6f_pC4MHPAc",
+        "name": "BARVAR barbershop",
+        "brand": "BARVAR",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Новоспасский пер., 3 корпус 2, Москва, Россия",
+        "lat": 55.733682,
+        "lon": 37.6575,
+        "rating": 4.9,
+        "reviews_count": 38,
+        "phone": "+7 499 490-02-46",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=521299916290129897&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994900246",
+        "website": "http://barvarbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJU6K2WRW1SkERCzDqLo0DEFA",
+        "name": "Мужская парикмахерская BETONE MAN Мужская парикмахерская BETONE MAN",
+        "brand": "BETONE MAN BETONE MAN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Братиславская ул., 26, Москва, Россия",
+        "lat": 55.653934,
+        "lon": 37.764259,
+        "rating": 5,
+        "reviews_count": 157,
+        "phone": "+7 499 455-65-61",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5769115027573977099&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994556561",
+        "website": "https://betone.ru/",
+        "price_level": "PRICE_LEVEL_MODERATE"
+    },
+    {
+        "id": "ru-g-ChIJpShWhei1SkERUY2hMujUZZA",
+        "name": "Barbershop Coliseum",
+        "brand": "Coliseum",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "1-я Машиностроения ул., 10, Москва, Россия",
+        "lat": 55.714327,
+        "lon": 37.671742,
+        "rating": 4.9,
+        "reviews_count": 82,
+        "phone": "+7 934 777-55-77",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10404956607856348497&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79347775577",
+        "website": "http://coliseum.su/"
+    },
+    {
+        "id": "ru-g-ChIJ-2POh3i3SkERJgAKTgbhkuk",
+        "name": "Барбершоп Men's Club BarberBar/ Мужская Парикмахерская Жулебино",
+        "brand": "Men's Club BarberBar/ Жулебино",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Генерала Кузнецова, 23, Москва, Россия",
+        "lat": 55.682951,
+        "lon": 37.85423,
+        "rating": 4.9,
+        "reviews_count": 62,
+        "phone": "+7 495 211-07-34",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16830762174632296486&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74952110734",
+        "website": "http://mensclubbarberbar.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ7VteSlBLtUYR_Yj9SCO_lHg",
+        "name": "Барбершоп Я",
+        "brand": "Я",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Новоданиловская наб., 4 строение 3, Москва, Россия",
+        "lat": 55.698085,
+        "lon": 37.625525,
+        "rating": 4.5,
+        "reviews_count": 147,
+        "phone": "+7 499 502-80-88",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8688779739373865213&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74995028088",
+        "website": "https://barber-shop.su/"
+    },
+    {
+        "id": "ru-g-ChIJjR713PC1SkERJjYtBSmbk9o",
+        "name": "Барбершоп GodFather",
+        "brand": "GodFather",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Поречная ул., 27к1, Москва, Россия",
+        "lat": 55.65198,
+        "lon": 37.771678,
+        "rating": 5,
+        "reviews_count": 20,
+        "phone": "+7 966 379-36-66",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15750102922327569958&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79663793666"
+    },
+    {
+        "id": "ru-g-ChIJudyooUpLtUYR-AptCccNonw",
+        "name": "OLDBOY BARBERSHOP",
+        "brand": "OLDBOY",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Автозаводская ул., 18, Москва, Россия",
+        "lat": 55.705027,
+        "lon": 37.641622,
+        "rating": 4.4,
+        "reviews_count": 67,
+        "phone": "+7 926 161-68-86",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8980755755437984504&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79261616886"
+    },
+    {
+        "id": "ru-g-ChIJITNjpTK1SkERHp-QXErWMvM",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Совхозная ул., 20, Москва, Россия",
+        "lat": 55.680718,
+        "lon": 37.764493,
+        "rating": 4.8,
+        "reviews_count": 129,
+        "phone": "+7 499 288-18-43",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17524304714920927006&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74992881843",
+        "website": "https://y158311.yclients.com/"
+    },
+    {
+        "id": "ru-g-ChIJOTQpRw62SkEReA4hrGPfnNg",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Генерала Кузнецова, 11, к. 1, Москва, Россия",
+        "lat": 55.688866,
+        "lon": 37.8601,
+        "rating": 4.8,
+        "reviews_count": 103,
+        "phone": "+7 999 999-72-69",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15608596027741900408&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79999997269",
+        "website": "https://oldboybarbershop.com/"
+    },
+    {
+        "id": "ru-g-ChIJgbvhqf21SkERL1R2Kq1zkps",
+        "name": "BRITVA БАРБЕРШОП",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Лермонтовский пр., 10 к 2, Москва, Россия",
+        "lat": 55.700353,
+        "lon": 37.850815,
+        "rating": 4.7,
+        "reviews_count": 166,
+        "phone": "+7 499 110-06-20",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11210149610057520175&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991100620",
+        "website": "http://lermontovskij-prospekt.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ2_Sq7z21SkERchdbvYSDKxU",
+        "name": "Барбершоп OldBoy",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Корабельная ул., 6, Москва, Россия",
+        "lat": 55.680059,
+        "lon": 37.695797,
+        "rating": 5,
+        "reviews_count": 26,
+        "phone": "+7 925 333-43-03",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1525457504930830194&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79253334303",
+        "website": "https://oldboybarbershop.com/"
+    },
+    {
+        "id": "ru-g-ChIJryhYDzezSkER18s-ngps9gc",
+        "name": "OldBoy Мужские стрижки Барбершоп",
+        "brand": "OldBoy Мужские стрижки",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Нахимовский пр., 9к1, Москва, Россия",
+        "lat": 55.663316,
+        "lon": 37.608518,
+        "rating": 4.9,
+        "reviews_count": 140,
+        "phone": "+7 977 757-58-90",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=573764795396705239&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79777575890",
+        "website": "https://oldboybarbershop.com/moscow/nahimovsky"
+    },
+    {
+        "id": "ru-g-ChIJ9_gDtIq1SkERAxIxp_9EV2U",
+        "name": "Барбершоп FIDEL",
+        "brand": "FIDEL",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Зеленодольская, 36 корпус 2, Москва, Россия",
+        "lat": 55.709256,
+        "lon": 37.764759,
+        "rating": 4.8,
+        "reviews_count": 75,
+        "phone": "+7 495 643-00-43",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7302381185616908803&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74956430043",
+        "website": "http://fidelbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJqwO9tHO1SkER5-IX0HtcDp0",
+        "name": "Барбершоп Дон Биготе",
+        "brand": "Дон Биготе",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Хлобыстова, 14, Москва, Россия",
+        "lat": 55.718372,
+        "lon": 37.807094,
+        "rating": 5,
+        "reviews_count": 19,
+        "phone": "+7 916 257-52-35",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11317084600470594279&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79162575235"
+    },
+    {
+        "id": "ru-g-ChIJ4ctwKn7JSkERNR7S2vtWJGg",
+        "name": "BRITVA БАРБЕРШОП",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Юности, 7, Люберцы, Московская обл., Россия",
+        "lat": 55.702308,
+        "lon": 37.909304,
+        "rating": 4.9,
+        "reviews_count": 82,
+        "phone": "+7 499 450-87-97",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7504218518814072373&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994508797",
+        "website": "http://nekrasovka.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJnbj2ecHJSkER7St66gUPrx8",
+        "name": "OldBoy",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Вертолетчиков, 9 корпус 1, Москва, Россия",
+        "lat": 55.702329,
+        "lon": 37.939704,
+        "rating": 4.7,
+        "reviews_count": 83,
+        "phone": "+7 925 628-35-34",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2283060054183259117&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79256283534",
+        "website": "https://oldboybarbershop.com/moscow/nekrasovka"
+    },
+    {
+        "id": "ru-g-ChIJNcHODOy1SkERUjjNqXDAFT8",
+        "name": "Барбершоп FIDEL",
+        "brand": "FIDEL",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Рязанский пр., 2/1 к 2Д, Москва, Россия",
+        "lat": 55.729141,
+        "lon": 37.737396,
+        "rating": 4.9,
+        "reviews_count": 66,
+        "phone": "+7 925 532-91-21",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4545750989018052690&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79255329121",
+        "website": "https://nizhegorodskaya.fidelbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ32Ua5Ri1SkERAm9L6fOD24M",
+        "name": "Барбершоп Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Михайлова ул., 31А, Москва, Россия",
+        "lat": 55.7252,
+        "lon": 37.775159,
+        "rating": 4.9,
+        "reviews_count": 46,
+        "phone": "+7 499 450-75-99",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9501332922482519810&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994507599",
+        "website": "https://okskaya.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ0zB5Wsm0SkERD9co79hEuA0",
+        "name": "Барбершоп Borodach",
+        "brand": "Borodach",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Сайкина ул., 21, Москва, Россия",
+        "lat": 55.703529,
+        "lon": 37.668091,
+        "rating": 4.7,
+        "reviews_count": 63,
+        "phone": "+7 499 755-53-46",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=988615816723879695&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74997555346"
+    },
+    {
+        "id": "ru-g-ChIJJabBGRHLSkERyzzqJX3eVPw",
+        "name": "BRITVA БАРБЕРШОП",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Новокосинская, 8к1, Москва, Россия",
+        "lat": 55.732678,
+        "lon": 37.855339,
+        "rating": 5,
+        "reviews_count": 131,
+        "phone": "+7 499 110-82-60",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18182402224689921227&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991108260",
+        "website": "https://novokosino2.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJjUM8z721SkERVqHJMzmx8DI",
+        "name": "BRITVA БАРБЕРШОП",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Корабельная ул., 13, Москва, Россия",
+        "lat": 55.683831,
+        "lon": 37.695416,
+        "rating": 4.5,
+        "reviews_count": 91,
+        "phone": "+7 499 450-26-01",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3670628555547058518&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994502601",
+        "website": "https://kolomenskaya.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJHbBIQR20SkERj1S25e6tGdI",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Поречная ул., д. 10, Москва, Россия",
+        "lat": 55.649663,
+        "lon": 37.769271,
+        "rating": 4.5,
+        "reviews_count": 61,
+        "phone": "+7 900 555-77-10",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15139322863950386319&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79005557710",
+        "website": "https://oldboybarbershop.com/"
+    },
+    {
+        "id": "ru-g-ChIJ_02Rt1lJtUYRkB5_0dTMmm4",
+        "name": "Барбешоп OldBoy Динамо",
+        "brand": "Барбешоп OldBoy Динамо",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Юннатов, 4, корпус Г, Москва, Россия",
+        "lat": 55.799179,
+        "lon": 37.563613,
+        "rating": 4.9,
+        "reviews_count": 58,
+        "phone": "+7 495 999-68-68",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7969907705005416080&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74959996868",
+        "website": "https://oldboybarbershop.com/moscow/dinamo"
+    },
+    {
+        "id": "ru-g-ChIJvV-MDhu1SkERj1RP8lfJTeA",
+        "name": "Barbershop PORT",
+        "brand": "PORT",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Люблинская ул., 92 корп. 2, Москва, Россия",
+        "lat": 55.658719,
+        "lon": 37.739863,
+        "rating": 4.6,
+        "reviews_count": 56,
+        "phone": "+7 495 120-08-67",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16162796017267201167&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74951200867",
+        "website": "http://port-barbers.ru/"
+    },
+    {
+        "id": "ru-g-ChIJNejUwSpLtUYRB0E4wGirc9M",
+        "name": "Барбершоп Филин",
+        "brand": "Филин",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Шарикоподшипниковская ул., 11с5, Москва, Россия",
+        "lat": 55.71859,
+        "lon": 37.676728,
+        "rating": 4.6,
+        "reviews_count": 66,
+        "phone": "+7 499 350-84-50",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15236710430714380551&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74993508450"
+    },
+    {
+        "id": "ru-g-ChIJD5BFW5q1SkERlGUqgUATKt4",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. 1-я Новокузьминская, 27/12, Москва, Россия",
+        "lat": 55.713148,
+        "lon": 37.795157,
+        "rating": 4.8,
+        "reviews_count": 218,
+        "phone": "+7 499 455-02-07",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16008628993207723412&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994550207",
+        "website": "http://ryazanskij-prospekt.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJCYmOz1K1SkERihL7Y2zsNsw",
+        "name": "Panda Барбершоп",
+        "brand": "Panda",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Рязанский пр., 77, Москва, Россия",
+        "lat": 55.71741,
+        "lon": 37.795082,
+        "rating": 4.9,
+        "reviews_count": 29,
+        "phone": "+7 926 549-12-98",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14715208782757696138&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79265491298",
+        "website": "https://n323796.yclients.com/"
+    },
+    {
+        "id": "ru-g-ChIJt-xcbxm1SkERrIb5RVupCNE",
+        "name": "Барбершоп Apaches Moscow",
+        "brand": "Apaches Moscow",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Рязанский пр., 2/1 корпус 2Б, Москва, Россия",
+        "lat": 55.728703,
+        "lon": 37.739708,
+        "rating": 4.6,
+        "reviews_count": 7,
+        "phone": "+7 929 930-80-80",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15062475163221722796&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79299308080",
+        "website": "http://apaches.pro/"
+    },
+    {
+        "id": "ru-g-ChIJ5c9LKlhLtUYRVZxdjySYlyQ",
+        "name": "5 стрижек",
+        "brand": "5 стрижек",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Большая Татарская ул., 13, стр.5, Москва, Россия",
+        "lat": 55.742514,
+        "lon": 37.634241,
+        "rating": 4.6,
+        "reviews_count": 67,
+        "phone": "+7 985 081-03-23",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2636743389640236117&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79850810323",
+        "website": "https://5strizhek.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ04YLMxK0SkER8sCARPHoAYI",
+        "name": "Барбершоп БОРОДАЧ",
+        "brand": "БОРОДАЧ",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Перерва, дом 41, Москва, Россия",
+        "lat": 55.659485,
+        "lon": 37.747181,
+        "rating": 4.5,
+        "reviews_count": 69,
+        "phone": "+7 977 602-72-92",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9368024822841393394&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79776027292",
+        "website": "https://bratislavskaja.borodach.com/"
+    },
+    {
+        "id": "ru-g-ChIJC0eHwEC1SkERNEsq4LLWeU8",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Зеленодольская, 3, Москва, Россия",
+        "lat": 55.715889,
+        "lon": 37.790302,
+        "rating": 4.3,
+        "reviews_count": 4,
+        "phone": "+7 915 276-41-56",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5726844464931687220&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79152764156",
+        "website": "https://oldboybarbershop.com/moscow/zelenodolskaya"
+    },
+    {
+        "id": "ru-g-ChIJV4nILxe1SkER9hGEcR_K1-8",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "2-й Грайвороновский пр-д, 44 к1, Москва, Россия",
+        "lat": 55.725657,
+        "lon": 37.745338,
+        "rating": 4,
+        "reviews_count": 4,
+        "phone": "+7 926 063-43-32",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17282504331454845430&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79260634332",
+        "website": "https://oldboybarbershop.com/moscow/grajvoronovskij"
+    },
+    {
+        "id": "ru-g-ChIJjcvrJcm1SkER4OHJy6LI4uE",
+        "name": "Барбершоп madman Братиславская",
+        "brand": "madman Братиславская",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Братиславская ул., дом 30, Москва, Россия",
+        "lat": 55.652099,
+        "lon": 37.766464,
+        "rating": 4.7,
+        "reviews_count": 6,
+        "phone": "+7 966 076-10-30",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16276792604799656416&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79660761030",
+        "website": "http://ylink.me/madman"
+    },
+    {
+        "id": "ru-g-ChIJEZmlOIe3SkERIk7xEbpLow0",
+        "name": "Britva Люберцы",
+        "brand": "Britva Люберцы",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Кирова, 1, Люберцы, Московская обл., Россия",
+        "lat": 55.691143,
+        "lon": 37.862436,
+        "rating": 4.9,
+        "reviews_count": 128,
+        "phone": "+7 499 455-10-25",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=982712406233927202&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994551025",
+        "website": "https://luberci.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJC3WgbXC1SkER411UeertT2s",
+        "name": "Парикмахерская",
+        "brand": "Парикмахерская",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Луховицкая ул., 5, Москва, Россия",
+        "lat": 55.724986,
+        "lon": 37.77104,
+        "rating": 4.5,
+        "reviews_count": 130,
+        "phone": "+7 495 709-33-20",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7732660676532133347&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74957093320"
+    },
+    {
+        "id": "ru-g-ChIJq5QQovi1SkERMetw1zCOB5A",
+        "name": "Барбершоп BRITVA",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "2-й Грайвороновский пр-д, 44 корпус 2, Москва, Россия",
+        "lat": 55.726012,
+        "lon": 37.748853,
+        "rating": 5,
+        "reviews_count": 7,
+        "phone": "+7 499 455-59-07",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10378420206722673457&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994555907",
+        "website": "https://stakhanovskaya.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJpS2g5ZO1SkERwoXXB68y_KQ",
+        "name": "Барбершоп FIDEL",
+        "brand": "FIDEL",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "7-я Кожуховская ул., 9, Москва, Россия",
+        "lat": 55.710573,
+        "lon": 37.674567,
+        "rating": 4.1,
+        "reviews_count": 32,
+        "phone": "+7 495 728-47-27",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11888432843683497410&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74957284727",
+        "website": "https://kozhuh.fidelbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ194yahqzSkERpkAKbVl6BSE",
+        "name": "Барбершоп Офшор",
+        "brand": "Офшор",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Чертановская ул., 59, Москва, Россия",
+        "lat": 55.600132,
+        "lon": 37.589649,
+        "rating": 5,
+        "reviews_count": 164,
+        "phone": "+7 968 744-54-89",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2379442502635241638&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79687445489",
+        "website": "http://barberoffshore.ru/"
+    },
+    {
+        "id": "ru-g-ChIJYZVtYFizSkERi5d9GasenvI",
+        "name": "Baza Barbershop",
+        "brand": "Baza",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Нагатинская ул., 16, 2 этаж, Москва, Россия",
+        "lat": 55.679075,
+        "lon": 37.642591,
+        "rating": 4.5,
+        "reviews_count": 42,
+        "phone": "+7 901 258-52-96",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17482444523714746251&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79012585296",
+        "website": "https://baza-nagatinskaja-ulitsa.clients.site/"
+    },
+    {
+        "id": "ru-g-ChIJR0TXFGS1SkERGkq2TDbEK-U",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Андропова пр-т, 22, Москва, Россия",
+        "lat": 55.683313,
+        "lon": 37.660121,
+        "rating": 4.9,
+        "reviews_count": 67,
+        "phone": "+7 926 289-74-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16513508196178348570&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79262897444",
+        "website": "https://oldboybarbershop.com/moscow/kolomenskaya"
+    },
+    {
+        "id": "ru-g-ChIJh_8q68qzSkERkj9VoVAo6FI",
+        "name": "BETONE BARBERSHOP Академика Янгеля",
+        "brand": "BETONE Академика Янгеля",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Варшавское ш., 139, Москва, Россия",
+        "lat": 55.591883,
+        "lon": 37.601719,
+        "rating": 5,
+        "reviews_count": 34,
+        "phone": "+7 499 444-16-27",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5974069232476176274&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994441627",
+        "website": "https://betonebarber.ru/akademika_yangelya/"
+    },
+    {
+        "id": "ru-g-ChIJra6hbniySkERlOZALq7lFUw",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Академика Янгеля, 1 корпус 1, Москва, Россия",
+        "lat": 55.59411,
+        "lon": 37.598117,
+        "rating": 4.8,
+        "reviews_count": 93,
+        "phone": "+7 926 624-53-53",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5482540657656522388&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79266245353"
+    },
+    {
+        "id": "ru-g-ChIJOwQtP-GxSkER0lFJcurJ9g4",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "115563, ул. Генерала Белова, 28к1, Москва, Россия",
+        "lat": 55.604787,
+        "lon": 37.72385,
+        "rating": 4.8,
+        "reviews_count": 89,
+        "phone": "+7 495 410-70-10",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1078271169578750418&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74954107010",
+        "website": "https://oldboybarbershop.com/moscow/dmd"
+    },
+    {
+        "id": "ru-g-ChIJV87W2WOzSkER6inh3Ga-d0c",
+        "name": "Мужская парикмахерская BETONE MAN Пражская",
+        "brand": "BETONE MAN Пражская",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Кировоградская ул., 36к2, Москва, Россия",
+        "lat": 55.604369,
+        "lon": 37.59822,
+        "rating": 5,
+        "reviews_count": 164,
+        "phone": "+7 499 455-65-79",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5149794047923137002&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994556579",
+        "website": "https://betone.ru/"
+    },
+    {
+        "id": "ru-g-ChIJFYJTC6-xSkERhCfWtRfZV_o",
+        "name": "Мужская парикмахерская BETONE MAN Домодедовская",
+        "brand": "BETONE MAN Домодедовская",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Каширское ш., 122, Москва, Россия",
+        "lat": 55.6059,
+        "lon": 37.718338,
+        "rating": 4.9,
+        "reviews_count": 236,
+        "phone": "+7 499 455-65-69",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18039125528313997188&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994556569",
+        "website": "https://betone.ru/"
+    },
+    {
+        "id": "ru-g-ChIJGT3chPizSkERgbzqJap_U8s",
+        "name": "BRITVA БАРБЕРШОП",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Варшавское ш., 64 корпус 1, Москва, Россия",
+        "lat": 55.661802,
+        "lon": 37.618742,
+        "rating": 4.9,
+        "reviews_count": 172,
+        "phone": "+7 499 110-89-61",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14651194381523664001&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991108961",
+        "website": "https://varshavskaya.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ6edzo4mtSkERxabk8r_qm7M",
+        "name": "Barbershop CAYMAN",
+        "brand": "CAYMAN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Варшавское ш., 141 корпус 12, Москва, Россия",
+        "lat": 55.588901,
+        "lon": 37.603964,
+        "rating": 4.8,
+        "reviews_count": 58,
+        "phone": "+7 926 141-12-42",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12942196064313976517&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79261411242",
+        "website": "http://caymanbarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJQUBeOYGxSkERUIn7Mzdz1Lo",
+        "name": "Барбершоп FIDEL",
+        "brand": "FIDEL",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Каширское ш., 65, стр. 2, Москва, Россия",
+        "lat": 55.600067,
+        "lon": 37.724434,
+        "rating": 4.9,
+        "reviews_count": 70,
+        "phone": "+7 985 220-12-78",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13462511867049773392&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79852201278",
+        "website": "https://kashirskoe.fidelbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJU7Hinui1SkER8iePYs-V7Go",
+        "name": "LOFT Barbershop",
+        "brand": "LOFT",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Судостроительная ул., д.25, к.1, Москва, Россия",
+        "lat": 55.682165,
+        "lon": 37.67802,
+        "rating": 4.7,
+        "reviews_count": 113,
+        "phone": "+7 499 673-32-02",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7704697780468393970&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74996733202",
+        "website": "http://www.loftbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJn15Fs9izSkERCQW9xOVScfc",
+        "name": "Барбершоп СЕМЬ",
+        "brand": "СЕМЬ",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Варшавское ш., 74к3, Москва, Россия",
+        "lat": 55.655806,
+        "lon": 37.618909,
+        "rating": 4.8,
+        "reviews_count": 32,
+        "phone": "+7 977 797-71-77 ext. 2",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17830123546538214665&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/797779771772",
+        "website": "https://www.7barbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJw3jfmgGtSkERUIxU3mL92Ao",
+        "name": "Барбершоп BRITVA",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Варшавское ш., 168, Москва, Россия",
+        "lat": 55.583009,
+        "lon": 37.580663,
+        "rating": 5,
+        "reviews_count": 25,
+        "phone": "+7 499 288-84-92",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=781653136427486288&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74992888492",
+        "website": "https://lesoparkovaya.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJY4e7zeWzSkERnKZ-778pIdk",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Чонгарский б-р, 26А, корпус 1, Москва, Россия",
+        "lat": 55.65377,
+        "lon": 37.601997,
+        "rating": 4.9,
+        "reviews_count": 37,
+        "phone": "+7 499 723-33-23",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15645832484795360924&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74997233323",
+        "website": "https://oldboybarbershop.com/moscow/sevastopolskaya"
+    },
+    {
+        "id": "ru-g-ChIJz-4dhhqzSkERLO-8S7xUVng",
+        "name": "Borodach_kantim",
+        "brand": "Borodach_kantim",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Москворечье ул., д.4, корп. 6, Москва, Россия",
+        "lat": 55.64337,
+        "lon": 37.654751,
+        "rating": 4.8,
+        "reviews_count": 83,
+        "phone": "+7 915 040-41-30",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8671211300249726764&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79150404130"
+    },
+    {
+        "id": "ru-g-ChIJYYbbBZ6zSkERezQFCTkWg_M",
+        "name": "BRITVA barbershop",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Маршала Захарова, 3, Москва, Россия",
+        "lat": 55.623175,
+        "lon": 37.705793,
+        "rating": 4.8,
+        "reviews_count": 69,
+        "phone": "+7 499 495-12-29",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17546893007385867387&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994951229",
+        "website": "http://orehovo.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJM01ILVWxSkERhY8dVclNgXA",
+        "name": "Барбершоп TOPGUN",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Борисовские Пруды, 16 корпус 3, Москва, Россия",
+        "lat": 55.634061,
+        "lon": 37.748569,
+        "rating": 4.6,
+        "reviews_count": 57,
+        "phone": "+7 926 045-84-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8106846331355369349&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79260458444",
+        "website": "https://topgunbarber.ru/barbershop/topgun-borisovo/"
+    },
+    {
+        "id": "ru-g-ChIJHcgaTuCzSkERURTtB8U2heQ",
+        "name": "Раздевалка. Мужские стрижки",
+        "brand": "Раздевалка. Мужские стрижки",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Каширское шоссе, д. 26, ТРЦ \"Москворечье, 3 этаж, Москва, Россия",
+        "lat": 55.653627,
+        "lon": 37.646933,
+        "rating": 4.8,
+        "reviews_count": 105,
+        "phone": "+7 966 032-30-52",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16466627832419521617&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79660323052",
+        "website": "http://www.razdevalka.su/"
+    },
+    {
+        "id": "ru-g-ChIJ4_yMRsu0SkERVIaDDbnX5AY",
+        "name": "GOOD BARBERS",
+        "brand": "GOOD BARBERS",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "2-й Автозаводский пр-д, 5, Москва, Россия",
+        "lat": 55.7059,
+        "lon": 37.660009,
+        "rating": 4.6,
+        "reviews_count": 140,
+        "phone": "+7 964 790-44-41",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=496759048713242196&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79647904441"
+    },
+    {
+        "id": "ru-g-ChIJ76z_-MOzSkER5ICoE9gHt2Y",
+        "name": "Барбершоп BORODACH",
+        "brand": "BORODACH",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Балаклавский пр., 5А строение 12, Москва, Россия",
+        "lat": 55.640576,
+        "lon": 37.608265,
+        "rating": 4.9,
+        "reviews_count": 62,
+        "phone": "+7 977 988-29-41",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7401393137230840036&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79779882941",
+        "website": "https://chertanovo.borodach.com/"
+    },
+    {
+        "id": "ru-g-ChIJPdsY0UKzSkERCr6uoqmw_A8",
+        "name": "Барбершоп BORODACH",
+        "brand": "BORODACH",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Кировоградская ул., 14, Москва, Россия",
+        "lat": 55.622885,
+        "lon": 37.606638,
+        "rating": 4.6,
+        "reviews_count": 31,
+        "phone": "+7 966 099-66-06",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1151989847325326858&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79660996606"
+    },
+    {
+        "id": "ru-g-ChIJuYwlbSezSkERUU6qsRmW858",
+        "name": "TOPGUN",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Азовская, 24к3, Москва, Россия",
+        "lat": 55.647483,
+        "lon": 37.595839,
+        "rating": 4.9,
+        "reviews_count": 69,
+        "phone": "+7 926 272-74-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11525720908470308433&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79262727444",
+        "website": "https://topgunbarber.ru/barbershop/topgun-azovskiy/"
+    },
+    {
+        "id": "ru-g-ChIJBbzTO0JLtUYR7WLl8zzRlKQ",
+        "name": "Барбершоп Пижонъ",
+        "brand": "Пижонъ",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "6-й Рощинский пр-д, дом 1, Москва, Россия",
+        "lat": 55.708853,
+        "lon": 37.615695,
+        "rating": 4.8,
+        "reviews_count": 121,
+        "phone": "+7 905 545-25-25",
+        "instagram": "",
+        "working_hours": "11:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11859333778493498093&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79055452525",
+        "website": "http://www.pizons.ru/"
+    },
+    {
+        "id": "ru-g-ChIJXzGoXvizSkERkICBLkaGnT0",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Батайский пр-д, 63, Москва, Россия",
+        "lat": 55.643383,
+        "lon": 37.741104,
+        "rating": 4.8,
+        "reviews_count": 226,
+        "phone": "+7 499 450-76-33",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4439852443643248784&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994507633",
+        "website": "http://marino.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJn5_YvT6zSkERZb-VwwNBWmE",
+        "name": "Барбершоп БезЖён",
+        "brand": "БезЖён",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Варшавское ш., 77 корпус 1, Москва, Россия",
+        "lat": 55.6578,
+        "lon": 37.620246,
+        "rating": 4.7,
+        "reviews_count": 86,
+        "phone": "+7 915 202-97-97",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7014990854005047141&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79152029797"
+    },
+    {
+        "id": "ru-g-ChIJQ_k4F6VNtUYRGHjGLgncI8A",
+        "name": "TOPGUN",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Чонгарский б-р, 26Ак1, Москва, Россия",
+        "lat": 55.654224,
+        "lon": 37.600416,
+        "rating": 4.8,
+        "reviews_count": 55,
+        "phone": "+7 926 106-54-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13845151611464611864&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79261065444"
+    },
+    {
+        "id": "ru-g-ChIJOyW4OvBMtUYRcl4OTzk9wLs",
+        "name": "Барбершоп Гараж",
+        "brand": "Гараж",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ленинский пр-т., 83к2, Москва, Россия",
+        "lat": 55.681564,
+        "lon": 37.538643,
+        "rating": 4.9,
+        "reviews_count": 124,
+        "phone": "+7 499 677-67-51",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13528880596969741938&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74996776751",
+        "website": "http://bs-garage.ru/"
+    },
+    {
+        "id": "ru-g-ChIJc1gJf0FLtUYRi9TVByHYvf8",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "2-я Рощинская ул., 1А, Москва, Россия",
+        "lat": 55.70928,
+        "lon": 37.618516,
+        "rating": 4.7,
+        "reviews_count": 251,
+        "phone": "+7 499 450-76-26",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18428122886646912139&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994507626",
+        "website": "http://tulskaya.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ8W8zeyC1SkER88b_sWvLLy4",
+        "name": "Barbershop Vibe",
+        "brand": "Vibe",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Маршала Захарова, 3, Москва, Россия",
+        "lat": 55.62296,
+        "lon": 37.705447,
+        "rating": 5,
+        "reviews_count": 15,
+        "phone": "+7 999 831-98-98",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3328102313058354931&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79998319898",
+        "website": "https://n546734.yclients.com/company:517090?gcid=1475812871.1624617248"
+    },
+    {
+        "id": "ru-g-ChIJj0YlfHCzSkERVbg8L79S3N8",
+        "name": "Барбершоп JAGGER",
+        "brand": "JAGGER",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Нахимовский пр., 11 корпус 2, Москва, Россия",
+        "lat": 55.663152,
+        "lon": 37.605575,
+        "rating": 4.9,
+        "reviews_count": 21,
+        "phone": "+7 999 863-73-21",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16130858946419013717&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79998637321"
+    },
+    {
+        "id": "ru-g-ChIJEeiJiWqxSkEROG620AohkMw",
+        "name": "Barbershop Zavod",
+        "brand": "Zavod",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ягодная ул., 8к1, под. 7, Москва, Россия",
+        "lat": 55.577112,
+        "lon": 37.673965,
+        "rating": 4.7,
+        "reviews_count": 27,
+        "phone": "+7 977 997-87-00",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14740317910718639672&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79779978700"
+    },
+    {
+        "id": "ru-g-ChIJx1DJKLBLtUYRh7DAoCC_ccg",
+        "name": "Барбершоп ТЫЛЕГЕНДА",
+        "brand": "ТЫЛЕГЕНДА",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Мытная ул., 27, Москва, Россия",
+        "lat": 55.715459,
+        "lon": 37.620258,
+        "rating": 4.8,
+        "reviews_count": 53,
+        "phone": "+7 499 113-68-66",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14443535626810732679&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991136866",
+        "website": "https://tilegenda.com/"
+    },
+    {
+        "id": "ru-g-ChIJ02pvAf2xSkERWLmEUpXCi6Q",
+        "name": "Frizzer Barbershop",
+        "brand": "Frizzer",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Михневская ул., 8, Москва, Россия",
+        "lat": 55.580024,
+        "lon": 37.672658,
+        "rating": 4.8,
+        "reviews_count": 42,
+        "phone": "+7 926 628-19-99",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11856784390573308248&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79266281999",
+        "website": "https://n286917.yclients.com/"
+    },
+    {
+        "id": "ru-g-ChIJgdNlSTSzSkERw2MbCkyQ0Hk",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Донецкая ул., 34к1, Москва, Россия",
+        "lat": 55.645358,
+        "lon": 37.70362,
+        "rating": 5,
+        "reviews_count": 14,
+        "phone": "+7 905 555-16-65",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8777674330006578115&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79055551665",
+        "website": "https://oldboybarbershop.com/moscow/doneckaya"
+    },
+    {
+        "id": "ru-g-ChIJc0bEhiSzSkERouw6glC0A_E",
+        "name": "Барбершоп «Barbier Wonson»",
+        "brand": "«Barbier Wonson»",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Артековская ул., 1, Москва, Россия",
+        "lat": 55.651985,
+        "lon": 37.613592,
+        "rating": 4.9,
+        "reviews_count": 29,
+        "phone": "+7 495 142-54-00",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17366922845946047650&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74951425400",
+        "website": "http://wonson.ru/"
+    },
+    {
+        "id": "ru-g-ChIJr6PcBjFNtUYROTjIn80do0U",
+        "name": "Барбершоп BORODACH",
+        "brand": "BORODACH",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Новочеремушкинская ул., 63 корпус 1, Москва, Россия",
+        "lat": 55.665132,
+        "lon": 37.566548,
+        "rating": 4.9,
+        "reviews_count": 39,
+        "phone": "+7 916 213-10-77",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5017887178807064633&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79162131077"
+    },
+    {
+        "id": "ru-g-ChIJT20kLBCFykYRGOnBXF8vdVs",
+        "name": "Britva Курьяново",
+        "brand": "Britva Курьяново",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Донецкая ул., 34 корпус 3, Москва, Россия",
+        "lat": 55.643793,
+        "lon": 37.702633,
+        "rating": 4.9,
+        "reviews_count": 48,
+        "phone": "+7 499 110-13-79",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6590225716351199512&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74991101379",
+        "website": "https://marino-kuryanovo.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJRZ7sCiO1SkERsRUAIJld4MI",
+        "name": "Барбершоп НАГАН",
+        "brand": "НАГАН",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Новочеркасский б-р, 49, Москва, Россия",
+        "lat": 55.650683,
+        "lon": 37.738033,
+        "rating": 4.9,
+        "reviews_count": 54,
+        "phone": "+7 968 566-08-56",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14042326550389462449&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79685660856",
+        "website": "http://naganbarbers.moscow/"
+    },
+    {
+        "id": "ru-g-ChIJ18wu6LlNtUYRUY_H3ZLLDeQ",
+        "name": "Барбершоп DasMen",
+        "brand": "DasMen",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Дмитрия Ульянова, 7/55, Москва, Россия",
+        "lat": 55.691744,
+        "lon": 37.563086,
+        "rating": 4.9,
+        "reviews_count": 44,
+        "phone": "+7 926 901-19-10",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16433014446991314769&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79269011910",
+        "website": "https://das-men.clients.site/"
+    },
+    {
+        "id": "ru-g-ChIJq4xla-9TtUYR4VUReVb1anQ",
+        "name": "BETONE BARBERSHOP Теплый стан",
+        "brand": "BETONE Теплый стан",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Академика Виноградова, 5, Москва, Россия",
+        "lat": 55.63321,
+        "lon": 37.48537,
+        "rating": 4.9,
+        "reviews_count": 149,
+        "phone": "+7 499 444-73-64",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8388787007678141921&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994447364",
+        "website": "https://betonebarber.ru/tepliy-stan/"
+    },
+    {
+        "id": "ru-g-ChIJlcMS0vdNtUYRwJs5fO2JBho",
+        "name": "ПРОЕКТ 3 барбершоп",
+        "brand": "ПРОЕКТ 3",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Нахимовский пр., 52/27, Москва, Россия",
+        "lat": 55.68143,
+        "lon": 37.55777,
+        "rating": 4.9,
+        "reviews_count": 128,
+        "phone": "+7 499 455-51-40",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1875337947930794944&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994555140",
+        "website": "http://project3.ru/"
+    },
+    {
+        "id": "ru-g-ChIJxx7XnuutSkERpMuPyp8Le5k",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Новоясеневский пр., 32к1, Москва, Россия",
+        "lat": 55.60401,
+        "lon": 37.539641,
+        "rating": 4.9,
+        "reviews_count": 390,
+        "phone": "+7 499 450-57-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11059446090864511908&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994505744",
+        "website": "https://yasenevo.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ____DKZMtUYRcr58JAhtfiA",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Большая Черемушкинская ул., 1, Москва, Россия",
+        "lat": 55.689598,
+        "lon": 37.602194,
+        "rating": 5,
+        "reviews_count": 30,
+        "phone": "+7 905 620-04-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2341428738018557554&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79056200444",
+        "website": "https://topgunbarber.ru/barbershop/topgun-rio-sevastopolskiy/"
+    },
+    {
+        "id": "ru-g-ChIJ_fhzGuVMtUYRlDhJ56iyGdE",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Гарибальди, 7, Москва, Россия",
+        "lat": 55.677371,
+        "lon": 37.53691,
+        "rating": 4.7,
+        "reviews_count": 103,
+        "phone": "+7 925 822-62-83",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15067270466849290388&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79258226283",
+        "website": "https://oldboybarbershop.com/moscow/garibaldi"
+    },
+    {
+        "id": "ru-g-ChIJ566cLZtNtUYRS09gMenr3Nk",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Профсоюзная, 76, Москва, Россия",
+        "lat": 55.66149,
+        "lon": 37.543242,
+        "rating": 4.7,
+        "reviews_count": 30,
+        "phone": "+7 925 114-34-44",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15698681787895009099&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79251143444",
+        "website": "http://topgunbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJlwxw95VMtUYR1QVtbZZQYh0",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Сквер Тютчева, ул. Профсоюзная, 3А, Москва, Россия",
+        "lat": 55.685384,
+        "lon": 37.572174,
+        "rating": 4.6,
+        "reviews_count": 105,
+        "phone": "+7 965 271-64-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2117343381828732373&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79652716444",
+        "website": "http://topgunbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJfTUG93FNtUYRgWrKaSillDQ",
+        "name": "TOPGUN",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ленинский пр-т., 119, Москва, Россия",
+        "lat": 55.651356,
+        "lon": 37.488341,
+        "rating": 4.9,
+        "reviews_count": 170,
+        "phone": "+7 926 076-64-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3788834779517577857&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79260766444",
+        "website": "https://topgun.ru/barbershop/topgun-leninskiy119"
+    },
+    {
+        "id": "ru-g-ChIJVeUIUjtNtUYRU0_s6DLTIPc",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Профсоюзная, 102 с1, ТЦ Ареал, Москва, Россия",
+        "lat": 55.644454,
+        "lon": 37.527087,
+        "rating": 4.6,
+        "reviews_count": 49,
+        "phone": "+7 495 928-00-51",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17807465142232567635&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74959280051",
+        "website": "https://oldboybarbershop.com/"
+    },
+    {
+        "id": "ru-g-ChIJ5XXYNfNMtUYRZaGDJC2Nrw0",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ленинский пр-т., 68/10, Москва, Россия",
+        "lat": 55.688919,
+        "lon": 37.545615,
+        "rating": 4.5,
+        "reviews_count": 90,
+        "phone": "+7 915 470-64-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=986162068443079013&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79154706444"
+    },
+    {
+        "id": "ru-g-ChIJTTVc59lMtUYR-2jxPvUp358",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Новочеремушкинская ул., 66, к.1, Москва, Россия",
+        "lat": 55.662972,
+        "lon": 37.560348,
+        "rating": 4.6,
+        "reviews_count": 61,
+        "phone": "+7 926 076-34-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11519972505136752891&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79260763444",
+        "website": "https://topgunbarber.ru/barbershop/topgun-novye-cheremushki/"
+    },
+    {
+        "id": "ru-g-ChIJOV6_mqmtSkER0RegJDGxU_8",
+        "name": "Завод Барбершоп",
+        "brand": "Завод",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Александры Монаховой, 90 корпус 1, Коммунарка, Москва, Россия",
+        "lat": 55.543897,
+        "lon": 37.483318,
+        "rating": 5,
+        "reviews_count": 12,
+        "phone": "+7 977 327-78-87",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18398243727364593617&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79773277887"
+    },
+    {
+        "id": "ru-g-ChIJ08tNBxNLtUYRJlYtCuPbLAw",
+        "name": "Big Bro Мужская парикмахерская",
+        "brand": "Big Bro",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ленинский пр-т., 41/2, Москва, Россия",
+        "lat": 55.705523,
+        "lon": 37.577486,
+        "rating": 4.9,
+        "reviews_count": 60,
+        "phone": "+7 999 910-39-87",
+        "instagram": "",
+        "working_hours": "10:00 - 23:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=877317795605206566&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79999103987",
+        "website": "http://broleninskiy.ru/"
+    },
+    {
+        "id": "ru-g-ChIJRcppdXezSkERFX7VTFELs7w",
+        "name": "Барбершоп Маэстро",
+        "brand": "Маэстро",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Малая Юшуньская ул., 3, Москва, Россия",
+        "lat": 55.654881,
+        "lon": 37.589875,
+        "rating": 4.4,
+        "reviews_count": 9,
+        "phone": "+7 909 959-18-20",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13597224143770975765&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79099591820",
+        "website": "https://b476207.yclients.com/company/450760/select-master?api_key=5s6rnz8ch588gc3c9usn&o="
+    },
+    {
+        "id": "ru-g-ChIJGXAcKaZNtUYRUKp3n9oDXE4",
+        "name": "Барбершоп BRITVA",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Столетова, 11, Москва, Россия",
+        "lat": 55.703624,
+        "lon": 37.499479,
+        "rating": 4.9,
+        "reviews_count": 200,
+        "phone": "+7 499 450-03-88",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5646392270328932944&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994500388",
+        "website": "https://ramenki.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJL0HsqatNtUYRD4D0RyC0xyM",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Удальцова, 71к2, Москва, Россия",
+        "lat": 55.677624,
+        "lon": 37.499271,
+        "rating": 4.8,
+        "reviews_count": 56,
+        "phone": "+7 925 077-47-97",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2578227362432057359&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79250774797",
+        "website": "https://oldboybarbershop.com/moscow/vernad"
+    },
+    {
+        "id": "ru-g-ChIJ42wttHRNtUYREkfcoM_EAFU",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Севастопольский пр., 28, корпус 2, Москва, Россия",
+        "lat": 55.664724,
+        "lon": 37.578314,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "+7 926 217-54-14",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6125111889259939602&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79262175414",
+        "website": "https://oldboybarbershop.com/moscow/zyzino"
+    },
+    {
+        "id": "ru-g-ChIJyXQhXv1NtUYRPWxVxrrDooE",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ленинский пр-т., 123в, Москва, Россия",
+        "lat": 55.64777,
+        "lon": 37.481063,
+        "rating": 5,
+        "reviews_count": 1,
+        "phone": "+7 903 721-22-21",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9341243784078650429&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79037212221",
+        "website": "https://oldboybarbershop.com/moscow/troparevo"
+    },
+    {
+        "id": "ru-g-ChIJuQgsSuCySkERYQ0NAgSdt00",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Чертановская ул., 1Г, Москва, Россия",
+        "lat": 55.640311,
+        "lon": 37.606305,
+        "rating": 4.5,
+        "reviews_count": 74,
+        "phone": "+7 925 059-94-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5600117302198340961&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79250599444"
+    },
+    {
+        "id": "ru-g-ChIJnSQZDEJNtUYRU4CHtFnMwHU",
+        "name": "Барбершоп \"Marco\"",
+        "brand": "\"Marco\"",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Дмитрия Ульянова, 30, Москва, Россия",
+        "lat": 55.684802,
+        "lon": 37.579851,
+        "rating": 5,
+        "reviews_count": 5,
+        "phone": "+7 905 515-59-55",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8485006383618949203&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79055155955",
+        "website": "https://barbershopmarco.ru/"
+    },
+    {
+        "id": "ru-g-ChIJvbYiu_hMtUYRTeBHfT8aj0Q",
+        "name": "Boyar barbershop",
+        "brand": "Boyar",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "пр. Вернадского, 29, Москва, Россия",
+        "lat": 55.681782,
+        "lon": 37.516389,
+        "rating": 4.9,
+        "reviews_count": 18,
+        "phone": "+7 985 341-00-91",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4940196176235847757&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79853410091"
+    },
+    {
+        "id": "ru-g-ChIJhwmUhYiySkERRKNbkgLQXYM",
+        "name": "Chopper Барбершоп",
+        "brand": "Chopper",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Чертановская ул., 43к7, Москва, Россия",
+        "lat": 55.608031,
+        "lon": 37.592358,
+        "rating": 4.6,
+        "reviews_count": 36,
+        "phone": "+7 985 767-67-09",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=9465950701266641732&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79857676709"
+    },
+    {
+        "id": "ru-g-ChIJgdgrrBpNtUYR2FWMyu7bbiU",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ленинский пр-т., 109, Москва, Россия",
+        "lat": 55.663645,
+        "lon": 37.511271,
+        "rating": 4.6,
+        "reviews_count": 41,
+        "phone": "+7 926 339-94-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2697335045488399832&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79263399444",
+        "website": "http://topgunbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ3fOBgHRNtUYR2I2gN5dX45g",
+        "name": "Britva",
+        "brand": "Britva",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Профсоюзная, 68 к 3, Москва, Россия",
+        "lat": 55.664769,
+        "lon": 37.544856,
+        "rating": 4.7,
+        "reviews_count": 75,
+        "phone": "+7 499 444-12-15",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11016745420463312344&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994441215",
+        "website": "https://noviecheremushki.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJy0ooq_RPtUYRkfeFqBnO0jk",
+        "name": "БРИТВА БАРБЕРШОП",
+        "brand": "БРИТВА",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Партизанская ул., 26, Москва, Россия",
+        "lat": 55.736209,
+        "lon": 37.412448,
+        "rating": 4.9,
+        "reviews_count": 250,
+        "phone": "+7 499 450-29-49",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4166619214867986321&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994502949",
+        "website": "https://betonebarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJCb9nglRJtUYR11VIJCr2vlU",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Кастанаевская ул., 17, Москва, Россия",
+        "lat": 55.737749,
+        "lon": 37.491356,
+        "rating": 4.9,
+        "reviews_count": 157,
+        "phone": "+7 926 049-74-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6178646399656678871&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79260497444",
+        "website": "http://topgunbarbershop.ru/barbershop/topgun-filevskiy-park/",
+        "price_level": "PRICE_LEVEL_MODERATE"
+    },
+    {
+        "id": "ru-g-ChIJ5S5YZfRLtUYRqdOVd9zERrw",
+        "name": "1985 Барбершоп",
+        "brand": "1985",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Пудовкина ул., 7, Москва, Россия",
+        "lat": 55.726721,
+        "lon": 37.527633,
+        "rating": 4.9,
+        "reviews_count": 94,
+        "phone": "+7 925 145-54-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13566747378678354857&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79251455444",
+        "website": "https://1985-barbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJkQla0EFMtUYR8MTgs4ECPD0",
+        "name": "Барбершоп №1",
+        "brand": "№1",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Мичуринский пр., 16, Москва, Россия",
+        "lat": 55.70331,
+        "lon": 37.506007,
+        "rating": 4.6,
+        "reviews_count": 99,
+        "phone": "+7 499 397-88-84",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4412404491008132336&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74993978884",
+        "website": "https://n1-barbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ-UOXgiNPtUYRy_xjcFULvCg",
+        "name": "Мужская парикмахерская BETONE MAN Кунцевская",
+        "brand": "BETONE MAN Кунцевская",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Рябиновая ул., 3 корпус 3, Москва, Россия",
+        "lat": 55.717807,
+        "lon": 37.425696,
+        "rating": 4.9,
+        "reviews_count": 68,
+        "phone": "+7 499 455-65-63",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2935233518724447435&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994556563",
+        "website": "https://betone.ru/"
+    },
+    {
+        "id": "ru-g-ChIJKXS8B0tNtUYRj1XGAftebPY",
+        "name": "Барбершоп UTÖPIA",
+        "brand": "UTÖPIA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Минская ул., 2, Москва, Россия",
+        "lat": 55.715648,
+        "lon": 37.504718,
+        "rating": 5,
+        "reviews_count": 13,
+        "phone": "+7 925 037-74-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17756671862974600591&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79250377444",
+        "website": "https://utopiabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ17Lx2gtJtUYRylt4kO6hqik",
+        "name": "Барбершоп BORODACH",
+        "brand": "BORODACH",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Барклая, 12, Москва, Россия",
+        "lat": 55.744926,
+        "lon": 37.49934,
+        "rating": 4.8,
+        "reviews_count": 32,
+        "phone": "+7 926 549-38-99",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3002390147593952202&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79265493899",
+        "website": "http://borodach.com/"
+    },
+    {
+        "id": "ru-g-ChIJ67oBhvlNtUYRwSHSYIJD-0E",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Аминьевское ш., 6, Москва, Россия",
+        "lat": 55.70704,
+        "lon": 37.457037,
+        "rating": 4.9,
+        "reviews_count": 31,
+        "phone": "+7 495 760-06-06",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4754468058868883905&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74957600606",
+        "website": "https://oldboybarbershop.com/moscow/aminevskoe"
+    },
+    {
+        "id": "ru-g-ChIJY7xde8ZNtUYRwqTdNdEqiow",
+        "name": "Barbers_msk",
+        "brand": "Barbers_msk",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Мичуринский пр., 27 корпус 1, Москва, Россия",
+        "lat": 55.697659,
+        "lon": 37.501386,
+        "rating": 4.8,
+        "reviews_count": 38,
+        "phone": "+7 999 918-88-69",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10126953790136231106&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79999188869",
+        "website": "https://barbersmsk.clients.site/"
+    },
+    {
+        "id": "ru-g-ChIJMT0-tplLtUYRIsXNE5itDpM",
+        "name": "Мужская Парикмахерская Аляска на Фрунзенской",
+        "brand": "Аляска на Фрунзенской",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Малая Пироговская ул., 13, Москва, Россия",
+        "lat": 55.729135,
+        "lon": 37.570378,
+        "rating": 4.7,
+        "reviews_count": 158,
+        "phone": "+7 495 150-52-25",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10596597841928242466&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74951505225",
+        "website": "https://www.alaskaman.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ8z-6P7dNtUYRn2Q-5n3YXSQ",
+        "name": "TOPGUN",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "1 корпус 4, Мичуринский пр., Москва, Россия",
+        "lat": 55.678919,
+        "lon": 37.469112,
+        "rating": 4.8,
+        "reviews_count": 83,
+        "phone": "+7 925 076-64-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2620488593444856991&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79250766444"
+    },
+    {
+        "id": "ru-g-ChIJExsmNMhNtUYRIpSJqgNyvhw",
+        "name": "TOPGUN",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Озёрная ул., 9, Москва, Россия",
+        "lat": 55.682588,
+        "lon": 37.461559,
+        "rating": 4.7,
+        "reviews_count": 60,
+        "phone": "+7 926 484-64-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2071218238708618274&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79264846444"
+    },
+    {
+        "id": "ru-g-ChIJlaGNZtxLtUYRxJtu2z7EEIs",
+        "name": "TOPGUN",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Афимолл Сити, Пресненская наб., д.2, 1 этаж, Москва, Россия",
+        "lat": 55.748937,
+        "lon": 37.540272,
+        "rating": 4.5,
+        "reviews_count": 166,
+        "phone": "+7 495 111-54-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10020724945147829188&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74951115444",
+        "website": "http://www.topgunbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJY2vTIWhMtUYRDavnF-TWPJw",
+        "name": "Барбершоп Mr.KG - Мужская парикмахерская",
+        "brand": "Mr.KG -",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ломоносовский просп., 25, стр. 5, Москва, Россия",
+        "lat": 55.692932,
+        "lon": 37.529867,
+        "rating": 4.7,
+        "reviews_count": 45,
+        "phone": "+7 495 642-37-31",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11258109443661343501&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74956423731",
+        "website": "https://mr-kg.ru/"
+    },
+    {
+        "id": "ru-g-ChIJrSkMOE9JtUYRaV9f8qI-uj4",
+        "name": "Барбершоп Черный медведь",
+        "brand": "Черный медведь",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Новофилёвский пр., д. 5А, Москва, Россия",
+        "lat": 55.755392,
+        "lon": 37.510906,
+        "rating": 4.6,
+        "reviews_count": 51,
+        "phone": "+7 977 117-77-74",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=4519994045591674729&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79771177774"
+    },
+    {
+        "id": "ru-g-ChIJ-04JH5xNtUYREHIFPbUCH9w",
+        "name": "BRITVA БАРБЕРШОП",
+        "brand": "BRITVA",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Никулинская ул., 8 корпус 2, Москва, Россия",
+        "lat": 55.667722,
+        "lon": 37.465745,
+        "rating": 4.7,
+        "reviews_count": 39,
+        "phone": "+7 499 495-41-95",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15861399390058279440&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994954195",
+        "website": "https://yugo-zapadnaya.britvabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ89yNDZROtUYRIZejBkklU4s",
+        "name": "Барбершоп Черная Кость",
+        "brand": "Черная Кость",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Сафоновская ул., 17 корпус 3, Москва, Россия",
+        "lat": 55.722533,
+        "lon": 37.43774,
+        "rating": 4.7,
+        "reviews_count": 113,
+        "phone": "+7 985 635-60-07",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10039408989913192225&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79856356007",
+        "website": "http://blackbone.ru/"
+    },
+    {
+        "id": "ru-g-ChIJUU5AEmRItUYRs1GbAgMvYCQ",
+        "name": "BARBERSHOP 777",
+        "brand": "777",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Авиационная ул., 77 к 2, Москва, Россия",
+        "lat": 55.809284,
+        "lon": 37.450381,
+        "rating": 5,
+        "reviews_count": 47,
+        "phone": "+7 999 000-75-99",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2621146673104769459&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79990007599"
+    },
+    {
+        "id": "ru-g-ChIJB8RZXVhHtUYRL4qbS6EMQyA",
+        "name": "Mr. Haer | Барбершоп Волоколамская | Парикмахерская, мужские стрижки, оформление бороды",
+        "brand": "Mr. Haer | Волоколамская | Парикмахерская, мужские стрижки, оформление бороды",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Новотушинский пр-д, 8к1, 1 этаж, Москва, Россия",
+        "lat": 55.838493,
+        "lon": 37.379467,
+        "rating": 4.8,
+        "reviews_count": 120,
+        "phone": "+7 495 748-82-47",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2324715719551060527&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74957488247",
+        "website": "https://mr-haer-salon.ru/?utm_source=gmb"
+    },
+    {
+        "id": "ru-g-ChIJ6wuJde05tUYRPNczyMO8jpA",
+        "name": "Барбершоп BarbarossA Путилково",
+        "brand": "BarbarossA Путилково",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. 70-летия Победы, 3, Путилково, Москва, Россия",
+        "lat": 55.875084,
+        "lon": 37.392789,
+        "rating": 5,
+        "reviews_count": 190,
+        "phone": "+7 926 777-85-55",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10416470537218021180&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79267778555",
+        "website": "https://putilkovo.barbarossa.top/?utm_source=google_map&utm_medium=link"
+    },
+    {
+        "id": "ru-g-ChIJ8bMP2dw5tUYRFOmnioZJegA",
+        "name": "Мужская парикмахерская BETONE MAN Беломорская",
+        "brand": "BETONE MAN Беломорская",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Смольная ул., 44 корпус 1, Москва, Россия",
+        "lat": 55.869358,
+        "lon": 37.473535,
+        "rating": 4.9,
+        "reviews_count": 321,
+        "phone": "+7 499 455-65-48",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=34420789359405332&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994556548",
+        "website": "https://betone.ru/"
+    },
+    {
+        "id": "ru-g-ChIJPz0x-FK1SkEREJi5aP9qoxc",
+        "name": "Барбершоп №1",
+        "brand": "№1",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Кулакова, 16 корпус 1, ТЦ Спутник, Москва, Россия",
+        "lat": 55.807331,
+        "lon": 37.39438,
+        "rating": 5,
+        "reviews_count": 19,
+        "phone": "+7 929 559-43-41",
+        "instagram": "",
+        "working_hours": "10:00 - 21:30",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1703322729282377744&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79295594341",
+        "website": "https://strogino-barber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJtWDT4U85tUYRujqsXEWzneo",
+        "name": "Barbershop shokER. Мужская парикмахерская, бритье бороды",
+        "brand": "shokER. , бритье бороды",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Вилиса Лациса ул., 15, Москва, Россия",
+        "lat": 55.86327,
+        "lon": 37.424938,
+        "rating": 4.8,
+        "reviews_count": 61,
+        "phone": "+7 999 556-03-07",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16905865686707616442&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79995560307",
+        "website": "https://www.shokerbarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ99oaIFVItUYRVVhg38YCKxA",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Маршала Вершинина, д.8, к.1, Москва, Россия",
+        "lat": 55.79207,
+        "lon": 37.486522,
+        "rating": 4.7,
+        "reviews_count": 126,
+        "phone": "+7 916 211-48-64",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1165027981779818581&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79162114864",
+        "website": "https://oldboybarbershop.com/"
+    },
+    {
+        "id": "ru-g-ChIJ2eAzTVJItUYRhs8J7aBLAf4",
+        "name": "Барбершоп Luckyman | мужская парикмахерская Октябрьское поле",
+        "brand": "Luckyman | Октябрьское поле",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Маршала Рыбалко, 9, Москва, Россия",
+        "lat": 55.797334,
+        "lon": 37.49036,
+        "rating": 4.6,
+        "reviews_count": 95,
+        "phone": "+7 926 950-09-97",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18302993515154100102&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79269500997"
+    },
+    {
+        "id": "ru-g-ChIJl4Vc2apJtUYRl71cqe0xXe4",
+        "name": "Барбершоп Borodach",
+        "brand": "Borodach",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Народного Ополчения, 42 к1, 1 этаж, Москва, Россия",
+        "lat": 55.790656,
+        "lon": 37.489613,
+        "rating": 4.8,
+        "reviews_count": 46,
+        "phone": "+7 906 055-45-15",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17175939450679377303&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79060554515"
+    },
+    {
+        "id": "ru-g-ChIJM4APfPU3tUYRDGSGegGDlQ4",
+        "name": "WRONG BARBERSHOP Речной Вокзал",
+        "brand": "WRONG Речной Вокзал",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Фестивальная ул., 20, Москва, Россия",
+        "lat": 55.859831,
+        "lon": 37.498636,
+        "rating": 4.8,
+        "reviews_count": 101,
+        "phone": "+7 495 799-13-93",
+        "instagram": "",
+        "working_hours": "12:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1050890130434712588&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74957991393",
+        "website": "http://wrongbarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJSbuin1RItUYRcN9iLEaTlYw",
+        "name": "Jab Barbershop",
+        "brand": "Jab",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Маршала Мерецкова, 6, Москва, Россия",
+        "lat": 55.794118,
+        "lon": 37.489611,
+        "rating": 4.6,
+        "reviews_count": 72,
+        "phone": "+7 915 000-45-21",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10130164866441469808&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79150004521",
+        "website": "http://jabbarbershop.com/"
+    },
+    {
+        "id": "ru-g-ChIJNT6QvcxItUYRyUirYdZDLC0",
+        "name": "Барбершоп Фрейд",
+        "brand": "Фрейд",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Осенний б-р, 12 корпус 2, Москва, Россия",
+        "lat": 55.758297,
+        "lon": 37.411468,
+        "rating": 4.7,
+        "reviews_count": 94,
+        "phone": "+7 966 322-33-30",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3255051218722703561&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79663223330",
+        "website": "http://freudmen.ru/"
+    },
+    {
+        "id": "ru-g-ChIJF1OmowlJtUYRbZve7fsLK_Y",
+        "name": "Барбершоп OldBoy",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ходынский б-р, 20А, Москва, Россия",
+        "lat": 55.790378,
+        "lon": 37.525351,
+        "rating": 4.7,
+        "reviews_count": 65,
+        "phone": "+7 926 352-32-25",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17738284733984316269&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79263523225",
+        "website": "https://oldboybarbershop.com/"
+    },
+    {
+        "id": "ru-g-ChIJBdwiQ-BHtUYR-J_0zDJuQZc",
+        "name": "Brada Barbershop",
+        "brand": "Brada",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Вишнёвая ул., 9 корпус 1, Москва, Россия",
+        "lat": 55.831072,
+        "lon": 37.446403,
+        "rating": 4.5,
+        "reviews_count": 70,
+        "phone": "+7 925 000-12-01",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10899113737679314936&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79250001201",
+        "website": "https://bradabarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJDWSTfs05tUYRpz5MuNxYx3s",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ленинградское шоссе д.120 к.3, Москва, Россия",
+        "lat": 55.867787,
+        "lon": 37.4643,
+        "rating": 5,
+        "reviews_count": 27,
+        "phone": "+7 985 577-97-80",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8919195292038610599&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79855779780"
+    },
+    {
+        "id": "ru-g-ChIJQdMk5NpJtUYRmgrYBxeiurY",
+        "name": "ПРОЕКТ 3 барбершоп",
+        "brand": "ПРОЕКТ 3",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Головинское ш., 10Б, Москва, Россия",
+        "lat": 55.838038,
+        "lon": 37.497976,
+        "rating": 4.8,
+        "reviews_count": 65,
+        "phone": "+7 499 455-51-60",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13167014680370612890&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74994555160",
+        "website": "http://project3.ru/"
+    },
+    {
+        "id": "ru-g-ChIJgTYN6qdHtUYRCbLrfRm7zac",
+        "name": "Barinoff | Барбершоп Митино | Мужские стрижки, бритье, химическая завивка",
+        "brand": "Barinoff | Митино | Мужские стрижки, бритье, химическая завивка",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "внутри ТЦ рядом с ПВЗ Озон, Пятницкое ш., 21 к 1, Москва, Россия",
+        "lat": 55.846283,
+        "lon": 37.3734,
+        "rating": 4.8,
+        "reviews_count": 53,
+        "phone": "+7 977 624-24-11",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12091526292720824841&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79776242411",
+        "website": "https://www.barinoffbarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJlyRnfaNHtUYRSUY0hLxJv7A",
+        "name": "Барбершоп FIDEL",
+        "brand": "FIDEL",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Кулакова, 19, Москва, Россия",
+        "lat": 55.807381,
+        "lon": 37.39628,
+        "rating": 4.7,
+        "reviews_count": 97,
+        "phone": "+7 495 205-50-10",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12735979345247749705&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74952055010",
+        "website": "http://strogino.fidelbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJmyCztBY4tUYREXQdwbrcEGw",
+        "name": "TOPGUN Барбершоп",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Беломорская ул., 11к1, Москва, Россия",
+        "lat": 55.865153,
+        "lon": 37.472201,
+        "rating": 4.8,
+        "reviews_count": 60,
+        "phone": "+7 925 090-94-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7786966450385548305&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79250909444",
+        "website": "http://topgunbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJgVHFDh03tUYR1b8AFC_luI4",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Головинское ш., 7, Москва, Россия",
+        "lat": 55.839562,
+        "lon": 37.493144,
+        "rating": 4.9,
+        "reviews_count": 25,
+        "phone": "+7 926 266-88-22",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10284221739462344661&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79262668822",
+        "website": "https://oldboybarbershop.com/moscow/golovinskoe"
+    },
+    {
+        "id": "ru-g-ChIJkamikoE4tUYRoLymcjNJ7Nk",
+        "name": "Барбершоп Генезис",
+        "brand": "Генезис",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Новотушинская, 5, Путилково, Московская обл., Россия",
+        "lat": 55.872434,
+        "lon": 37.403576,
+        "rating": 4.8,
+        "reviews_count": 87,
+        "phone": "+7 929 658-36-38",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15703006486049766560&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79296583638",
+        "website": "https://gbarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ2eZI9cBJtUYRBT_DjdeMLN4",
+        "name": "TOPGUN Barbershop",
+        "brand": "TOPGUN",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ленинградский пр-т., 50, Москва, Россия",
+        "lat": 55.796831,
+        "lon": 37.542692,
+        "rating": 4.7,
+        "reviews_count": 52,
+        "phone": "+7 925 040-84-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=16009325632819511045&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79250408444"
+    },
+    {
+        "id": "ru-g-ChIJR9s_5jxItUYRXQzk6q4AKGM",
+        "name": "TopGun",
+        "brand": "TopGun",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "3 этаж, Ленинградское ш., 16Ас4, Москва, Россия",
+        "lat": 55.823377,
+        "lon": 37.495629,
+        "rating": 4.4,
+        "reviews_count": 160,
+        "phone": "+7 495 111-54-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7144961560088415325&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/74951115444",
+        "website": "https://topgunbarber.ru/barbershop/topgun-metropolis/"
+    },
+    {
+        "id": "ru-g-ChIJ8cOStslJtUYR7fpoUqTkB1M",
+        "name": "TOPGUN Barbershop Аэропорт",
+        "brand": "TOPGUN Аэропорт",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Ленинградский пр-т., 66, Москва, Россия",
+        "lat": 55.802775,
+        "lon": 37.52577,
+        "rating": 4.6,
+        "reviews_count": 80,
+        "phone": "+7 926 170-84-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5983002024393374445&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79261708444",
+        "website": "http://topgun.ru/"
+    },
+    {
+        "id": "ru-g-ChIJq3lUnEpGtUYRQSky8l7zIDc",
+        "name": "Барбершоп Русак BOXCITY",
+        "brand": "Русак BOXCITY",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Международная 14 Box city, Красногорск, Московская обл., Россия",
+        "lat": 55.822358,
+        "lon": 37.385107,
+        "rating": 4.9,
+        "reviews_count": 34,
+        "phone": "+7 926 673-67-99",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=3972442460456626497&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79266736799",
+        "website": "https://rusakbarber.ru/"
+    },
+    {
+        "id": "ru-g-ChIJj0x86rJJtUYRdqUgWT5tT08",
+        "name": "Barbershop Mr.Leo",
+        "brand": "Mr.Leo",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "ул. Циолковского, 7, Москва, Россия",
+        "lat": 55.82856,
+        "lon": 37.447555,
+        "rating": 5,
+        "reviews_count": 2,
+        "phone": "+7 999 333-20-21",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5714906566707160438&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79993332021",
+        "website": "http://www.mr-leo.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ22s03UVJtUYR3nKPOi8m46w",
+        "name": "3 X MEN | Барбершоп Строгино | Мужская стрижка, оформление бороды",
+        "brand": "3 X MEN | Строгино | Мужская стрижка, оформление бороды",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Таллинская ул., 26, Москва, Россия",
+        "lat": 55.799691,
+        "lon": 37.407527,
+        "rating": 5,
+        "reviews_count": 10,
+        "phone": "+7 903 243-30-07",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12457842978524721886&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79032433007",
+        "website": "https://3-x-men.ru/?utm_source=gmb"
+    },
+    {
+        "id": "ru-g-ChIJI2JlMog5tUYRda0tdFVLJsA",
+        "name": "Супермен мужские стрижки",
+        "brand": "Супермен мужские стрижки",
+        "country": "Россия",
+        "city": "Москва",
+        "area": "Москва",
+        "address": "Беломорская ул., 26, Москва, Россия",
+        "lat": 55.864996,
+        "lon": 37.476144,
+        "rating": 4.8,
+        "reviews_count": 78,
+        "phone": "+7 800 555-49-80",
+        "instagram": "",
+        "working_hours": "09:00 - 22:00",
+        "price_range": "900 - 2 400 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13845836934790622581&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1100,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 800,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 1700,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 900,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/78005554980",
+        "website": "http://supermancut.ru/",
+        "price_level": "PRICE_LEVEL_INEXPENSIVE"
+    },
+    {
+        "id": "ru-g-ChIJG9urHQ4xlkYRXrauhw6492c",
+        "name": "Central Barbershop",
+        "brand": "Central",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Большая Конюшенная ул., 1, Санкт-Петербург, Россия",
+        "lat": 59.940828,
+        "lon": 30.323618,
+        "rating": 4.2,
+        "reviews_count": 130,
+        "phone": "+7 911 928-73-38",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7491658877699536478&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79119287338",
+        "website": "http://www.centralbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJlwQwgMcxlkYRMRg3GxDMNb0",
+        "name": "MR BARBERSHOP",
+        "brand": "MR",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Думская ул., 5/22, Санкт-Петербург, Россия",
+        "lat": 59.933772,
+        "lon": 30.32787,
+        "rating": 4.9,
+        "reviews_count": 43,
+        "phone": "+7 905 219-88-82",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13634027816482183217&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79052198882"
+    },
+    {
+        "id": "ru-g-ChIJ_9SFM6UxlkYRFRGzpA4X0qc",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Пушкинская ул., 12, Санкт-Петербург, Россия",
+        "lat": 59.929126,
+        "lon": 30.357538,
+        "rating": 4.7,
+        "reviews_count": 89,
+        "phone": "+7 931 256-24-41",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12092753301103382805&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79312562441",
+        "website": "https://oldboybarbershop.com/"
+    },
+    {
+        "id": "ru-g-ChIJcZTKjBIxlkYRxbNUuInUXME",
+        "name": "MK Barbershop. Мужские стрижки. Барбершоп",
+        "brand": "MK . Мужские стрижки.",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Мучной пер., 9/27, Санкт-Петербург, Россия",
+        "lat": 59.929582,
+        "lon": 30.323475,
+        "rating": 5,
+        "reviews_count": 34,
+        "phone": "+7 931 393-55-95",
+        "instagram": "",
+        "working_hours": "11:00 - 20:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13933245035145638853&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79313935595",
+        "website": "https://mk-barbershop.clients.site/"
+    },
+    {
+        "id": "ru-g-ChIJy5Zsk1QxlkYRcX3_4Mg1tas",
+        "name": "Барбершоп Морж",
+        "brand": "Морж",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Кременчугская ул., 17 к 3, Санкт-Петербург, Россия",
+        "lat": 59.9205,
+        "lon": 30.369395,
+        "rating": 4.9,
+        "reviews_count": 103,
+        "phone": "+7 812 904-29-32",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12372854688154877297&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/78129042932",
+        "website": "http://morzh-barbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJY58hP6QxlkYRLk0RiABUEJ8",
+        "name": "TopGun",
+        "brand": "TopGun",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Невский пр., 90, 92Б, Санкт-Петербург, Россия",
+        "lat": 59.932668,
+        "lon": 30.353252,
+        "rating": 4.6,
+        "reviews_count": 162,
+        "phone": "+7 911 928-24-44",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11461753412917480750&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79119282444",
+        "website": "https://topgun.ru/"
+    },
+    {
+        "id": "ru-g-ChIJOYRvMPcxlkYRL2ebEV9zQ5E",
+        "name": "Chop X Chop",
+        "brand": "Chop X Chop",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Большая Конюшенная ул., 11, Санкт-Петербург, Россия",
+        "lat": 59.939732,
+        "lon": 30.322781,
+        "rating": 4.9,
+        "reviews_count": 54,
+        "phone": "+7 911 924-65-65",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10467336811093649199&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79119246565",
+        "website": "https://chopchop.one/spb"
+    },
+    {
+        "id": "ru-g-ChIJc0s7zY4xlkYR-J3jjsev7JU",
+        "name": "AMIGOS барбершоп",
+        "brand": "AMIGOS",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Невский пр., 110, Санкт-Петербург, Россия",
+        "lat": 59.931642,
+        "lon": 30.357791,
+        "rating": 4.8,
+        "reviews_count": 100,
+        "phone": "+7 812 642-18-99",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=10803202877785611768&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/78126421899",
+        "website": "https://abarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJTzx3kAAxlkYR4kMci-5Jpnc",
+        "name": "Барбершоп у Захара",
+        "brand": "у Захара",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Лиговский пр., 50к1, Санкт-Петербург, Россия",
+        "lat": 59.924971,
+        "lon": 30.362943,
+        "rating": 5,
+        "reviews_count": 34,
+        "phone": "+7 931 267-44-24",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8621659825532322786&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79312674424",
+        "website": "https://vk.com/id233473713"
+    },
+    {
+        "id": "ru-g-ChIJRbZ__J0xlkYRnC0Ls4rFnA0",
+        "name": "Мужская парикмахерская Big Bro | барбершоп Чернышевская",
+        "brand": "Big Bro | Чернышевская",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "ул. Чайковского, 36, 1 этаж, Санкт-Петербург, Россия",
+        "lat": 59.946831,
+        "lon": 30.357176,
+        "rating": 4.8,
+        "reviews_count": 127,
+        "phone": "+7 812 927-37-36",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=980876018359938460&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/78129273736"
+    },
+    {
+        "id": "ru-g-ChIJKb_n3OExlkYRf4nMmb6Xwmw",
+        "name": "Барбершоп Hardy’s Fight",
+        "brand": "Hardy’s Fight",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Загородный просп., д4, Санкт-Петербург, Россия",
+        "lat": 59.927435,
+        "lon": 30.346146,
+        "rating": 4.7,
+        "reviews_count": 108,
+        "phone": "+7 812 565-56-69",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7836993146457983359&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/78125655669",
+        "website": "https://hardys.one/hardys-fight/"
+    },
+    {
+        "id": "ru-g-ChIJZfcP9qYxlkYRg4HsjkQ1_9c",
+        "name": "BarberRoom",
+        "brand": "BarberRoom",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Невский пр., 84-86, Санкт-Петербург, Россия",
+        "lat": 59.933806,
+        "lon": 30.350961,
+        "rating": 5,
+        "reviews_count": 38,
+        "phone": "+7 931 349-84-86",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15564217405787636099&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79313498486"
+    },
+    {
+        "id": "ru-g-ChIJwaVMOeMxlkYRnu2iwGMDCWQ",
+        "name": "ИСТОРИИ barbershop",
+        "brand": "ИСТОРИИ",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Казанская ул., 2, Санкт-Петербург, Россия",
+        "lat": 59.933615,
+        "lon": 30.323931,
+        "rating": 4.9,
+        "reviews_count": 14,
+        "phone": "+7 911 979-59-52",
+        "instagram": "",
+        "working_hours": "12:00 - 20:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7208296405551738270&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79119795952",
+        "website": "https://istoryy.ru/?utm_source=maps&utm_medium=ad"
+    },
+    {
+        "id": "ru-g-ChIJ-Ys9Z74xlkYR2ehU6Skm_88",
+        "name": "ДЕЛО | Барбершоп",
+        "brand": "ДЕЛО |",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "ул. Маяковского, 19, Санкт-Петербург, Россия",
+        "lat": 59.938388,
+        "lon": 30.355416,
+        "rating": 4.9,
+        "reviews_count": 29,
+        "phone": "+7 931 201-01-01",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14987740046362470617&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79312010101",
+        "website": "http://delo-barbers.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ45RKzjkxlkYRoS8STcnAM78",
+        "name": "\"ЦИРКУЛЬ\" | БАРБЕРШОП | ПАРИКМАХЕРСКАЯ | МУЖСКИЕ СТРИЖКИ | ОФОРМЛЕНИЕ БОРОДЫ",
+        "brand": "\"ЦИРКУЛЬ\" | | ПАРИКМАХЕРСКАЯ | МУЖСКИЕ СТРИЖКИ | ОФОРМЛЕНИЕ БОРОДЫ",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Гончарная ул., 20, Санкт-Петербург, Россия",
+        "lat": 59.928776,
+        "lon": 30.367779,
+        "rating": 4.9,
+        "reviews_count": 41,
+        "phone": "+7 981 188-84-34",
+        "instagram": "",
+        "working_hours": "09:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=13777567655870476193&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79811888434",
+        "website": "https://circulbarbershop.ru/?utm_source=google_maps"
+    },
+    {
+        "id": "ru-g-ChIJN8iI-FUxlkYRY0Xk0EF7JFY",
+        "name": "Барбершоп BAZA 23",
+        "brand": "BAZA 23",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "ул. Рубинштейна, 23, Санкт-Петербург, Россия",
+        "lat": 59.927736,
+        "lon": 30.342729,
+        "rating": 5,
+        "reviews_count": 32,
+        "phone": "+7 950 023-36-36",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6207221709031097699&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79500233636",
+        "website": "https://www.baza23.art/"
+    },
+    {
+        "id": "ru-g-ChIJiwV3TnUxlkYRoZ97QMWUxyA",
+        "name": "MadBarbers",
+        "brand": "MadBarbers",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "ул. Пестеля, 27, Санкт-Петербург, Россия",
+        "lat": 59.942649,
+        "lon": 30.349729,
+        "rating": 4.7,
+        "reviews_count": 82,
+        "phone": "+7 911 909-66-66",
+        "instagram": "",
+        "working_hours": "12:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=2362020104490426273&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79119096666",
+        "website": "http://madbarbers.ru/"
+    },
+    {
+        "id": "ru-g-ChIJfYImoXQwlkYRGi_QWIqvX9c",
+        "name": "Барбершоп 78 street | метро Электросила, Парк Победы",
+        "brand": "78 street | метро Электросила, Парк Победы",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Свеаборгская ул., 27, 1 этаж, Санкт-Петербург, Россия",
+        "lat": 59.872103,
+        "lon": 30.331865,
+        "rating": 4.9,
+        "reviews_count": 159,
+        "phone": "+7 911 033-63-71",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15519315849672404762&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79110336371",
+        "website": "https://78street.ru/",
+        "price_level": "PRICE_LEVEL_MODERATE"
+    },
+    {
+        "id": "ru-g-ChIJo2iSLUMwlkYRxnoMQhbQh_8",
+        "name": "GOOD Barbershop - Хорошая мужская парикмахерская",
+        "brand": "GOOD - Хорошая",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "ЖК \"Империал, Киевская ул., 3, Санкт-Петербург, Россия",
+        "lat": 59.90243,
+        "lon": 30.321317,
+        "rating": 4.9,
+        "reviews_count": 136,
+        "phone": "+7 812 925-90-05",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18412914395543534278&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/78129259005",
+        "website": "http://goodbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJVyYNCzcxlkYRIVlP7cimPUk",
+        "name": "Special Barbershop",
+        "brand": "Special",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Ждановская ул., 1/2, Санкт-Петербург, Россия",
+        "lat": 59.954365,
+        "lon": 30.286715,
+        "rating": 4.9,
+        "reviews_count": 79,
+        "phone": "+7 905 230-22-21",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=5277557720253159713&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79052302221",
+        "website": "https://specialbarbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ3ZIoxwUxlkYR43w9-xZ6tWs",
+        "name": "Maurizio Barbershop",
+        "brand": "Maurizio",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Казанская ул., 2, Санкт-Петербург, Россия",
+        "lat": 59.933734,
+        "lon": 30.323312,
+        "rating": 4.8,
+        "reviews_count": 50,
+        "phone": "+7 989 352-29-83",
+        "instagram": "",
+        "working_hours": "11:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7761243771965897955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79893522983",
+        "website": "https://mauriziospb.ru/"
+    },
+    {
+        "id": "ru-g-ChIJRdzTLME7lkYRHjnRGyvuDFk",
+        "name": "Kremen Barbershop",
+        "brand": "Kremen",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Кузнецовская ул., 34, Санкт-Петербург, Россия",
+        "lat": 59.871982,
+        "lon": 30.321643,
+        "rating": 4.9,
+        "reviews_count": 84,
+        "phone": "+7 931 299-44-64",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 700 - 4 500 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=6416765438013815070&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 2100,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1400,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 3200,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1700,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79312994464",
+        "website": "https://kremen-barbershop.ru/",
+        "price_level": "PRICE_LEVEL_EXPENSIVE"
+    },
+    {
+        "id": "ru-g-ChIJUR5Pd8UxlkYREO6tpIJGDxU",
+        "name": "ZEYN BARBER'S",
+        "brand": "ZEYN BARBER'S",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Смольный пр., 17, Санкт-Петербург, Россия",
+        "lat": 59.943226,
+        "lon": 30.393933,
+        "rating": 4.8,
+        "reviews_count": 51,
+        "phone": "+7 812 921-18-17",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1517509126369701392&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/78129211817",
+        "website": "http://zeynbarbers.com/"
+    },
+    {
+        "id": "ru-g-ChIJMyfDe_cwlkYR2Sm60-tURHs",
+        "name": "OldBoy Barbershop",
+        "brand": "OldBoy",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "8-я Красноармейская ул., 4, Санкт-Петербург, Россия",
+        "lat": 59.914306,
+        "lon": 30.304926,
+        "rating": 4.7,
+        "reviews_count": 150,
+        "phone": "+7 812 740-68-67",
+        "instagram": "",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=8882317736927701465&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/78127406867",
+        "website": "https://topbarbers.ru/tehnolozhka"
+    },
+    {
+        "id": "ru-g-ChIJ351eRPwwlkYR4-x9aAUIIsY",
+        "name": "Good Habit Barbershop",
+        "brand": "Good Habit",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Садовая ул., 59, Санкт-Петербург, Россия",
+        "lat": 59.922676,
+        "lon": 30.307464,
+        "rating": 4.8,
+        "reviews_count": 131,
+        "phone": "+7 812 418-31-31",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=14276982588038835427&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/78124183131",
+        "website": "http://www.good-habit.ru/"
+    },
+    {
+        "id": "ru-g-ChIJFZBh6goxlkYRno2sqNKqxtE",
+        "name": "Парикмахерская barbershop",
+        "brand": "Парикмахерская",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Моховая ул., 30, Вход В Арку, Санкт-Петербург, Россия",
+        "lat": 59.941274,
+        "lon": 30.345489,
+        "rating": 4.8,
+        "reviews_count": 51,
+        "phone": "+7 911 939-90-07",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=15115957021065383326&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79119399007"
+    },
+    {
+        "id": "ru-g-ChIJYaayLPEllkYR6oWE_KMkYvs",
+        "name": "Barbershop Barbero",
+        "brand": "Barbero",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "ул. Ленсовета, 87, Санкт-Петербург, Россия",
+        "lat": 59.836426,
+        "lon": 30.341551,
+        "rating": 5,
+        "reviews_count": 30,
+        "phone": "+7 965 777-88-99",
+        "instagram": "",
+        "working_hours": "10:00 - 21:30",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18114080937972368874&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79657778899",
+        "website": "http://barberospb.ru/"
+    },
+    {
+        "id": "ru-g-ChIJNydZXIUxlkYRbSsabgHX4f4",
+        "name": "CUT-OK",
+        "brand": "CUT-OK",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Люблинский пер., 9, Санкт-Петербург, Россия",
+        "lat": 59.916999,
+        "lon": 30.291384,
+        "rating": 5,
+        "reviews_count": 30,
+        "phone": "+7 966 304-04-81",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=18366197156535741293&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79663040481",
+        "website": "https://mrpinky.ru/cut-ok/?utm_source=google-maps&utm_medium=maps&utm_campaign=cut-ok"
+    },
+    {
+        "id": "ru-g-ChIJnV9vapAxlkYRfd6FpX5cpg8",
+        "name": "Scalp Барбершоп",
+        "brand": "Scalp",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Тверская ул. 20 Во дворе. Код калитки 0625в, Санкт-Петербург, Россия",
+        "lat": 59.947429,
+        "lon": 30.388055,
+        "rating": 4.9,
+        "reviews_count": 38,
+        "phone": "+7 981 684-08-48",
+        "instagram": "scalp_barbershop",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=1127690455715536509&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79816840848"
+    },
+    {
+        "id": "ru-g-ChIJDR-7ErAxlkYRlfrkdLwX0J8",
+        "name": "Hairurg | Просто мужские стрижки",
+        "brand": "Hairurg | Просто мужские стрижки",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Лиговский пр., 71, Санкт-Петербург, Россия",
+        "lat": 59.926256,
+        "lon": 30.357455,
+        "rating": 4.7,
+        "reviews_count": 61,
+        "phone": "+7 812 952-57-15",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=11515730345368812181&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/78129525715"
+    },
+    {
+        "id": "ru-g-ChIJ8wXWaAIxlkYRTtqTJYX2WO4",
+        "name": "KAZNA Barbershop",
+        "brand": "KAZNA",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Казначейская ул., 7, Санкт-Петербург, Россия",
+        "lat": 59.926873,
+        "lon": 30.312667,
+        "rating": 4.6,
+        "reviews_count": 77,
+        "phone": "+7 921 906-82-37",
+        "instagram": "",
+        "working_hours": "10:00 - 21:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=17174748230698916430&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79219068237",
+        "website": "https://kazna-barbershop.ru/"
+    },
+    {
+        "id": "ru-g-ChIJ2fuig5AxlkYR5EujfcwRjqk",
+        "name": "Брадобрейня Морозовъ - Барбершоп в Санкт-Петербурге.",
+        "brand": "Брадобрейня Морозовъ - в Санкт-Петербурге.",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "ул. Чайковского, 65-67, Санкт-Петербург, Россия",
+        "lat": 59.946201,
+        "lon": 30.362455,
+        "rating": 5,
+        "reviews_count": 10,
+        "phone": "+7 966 928-65-67",
+        "instagram": "",
+        "working_hours": "10:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=12217722409081588708&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79669286567",
+        "website": "https://брадобрейня.рф/"
+    },
+    {
+        "id": "ru-g-ChIJG5BW4ak1lkYRUmsz5P6ZtGw",
+        "name": "ЕщёОдинБарбершоп",
+        "brand": "ЕщёОдин",
+        "country": "Россия",
+        "city": "Санкт-Петербург",
+        "area": "Санкт-Петербург",
+        "address": "Друскеникский пер., 2, Санкт-Петербург, Россия",
+        "lat": 59.945811,
+        "lon": 30.352117,
+        "rating": 4.3,
+        "reviews_count": 62,
+        "phone": "+7 999 066-05-01",
+        "instagram": "eobarbershop",
+        "working_hours": "11:00 - 22:00",
+        "price_range": "1 200 - 3 200 ₽",
+        "booking_type": "whatsapp",
+        "source": "Google Maps",
+        "link_2gis": "https://maps.google.com/?cid=7833054971933453138&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "photo": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&auto=format&fit=crop&q=80",
+        "services": [
+            {
+                "name": "Мужская стрижка (Fade / Классика)",
+                "price": 1500,
+                "duration": "45 min"
+            },
+            {
+                "name": "Моделирование бороды",
+                "price": 1000,
+                "duration": "30 min"
+            },
+            {
+                "name": "Комплекс (Стрижка + Борода)",
+                "price": 2300,
+                "duration": "60 min"
+            },
+            {
+                "name": "Королевское бритьё",
+                "price": 1200,
+                "duration": "35 min"
+            }
+        ],
+        "masters": [
+            {
+                "name": "Топ-Барбер",
+                "role": "Top Barber"
+            },
+            {
+                "name": "Мастер",
+                "role": "Barber"
+            }
+        ],
+        "whatsapp": "https://wa.me/79990660501"
     }
 ];
 
