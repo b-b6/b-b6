@@ -12,7 +12,8 @@ window.BarberCatalogLoader = (function() {
       flag: '🇹🇯',
       countryName: 'Таджикистан',
       utcOffset: 5,
-      center: [38.56, 68.79, 7]
+      center: [38.56, 68.79, 7],
+      bbox: [36.6, 67.3, 41.1, 75.2]
     },
     AZ: {
       code: 'AZ',
@@ -22,7 +23,8 @@ window.BarberCatalogLoader = (function() {
       flag: '🇦🇿',
       countryName: 'Азербайджан',
       utcOffset: 4,
-      center: [40.41, 49.87, 8]
+      center: [40.41, 49.87, 8],
+      bbox: [38.3, 44.7, 41.9, 50.5]
     },
     GE: {
       code: 'GE',
@@ -32,7 +34,8 @@ window.BarberCatalogLoader = (function() {
       flag: '🇬🇪',
       countryName: 'Грузия',
       utcOffset: 4,
-      center: [41.72, 44.79, 7]
+      center: [41.72, 44.79, 7],
+      bbox: [41.0, 40.0, 43.6, 46.8]
     },
     AM: {
       code: 'AM',
@@ -42,7 +45,8 @@ window.BarberCatalogLoader = (function() {
       flag: '🇦🇲',
       countryName: 'Армения',
       utcOffset: 4,
-      center: [40.18, 44.51, 8]
+      center: [40.18, 44.51, 8],
+      bbox: [38.8, 43.4, 41.4, 46.7]
     },
     RU: {
       code: 'RU',
@@ -52,7 +56,8 @@ window.BarberCatalogLoader = (function() {
       flag: '🇷🇺',
       countryName: 'Россия',
       utcOffset: 3,
-      center: [55.75, 49.12, 4]
+      center: [55.75, 49.12, 4],
+      bbox: [41.1, 19.5, 70.0, 145.0]
     },
     BY: {
       code: 'BY',
@@ -62,7 +67,8 @@ window.BarberCatalogLoader = (function() {
       flag: '🇧🇾',
       countryName: 'Беларусь',
       utcOffset: 3,
-      center: [53.9, 27.56, 6]
+      center: [53.9, 27.56, 6],
+      bbox: [51.2, 23.1, 56.2, 32.8]
     },
     TR: {
       code: 'TR',
@@ -72,7 +78,8 @@ window.BarberCatalogLoader = (function() {
       flag: '🇹🇷',
       countryName: 'Турция',
       utcOffset: 3,
-      center: [39.93, 32.85, 6]
+      center: [39.93, 32.85, 6],
+      bbox: [35.8, 25.9, 42.2, 44.9]
     },
     AE: {
       code: 'AE',
@@ -82,7 +89,8 @@ window.BarberCatalogLoader = (function() {
       flag: '🇦🇪',
       countryName: 'ОАЭ',
       utcOffset: 4,
-      center: [25.2, 55.27, 8]
+      center: [25.2, 55.27, 8],
+      bbox: [22.6, 51.5, 26.2, 56.5]
     }
   };
 

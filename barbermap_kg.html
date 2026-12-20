@@ -398,7 +398,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <script src="barbershops_kg.js?v=17"></script>
 <script src="barbershops_uz.js?v=16"></script>
 <script src="barbershops_kz.js?v=16"></script>
-<script src="assets/catalog-loader.js?v=4"></script>
+<script src="assets/catalog-loader.js?v=5"></script>
 <script src="assets/db.js?v=22"></script>
 <script src="assets/mobile-bridge.js?v=22"></script>
 
@@ -639,30 +639,60 @@ body.dragging .map-ctrls{transition:opacity .2s}
   function dedupCatalog(list) {
     const seenId = new Map();
     const out = [];
+    const normCache = [];
+    const cityCache = [];
+    const grid = new Map();
     for (const b of list) {
-      if (!b || !isFinite(+b.lat) || !isFinite(+b.lon)) continue;
+      if (!b) continue;
+      const bLat = +b.lat, bLon = +b.lon;
+      if (!isFinite(bLat) || !isFinite(bLon)) continue;
       const id = String(b.id || '');
       if (id && seenId.has(id)) continue;
       const tNorm = translitKey(b.name);
       const cityLow = String(b.city || '').toLowerCase().trim();
-      const dupIdx = tNorm.length >= 3 ? out.findIndex(p => {
-        if (String(p.city || '').toLowerCase().trim() !== cityLow) return false;
-        if (Math.abs(+p.lat - (+b.lat)) > 0.0012 || Math.abs(+p.lon - (+b.lon)) > 0.0012) return false;
-        const pNorm = translitKey(p.name);
-        return pNorm && (pNorm === tNorm || pNorm.includes(tNorm) || tNorm.includes(pNorm));
-      }) : -1;
+      const gy = Math.floor(bLat * 500);
+      const gx = Math.floor(bLon * 500);
+      let dupIdx = -1;
+      if (tNorm.length >= 3) {
+        outer:
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const bucket = grid.get(`${gy + dy}_${gx + dx}`);
+            if (!bucket) continue;
+            for (let k = 0; k < bucket.length; k++) {
+              const idx = bucket[k];
+              if (cityCache[idx] !== cityLow) continue;
+              const p = out[idx];
+              if (Math.abs(+p.lat - bLat) > 0.0012 || Math.abs(+p.lon - bLon) > 0.0012) continue;
+              const pNorm = normCache[idx];
+              if (pNorm && (pNorm === tNorm || pNorm.includes(tNorm) || tNorm.includes(pNorm))) {
+                dupIdx = idx;
+                break outer;
+              }
+            }
+          }
+        }
+      }
       if (dupIdx >= 0) {
         const prev = out[dupIdx];
-        // Keep the richer entry (prefer non-curated 2GIS record or bound tenant record with full address/reviews)
         const prevScore = (prev.tenantId ? 100 : 0) + (prev.address && !String(prev.address).startsWith('ул. ') ? 10 : 0) + (+(prev.reviews ?? prev.reviews_count) || 0) / 100;
         const currScore = (b.tenantId ? 100 : 0) + (b.address && !String(b.address).startsWith('ул. ') ? 10 : 0) + (+(b.reviews ?? b.reviews_count) || 0) / 100;
         if (currScore > prevScore) {
           out[dupIdx] = { ...prev, ...b, tenantId: b.tenantId || prev.tenantId, phone: b.phone || prev.phone, whatsapp: b.whatsapp || prev.whatsapp, instagram: b.instagram || prev.instagram };
+          normCache[dupIdx] = translitKey(out[dupIdx].name);
+          cityCache[dupIdx] = String(out[dupIdx].city || '').toLowerCase().trim();
         }
         continue;
       }
       if (id) seenId.set(id, true);
+      const newIdx = out.length;
       out.push(b);
+      normCache.push(tNorm);
+      cityCache.push(cityLow);
+      const cell = `${gy}_${gx}`;
+      let arr = grid.get(cell);
+      if (!arr) { arr = []; grid.set(cell, arr); }
+      arr.push(newIdx);
     }
     return out;
   }
@@ -1860,6 +1890,43 @@ body.dragging .map-ctrls{transition:opacity .2s}
   } else {
     apply(true, false);
   }
+
+  // Auto-load lazy country catalogs in background when panning/zooming over them in "All Countries" mode
+  let _vpLoadTimer = null;
+  let _vpLoading = false;
+  map.on('moveend', () => {
+    if (state.country !== 'all') return;
+    clearTimeout(_vpLoadTimer);
+    _vpLoadTimer = setTimeout(async () => {
+      if (_vpLoading || state.country !== 'all') return;
+      const loader = window.BarberCatalogLoader;
+      if (!loader || !loader.LAZY_COUNTRIES) return;
+      const b = map.getBounds();
+      const s = b.getSouth(), w = b.getWest(), n = b.getNorth(), e = b.getEast();
+      const toLoad = [];
+      for (const cc of Object.keys(loader.LAZY_COUNTRIES)) {
+        if (loader.isLoaded(cc)) continue;
+        const bb = loader.LAZY_COUNTRIES[cc].bbox;
+        if (!bb) continue;
+        // [minLat, minLon, maxLat, maxLon] intersects map bounds
+        if (bb[2] >= s && bb[0] <= n && bb[3] >= w && bb[1] <= e) {
+          toLoad.push(cc);
+        }
+      }
+      if (!toLoad.length) return;
+      _vpLoading = true;
+      try {
+        const results = await Promise.allSettled(toLoad.map(cc => loader.loadCountry(cc)));
+        if (results.some(r => r.status === 'fulfilled' && r.value)) {
+          buildCatalogData();
+          renderCityChips();
+          apply(false, false);
+        }
+      } finally {
+        _vpLoading = false;
+      }
+    }, 280);
+  });
 
   // Sync remote custom map locations and tenant bindings from Firebase in background
   window.addEventListener('barber-favorites-changed', () => {
