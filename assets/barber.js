@@ -31,7 +31,20 @@ let soloAlertedKeys = new Set();
 let soloToastTimer = null;
 let soloLatestToastDate = '';
 let soloPendingTgBindCode = '';
-const DEFAULT_PLATFORM_TG_TOKEN = '8924847843:AAFWkfnlKSeBYtPp2M8NQGFuGhlxj2FLghE';
+
+async function soloApiPost(path, payload) {
+    const token = (window.appDB && window.appDB.getIdToken) ? await window.appDB.getIdToken() : '';
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    const res = await fetch(path, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload || {})
+    });
+    const data = await res.json().catch(() => ({ ok: false, error: 'Bad server response' }));
+    if (!res.ok && !data.error) data.error = `HTTP ${res.status}`;
+    return { status: res.status, data };
+}
 
 function getTodayIso() {
     const d = new Date();
@@ -300,7 +313,7 @@ async function loadSoloStateFromDB(masterRecord) {
         if (commInput) commInput.value = soloProfile.commissionPct;
         if (startInput) startInput.value = soloProfile.workStart;
         if (endInput) endInput.value = soloProfile.workEnd;
-        if (tgInput) tgInput.value = settings.telegram_bot_token || '';
+        if (tgInput) tgInput.value = '';
         if (colorInput && settings.design && settings.design.accentColor) {
             colorInput.value = settings.design.accentColor;
         }
@@ -1793,8 +1806,8 @@ function syncSoloPushUI() {
     const topic = st.solo_push_topic || '';
     const ntfyEnabled = st.solo_push_enabled !== false;
     const ntfyConfirmed = Boolean(st.solo_ntfy_confirmed || localStorage.getItem(getNtfyConfirmKey()) === '1');
-    const tgVal = String(st.telegram_bot_token || '').trim();
-    const tgConnected = tgVal.includes('@@') && tgVal.split('@@')[1];
+    const tgChatId = String(st.telegram_chat_id || (String(st.telegram_bot_token || '').includes('@@') ? String(st.telegram_bot_token).split('@@')[1] : '') || '').trim();
+    const tgConnected = Boolean(st.telegram_connected || tgChatId);
 
     const topicInput = document.getElementById('solo-ntfy-topic');
     const ntfyCheck = document.getElementById('solo-ntfy-enabled');
@@ -1831,7 +1844,7 @@ function syncSoloPushUI() {
     if (tgPill) {
         if (tgConnected) {
             tgPill.className = 'push-status-pill on';
-            tgPill.textContent = `✅ Chat ID: ${tgVal.split('@@')[1]}`;
+            tgPill.textContent = `✅ Chat ID: ${tgChatId || 'OK'}`;
         } else {
             tgPill.className = 'push-status-pill off';
             tgPill.textContent = 'Не подключен';
@@ -1999,37 +2012,29 @@ window.enableBrowserNotifications = async function () {
     } catch (e) {}
 };
 
-async function getPlatformBotToken() {
-    try {
-        if (window.appDB && window.appDB.getGlobalSettings) {
-            const gSet = await window.appDB.getGlobalSettings();
-            if (gSet && gSet.platformTgBotToken) return gSet.platformTgBotToken;
-        }
-    } catch (e) {}
-    return DEFAULT_PLATFORM_TG_TOKEN;
-}
-
 window.connectSoloTelegramStep1 = async function () {
     const msgEl = document.getElementById('solo-tg-status-msg');
     if (msgEl) msgEl.textContent = '⏳ Открываем бота в Telegram...';
     const tidStr = String((window.appDB && window.appDB.tenantId) || '1');
     soloPendingTgBindCode = `solo_${tidStr}_${Math.random().toString(36).slice(2, 6)}`;
     try {
-        const botToken = await getPlatformBotToken();
-        const res = await fetch(`https://api.telegram.org/bot${botToken}/getMe`);
-        const data = await res.json();
-        if (!data.ok || !data.result || !data.result.username) {
-            if (msgEl) msgEl.textContent = '⚠️ Не удалось получить имя бота. Укажите токен своего бота ниже.';
+        const { data } = await soloApiPost('/api/telegram/wizard', {
+            tenantId: tidStr,
+            action: 'getMe',
+            usePlatformBot: true
+        });
+        if (!data.ok || !data.username) {
+            if (msgEl) msgEl.textContent = '⚠️ Не удалось получить имя бота. Войдите через Google/Email или укажите токен своего бота ниже.';
             return;
         }
-        const botUsername = data.result.username;
+        const botUsername = data.username;
         const deepLink = `https://t.me/${botUsername}?start=${encodeURIComponent(soloPendingTgBindCode)}`;
         window.open(deepLink, '_blank');
         if (msgEl) {
             msgEl.innerHTML = `1️⃣ Откройте <a href="${deepLink}" target="_blank" rel="noopener" style="color:var(--burgundy); font-weight:800;">@${botUsername}</a>, нажмите <b>START</b>, затем нажмите кнопку «2. Привязать мой чат».`;
         }
     } catch (e) {
-        if (msgEl) msgEl.textContent = '⚠️ Ошибка сети при обращении к Telegram.';
+        if (msgEl) msgEl.textContent = '⚠️ Ошибка сети при обращении к серверу Telegram.';
     }
 };
 
@@ -2039,56 +2044,38 @@ window.connectSoloTelegramStep2 = async function () {
     if (btn) btn.disabled = true;
     if (msgEl) msgEl.textContent = '⏳ Ищем ваш /start в Telegram...';
     try {
-        const botToken = await getPlatformBotToken();
         const tidStr = String((window.appDB && window.appDB.tenantId) || '1');
-        const res = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=50`);
-        const data = await res.json();
-        if (!data.ok || !Array.isArray(data.result)) {
-            if (msgEl) msgEl.textContent = '⚠️ Не удалось прочитать сообщения бота.';
-            if (btn) btn.disabled = false;
-            return;
-        }
-
-        let matchedMsg = null;
-        for (let i = data.result.length - 1; i >= 0; i--) {
-            const m = data.result[i].message;
-            if (!m || !m.chat || !m.text) continue;
-            if (soloPendingTgBindCode && m.text.includes(soloPendingTgBindCode)) {
-                matchedMsg = m;
-                break;
-            }
-            if (m.text.includes(`solo_${tidStr}`)) {
-                matchedMsg = m;
-                break;
-            }
-        }
-
-        if (!matchedMsg) {
+        const { data } = await soloApiPost('/api/telegram/wizard', {
+            tenantId: tidStr,
+            action: 'detectChatId',
+            usePlatformBot: true,
+            bindCode: soloPendingTgBindCode,
+            welcomeText: `✅ Telegram привязан к кабинету Соло-Мастера «${soloProfile.name}»!\nТеперь все новые онлайн-записи и отмены будут приходить сюда мгновенно.`
+        });
+        if (!data.ok || !data.found) {
             if (msgEl) msgEl.textContent = '⚠️ Не видим ваш /start. Нажмите «1. Открыть бота», отправьте ему Start в Telegram и повторите шаг 2.';
             if (btn) btn.disabled = false;
             return;
         }
 
-        const chatId = String(matchedMsg.chat.id);
-        const fullToken = `${botToken}@@${chatId}`;
+        const chatId = String(data.chatId);
         const st = (await window.appDB.getSettings()) || soloSettingsCache || {};
-        st.telegram_bot_token = fullToken;
+        delete st.telegram_bot_token;
+        st.telegram_connected = true;
+        st.telegram_chat_id = chatId;
         soloSettingsCache = st;
         await window.appDB.saveSettings(st);
         const tgInput = document.getElementById('solo-tg-token');
-        if (tgInput) tgInput.value = fullToken;
+        if (tgInput) tgInput.value = '';
         syncSoloPushUI();
 
-        await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                chat_id: chatId,
-                text: `✅ Telegram привязан к кабинету Соло-Мастера «${soloProfile.name}»!\nТеперь все новые онлайн-записи и отмены будут приходить сюда мгновенно.`
-            })
-        }).catch(() => {});
-
-        if (msgEl) msgEl.innerHTML = `<span style="color:var(--green); font-weight:800;">✅ Готово! Telegram подключен (${matchedMsg.chat.first_name || chatId}).</span>`;
+        if (msgEl) {
+            msgEl.textContent = '';
+            const sp = document.createElement('span');
+            sp.style.cssText = 'color:var(--green); font-weight:800;';
+            sp.textContent = `✅ Готово! Telegram подключен (${data.chatName || chatId}).`;
+            msgEl.appendChild(sp);
+        }
     } catch (e) {
         if (msgEl) msgEl.textContent = '⚠️ Ошибка при подключении Telegram.';
     }
@@ -2097,33 +2084,30 @@ window.connectSoloTelegramStep2 = async function () {
 
 window.saveSoloTelegram = async function () {
     const tgInput = document.getElementById('solo-tg-token');
-    let val = tgInput ? tgInput.value.trim() : '';
+    const val = tgInput ? tgInput.value.trim() : '';
     if (!window.appDB) return;
     try {
-        if (val && !val.includes('@@')) {
-            // Auto-detect chat_id from user's own BotFather token
-            const res = await fetch(`https://api.telegram.org/bot${val}/getUpdates?limit=10`);
-            const data = await res.json();
-            if (data.ok && Array.isArray(data.result) && data.result.length > 0) {
-                for (let i = data.result.length - 1; i >= 0; i--) {
-                    if (data.result[i].message && data.result[i].message.chat) {
-                        val = `${val}@@${data.result[i].message.chat.id}`;
-                        if (tgInput) tgInput.value = val;
-                        break;
-                    }
-                }
-            }
-            if (!val.includes('@@')) {
-                alert('Откройте своего бота в Telegram, отправьте ему /start и нажмите Сохранить ещё раз (либо укажите формат bot_token@@chat_id).');
-                return;
-            }
+        const tidStr = String(window.appDB.tenantId || '');
+        const { data } = await soloApiPost('/api/telegram/wizard', {
+            tenantId: tidStr,
+            action: 'saveDirect',
+            botToken: val
+        });
+        if (!data.ok) {
+            alert(data.needChatId
+                ? 'Откройте своего бота в Telegram, отправьте ему /start и нажмите Сохранить ещё раз (либо укажите формат bot_token@@chat_id).'
+                : ('⚠️ ' + (data.error || 'Не удалось сохранить Telegram.')));
+            return;
         }
         const settings = (await window.appDB.getSettings()) || soloSettingsCache || {};
-        settings.telegram_bot_token = val;
+        delete settings.telegram_bot_token;
+        settings.telegram_connected = Boolean(val);
+        settings.telegram_chat_id = val ? String(data.chatId || '') : '';
         soloSettingsCache = settings;
         await window.appDB.saveSettings(settings);
+        if (tgInput) tgInput.value = '';
         syncSoloPushUI();
-        alert(val ? '✅ Telegram подключен! Новые онлайн-записи будут приходить в ваш Telegram.' : 'ℹ️ Telegram отключен.');
+        alert(val ? '✅ Telegram подключен! Токен сохранён безопасно на сервере.' : 'ℹ️ Telegram отключен.');
     } catch (e) {
         console.error('saveSoloTelegram error:', e);
         alert('Ошибка при сохранении Telegram токена');
@@ -2132,8 +2116,12 @@ window.saveSoloTelegram = async function () {
 
 window.disconnectSoloTelegram = async function () {
     if (!window.appDB) return;
+    const tidStr = String(window.appDB.tenantId || '');
+    try { await soloApiPost('/api/telegram/wizard', { tenantId: tidStr, action: 'disconnect' }); } catch (_) {}
     const settings = (await window.appDB.getSettings()) || soloSettingsCache || {};
-    settings.telegram_bot_token = '';
+    delete settings.telegram_bot_token;
+    settings.telegram_connected = false;
+    settings.telegram_chat_id = '';
     soloSettingsCache = settings;
     await window.appDB.saveSettings(settings);
     const tgInput = document.getElementById('solo-tg-token');
@@ -2154,8 +2142,8 @@ window.testSoloPushDelayed = function (channel) {
         if (!topic) return alert('Канал ntfy не найден.');
         markNtfyLinked();
     } else {
-        const tgVal = (soloSettingsCache && soloSettingsCache.telegram_bot_token) || '';
-        if (!tgVal.includes('@@')) return alert('Сначала подключите Telegram (шаг 1 и 2 выше).');
+        const tgConnected = Boolean(soloSettingsCache && (soloSettingsCache.telegram_connected || soloSettingsCache.telegram_chat_id || String(soloSettingsCache.telegram_bot_token || '').includes('@@')));
+        if (!tgConnected) return alert('Сначала подключите Telegram (шаг 1 и 2 выше).');
     }
 
     if (btn) btn.disabled = true;
@@ -2181,18 +2169,14 @@ window.testSoloPushDelayed = function (channel) {
                 clickUrl: `${base}barber.html?id=${encodeURIComponent(tid)}`
             });
         } else if (channel === 'tg') {
-            const parts = String(soloSettingsCache.telegram_bot_token || '').split('@@');
             try {
-                const res = await fetch(`https://api.telegram.org/bot${parts[0]}/sendMessage`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        chat_id: parts[1],
-                        text: `🔔 ТЕСТ ПУШ-УВЕДОМЛЕНИЯ!\n\n✂️ Мастер: ${soloProfile.name}\n👤 Клиент: Алишер (+996 555 12-34-56)\n💈 Услуга: Стрижка + Борода • 900 сом`
-                    })
+                const tidStr = String((window.appDB && window.appDB.tenantId) || '');
+                const { data } = await soloApiPost('/api/telegram/wizard', {
+                    tenantId: tidStr,
+                    action: 'sendTest',
+                    text: `🔔 ТЕСТ ПУШ-УВЕДОМЛЕНИЯ!\n\n✂️ Мастер: ${soloProfile.name}\n👤 Клиент: Алишер (+996 555 12-34-56)\n💈 Услуга: Стрижка + Борода • 900 сом`
                 });
-                const d = await res.json();
-                ok = Boolean(d.ok);
+                ok = Boolean(data && data.ok);
             } catch (e) {}
         }
         if (btn) {

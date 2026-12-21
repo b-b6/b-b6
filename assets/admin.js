@@ -330,13 +330,10 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                     window.BarberMobileBridge.registerPushNotifications(activeTenantId, 'owner');
                 }
 
-                if(window.appDB.getGlobalSettings) {
-                    let gSet = await window.appDB.getGlobalSettings();
-                    if(gSet.aiKey) {
-                        localStorage.setItem('openrouter_api_key', gSet.aiKey);
-                        localStorage.setItem('chatbot_api_key', gSet.aiKey);
-                    }
-                }
+                try {
+                    localStorage.removeItem('openrouter_api_key');
+                    localStorage.removeItem('chatbot_api_key');
+                } catch (_) {}
             }
             fetchAndRender();
         }
@@ -1001,11 +998,18 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             renderAdminPortfolioEditor();
             setTimeSelectValue('set_open', set.openTime, '10:00');
             setTimeSelectValue('set_close', set.closeTime, '21:00');
-            document.getElementById('set_tg_token').value = set.telegram_bot_token || '';
+            const tgTokInput = document.getElementById('set_tg_token');
+            if (tgTokInput) {
+                tgTokInput.value = '';
+                tgTokInput.placeholder = (set.telegram_connected || set.telegram_chat_id) ? 'Сохранено безопасно на сервере' : 'Токен бота (сохраняется на сервере)';
+            }
             if(set.telegram_bot_name) localStorage.setItem('telegram_bot_name', set.telegram_bot_name);
             if(document.getElementById('set_shop_name')) document.getElementById('set_shop_name').value = set.shopName || '';
             if(document.getElementById('sms_eskiz_email')) document.getElementById('sms_eskiz_email').value = set.sms_eskiz_email || '';
-            if(document.getElementById('sms_eskiz_password')) document.getElementById('sms_eskiz_password').value = set.sms_eskiz_password || '';
+            if(document.getElementById('sms_eskiz_password')) {
+                document.getElementById('sms_eskiz_password').value = '';
+                document.getElementById('sms_eskiz_password').placeholder = set.sms_eskiz_configured ? '•••••••• (сохранён на сервере)' : '••••••••';
+            }
             if(document.getElementById('sms_template')) document.getElementById('sms_template').value = set.sms_template || 'Hurmatli {name}! Ertaga {time} da {master} bilan uchrashuvingiz bor.';
             
             const des = set.design || {};
@@ -1326,11 +1330,30 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             }
             store.settings.openTime = openVal;
             store.settings.closeTime = closeVal;
-            store.settings.telegram_bot_token = document.getElementById('set_tg_token').value;
+            const rawTgToken = (document.getElementById('set_tg_token')?.value || '').trim();
+            const rawSmsEmail = document.getElementById('sms_eskiz_email') ? document.getElementById('sms_eskiz_email').value.trim() : '';
+            const rawSmsPass = document.getElementById('sms_eskiz_password') ? document.getElementById('sms_eskiz_password').value : '';
+            delete store.settings.telegram_bot_token;
+            delete store.settings.sms_eskiz_password;
             if(document.getElementById('set_shop_name')) store.settings.shopName = document.getElementById('set_shop_name').value;
-            if(document.getElementById('sms_eskiz_email')) store.settings.sms_eskiz_email = document.getElementById('sms_eskiz_email').value;
-            if(document.getElementById('sms_eskiz_password')) store.settings.sms_eskiz_password = document.getElementById('sms_eskiz_password').value;
+            if(document.getElementById('sms_eskiz_email')) store.settings.sms_eskiz_email = rawSmsEmail;
             if(document.getElementById('sms_template')) store.settings.sms_template = document.getElementById('sms_template').value;
+            if (rawTgToken || rawSmsEmail || rawSmsPass) {
+                try {
+                    const secretPayload = { tenantId: String(window.appDB.tenantId || '') };
+                    if (rawTgToken) secretPayload.telegramBotToken = rawTgToken;
+                    if (rawSmsEmail) secretPayload.eskizEmail = rawSmsEmail;
+                    if (rawSmsPass) secretPayload.eskizPassword = rawSmsPass;
+                    const { data } = await apiAuthPost('/api/secrets/save', secretPayload);
+                    if (data && data.ok && data.status) {
+                        store.settings.telegram_connected = Boolean(data.status.telegramConnected);
+                        if (data.status.telegramChatId) store.settings.telegram_chat_id = data.status.telegramChatId;
+                        store.settings.sms_eskiz_configured = Boolean(data.status.eskizConfigured);
+                    }
+                    if (rawTgToken && document.getElementById('set_tg_token')) document.getElementById('set_tg_token').value = '';
+                    if (rawSmsPass && document.getElementById('sms_eskiz_password')) document.getElementById('sms_eskiz_password').value = '';
+                } catch (_) {}
+            }
             
             try {
                 await window.appDB.saveSettings(store.settings);
@@ -1438,6 +1461,20 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         let tgWizardToken = '';
         let tgWizardChatId = '';
 
+        async function apiAuthPost(path, payload) {
+            const token = (window.appDB && window.appDB.getIdToken) ? await window.appDB.getIdToken() : '';
+            const headers = { 'Content-Type': 'application/json' };
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+            const res = await fetch(path, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify(payload || {})
+            });
+            const data = await res.json().catch(() => ({ ok: false, error: 'Bad server response' }));
+            if (!res.ok && !data.error) data.error = `HTTP ${res.status}`;
+            return { status: res.status, data };
+        }
+
         function tgShowStatus(text, type) {
             const el = document.getElementById('tg-status');
             el.style.display = 'flex';
@@ -1460,28 +1497,28 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             btn.innerHTML = '⏳ Проверяю...';
             
             try {
-                // Validate token via getMe
-                const resp = await fetch(`https://api.telegram.org/bot${token}/getMe`);
-                const data = await resp.json();
+                const { data } = await apiAuthPost('/api/telegram/wizard', {
+                    tenantId: String(window.appDB.tenantId || ''),
+                    action: 'getMe',
+                    botToken: token
+                });
                 
-                if (!data.ok) {
-                    tgShowStatus('Токен недействителен. Проверьте, что вы правильно скопировали его из @BotFather.', 'error');
+                if (!data.ok || !data.username) {
+                    tgShowStatus('Токен недействителен (или войдите через Google/Email). Проверьте токен из @BotFather.', 'error');
                     btn.disabled = false;
                     btn.innerHTML = 'Далее →';
                     return;
                 }
                 
-                const botUsername = data.result.username;
+                const botUsername = data.username;
                 tgWizardToken = token;
                 
-                // Show step 2
                 document.getElementById('tg-step-1').style.display = 'none';
                 document.getElementById('tg-step-2').style.display = 'block';
                 document.getElementById('tg-bot-link').href = `https://t.me/${botUsername}`;
                 
                 tgShowStatus(`Бот @${botUsername} найден и работает!`, 'success');
                 
-                // Save bot username for Telegram widget
                 localStorage.setItem('telegram_bot_name', botUsername);
                 store.settings.telegram_bot_name = botUsername;
                 await window.appDB.saveSettings(store.settings);
@@ -1500,56 +1537,47 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             btn.disabled = true;
             btn.innerHTML = '⏳ Ищу...';
             const statusEl = document.getElementById('tg-detect-status');
-            statusEl.innerHTML = 'Опрашиваю бота... Убедитесь, что вы отправили ему /start';
+            statusEl.textContent = 'Опрашиваю бота... Убедитесь, что вы отправили ему /start';
             
             let attempts = 0;
             const maxAttempts = 3;
             
             const tryDetect = async () => {
                 try {
-                    const resp = await fetch(`https://api.telegram.org/bot${tgWizardToken}/getUpdates?limit=10&offset=-10`);
-                    const data = await resp.json();
+                    const { data } = await apiAuthPost('/api/telegram/wizard', {
+                        tenantId: String(window.appDB.tenantId || ''),
+                        action: 'detectChatId',
+                        botToken: tgWizardToken,
+                        botName: store.settings.telegram_bot_name || ''
+                    });
                     
-                    if (data.ok && data.result.length > 0) {
-                        // Find the latest /start message or any message
-                        let chatId = null;
-                        let chatName = '';
+                    if (data.ok && data.found && data.chatId) {
+                        tgWizardChatId = String(data.chatId);
+                        tgWizardToken = '';
+                        const chatName = data.chatName || '';
                         
-                        for (let i = data.result.length - 1; i >= 0; i--) {
-                            const msg = data.result[i].message;
-                            if (msg && msg.chat) {
-                                chatId = msg.chat.id;
-                                chatName = msg.chat.first_name || msg.chat.title || '';
-                                break;
-                            }
-                        }
+                        delete store.settings.telegram_bot_token;
+                        store.settings.telegram_connected = true;
+                        store.settings.telegram_chat_id = tgWizardChatId;
+                        const tokEl = document.getElementById('set_tg_token');
+                        if (tokEl) { tokEl.value = ''; tokEl.placeholder = 'Сохранено безопасно на сервере'; }
+                        await window.appDB.saveSettings(store.settings);
+                        localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
                         
-                        if (chatId) {
-                            tgWizardChatId = chatId.toString();
-                            
-                            // Save to settings
-                            const fullToken = `${tgWizardToken}@@${tgWizardChatId}`;
-                            document.getElementById('set_tg_token').value = fullToken;
-                            store.settings.telegram_bot_token = fullToken;
-                            await window.appDB.saveSettings(store.settings);
-                localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
-                            
-                            // Show step 3
-                            document.getElementById('tg-step-2').style.display = 'none';
-                            document.getElementById('tg-step-3').style.display = 'block';
-                            document.getElementById('tg-found-chatid').textContent = tgWizardChatId;
-                            
-                            tgShowStatus(`Подключено! ${chatName ? 'Привет, ' + chatName + '!' : ''} Уведомления будут приходить сюда.`, 'success');
-                            return;
-                        }
+                        document.getElementById('tg-step-2').style.display = 'none';
+                        document.getElementById('tg-step-3').style.display = 'block';
+                        document.getElementById('tg-found-chatid').textContent = tgWizardChatId;
+                        
+                        tgShowStatus(`Подключено! ${chatName ? 'Привет, ' + chatName + '!' : ''} Токен сохранён на сервере.`, 'success');
+                        return;
                     }
                     
                     attempts++;
                     if (attempts < maxAttempts) {
-                        statusEl.innerHTML = `Попытка ${attempts + 1}/${maxAttempts}... Откройте бота и отправьте /start`;
+                        statusEl.textContent = `Попытка ${attempts + 1}/${maxAttempts}... Откройте бота и отправьте /start`;
                         setTimeout(tryDetect, 3000);
                     } else {
-                        statusEl.innerHTML = '⚠️ Не удалось найти сообщения. Откройте бота в Telegram, отправьте /start, и нажмите "Найти Chat ID" снова.';
+                        statusEl.textContent = '⚠️ Не удалось найти сообщения. Откройте бота в Telegram, отправьте /start, и нажмите "Найти Chat ID" снова.';
                         btn.disabled = false;
                         btn.innerHTML = '🔍 Найти Chat ID';
                     }
@@ -1564,7 +1592,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         }
 
         async function tgSendTest(btn) {
-            if (!tgWizardToken || !tgWizardChatId) { tgShowStatus('Не настроено.', 'error'); return; }
+            if (!store.settings.telegram_connected && !tgWizardChatId) { tgShowStatus('Не настроено.', 'error'); return; }
             
             btn.disabled = true;
             btn.innerHTML = '⏳ Отправляю...';
@@ -1573,20 +1601,19 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             const msg = `✅ Тест успешен!\n\n🏪 ${shopName}\n📅 Теперь вы будете получать уведомления о каждой новой записи в этот чат.\n\n💈 Система уведомлений работает!`;
             
             try {
-                const resp = await fetch(`https://api.telegram.org/bot${tgWizardToken}/sendMessage`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ chat_id: tgWizardChatId, text: msg })
+                const { data } = await apiAuthPost('/api/telegram/wizard', {
+                    tenantId: String(window.appDB.tenantId || ''),
+                    action: 'sendTest',
+                    text: msg
                 });
-                const data = await resp.json();
                 
                 if (data.ok) {
                     tgShowStatus('Тестовое сообщение отправлено! Проверьте Telegram.', 'success');
                 } else {
-                    tgShowStatus('Ошибка: ' + (data.description || 'Неизвестная ошибка'), 'error');
+                    tgShowStatus('Ошибка: ' + (data.description || data.error || 'Неизвестная ошибка'), 'error');
                 }
             } catch(e) {
-                tgShowStatus('Ошибка сети: ' + e.message, 'error');
+                tgShowStatus('Ошибка сети: ' + (e && e.message ? e.message : ''), 'error');
             }
             
             btn.disabled = false;
@@ -1595,13 +1622,13 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
         async function tgSendMonthlyReminders(btn) {
             const statusEl = document.getElementById('tg-monthly-status');
-            if (!tgWizardToken) {
-                statusEl.innerHTML = '❌ Бот Telegram не подключен.';
+            if (!store.settings.telegram_connected && !tgWizardChatId) {
+                statusEl.textContent = '❌ Бот Telegram не подключен.';
                 return;
             }
 
             if (btn) btn.disabled = true;
-            statusEl.innerHTML = '⏳ Поиск клиентов, не стригшихся 25+ дней...';
+            statusEl.textContent = '⏳ Поиск клиентов, не стригшихся 25+ дней...';
 
             const bookings = await window.appDB.getBookings();
             const now = new Date();
@@ -1647,43 +1674,50 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             }
 
             if (eligibleClients.length === 0) {
-                statusEl.innerHTML = 'ℹ️ Нет подходящих клиентов (прошло меньше 25 дней или нет зарегистрированных Telegram ID).';
+                statusEl.textContent = 'ℹ️ Нет подходящих клиентов (прошло меньше 25 дней или нет зарегистрированных Telegram ID).';
                 if (btn) btn.disabled = false;
                 return;
             }
 
-            statusEl.innerHTML = `📤 Отправка личных напоминаний ${eligibleClients.length} клиентам...`;
-            let sent = 0, failed = 0;
+            statusEl.textContent = `📤 Отправка личных напоминаний ${eligibleClients.length} клиентам...`;
             const shopName = store.settings.shopName || 'Ваш Барбершоп';
-
-            for (const c of eligibleClients) {
-                const msg = `👋 Здравствуйте, ${c.name}!\n\n💈 В ${shopName} мы заметили, что прошёл уже месяц с вашего последнего визита.\n\n✂️ Пора обновить стрижку и стиль! Будем рады видеть вас снова.\n\n📅 Записаться в 1 клик через наш Mini App!`;
-                try {
-                    const resp = await fetch(`https://api.telegram.org/bot${tgWizardToken}/sendMessage`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ chat_id: c.telegramChatId, text: msg })
-                    });
-                    const data = await resp.json();
-                    if (data.ok) sent++;
-                    else failed++;
-                } catch(e) {
-                    failed++;
-                }
+            const recipients = eligibleClients.map(c => ({
+                chatId: String(c.telegramChatId),
+                text: `👋 Здравствуйте, ${c.name}!\n\n💈 В ${shopName} мы заметили, что прошёл уже месяц с вашего последнего визита.\n\n✂️ Пора обновить стрижку и стиль! Будем рады видеть вас снова.\n\n📅 Записаться в 1 клик через наш Mini App!`
+            }));
+            let sent = 0, failed = 0;
+            try {
+                const { data } = await apiAuthPost('/api/telegram/wizard', {
+                    tenantId: String(window.appDB.tenantId || ''),
+                    action: 'sendMonthly',
+                    recipients
+                });
+                sent = Number(data && data.sent) || 0;
+                failed = Number(data && data.failed) || 0;
+            } catch (_) {
+                failed = recipients.length;
             }
 
-            statusEl.innerHTML = `🎉 Готово! Успешно отправлено: ${sent} клиентам в личку. Ошибок: ${failed}.`;
+            statusEl.textContent = `🎉 Готово! Успешно отправлено: ${sent} клиентам в личку. Ошибок: ${failed}.`;
             if (btn) btn.disabled = false;
         }
 
         async function tgDisconnect() {
             if (!confirm('Отключить Telegram уведомления?')) return;
+            try {
+                await apiAuthPost('/api/telegram/wizard', {
+                    tenantId: String(window.appDB.tenantId || ''),
+                    action: 'disconnect'
+                });
+            } catch (_) {}
             tgWizardToken = '';
             tgWizardChatId = '';
             document.getElementById('set_tg_token').value = '';
-            store.settings.telegram_bot_token = '';
+            delete store.settings.telegram_bot_token;
+            store.settings.telegram_connected = false;
+            store.settings.telegram_chat_id = '';
             await window.appDB.saveSettings(store.settings);
-                localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
+            localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
             
             document.getElementById('tg-step-1').style.display = 'block';
             document.getElementById('tg-step-2').style.display = 'none';
@@ -1693,70 +1727,52 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         }
 
         function tgRestoreWizardState() {
-            const saved = store.settings.telegram_bot_token || '';
-            if (saved && saved.includes('@@')) {
-                const parts = saved.split('@@');
-                tgWizardToken = parts[0];
-                tgWizardChatId = parts[1];
-                
-                // Show step 3 (connected state)
+            const chatId = store.settings.telegram_chat_id || (String(store.settings.telegram_bot_token || '').includes('@@') ? String(store.settings.telegram_bot_token).split('@@')[1] : '');
+            if (store.settings.telegram_connected || chatId) {
+                tgWizardChatId = String(chatId || '');
                 document.getElementById('tg-step-1').style.display = 'none';
                 document.getElementById('tg-step-2').style.display = 'none';
                 document.getElementById('tg-step-3').style.display = 'block';
-                document.getElementById('tg-found-chatid').textContent = tgWizardChatId;
+                document.getElementById('tg-found-chatid').textContent = tgWizardChatId || 'OK';
                 tgShowStatus('Telegram подключен и работает! 🎉', 'success');
             }
         }
         // ═══ SMS REMINDER FUNCTIONS ═══
         async function saveSmsSettings(btn) {
-            store.settings.sms_eskiz_email = document.getElementById('sms_eskiz_email').value.trim();
-            store.settings.sms_eskiz_password = document.getElementById('sms_eskiz_password').value;
+            const email = document.getElementById('sms_eskiz_email').value.trim();
+            const password = document.getElementById('sms_eskiz_password').value;
+            store.settings.sms_eskiz_email = email;
             store.settings.sms_template = document.getElementById('sms_template').value.trim();
+            delete store.settings.sms_eskiz_password;
+            if (email || password) {
+                try {
+                    const payload = { tenantId: String(window.appDB.tenantId || ''), eskizEmail: email };
+                    if (password) payload.eskizPassword = password;
+                    const { data } = await apiAuthPost('/api/secrets/save', payload);
+                    if (data && data.ok && data.status) {
+                        store.settings.sms_eskiz_configured = Boolean(data.status.eskizConfigured);
+                    }
+                    document.getElementById('sms_eskiz_password').value = '';
+                } catch (_) {}
+            }
             await window.appDB.saveSettings(store.settings);
-                localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
+            localStorage.setItem(window.appDB.tenantId + '_barber_settings', JSON.stringify(store.settings));
             if(btn) { let o = btn.innerHTML; btn.innerHTML = '<i data-lucide="check" style="width:18px;height:18px;"></i> Сохранено'; btn.style.background = 'rgba(46,213,115,0.2)'; lucide.createIcons(); setTimeout(() => { btn.innerHTML = o; btn.style.background = ''; lucide.createIcons(); }, 1500); }
-        }
-
-        async function getEskizToken(email, password) {
-            const fd = new FormData();
-            fd.append('email', email);
-            fd.append('password', password);
-            const res = await fetch('https://notify.eskiz.uz/api/auth/login', { method: 'POST', body: fd });
-            if(!res.ok) throw new Error('Eskiz auth failed: ' + res.status);
-            const json = await res.json();
-            return json.data && json.data.token ? json.data.token : null;
         }
 
         async function sendSmsReminders(btn) {
             const statusEl = document.getElementById('sms-status');
-            const email = (store.settings.sms_eskiz_email || '').trim();
-            const password = store.settings.sms_eskiz_password || '';
             const template = store.settings.sms_template || 'Hurmatli {name}! Ertaga {time} da {master} bilan uchrashuvingiz bor.';
             const shopName = store.settings.shopName || 'Barbershop';
 
-            if(!email || !password) {
-                statusEl.innerHTML = '❌ Eskiz email va parolni kiriting va saqlang.';
+            if (!store.settings.sms_eskiz_configured && !store.settings.sms_eskiz_email) {
+                statusEl.textContent = '❌ Eskiz email va parolni kiriting va saqlang.';
                 return;
             }
 
             if(btn) btn.disabled = true;
-            statusEl.innerHTML = '⏳ Tokenni olish...';
+            statusEl.textContent = '⏳ Tayyorlanmoqda...';
 
-            let token;
-            try {
-                token = await getEskizToken(email, password);
-            } catch(e) {
-                statusEl.textContent = '❌ Eskiz autentifikatsiya xatosi: ' + (e && e.message ? e.message : 'Network error');
-                if(btn) btn.disabled = false;
-                return;
-            }
-            if(!token) {
-                statusEl.textContent = '❌ Token olinmadi. Email/parolni tekshiring.';
-                if(btn) btn.disabled = false;
-                return;
-            }
-
-            // Get tomorrow's local date string YYYY-MM-DD (no UTC shift!)
             const tomorrow = new Date();
             tomorrow.setDate(tomorrow.getDate() + 1);
             const tomorrowStr = window.BookingLogic ? window.BookingLogic.getLocalIsoDate(tomorrow) : tomorrow.toISOString().split('T')[0];
@@ -1770,41 +1786,32 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 return;
             }
 
-            statusEl.textContent = `📤 ${tomorrowBookings.length} ta mijozga SMS yuborilmoqda...`;
-            let sent = 0, failed = 0;
-
-            for(const b of tomorrowBookings) {
-                // Normalize phone cleanly for Eskiz.uz (Uzbekistan 998) while preserving explicit 998/996/7 prefixes
-                let phone = normalizeEskizPhone(b.phone);
-                if(!phone || phone.length < 11) { failed++; continue; }
-
-                let msg = template
+            const messages = tomorrowBookings.map(b => ({
+                phone: normalizeEskizPhone(b.phone),
+                message: template
                     .replace('{name}', b.name || '')
                     .replace('{phone}', b.phone || '')
                     .replace('{master}', b.masterName || '')
                     .replace('{service}', b.service || '')
                     .replace('{date}', b.date || '')
                     .replace('{time}', b.time || '')
-                    .replace('{shop}', shopName);
+                    .replace('{shop}', shopName)
+            })).filter(m => m.phone && m.phone.length >= 11);
 
-                try {
-                    const fd = new FormData();
-                    fd.append('mobile_phone', phone);
-                    fd.append('message', msg);
-                    fd.append('from', '4546');
-                    const res = await fetch('https://notify.eskiz.uz/api/message/sms/send', {
-                        method: 'POST',
-                        headers: { 'Authorization': 'Bearer ' + token },
-                        body: fd
-                    });
-                    if(res.ok) sent++;
-                    else failed++;
-                } catch(e) {
-                    failed++;
+            statusEl.textContent = `📤 ${messages.length} ta mijozga SMS yuborilmoqda...`;
+            try {
+                const { data } = await apiAuthPost('/api/sms/eskiz/send', {
+                    tenantId: String(window.appDB.tenantId || ''),
+                    messages
+                });
+                if (!data.ok) {
+                    statusEl.textContent = '❌ Eskiz xatosi: ' + (data.error || 'Server error');
+                } else {
+                    statusEl.textContent = `✅ Yuborildi: ${data.sent || 0} ta. ❌ Xato: ${data.failed || 0} ta.`;
                 }
+            } catch (e) {
+                statusEl.textContent = '❌ Tarmoq xatosi: ' + (e && e.message ? e.message : 'Network error');
             }
-
-            statusEl.textContent = `✅ Yuborildi: ${sent} ta. ❌ Xato: ${failed} ta.`;
             if(btn) btn.disabled = false;
         }
 

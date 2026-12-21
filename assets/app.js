@@ -2172,42 +2172,33 @@ const i18n = {
             }
         }
 
-                // TELEGRAM NOTIFICATION SYSTEM
+                // TELEGRAM / PUSH NOTIFICATION SYSTEM (Server-side Cloudflare Worker — no tokens in browser)
         async function sendTelegramPush(entry, isCancelled) {
-            const token = ((await window.appDB.getSettings()) || {}).telegram_bot_token;
-            if (!token || !token.includes('@@')) {
-                return; // Салон не подключил своего Telegram-бота — не отправляем чужие данные на сторонний чат
-            }
-            
-            const parts = token.split('@@'); 
-            const botToken = parts[0];
-            const chatId = parts[1];
-            if (!chatId) return;
-
-            let header = isCancelled
-                ? '❌ Клиент отменил онлайн-запись!\n\n'
-                : '✂️ Новая онлайн-запись в барбершоп!\n\n';
-            if (!isCancelled && (entry.isGroupBooking || entry.status === 'pending_confirmation')) {
-                header = '🚨 ВНИМАНИЕ: ГРУППОВАЯ БРОНЬ (' + (entry.groupIndex || '3-4') + ' чел. на один номер)!\n' +
-                         '⚠️ Требуется звонок клиенту для подтверждения!\n\n';
-            }
-
-            const msg = header +
-                        '👤 Клиент: ' + (entry.name || 'Не указано') + '\n' +
-                        '📞 Телефон: ' + (entry.phone || 'Не указан') + '\n' +
-                        '💈 Услуга: ' + (entry.service || 'Стрижка') + '\n' +
-                        '✂️ Мастер: ' + (entry.masterName || 'Любой') + '\n' +
-                        '📅 Дата: ' + (entry.date || '') + ' в ' + (entry.time || '') + '\n' +
-                        '💰 Стоимость: ' + fmtPrice(entry.price || 0, entry.currency) +
-                        (entry.isGroupBooking ? '\n📌 Статус: Ожидает подтверждения (звонка)' : '');
-            
+            const tenantId = (window.appDB && window.appDB.tenantId) ? String(window.appDB.tenantId) : '';
+            if (!tenantId) return;
             try {
-                fetch('https://api.telegram.org/bot' + botToken + '/sendMessage', {
+                await fetch('/api/notify/booking', {
                     method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({chat_id: chatId, text: msg})
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        tenantId,
+                        isCancelled: Boolean(isCancelled),
+                        sendNtfy: false,
+                        entry: {
+                            name: entry && entry.name || 'Не указано',
+                            phone: entry && entry.phone || 'Не указан',
+                            service: entry && entry.service || 'Стрижка',
+                            masterName: entry && entry.masterName || 'Любой',
+                            date: entry && entry.date || '',
+                            time: entry && entry.time || '',
+                            priceText: fmtPrice((entry && entry.price) || 0, entry && entry.currency),
+                            isGroupBooking: Boolean(entry && entry.isGroupBooking),
+                            groupIndex: entry && entry.groupIndex || '',
+                            status: entry && entry.status || ''
+                        }
+                    })
                 });
-            } catch(e) { console.error("Tg error", e); }
+            } catch (e) { console.error("Notify error", e); }
         }
 
         function renderPublicReviews() {

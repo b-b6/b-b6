@@ -843,6 +843,19 @@ class BarberDB {
         }
     }
 
+    async getIdToken() {
+        try {
+            const user = await this.getCurrentAuthUser(2500);
+            if (user && typeof user.getIdToken === 'function') {
+                return await user.getIdToken();
+            }
+            return '';
+        } catch (e) {
+            console.warn('⚠️ getIdToken failed:', e.message);
+            return '';
+        }
+    }
+
     async signInWithEmail(email, password) {
         const cleanEmail = this.normalizeEmail(email);
         if (!cleanEmail || !cleanEmail.includes('@')) throw new Error('Введите корректный Email (например, name@gmail.com).');

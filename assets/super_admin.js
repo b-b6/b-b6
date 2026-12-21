@@ -177,12 +177,21 @@
             if(window.appDB) {
                 await window.appDB.initPromise;
                 let gSet = await window.appDB.getGlobalSettings();
-                if(gSet.aiKey) {
-                    document.getElementById('ai-key').value = gSet.aiKey;
-                    localStorage.setItem('openrouter_api_key', gSet.aiKey);
-                    localStorage.setItem('chatbot_api_key', gSet.aiKey);
-                } else {
-                    document.getElementById('ai-key').value = localStorage.getItem('openrouter_api_key') || '';
+                const aiInput = document.getElementById('ai-key');
+                if (aiInput) {
+                    aiInput.value = '';
+                    try {
+                        const tok = window.appDB.getIdToken ? await window.appDB.getIdToken() : '';
+                        if (tok) {
+                            const r = await fetch('/api/ai/global-key', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+                                body: JSON.stringify({ action: 'status' })
+                            });
+                            const d = await r.json().catch(() => null);
+                            if (d && d.ok && d.configured) aiInput.placeholder = 'Ключ сохранён на сервере (введите новый для замены)';
+                        }
+                    } catch (_) {}
                 }
                 const adminPhoneEl = document.getElementById('sa-admin-phone');
                 if (adminPhoneEl) {
@@ -201,7 +210,8 @@
                     await window.BarberMobileBridge.syncRemoteLocationsToMap();
                 }
             } else {
-                document.getElementById('ai-key').value = localStorage.getItem('openrouter_api_key') || '';
+                const aiInput = document.getElementById('ai-key');
+                if (aiInput) aiInput.value = '';
                 console.warn("DB not ready");
             }
             renderStats();
@@ -862,13 +872,29 @@
         }
 
         async function saveAIKey() {
-            const key = document.getElementById('ai-key').value.trim();
-            localStorage.setItem('openrouter_api_key', key);
-            localStorage.setItem('chatbot_api_key', key);
+            const aiInput = document.getElementById('ai-key');
+            const key = aiInput ? aiInput.value.trim() : '';
+            localStorage.removeItem('openrouter_api_key');
+            localStorage.removeItem('chatbot_api_key');
 
-            if(window.appDB) {
+            if (key && window.appDB && window.appDB.getIdToken) {
+                try {
+                    const tok = await window.appDB.getIdToken();
+                    await fetch('/api/ai/global-key', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+                        body: JSON.stringify({ action: 'save', aiKey: key })
+                    });
+                    if (aiInput) {
+                        aiInput.value = '';
+                        aiInput.placeholder = 'Ключ сохранён на сервере (введите новый для замены)';
+                    }
+                } catch (_) {}
+            }
+
+            if (window.appDB) {
                 let gSet = await window.appDB.getGlobalSettings();
-                gSet.aiKey = key;
+                if (gSet && Object.prototype.hasOwnProperty.call(gSet, 'aiKey')) delete gSet.aiKey;
                 const adminPhone = document.getElementById('sa-admin-phone') ? document.getElementById('sa-admin-phone').value.trim() : '';
                 if (adminPhone) gSet.superAdminPhone = adminPhone;
                 await window.appDB.saveGlobalSettings(gSet);
@@ -1138,10 +1164,12 @@
                     const snap = await getDoc(ref);
                     if (snap.exists()) {
                         const s = snap.data().items || {};
-                        document.getElementById('ts_tg_token').value = s.telegram_bot_token || '';
+                        document.getElementById('ts_tg_token').value = '';
+                        document.getElementById('ts_tg_token').placeholder = (s.telegram_connected || s.telegram_chat_id) ? 'Сохранено на сервере' : 'Токен бота';
                         document.getElementById('ts_tg_botname').value = s.telegram_bot_name || '';
                         document.getElementById('ts_sms_email').value = s.sms_eskiz_email || '';
-                        document.getElementById('ts_sms_pass').value = s.sms_eskiz_password || '';
+                        document.getElementById('ts_sms_pass').value = '';
+                        document.getElementById('ts_sms_pass').placeholder = s.sms_eskiz_configured ? '•••••••• (на сервере)' : 'Пароль Eskiz';
                         document.getElementById('ts_sms_tpl').value = s.sms_template || '';
                     }
                     document.getElementById('settings-save-status').textContent = '';
@@ -1178,12 +1206,36 @@
 
                 const updated = {
                     ...existing,
-                    telegram_bot_token: tgToken,
                     telegram_bot_name: tgBotName,
                     sms_eskiz_email: smsEmail,
-                    sms_eskiz_password: smsPass,
                     sms_template: smsTpl
                 };
+                delete updated.telegram_bot_token;
+                delete updated.sms_eskiz_password;
+
+                if (tgToken || smsEmail || smsPass) {
+                    const tok = window.appDB.getIdToken ? await window.appDB.getIdToken() : '';
+                    if (tok) {
+                        const secPayload = { tenantId: String(activeTenantId) };
+                        if (tgToken) secPayload.telegramBotToken = tgToken;
+                        if (tgBotName) secPayload.telegramBotName = tgBotName;
+                        if (smsEmail) secPayload.eskizEmail = smsEmail;
+                        if (smsPass) secPayload.eskizPassword = smsPass;
+                        const sRes = await fetch('/api/secrets/save', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+                            body: JSON.stringify(secPayload)
+                        });
+                        const sData = await sRes.json().catch(() => null);
+                        if (sData && sData.ok && sData.status) {
+                            updated.telegram_connected = Boolean(sData.status.telegramConnected);
+                            if (sData.status.telegramChatId) updated.telegram_chat_id = sData.status.telegramChatId;
+                            updated.sms_eskiz_configured = Boolean(sData.status.eskizConfigured);
+                        }
+                    }
+                    document.getElementById('ts_tg_token').value = '';
+                    document.getElementById('ts_sms_pass').value = '';
+                }
 
                 await setDoc(ref, { items: updated });
                 statusEl.textContent = '✅ Saqlandi!';
