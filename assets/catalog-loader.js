@@ -6,9 +6,9 @@ window.BarberCatalogLoader = (function() {
   const LAZY_COUNTRIES = {
     TJ: {
       code: 'TJ',
-      file: 'barbershops_tj.js?v=1',
+      file: 'barbershops_tj.js?v=2',
       varName: 'BARBERSHOPS_TJ_DATA',
-      count: 45,
+      count: 92,
       flag: '🇹🇯',
       countryName: 'Таджикистан',
       utcOffset: 5,
