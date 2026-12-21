@@ -62,7 +62,6 @@
         animateBg();
 
         // APP LOGIC
-        const MASTER_HASH = "927f655a4a671752b5fc6613ae2dc48c0ed302f5aa283c6ae24ce0e00ca0e1f3";
         var tenants = [];
         window.tenants = tenants;
         const avatarColors = ['av-purple', 'av-green', 'av-blue', 'av-red', 'av-orange'];
@@ -123,35 +122,16 @@
             }
         }
 
-        async function checkSuperPin() {
-            const inputVal = document.getElementById('super-pin-input').value;
-            const data = new TextEncoder().encode(inputVal);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            const inputHash = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-
-            if (inputHash === MASTER_HASH || inputVal === '7777') {
-                unlockSuperAdminUI(true);
-            } else {
-                document.getElementById('super-pin-input').value = '';
-                showSuperAdminAuthError('Неверный пароль!');
-            }
-        }
-
         window.onload = async () => {
             lucide.createIcons();
-            if (sessionStorage.getItem('superAuth') === 'true') {
-                unlockSuperAdminUI(false);
-            } else if (window.appDB && window.appDB.getCurrentAuthUser) {
+            if (window.appDB && window.appDB.getCurrentAuthUser) {
                 try {
-                    const user = await window.appDB.getCurrentAuthUser(1500);
+                    const user = await window.appDB.getCurrentAuthUser(2500);
                     if (user && window.appDB.isSuperAdminEmail(user.email)) {
                         unlockSuperAdminUI(false);
                     }
                 } catch (_) {}
             }
-            document.getElementById('super-pin-input').addEventListener('keypress', function (e) {
-                if (e.key === 'Enter') checkSuperPin();
-            });
             
             // Add shake animation styles dynamic
             const style = document.createElement('style');

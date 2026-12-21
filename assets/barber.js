@@ -905,6 +905,15 @@ function compressPortfolioFile(file) {
     });
 }
 
+function safeMediaUrl(url) {
+    const raw = String(url || '').trim();
+    if (!raw) return '';
+    if (/^https?:\/\//i.test(raw)) return raw;
+    if (/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(raw)) return raw;
+    if (/^assets\/[a-zA-Z0-9_.\-/]+$/.test(raw) && !raw.includes('..')) return raw;
+    return '';
+}
+
 function renderSoloPortfolioEditor() {
     const grid = document.getElementById('solo-portfolio-grid');
     const cnt = document.getElementById('solo-portfolio-count');
@@ -916,7 +925,7 @@ function renderSoloPortfolioEditor() {
         return;
     }
     const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
-    grid.innerHTML = list.map(p => `<div class="pf-item"><img src="${esc(p.url)}" alt=""><button type="button" class="pf-del" onclick="deleteSoloPortfolioPhoto('${esc(p.id)}')" aria-label="Удалить"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join('');
+    grid.innerHTML = list.map(p => `<div class="pf-item"><img src="${esc(safeMediaUrl(p.url))}" alt=""><button type="button" class="pf-del" onclick="deleteSoloPortfolioPhoto('${esc(p.id)}')" aria-label="Удалить"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join('');
 }
 window.renderSoloPortfolioEditor = renderSoloPortfolioEditor;
 

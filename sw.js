@@ -9,7 +9,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || 'barber.html';
+  const rawUrl = event.notification && event.notification.data ? event.notification.data.url : '';
+  const targetUrl = (typeof rawUrl === 'string' && /^\/[a-zA-Z0-9_.\-/?=&%]+$/.test(rawUrl))
+    ? rawUrl
+    : '/barber.html';
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
       for (const client of clientList) {

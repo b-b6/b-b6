@@ -946,6 +946,15 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             });
         }
 
+        function safeMediaUrl(url) {
+            const raw = String(url || '').trim();
+            if (!raw) return '';
+            if (/^https?:\/\//i.test(raw)) return raw;
+            if (/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(raw)) return raw;
+            if (/^assets\/[a-zA-Z0-9_.\-/]+$/.test(raw) && !raw.includes('..')) return raw;
+            return '';
+        }
+
         function renderAdminPortfolioEditor() {
             const grid = document.getElementById('admin-portfolio-grid');
             const cnt = document.getElementById('admin-portfolio-count');
@@ -957,7 +966,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 grid.innerHTML = '<div class="portfolio-empty">Добавьте фото работ — клиенты выбирают глазами</div>';
                 return;
             }
-            grid.innerHTML = list.map(p => `<div class="pf-item"><img src="${esc(p.url)}" alt=""><button type="button" class="pf-del" onclick="deleteAdminPortfolioPhoto('${esc(p.id)}')" aria-label="Удалить"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join('');
+            grid.innerHTML = list.map(p => `<div class="pf-item"><img src="${esc(safeMediaUrl(p.url))}" alt=""><button type="button" class="pf-del" onclick="deleteAdminPortfolioPhoto('${esc(p.id)}')" aria-label="Удалить"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join('');
         }
 
         window.handleAdminPortfolioUpload = async function (input) {
@@ -1437,7 +1446,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             el.style.background = `${colors[type]}15`;
             el.style.border = `1px solid ${colors[type]}40`;
             el.style.color = colors[type];
-            el.innerHTML = `${icons[type]} ${text}`;
+            el.textContent = `${icons[type] || ''} ${text}`;
         }
 
         async function tgWizardStep2(btn) {
@@ -1545,7 +1554,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                         btn.innerHTML = '🔍 Найти Chat ID';
                     }
                 } catch(e) {
-                    statusEl.innerHTML = '⚠️ Ошибка сети: ' + e.message;
+                    statusEl.textContent = '⚠️ Ошибка сети: ' + (e && e.message ? e.message : 'Network error');
                     btn.disabled = false;
                     btn.innerHTML = '🔍 Найти Chat ID';
                 }
@@ -2806,15 +2815,15 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                                     <input type="file" accept="image/*" style="display:none;" onchange="handleMasterPhotoUpload(this,'edit_photo_${safeId}','edit_preview_${safeId}')">
                                 </label>
                             </div>
-                            ${m.photo ? `<img id="edit_preview_${safeId}" src="${safePhoto}" style="margin-top:8px;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);">` : `<img id="edit_preview_${safeId}" style="display:none;margin-top:8px;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);">`}
+                            ${m.photo ? `<img id="edit_preview_${safeId}" src="${esc(safeMediaUrl(m.photo))}" style="margin-top:8px;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);">` : `<img id="edit_preview_${safeId}" style="display:none;margin-top:8px;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);">`}
                         </div>
                         <div style="margin-bottom:12px;">
                             <label style="display:block;margin-bottom:8px;font-size:0.8rem;color:var(--text-muted);">Рабочие дни</label>
-                            <div style="display:flex;gap:14px;flex-wrap:wrap;" id="edit_days_${m.id}">${editDays}</div>
+                            <div style="display:flex;gap:14px;flex-wrap:wrap;" id="edit_days_${safeId}">${editDays}</div>
                         </div>
                         <div style="display:flex;gap:8px;">
-                            <button class="btn" onclick="saveMasterEdit('${m.id}')" style="padding:10px 22px;width:auto;font-size:0.85rem;">Сохранить</button>
-                            <button class="btn btn-outline" onclick="toggleMasterEdit('${m.id}')" style="margin:0;padding:10px 22px;width:auto;font-size:0.85rem;">Отмена</button>
+                            <button class="btn" onclick="saveMasterEdit('${safeId}')" style="padding:10px 22px;width:auto;font-size:0.85rem;">Сохранить</button>
+                            <button class="btn btn-outline" onclick="toggleMasterEdit('${safeId}')" style="margin:0;padding:10px 22px;width:auto;font-size:0.85rem;">Отмена</button>
                         </div>
                     </div>
                 </div>`;
