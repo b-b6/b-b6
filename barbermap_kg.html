@@ -28,10 +28,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/barbershop-3d-pin.png?v=2">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="preload" as="image" href="assets/barbershop-3d-pin.png?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <style>
 :root{
   --navy:#f5f5f7; --navy-light:#ffffff; --navy-soft:rgba(255,255,255,.08); --navy-line:rgba(255,255,255,.14);
@@ -505,10 +506,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <div class="toast" id="toast"></div>
 
 <!-- Scripts -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="barbershops_kg.js?v=17"></script>
-<script src="barbershops_uz.js?v=16"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="barbershops_kg.js?v=18"></script>
+<script src="barbershops_uz.js?v=17"></script>
 <script src="barbershops_kz.js?v=16"></script>
 <script src="assets/catalog-loader.js?v=5"></script>
 <script src="assets/db.js?v=22"></script>
@@ -1045,7 +1046,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
       const n = c.getChildCount();
       const tier = n < 20 ? 'cl-sm' : n < 200 ? 'cl-md' : 'cl-lg';
       return L.divIcon({
-        html: `<div class="cl ${tier}" title="${n} барбершопов"><img class="cl-img" src="assets/barbershop-3d-pin.png?v=2" alt="" draggable="false" decoding="async"><span class="cl-badge">${fmtClusterCount(n)}</span></div>`,
+        html: `<div class="cl ${tier}" title="${n} барбершопов"><img class="cl-img" src="assets/barbershop-3d-pin.png?v=3" alt="" draggable="false" decoding="async"><span class="cl-badge">${fmtClusterCount(n)}</span></div>`,
         className: 'cl-wrap',
         iconSize: [0, 0]
       });
@@ -1123,12 +1124,27 @@ body.dragging .map-ctrls{transition:opacity .2s}
       const icon = L.divIcon({
         className: 'cl-wrap',
         iconSize: [0, 0],
-        html: `<div class="cl cl-country ${tier}" title="${esc(label)} · ${n}"><img class="cl-img" src="assets/barbershop-3d-pin.png?v=2" alt="" draggable="false" decoding="async"><span class="cl-badge">${fmtClusterCount(n)}</span><span class="cl-cc">${cc}</span></div>`
+        html: `<div class="cl cl-country ${tier}" title="${esc(label)} · ${n}"><img class="cl-img" src="assets/barbershop-3d-pin.png?v=3" alt="" draggable="false" decoding="async"><span class="cl-badge">${fmtClusterCount(n)}</span><span class="cl-cc">${cc}</span></div>`
       });
       const m = L.marker(coords, { icon, keyboard: false, riseOnHover: true, zIndexOffset: n >= 1000 ? 300 : n >= 400 ? 200 : 100 });
       m.on('click', () => selectCountry(cc));
       countryOverviewLayer.addLayer(m);
     });
+  }
+  let _clusterDirty = true;
+  let _pendingClusterList = [];
+  function flushClusterMarkers() {
+    if (!_clusterDirty) return;
+    _clusterDirty = false;
+    cluster.clearLayers();
+    clusteredIds.clear();
+    const layers = _pendingClusterList.map(b => {
+      clusteredIds.add(b.id);
+      const m = markerFor(b);
+      setPinSel(b.id, b.id === state.sel);
+      return m;
+    });
+    cluster.addLayers(layers);
   }
   function syncMapLayerMode() {
     if (isCountryOverviewMode()) {
@@ -1137,6 +1153,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
       if (!map.hasLayer(countryOverviewLayer)) map.addLayer(countryOverviewLayer);
     } else {
       if (map.hasLayer(countryOverviewLayer)) map.removeLayer(countryOverviewLayer);
+      flushClusterMarkers();
       if (!map.hasLayer(cluster)) map.addLayer(cluster);
     }
   }
@@ -1166,18 +1183,26 @@ body.dragging .map-ctrls{transition:opacity .2s}
   }
   const clusteredIds = new Set();
   function renderMarkers(list) {
-    cluster.clearLayers();
-    clusteredIds.clear();
-    const layers = list.map(b => {
-      clusteredIds.add(b.id);
-      const m = markerFor(b);
-      setPinSel(b.id, b.id === state.sel);
-      return m;
-    });
-    cluster.addLayers(layers);
+    _pendingClusterList = list;
+    _clusterDirty = true;
+    if (isCountryOverviewMode()) {
+      syncMapLayerMode();
+      return;
+    }
+    flushClusterMarkers();
     syncMapLayerMode();
   }
   function addNewMarkersIncremental(list) {
+    _pendingClusterList = list;
+    if (isCountryOverviewMode()) {
+      _clusterDirty = true;
+      syncMapLayerMode();
+      return;
+    }
+    if (_clusterDirty) {
+      flushClusterMarkers();
+      return;
+    }
     const newLayers = [];
     for (let i = 0; i < list.length; i++) {
       const b = list[i];
