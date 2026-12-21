@@ -13,4 +13,5 @@ if(r[21])o.whatsapp=r[21];
 if(r[22]){var e=r[22];for(var k in e)o[k]=e[k];}
 return o;
 });
+if(Array.isArray(window.BARBERSHOPS_DATA)){window.BARBERSHOPS_DATA=window.BARBERSHOPS_DATA.concat(window.BARBERSHOPS_UZ_DATA);}else{window.BARBERSHOPS_DATA=window.BARBERSHOPS_UZ_DATA.slice();}
 })();
