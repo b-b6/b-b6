@@ -234,6 +234,68 @@ async function handleApi(request, env) {
         });
     }
 
+    // 1b. Dynamic per-role / per-cabinet PWA manifest
+    if (path === '/api/manifest' && request.method === 'GET') {
+        const role = String(url.searchParams.get('role') || 'app').trim().toLowerCase();
+        const rawId = String(url.searchParams.get('id') || '').trim();
+        const safeId = /^[a-zA-Z0-9_-]{1,80}$/.test(rawId) ? rawId : '';
+        const solo = url.searchParams.get('solo') === '1';
+        const cleanName = String(url.searchParams.get('name') || '')
+            .replace(/[\r\n\t<>"]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 40);
+
+        let startUrl = '/app.html?pwa=1';
+        let appName = 'BarberMap — Онлайн-запись к барберу';
+        let shortName = 'BarberMap';
+
+        if (role === 'client') {
+            startUrl = '/barbermap_kg.html?pwa=1&gps=0';
+            appName = 'BarberMap — Карта барбершопов';
+            shortName = 'BarberMap';
+        } else if (role === 'owner' && safeId) {
+            startUrl = `/admin.html?id=${encodeURIComponent(safeId)}&pwa=1`;
+            appName = cleanName ? `${cleanName} — Админ` : `BarberMap Админ #${safeId}`;
+            shortName = (cleanName || 'BarberAdmin').slice(0, 14);
+        } else if (role === 'master' && safeId) {
+            startUrl = `/barber.html?id=${encodeURIComponent(safeId)}&pwa=1`;
+            appName = cleanName ? `${cleanName} — Кабинет` : `BarberMap Мастер #${safeId}`;
+            shortName = (cleanName || 'BarberPro').slice(0, 14);
+        } else if (role === 'shop' && safeId) {
+            startUrl = `/index.html?id=${encodeURIComponent(safeId)}${solo ? '&solo=1' : ''}&pwa=1`;
+            appName = cleanName ? `${cleanName} — Онлайн-запись` : 'BarberMap — Онлайн-запись';
+            shortName = (cleanName || 'BarberMap').slice(0, 14);
+        }
+
+        const manifestBody = {
+            name: appName,
+            short_name: shortName,
+            description: '15 000+ барбершопов и мастеров на карте. Онлайн-запись без звонков.',
+            start_url: startUrl,
+            scope: '/',
+            display: 'standalone',
+            orientation: 'portrait-primary',
+            background_color: '#1c1c1e',
+            theme_color: '#1c1c1e',
+            lang: 'ru',
+            icons: [
+                { src: '/assets/pwa-icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+                { src: '/assets/pwa-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+                { src: '/assets/pwa-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+            ]
+        };
+
+        return new Response(JSON.stringify(manifestBody, null, 2), {
+            status: 200,
+            headers: {
+                'Content-Type': 'application/manifest+json; charset=utf-8',
+                'Cache-Control': 'public, max-age=300',
+                ...getCorsHeaders(request)
+            }
+        });
+    }
+
     // 2. Public booking notification (reads secrets server-side; never returns them)
     if (path === '/api/notify/booking' && request.method === 'POST') {
         const body = await readJsonBody(request);

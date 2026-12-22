@@ -805,6 +805,9 @@ class BarberDB {
                 const authTools = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js');
                 this.auth = authTools.getAuth(this.app);
                 this.authTools = authTools;
+                if (typeof authTools.getRedirectResult === 'function') {
+                    authTools.getRedirectResult(this.auth).catch(() => null);
+                }
                 return { auth: this.auth, authTools: this.authTools };
             })();
         }
@@ -921,6 +924,12 @@ class BarberDB {
             const cred = await authTools.signInWithPopup(auth, provider);
             return cred.user;
         } catch (err) {
+            const code = String((err && err.code) || '');
+            const isStandalone = typeof window !== 'undefined' && Boolean(window.navigator.standalone === true);
+            if (isStandalone && typeof authTools.signInWithRedirect === 'function' && (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment')) {
+                await authTools.signInWithRedirect(auth, provider);
+                return null;
+            }
             const friendly = new Error(this.mapAuthError(err));
             friendly.code = err && err.code;
             throw friendly;

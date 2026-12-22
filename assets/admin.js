@@ -211,7 +211,10 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         async function initAdmin() {
             const urlParams = new URLSearchParams(window.location.search);
             const urlTenantId = urlParams.get('id') || urlParams.get('shop');
-            const savedSession = window.BarberMobileBridge ? window.BarberMobileBridge.getSession() : null;
+            let savedSession = window.BarberMobileBridge ? window.BarberMobileBridge.getSession() : null;
+            if (!savedSession && window.BarberMobileBridge && window.BarberMobileBridge.hydrateSessionFromBackup) {
+                try { savedSession = await window.BarberMobileBridge.hydrateSessionFromBackup(); } catch (_) {}
+            }
             const authUser = (window.appDB && window.appDB.getCurrentAuthUser)
                 ? await window.appDB.getCurrentAuthUser(1800)
                 : null;
@@ -316,6 +319,9 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 const hdrEl = document.getElementById('header-shop-name');
                 if (hdrEl) hdrEl.innerText = `— ${resolvedShopName} (ID: ${activeTenantId})`;
                 document.title = `Админ Панель — ${resolvedShopName}`;
+                if (window.BarberMobileBridge && window.BarberMobileBridge.setDynamicManifest) {
+                    window.BarberMobileBridge.setDynamicManifest({ role: 'owner', id: activeTenantId, name: resolvedShopName });
+                }
                 if (navBack) {
                     navBack.href = `index.html?id=${encodeURIComponent(activeTenantId)}&shopName=${encodeURIComponent(resolvedShopName)}`;
                 }

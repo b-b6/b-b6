@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1c1c1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BarberMap">
+<link rel="manifest" href="/api/manifest?role=client">
+<link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/pwa-icon-192.png">
 <title>BarberMap — Все барбершопы на карте (11 стран)</title>
 <meta name="description" content="Интерактивная карта барбершопов: Бишкек, Ташкент, Ош, Самарканд, Бухара. Цены, рейтинги, отзывы и онлайн-запись.">
 <meta property="og:type" content="website">
@@ -510,8 +516,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <script src="barbershops_uz.js?v=18"></script>
 <script src="barbershops_kz.js?v=16"></script>
 <script src="assets/catalog-loader.js?v=8"></script>
-<script src="assets/db.js?v=23"></script>
-<script src="assets/mobile-bridge.js?v=22"></script>
+<script src="assets/db.js?v=24"></script>
+<script src="assets/mobile-bridge.js?v=23"></script>
 
 <script>
 (() => {
@@ -1900,6 +1906,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
     }
     state.country = country;
     state.city = 'all';
+    if (window.BarberMobileBridge && window.BarberMobileBridge.saveClientPrefs) {
+      window.BarberMobileBridge.saveClientPrefs({ role: 'client', lastCountry: country, lastCity: 'all' });
+    }
     document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.remove('on'));
     if (b) {
       b.classList.add('on');
@@ -1934,6 +1943,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
     const b = e.target.closest('button[data-city]');
     if (!b) return;
     state.city = b.dataset.city;
+    if (window.BarberMobileBridge && window.BarberMobileBridge.saveClientPrefs) {
+      window.BarberMobileBridge.saveClientPrefs({ role: 'client', lastCountry: state.country, lastCity: state.city });
+    }
     renderCityChips();
     if (state.view === 'detail') closeDetail();
     apply(true);
@@ -2109,6 +2121,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
   function resetAll() {
     state.country = 'all'; state.city = 'all'; state.q = ''; state.f.clear();
+    if (window.BarberMobileBridge && window.BarberMobileBridge.saveClientPrefs) {
+      window.BarberMobileBridge.saveClientPrefs({ role: 'client', lastCountry: 'all', lastCity: 'all' });
+    }
     $('#q').value = ''; $('#qClear').hidden = true;
     const logoTag = $('#logoTag');
     if (logoTag) logoTag.textContent = '11 стран';
@@ -2260,7 +2275,17 @@ body.dragging .map-ctrls{transition:opacity .2s}
   }
 
   const hashId = decodeURIComponent(location.hash.slice(1));
-  const paramCountry = (urlParams.get('country') || '').trim().toUpperCase();
+  let paramCountry = (urlParams.get('country') || '').trim().toUpperCase();
+  const isPwaMapLaunch = urlParams.get('pwa') === '1' || (window.BarberMobileBridge && window.BarberMobileBridge.isStandalonePWA && window.BarberMobileBridge.isStandalonePWA());
+  if (!paramCountry && !paramCity && !hashId && !urlParams.get('shop') && isPwaMapLaunch && window.BarberMobileBridge && window.BarberMobileBridge.getClientPrefs) {
+    const savedPrefs = window.BarberMobileBridge.getClientPrefs();
+    if (savedPrefs && savedPrefs.lastCountry && savedPrefs.lastCountry !== 'all') {
+      paramCountry = String(savedPrefs.lastCountry).toUpperCase();
+    }
+  }
+  if (window.BarberMobileBridge && window.BarberMobileBridge.saveClientPrefs) {
+    window.BarberMobileBridge.saveClientPrefs({ role: 'client' });
+  }
   if (paramCountry === 'ALL') {
     state.country = 'all';
     document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.toggle('on', c.dataset.country === 'all'));
@@ -2418,6 +2443,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
       }
     } catch (e) {}
   })();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  }
 })();
 </script>
 </body>

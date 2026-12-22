@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#1c1c1e">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BarberMap">
     <link rel="manifest" href="site.webmanifest">
     <link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/pwa-icon-192.png">
@@ -35,8 +36,8 @@
         gtag('js', new Date());
         gtag('config', 'G-ZW0TBKREBH');
     </script>
-    <script src="assets/db.js?v=23"></script>
-    <script src="assets/mobile-bridge.js?v=22"></script>
+    <script src="assets/db.js?v=24"></script>
+    <script src="assets/mobile-bridge.js?v=23"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
     <script src="barbershops_kz.js?v=16" defer></script>
@@ -1637,6 +1638,13 @@
                                 <span data-i18n="btn_email_id_login">Войти по почте или ID</span>
                             </button>
                         </div>
+
+                        <div id="pwa-install-wrap" style="display:none; margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.10);">
+                            <button type="button" id="pwa-install-btn" onclick="triggerEntryPwaInstall()" style="width:100%; height:40px; border-radius:12px; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.06); color:#e5e5ea; font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer;">
+                                <i data-lucide="smartphone" style="width:15px;height:15px;color:#f87171;"></i>
+                                <span>Добавить на экран «Домой»</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2790,27 +2798,105 @@
                 });
             }
 
-            // C. Check Saved Owner / Master Session (only if numeric ID exists in Super Admin list)
-            if (!params.get('logged_out') && !params.get('switch_role') && !params.get('claimId') && !params.get('client')) {
+            // C. Check Saved Owner / Master Session (localStorage + 180d Cookie) or PWA Client Resume
+            const bypassAuto = Boolean(params.get('logged_out') || params.get('switch_role') || params.get('claimId') || params.get('client') || params.get('partner'));
+            const isPwaLaunch = params.get('pwa') === '1' || (window.BarberMobileBridge && window.BarberMobileBridge.isStandalonePWA && window.BarberMobileBridge.isStandalonePWA());
+
+            const buildClientResumeHref = (prefs) => {
+                const qp = new URLSearchParams();
+                qp.set('pwa', '1');
+                qp.set('gps', '0');
+                if (prefs && prefs.lastCountry && prefs.lastCountry !== 'all') qp.set('country', prefs.lastCountry);
+                if (prefs && prefs.lastCity && prefs.lastCity !== 'all') qp.set('city', prefs.lastCity);
+                return 'barbermap_kg.html?' + qp.toString();
+            };
+
+            const redirectBySession = (session) => {
+                if (!session || !session.tenantId || !/^\d+$/.test(String(session.tenantId))) return false;
+                if (session.role === 'owner') {
+                    sessionStorage.setItem('adminAuth', 'true');
+                    sessionStorage.setItem('adminAuthTenantId', String(session.tenantId));
+                    window.location.replace(`admin.html?id=${encodeURIComponent(session.tenantId)}`);
+                    return true;
+                }
+                if (session.role === 'master') {
+                    sessionStorage.setItem('barberSoloAuth', 'true');
+                    sessionStorage.setItem('barberSoloAuthTenantId', String(session.tenantId));
+                    window.location.replace(`barber.html?id=${encodeURIComponent(session.tenantId)}`);
+                    return true;
+                }
+                return false;
+            };
+
+            if (!bypassAuto) {
                 const session = window.BarberMobileBridge.getSession();
-                if (session && session.tenantId && /^\d+$/.test(String(session.tenantId))) {
-                    if (session.role === 'owner') {
-                        sessionStorage.setItem('adminAuth', 'true');
-                        sessionStorage.setItem('adminAuthTenantId', String(session.tenantId));
-                        window.location.replace(`admin.html?id=${encodeURIComponent(session.tenantId)}`);
-                        return;
-                    } else if (session.role === 'master') {
-                        sessionStorage.setItem('barberSoloAuth', 'true');
-                        sessionStorage.setItem('barberSoloAuthTenantId', String(session.tenantId));
-                        window.location.replace(`barber.html?id=${encodeURIComponent(session.tenantId)}`);
+                if (redirectBySession(session)) return;
+
+                if (isPwaLaunch && window.BarberMobileBridge.getClientPrefs) {
+                    const cPrefs = window.BarberMobileBridge.getClientPrefs();
+                    if (cPrefs && cPrefs.role === 'client') {
+                        window.location.replace(buildClientResumeHref(cPrefs));
                         return;
                     }
                 }
+
+                // Async backup recovery: IndexedDB session -> Firebase Auth -> IndexedDB client prefs
+                (async () => {
+                    try {
+                        if (window.BarberMobileBridge && window.BarberMobileBridge.hydrateSessionFromBackup) {
+                            const idbSess = await window.BarberMobileBridge.hydrateSessionFromBackup();
+                            if (redirectBySession(idbSess)) return;
+                        }
+                        if (window.appDB && window.appDB.getCurrentAuthUser && window.appDB.resolvePartnerTenants) {
+                            const authUser = await window.appDB.getCurrentAuthUser(1800);
+                            if (authUser && authUser.email) {
+                                const tenants = await window.appDB.getGlobalTenants();
+                                const owned = window.appDB.resolvePartnerTenants(authUser, tenants, '');
+                                if (owned.length === 1) {
+                                    const t = owned[0];
+                                    const role = t.role === 'master' ? 'master' : 'owner';
+                                    const saved = window.BarberMobileBridge.saveSession({
+                                        role,
+                                        tenantId: String(t.id),
+                                        shopName: t.shopName || '',
+                                        ownerEmail: authUser.email,
+                                        ownerUid: authUser.uid
+                                    });
+                                    if (redirectBySession(saved)) return;
+                                }
+                            }
+                        }
+                        if (isPwaLaunch && window.BarberMobileBridge && window.BarberMobileBridge.hydrateClientPrefsFromBackup) {
+                            const idbPrefs = await window.BarberMobileBridge.hydrateClientPrefsFromBackup();
+                            if (idbPrefs && idbPrefs.role === 'client') {
+                                window.location.replace(buildClientResumeHref(idbPrefs));
+                                return;
+                            }
+                        }
+                    } catch (_) {}
+                })();
             }
         })();
 
-        // 2. ROLE 1: CLIENT (Requests GPS ONLY on this button!)
+        // Subtle PWA Install Button (hidden inside already-installed standalone PWA)
+        function syncEntryPwaInstallUI() {
+            const wrap = document.getElementById('pwa-install-wrap');
+            if (!wrap || !window.BarberMobileBridge || !window.BarberMobileBridge.canShowInstallButton) return;
+            wrap.style.display = window.BarberMobileBridge.canShowInstallButton() ? 'block' : 'none';
+        }
+        function triggerEntryPwaInstall() {
+            if (!window.BarberMobileBridge || !window.BarberMobileBridge.triggerInstallOrGuide) return;
+            window.BarberMobileBridge.triggerInstallOrGuide({ isPartner: currentEntryMode === 'partner' });
+        }
+        window.addEventListener('DOMContentLoaded', syncEntryPwaInstallUI);
+        window.addEventListener('barber-pwa-installable', syncEntryPwaInstallUI);
+        window.addEventListener('barber-pwa-installed', syncEntryPwaInstallUI);
+
+        // 2. ROLE 1: CLIENT (Saves client role so Home Screen icon opens map directly)
         function handleClientRole() {
+            if (window.BarberMobileBridge && window.BarberMobileBridge.saveClientPrefs) {
+                window.BarberMobileBridge.saveClientPrefs({ role: 'client' });
+            }
             const toast = document.getElementById('gps-toast');
             toast.textContent = '📍 Запрос разрешения на геолокацию (GPS)...';
             window.BarberMobileBridge.requestClientLocation((res) => {
@@ -4021,6 +4107,10 @@
                 }
             } catch (e) {}
         })();
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(function () {});
+        }
     </script>
 </body>
 </html>

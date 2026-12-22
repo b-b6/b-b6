@@ -12,9 +12,130 @@
     'use strict';
 
     const SESSION_KEY = 'barber_saas_session';
+    const CLIENT_PREFS_KEY = 'barber_client_prefs';
+    const SESSION_COOKIE = 'bm_sess_v1';
+    const CLIENT_COOKIE = 'bm_cli_v1';
+    const IDB_NAME = 'barbermap_persist_v1';
+    const IDB_STORE = 'kv';
     const DEFERRED_LINK_KEY = 'barber_deferred_deeplink_id';
     const CUSTOM_LOCATIONS_KEY = 'barber_custom_map_locations';
     const FCM_TOKENS_KEY = 'barber_fcm_tokens';
+
+    let _deferredInstallPrompt = null;
+    try {
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            _deferredInstallPrompt = e;
+            window.dispatchEvent(new CustomEvent('barber-pwa-installable'));
+        });
+        window.addEventListener('appinstalled', () => {
+            _deferredInstallPrompt = null;
+            window.dispatchEvent(new CustomEvent('barber-pwa-installed'));
+        });
+    } catch (_) {}
+
+    function writePersistCookie(name, obj, days = 180) {
+        try {
+            const val = encodeURIComponent(JSON.stringify(obj));
+            if (val.length > 3500) return;
+            const maxAge = Math.floor(days * 86400);
+            const secure = (typeof location !== 'undefined' && location.protocol === 'https:') ? '; Secure' : '';
+            document.cookie = `${name}=${val}; path=/; max-age=${maxAge}; SameSite=Lax${secure}`;
+        } catch (_) {}
+    }
+
+    function readPersistCookie(name) {
+        try {
+            const prefix = name + '=';
+            const parts = String(document.cookie || '').split(';');
+            for (let i = 0; i < parts.length; i++) {
+                const c = parts[i].trim();
+                if (c.startsWith(prefix)) {
+                    return JSON.parse(decodeURIComponent(c.slice(prefix.length)));
+                }
+            }
+        } catch (_) {}
+        return null;
+    }
+
+    function deletePersistCookie(name) {
+        try {
+            const secure = (typeof location !== 'undefined' && location.protocol === 'https:') ? '; Secure' : '';
+            document.cookie = `${name}=; path=/; max-age=0; SameSite=Lax${secure}`;
+        } catch (_) {}
+    }
+
+    function openPersistIDB() {
+        return new Promise((resolve) => {
+            if (typeof indexedDB === 'undefined') return resolve(null);
+            let done = false;
+            const finish = (v) => { if (!done) { done = true; resolve(v); } };
+            const timer = setTimeout(() => finish(null), 1200);
+            try {
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    try {
+                        const db = req.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+                    } catch (_) {}
+                };
+                req.onsuccess = () => { clearTimeout(timer); finish(req.result); };
+                req.onerror = () => { clearTimeout(timer); finish(null); };
+                req.onblocked = () => { clearTimeout(timer); finish(null); };
+            } catch (_) {
+                clearTimeout(timer);
+                finish(null);
+            }
+        });
+    }
+
+    async function idbPut(key, val) {
+        const db = await openPersistIDB();
+        if (!db) return false;
+        return new Promise((resolve) => {
+            try {
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).put(val, key);
+                tx.oncomplete = () => { try { db.close(); } catch (_) {} resolve(true); };
+                tx.onerror = () => { try { db.close(); } catch (_) {} resolve(false); };
+            } catch (_) {
+                try { db.close(); } catch (__) {}
+                resolve(false);
+            }
+        });
+    }
+
+    async function idbGet(key) {
+        const db = await openPersistIDB();
+        if (!db) return null;
+        return new Promise((resolve) => {
+            try {
+                const tx = db.transaction(IDB_STORE, 'readonly');
+                const req = tx.objectStore(IDB_STORE).get(key);
+                req.onsuccess = () => { try { db.close(); } catch (_) {} resolve(req.result || null); };
+                req.onerror = () => { try { db.close(); } catch (_) {} resolve(null); };
+            } catch (_) {
+                try { db.close(); } catch (__) {}
+                resolve(null);
+            }
+        });
+    }
+
+    async function idbDel(key) {
+        const db = await openPersistIDB();
+        if (!db) return false;
+        return new Promise((resolve) => {
+            try {
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).delete(key);
+                tx.oncomplete = () => { try { db.close(); } catch (_) {} resolve(true); };
+                tx.onerror = () => { try { db.close(); } catch (_) {} resolve(false); };
+            } catch (_) {
+                try { db.close(); } catch (__) {}
+                resolve(false);
+            }
+        });
+    }
 
     // Native WebView / Capacitor / React Native postMessage helper
     function postToNative(type, payload) {
@@ -40,16 +161,44 @@
         DEFERRED_LINK_KEY,
         CUSTOM_LOCATIONS_KEY,
 
-        // ─── 1. SESSION PERSISTENCE (Owner & Master Auto-Login) ───
+        // ─── 1. SESSION PERSISTENCE (3-Layer: localStorage + 180d Cookie + IndexedDB) ───
         getSession() {
             try {
                 const raw = localStorage.getItem(SESSION_KEY);
-                if (!raw) return null;
-                const parsed = JSON.parse(raw);
-                if (parsed && parsed.role && parsed.tenantId) {
-                    return parsed;
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.role && parsed.tenantId) return parsed;
                 }
             } catch (e) {}
+            const fromCookie = readPersistCookie(SESSION_COOKIE);
+            if (fromCookie && fromCookie.role && fromCookie.tenantId) {
+                try {
+                    localStorage.setItem(SESSION_KEY, JSON.stringify(fromCookie));
+                    localStorage.setItem('tenant_id', String(fromCookie.tenantId));
+                } catch (_) {}
+                return fromCookie;
+            }
+            return null;
+        },
+
+        async hydrateSessionFromBackup() {
+            const syncSess = this.getSession();
+            if (syncSess) return syncSess;
+            const fromIdb = await idbGet(SESSION_KEY);
+            if (fromIdb && fromIdb.role && fromIdb.tenantId) {
+                try {
+                    localStorage.setItem(SESSION_KEY, JSON.stringify(fromIdb));
+                    localStorage.setItem('tenant_id', String(fromIdb.tenantId));
+                } catch (_) {}
+                writePersistCookie(SESSION_COOKIE, {
+                    role: fromIdb.role,
+                    tenantId: String(fromIdb.tenantId),
+                    shopName: String(fromIdb.shopName || '').slice(0, 60),
+                    ownerEmail: String(fromIdb.ownerEmail || '').slice(0, 90),
+                    ownerUid: String(fromIdb.ownerUid || '').slice(0, 64)
+                });
+                return fromIdb;
+            }
             return null;
         },
 
@@ -65,8 +214,18 @@
                 token: sessionData.token || ('tok_' + Date.now() + '_' + Math.random().toString(36).slice(2)),
                 savedAt: new Date().toISOString()
             };
-            localStorage.setItem(SESSION_KEY, JSON.stringify(payload));
-            localStorage.setItem('tenant_id', payload.tenantId);
+            try {
+                localStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+                localStorage.setItem('tenant_id', payload.tenantId);
+            } catch (_) {}
+            writePersistCookie(SESSION_COOKIE, {
+                role: payload.role,
+                tenantId: payload.tenantId,
+                shopName: String(payload.shopName || '').slice(0, 60),
+                ownerEmail: String(payload.ownerEmail || '').slice(0, 90),
+                ownerUid: String(payload.ownerUid || '').slice(0, 64)
+            });
+            idbPut(SESSION_KEY, payload).catch(() => {});
             if (payload.role === 'owner') {
                 sessionStorage.setItem('adminAuth', 'true');
                 sessionStorage.setItem('adminAuthTenantId', payload.tenantId);
@@ -79,12 +238,169 @@
         },
 
         clearSession() {
-            localStorage.removeItem(SESSION_KEY);
+            try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
+            deletePersistCookie(SESSION_COOKIE);
+            idbDel(SESSION_KEY).catch(() => {});
             sessionStorage.removeItem('adminAuth');
             sessionStorage.removeItem('adminAuthTenantId');
             sessionStorage.removeItem('barberSoloAuth');
             sessionStorage.removeItem('barberSoloAuthTenantId');
             postToNative('CLEAR_SESSION', null);
+        },
+
+        getClientPrefs() {
+            try {
+                const raw = localStorage.getItem(CLIENT_PREFS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') return parsed;
+                }
+            } catch (_) {}
+            const fromCookie = readPersistCookie(CLIENT_COOKIE);
+            if (fromCookie && typeof fromCookie === 'object') {
+                try { localStorage.setItem(CLIENT_PREFS_KEY, JSON.stringify(fromCookie)); } catch (_) {}
+                return fromCookie;
+            }
+            return null;
+        },
+
+        async hydrateClientPrefsFromBackup() {
+            const syncPrefs = this.getClientPrefs();
+            if (syncPrefs) return syncPrefs;
+            const fromIdb = await idbGet(CLIENT_PREFS_KEY);
+            if (fromIdb && typeof fromIdb === 'object') {
+                try { localStorage.setItem(CLIENT_PREFS_KEY, JSON.stringify(fromIdb)); } catch (_) {}
+                writePersistCookie(CLIENT_COOKIE, fromIdb);
+                return fromIdb;
+            }
+            return null;
+        },
+
+        saveClientPrefs(patch) {
+            const prev = this.getClientPrefs() || {};
+            const next = {
+                role: 'client',
+                lastCountry: prev.lastCountry || 'all',
+                lastCity: prev.lastCity || 'all',
+                ...(patch || {}),
+                updatedAt: new Date().toISOString()
+            };
+            try { localStorage.setItem(CLIENT_PREFS_KEY, JSON.stringify(next)); } catch (_) {}
+            writePersistCookie(CLIENT_COOKIE, {
+                role: next.role,
+                lastCountry: String(next.lastCountry || 'all').slice(0, 12),
+                lastCity: String(next.lastCity || 'all').slice(0, 50)
+            });
+            idbPut(CLIENT_PREFS_KEY, next).catch(() => {});
+            return next;
+        },
+
+        clearClientPrefs() {
+            try { localStorage.removeItem(CLIENT_PREFS_KEY); } catch (_) {}
+            deletePersistCookie(CLIENT_COOKIE);
+            idbDel(CLIENT_PREFS_KEY).catch(() => {});
+        },
+
+        isStandalonePWA() {
+            try {
+                return Boolean(
+                    window.navigator.standalone === true ||
+                    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+                );
+            } catch (_) {
+                return false;
+            }
+        },
+
+        isIOSSafari() {
+            try {
+                const ua = navigator.userAgent || '';
+                const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                return isIOS && !this.isStandalonePWA();
+            } catch (_) {
+                return false;
+            }
+        },
+
+        canShowInstallButton() {
+            if (this.isStandalonePWA()) return false;
+            return Boolean(_deferredInstallPrompt || this.isIOSSafari());
+        },
+
+        setDynamicManifest(opts) {
+            try {
+                const cfg = opts || {};
+                const params = new URLSearchParams();
+                if (cfg.role) params.set('role', String(cfg.role));
+                if (cfg.id) params.set('id', String(cfg.id));
+                if (cfg.solo) params.set('solo', '1');
+                if (cfg.name) params.set('name', String(cfg.name).trim().slice(0, 40));
+                const href = '/api/manifest?' + params.toString();
+                let link = document.querySelector('link[rel="manifest"]');
+                if (!link) {
+                    link = document.createElement('link');
+                    link.rel = 'manifest';
+                    document.head.appendChild(link);
+                }
+                if (link.getAttribute('href') !== href) link.setAttribute('href', href);
+
+                if (cfg.name) {
+                    let titleMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+                    if (!titleMeta) {
+                        titleMeta = document.createElement('meta');
+                        titleMeta.name = 'apple-mobile-web-app-title';
+                        document.head.appendChild(titleMeta);
+                    }
+                    titleMeta.content = String(cfg.name).trim().slice(0, 24);
+                }
+            } catch (_) {}
+        },
+
+        async triggerInstallOrGuide(opts) {
+            const cfg = opts || {};
+            if (_deferredInstallPrompt) {
+                try {
+                    _deferredInstallPrompt.prompt();
+                    const choice = await _deferredInstallPrompt.userChoice;
+                    _deferredInstallPrompt = null;
+                    window.dispatchEvent(new CustomEvent('barber-pwa-installed'));
+                    return { mode: 'native', outcome: choice && choice.outcome };
+                } catch (_) {}
+            }
+            const existing = document.getElementById('bm-pwa-ios-guide');
+            if (existing) existing.remove();
+            const isPartner = Boolean(cfg.isPartner);
+            const titleText = cfg.title || 'Добавить на экран «Домой»';
+            const overlay = document.createElement('div');
+            overlay.id = 'bm-pwa-ios-guide';
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:flex-end;justify-content:center;padding:14px;';
+            overlay.innerHTML = `<div style="width:100%;max-width:410px;background:rgba(28,28,30,.96);color:#f5f5f7;border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:20px 18px 18px;box-shadow:0 24px 60px rgba(0,0,0,.55);font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="/assets/pwa-icon-192.png" alt="" style="width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.16);">
+                        <div style="font-size:15.5px;font-weight:800;letter-spacing:-.02em;">${titleText}</div>
+                    </div>
+                    <button type="button" id="bm-pwa-guide-close" aria-label="Закрыть" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#f5f5f7;font-size:18px;cursor:pointer;display:grid;place-items:center;">×</button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.45;color:#e5e5ea;">
+                    <div style="display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px 12px;">
+                        <span style="width:22px;height:22px;border-radius:50%;background:#dc2626;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;flex:none;">1</span>
+                        <span>Внизу браузера нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх)</span>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px 12px;">
+                        <span style="width:22px;height:22px;border-radius:50%;background:#dc2626;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;flex:none;">2</span>
+                        <span>Пролистайте и выберите <b>«На экран «Домой»</b> → <b>«Добавить»</b></span>
+                    </div>
+                    ${isPartner ? `<div style="font-size:12px;color:#a1a1aa;padding:2px 4px;">💡 На iPhone откройте добавленную иконку и войдите 1 раз — дальше ваш кабинет будет открываться сразу автоматически.</div>` : `<div style="font-size:12px;color:#a1a1aa;padding:2px 4px;">✨ Иконка будет сразу открывать карту барбершопов без лишних шагов.</div>`}
+                </div>
+                <button type="button" id="bm-pwa-guide-ok" style="margin-top:14px;width:100%;height:44px;border-radius:14px;border:0;background:linear-gradient(135deg,#ef4444 0%,#dc2626 100%);color:#fff;font-size:14px;font-weight:700;cursor:pointer;">Понятно</button>
+            </div>`;
+            const close = () => overlay.remove();
+            overlay.addEventListener('click', (ev) => { if (ev.target === overlay) close(); });
+            document.body.appendChild(overlay);
+            overlay.querySelector('#bm-pwa-guide-close').addEventListener('click', close);
+            overlay.querySelector('#bm-pwa-guide-ok').addEventListener('click', close);
+            return { mode: 'guide' };
         },
 
         logout() {

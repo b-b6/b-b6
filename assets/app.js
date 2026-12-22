@@ -397,6 +397,9 @@ const i18n = {
                     rating: Number((catShop && catShop.rating) || 5.0),
                     reviews: Number((catShop && catShop.reviews) || (Array.isArray(store.reviews) ? store.reviews.length : 0))
                 };
+                if (window.BarberMobileBridge && window.BarberMobileBridge.setDynamicManifest && window.appDB && window.appDB.tenantId) {
+                    window.BarberMobileBridge.setDynamicManifest({ role: 'shop', id: String(window.appDB.tenantId), solo: true, name: soloName });
+                }
             } else {
                 const customName = (window.appDB && window.appDB.tenantId === 'shine_barbershop') ? 'Shine Barbershop' : null;
                 const savedName = (st.shopName && st.shopName !== 'Брутальный Барбершоп') ? st.shopName : null;
@@ -453,6 +456,9 @@ const i18n = {
                     rating: Number((catShop && catShop.rating) || 5.0),
                     reviews: Number((catShop && catShop.reviews) || (Array.isArray(store.reviews) ? store.reviews.length : 0))
                 };
+                if (window.BarberMobileBridge && window.BarberMobileBridge.setDynamicManifest && window.appDB && window.appDB.tenantId) {
+                    window.BarberMobileBridge.setDynamicManifest({ role: 'shop', id: String(window.appDB.tenantId), solo: false, name: effectiveName });
+                }
 
                 if (step2Pill) step2Pill.style.display = '';
                 if (step1Pill) step1Pill.textContent = '1. Услуга';

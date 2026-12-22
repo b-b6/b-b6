@@ -59,7 +59,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (dateInput) dateInput.value = getTodayIso();
 
     const tenantId = String(window.appDB ? window.appDB.tenantId : '');
-    const savedSession = window.BarberMobileBridge ? window.BarberMobileBridge.getSession() : null;
+    let savedSession = window.BarberMobileBridge ? window.BarberMobileBridge.getSession() : null;
     const urlParams = new URLSearchParams(window.location.search);
     const hasExplicitUrlId = Boolean(urlParams.get('id') || urlParams.get('shop'));
     if (!hasExplicitUrlId && savedSession && savedSession.role === 'master' && /^\d+$/.test(String(savedSession.tenantId || '')) && String(savedSession.tenantId) !== tenantId) {
@@ -111,6 +111,14 @@ window.addEventListener('DOMContentLoaded', async () => {
                 { id: '1001', email: '1001', pin: '1001', role: 'owner', shopName: 'Shine Barbershop', catalogId: 'shine_barbershop' },
                 { id: '2001', email: '2001', pin: '2001', role: 'master', shopName: 'Азамат (Top Barber)' }
             ];
+        }
+
+        if (!savedSession && window.BarberMobileBridge && window.BarberMobileBridge.hydrateSessionFromBackup) {
+            try { savedSession = await window.BarberMobileBridge.hydrateSessionFromBackup(); } catch (_) {}
+            if (!hasExplicitUrlId && savedSession && savedSession.role === 'master' && /^\d+$/.test(String(savedSession.tenantId || '')) && String(savedSession.tenantId) !== tenantId) {
+                window.location.replace(`barber.html?id=${encodeURIComponent(savedSession.tenantId)}`);
+                return;
+            }
         }
 
         const authUser = (window.appDB && window.appDB.getCurrentAuthUser)
@@ -167,6 +175,13 @@ window.addEventListener('DOMContentLoaded', async () => {
 
     const badge = document.getElementById('master-tenant-badge');
     if (badge) badge.textContent = `ID: ${tenantId}`;
+    if (window.BarberMobileBridge && window.BarberMobileBridge.setDynamicManifest) {
+        window.BarberMobileBridge.setDynamicManifest({
+            role: 'master',
+            id: tenantId,
+            name: (masterRecord && masterRecord.shopName) || soloProfile.name || ''
+        });
+    }
 
     // Register push notifications for master role
     if (window.BarberMobileBridge && window.BarberMobileBridge.registerPushNotifications) {
