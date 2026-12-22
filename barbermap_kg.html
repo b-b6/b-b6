@@ -87,10 +87,9 @@ a{color:inherit}
 }
 .cl-wrap{overflow:visible!important}
 .cl{position:absolute;left:0;top:0;transform:translate(-50%,-72%);display:inline-flex;align-items:center;justify-content:center;
-  cursor:pointer;animation:clPopIn .26s cubic-bezier(.22,1,.36,1) both;
-  transition:transform .22s cubic-bezier(.22,1,.36,1),filter .22s ease;
-  filter:drop-shadow(0 6px 10px rgba(0,0,0,.40));
-  user-select:none;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0}
+  cursor:pointer;animation:clPopIn .24s cubic-bezier(.22,1,.36,1) both;
+  transition:transform .2s cubic-bezier(.22,1,.36,1);
+  user-select:none;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0;will-change:transform}
 .cl-img{display:block;pointer-events:none;-webkit-user-drag:none;object-fit:contain}
 .cl-sm .cl-img{width:34px;height:34px}
 .cl-md .cl-img{width:40px;height:40px}
@@ -109,7 +108,7 @@ a{color:inherit}
 .cl-lg .cl-badge{height:20px;min-width:22px;padding:0 6px;font-size:10.5px;
   background:linear-gradient(135deg,rgba(239,68,68,.95) 0%,rgba(153,27,27,.96) 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 4px 12px rgba(185,28,28,.45)}
-.cl:hover{transform:translate(-50%,-72%) translateY(-4px) scale(1.12);filter:drop-shadow(0 12px 16px rgba(0,0,0,.52))}
+.cl:hover{transform:translate(-50%,-72%) translateY(-4px) scale(1.12)}
 .cl:active{transform:translate(-50%,-72%) scale(.92);transition-duration:.08s}
 
 /* Match Leaflet zoom buttons to Liquid Glass controls (hidden on mobile to avoid overlapping #topbar) */
@@ -122,7 +121,7 @@ a{color:inherit}
   transition:transform .16s cubic-bezier(.22,1,.36,1),background .16s!important}
 .leaflet-control-zoom a:hover{background:rgba(44,44,46,.90)!important;transform:scale(1.06)}
 .leaflet-control-zoom a:active{transform:scale(.94)}
-.leaflet-marker-icon,.leaflet-marker-shadow{transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.leaflet-marker-icon,.leaflet-marker-shadow{transition:opacity .18s ease}
 .me{width:18px;height:18px;border-radius:50%;background:var(--burgundy-light);border:3px solid #fff;
   box-shadow:0 0 0 8px rgba(239,68,68,.24),0 2px 8px rgba(0,0,0,.4)}
 
@@ -154,7 +153,7 @@ a{color:inherit}
 .chips-wrap{position:relative;display:flex;align-items:center;min-width:0;max-width:100%;overflow:hidden}
 .chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px;scroll-behavior:smooth;width:100%;min-width:0;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;height:34px;padding:0 13px;border-radius:999px;background:rgba(28,28,30,.74);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border:1px solid rgba(255,255,255,.13);
+.chip{flex:none;height:34px;padding:0 13px;border-radius:999px;background:rgba(28,28,30,.86);border:1px solid rgba(255,255,255,.13);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 10px rgba(0,0,0,.24);
   font-size:13px;font-weight:600;color:#f5f5f7;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;transition:transform .16s var(--ease),background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),box-shadow .18s var(--ease);user-select:none}
 .chip:active{transform:scale(.97)}
@@ -389,7 +388,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
         </button>
         <button type="button" class="chip" data-country="KG" title="Кыргызстан" aria-label="Кыргызстан">
           <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#E8112D"/><circle cx="12" cy="8" r="3.6" fill="none" stroke="#FFEF00" stroke-width="1.4" stroke-dasharray="1.1 1.1"/><circle cx="12" cy="8" r="2.2" fill="#E8112D" stroke="#FFEF00" stroke-width="1"/><path d="M10.4 7.2c1 .5 2.2.5 3.2 0M10.4 8.8c1-.5 2.2-.5 3.2 0" stroke="#FFEF00" stroke-width=".6" fill="none"/></svg>
-          <small id="cntKG">485</small>
+          <small id="cntKG">484</small>
         </button>
         <button type="button" class="chip" data-country="UZ" title="Узбекистан" aria-label="Узбекистан">
           <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#0099B5"/><rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/><rect y="10.67" width="24" height="5.33" fill="#1EB53A"/><rect y="4.9" width="24" height=".7" fill="#CE1126"/><rect y="10.4" width="24" height=".7" fill="#CE1126"/><circle cx="4.3" cy="2.6" r="1.4" fill="#FFFFFF"/><circle cx="4.9" cy="2.6" r="1.2" fill="#0099B5"/><circle cx="7.3" cy="1.8" r=".4" fill="#FFFFFF"/><circle cx="8.6" cy="1.8" r=".4" fill="#FFFFFF"/><circle cx="7.3" cy="3.1" r=".4" fill="#FFFFFF"/><circle cx="8.6" cy="3.1" r=".4" fill="#FFFFFF"/><circle cx="9.9" cy="3.1" r=".4" fill="#FFFFFF"/></svg>
@@ -511,7 +510,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <script src="barbershops_uz.js?v=18"></script>
 <script src="barbershops_kz.js?v=16"></script>
 <script src="assets/catalog-loader.js?v=8"></script>
-<script src="assets/db.js?v=22"></script>
+<script src="assets/db.js?v=23"></script>
 <script src="assets/mobile-bridge.js?v=22"></script>
 
 <script>
@@ -724,7 +723,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     const R = 6371, r = x => x * Math.PI / 180;
     const dLa = r(b.lat - a.lat), dLo = r(b.lon - a.lon);
     const x = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2;
-    return 2 * R * Math.asin(Math.sqrt(x));
+    return 2 * R * Math.asin(Math.sqrt(Math.min(1, Math.max(0, x))));
   }
   const fmtDist = km => km < 1 ? `${Math.max(10, Math.round(km * 100) * 10)} м` : `${km < 10 ? km.toFixed(1).replace('.', ',') : Math.round(km)} км`;
 
@@ -738,6 +737,69 @@ body.dragging .map-ctrls{transition:opacity .2s}
   let DATA = [];
   let byId = new Map();
   let CITIES = [];
+  let _overviewDirty = true;
+  let _cachedTenants = [];
+  let _tenantById = new Map();
+  let _tenantByCatalogId = new Map();
+  let _tenantByName = new Map();
+  let _tenantsWithCustomCoords = [];
+  let _cachedCustomLocs = {};
+  let _cachedSettingsChairRent = new Map();
+
+  function refreshTenantCache() {
+    try {
+      _cachedCustomLocs = (window.BarberMobileBridge && window.BarberMobileBridge.getCustomLocationsLocal)
+        ? (window.BarberMobileBridge.getCustomLocationsLocal() || {})
+        : {};
+    } catch (_) {
+      _cachedCustomLocs = {};
+    }
+    try {
+      const parsed = JSON.parse(localStorage.getItem('global_saas_tenants') || '[]');
+      _cachedTenants = Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      _cachedTenants = [];
+    }
+    _tenantById = new Map();
+    _tenantByCatalogId = new Map();
+    _tenantByName = new Map();
+    _tenantsWithCustomCoords = [];
+    for (let i = 0; i < _cachedTenants.length; i++) {
+      const t = _cachedTenants[i];
+      if (!t) continue;
+      if (t.id != null) {
+        const tid = String(t.id);
+        _tenantById.set(tid, t);
+        if (!t.catalogId) {
+          const low = tid.toLowerCase();
+          if (!_tenantByName.has(low)) _tenantByName.set(low, []);
+          _tenantByName.get(low).push(t);
+        }
+      }
+      if (t.catalogId) _tenantByCatalogId.set(String(t.catalogId), t);
+      if (t.shopName && !t.catalogId) {
+        const sn = String(t.shopName).trim().toLowerCase();
+        if (sn) {
+          if (!_tenantByName.has(sn)) _tenantByName.set(sn, []);
+          _tenantByName.get(sn).push(t);
+        }
+      }
+      if (t.customLat && !t.catalogId) _tenantsWithCustomCoords.push(t);
+    }
+    _cachedSettingsChairRent = new Map();
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.endsWith('_barber_settings')) continue;
+        const raw = localStorage.getItem(k);
+        if (!raw || !raw.includes('chairRent')) continue;
+        const st = JSON.parse(raw);
+        if (st && st.chairRent && st.chairRent.enabled) {
+          _cachedSettingsChairRent.set(k.slice(0, -'_barber_settings'.length), st.chairRent);
+        }
+      }
+    } catch (_) {}
+  }
 
   function translitKey(s) {
     const map = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',ө:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ү:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya',ң:'n',қ:'k',ғ:'g'};
@@ -950,6 +1012,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
       });
     byId = new Map(DATA.map(b => [b.id, b]));
     CITIES = [...DATA.reduce((m, b) => m.set(b.city, (m.get(b.city) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
+    refreshTenantCache();
+    _overviewDirty = true;
   }
 
   buildCatalogData();
@@ -1009,7 +1073,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
     attribution: '&copy; 2GIS / &copy; Google'
   });
   lightLayer.on('tileerror', function(e) {
-    if (e.tile && e.coords) {
+    if (e.tile && e.coords && !e.tile._fallbackTried) {
+      e.tile._fallbackTried = true;
       const s = ['a', 'b', 'c', 'd'][Math.abs(e.coords.x + e.coords.y) % 4];
       e.tile.src = 'https://' + s + '.basemaps.cartocdn.com/rastertiles/voyager/' + e.coords.z + '/' + e.coords.x + '/' + e.coords.y + '.png';
     }
@@ -1022,7 +1087,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
     attribution: '&copy; Google'
   });
   satLayer.on('tileerror', function(e) {
-    if (e.tile && e.coords) {
+    if (e.tile && e.coords && !e.tile._fallbackTried) {
+      e.tile._fallbackTried = true;
       e.tile.src = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + Math.min(e.coords.z, 18) + '/' + e.coords.y + '/' + e.coords.x;
     }
   });
@@ -1036,7 +1102,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
   const fmtClusterCount = n => n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n);
   const cluster = L.markerClusterGroup({
-    chunkedLoading: true, chunkInterval: 220, chunkDelay: 8,
+    chunkedLoading: true, chunkInterval: 45, chunkDelay: 16,
+    removeOutsideVisibleBounds: true,
     showCoverageOnHover: false, zoomToBoundsOnClick: false,
     animate: true, animateAddingMarkers: false,
     maxClusterRadius: z => z <= 7 ? 84 : z <= 10 ? 74 : z <= 13 ? 62 : z <= 15 ? 52 : 40,
@@ -1148,7 +1215,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
   function syncMapLayerMode() {
     if (isCountryOverviewMode()) {
       if (map.hasLayer(cluster)) map.removeLayer(cluster);
-      renderCountryOverview();
+      if (_overviewDirty || countryOverviewLayer.getLayers().length === 0) {
+        renderCountryOverview();
+        _overviewDirty = false;
+      }
       if (!map.hasLayer(countryOverviewLayer)) map.addLayer(countryOverviewLayer);
     } else {
       if (map.hasLayer(countryOverviewLayer)) map.removeLayer(countryOverviewLayer);
@@ -1318,26 +1388,21 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
   function getChairRentInfo(b) {
     if (!b) return null;
-    try {
-      const customLocs = window.BarberMobileBridge ? window.BarberMobileBridge.getCustomLocationsLocal() : {};
-      const cById = customLocs[b.id];
-      if (cById && cById.chairRent) {
-        return cById.chairRent.enabled ? cById.chairRent : null;
-      }
-
-      const tenantId = resolveBookingTargetId(b);
-      if (tenantId && customLocs[tenantId] && customLocs[tenantId].chairRent) {
-        return customLocs[tenantId].chairRent.enabled ? customLocs[tenantId].chairRent : null;
-      }
-
-      // Only check settings if this barbershop is actually bound to a registered partner tenant
-      if (isPartnerTenant(b)) {
-        const st = JSON.parse(localStorage.getItem(tenantId + '_barber_settings') || '{}');
-        if (st && st.chairRent && st.chairRent.enabled) return st.chairRent;
-      }
-      const stDirect = JSON.parse(localStorage.getItem(String(b.id) + '_barber_settings') || '{}');
-      if (stDirect && stDirect.chairRent && stDirect.chairRent.enabled) return stDirect.chairRent;
-    } catch (e) {}
+    const cById = _cachedCustomLocs[b.id];
+    if (cById && cById.chairRent) {
+      return cById.chairRent.enabled ? cById.chairRent : null;
+    }
+    const tenantId = resolveBookingTargetId(b);
+    if (tenantId && _cachedCustomLocs[tenantId] && _cachedCustomLocs[tenantId].chairRent) {
+      return _cachedCustomLocs[tenantId].chairRent.enabled ? _cachedCustomLocs[tenantId].chairRent : null;
+    }
+    if (isPartnerTenant(b) && _cachedSettingsChairRent.has(tenantId)) {
+      return _cachedSettingsChairRent.get(tenantId);
+    }
+    const bidStr = String(b.id);
+    if (_cachedSettingsChairRent.has(bidStr)) {
+      return _cachedSettingsChairRent.get(bidStr);
+    }
     if (b.chairRent && b.chairRent.enabled) return b.chairRent;
     return null;
   }
@@ -1347,31 +1412,32 @@ body.dragging .map-ctrls{transition:opacity .2s}
   }
 
   function resolveBoundTenant(b) {
-    if (!b) return null;
-    try {
-      const tenants = JSON.parse(localStorage.getItem('global_saas_tenants') || '[]');
-      if (Array.isArray(tenants)) {
-        const bid = String(b.id || '');
-        const btid = b.tenantId ? String(b.tenantId) : '';
-        // 1. Exact ID / catalogId / tenantId bindings always win
-        const exact = tenants.find(t =>
-          (t.catalogId && String(t.catalogId) === bid) ||
-          (String(t.id) === bid) ||
-          (btid && String(t.id) === btid)
-        );
-        if (exact) return exact;
+    if (!b || !_cachedTenants.length) return null;
+    const bid = String(b.id || '');
+    const btid = b.tenantId ? String(b.tenantId) : '';
+    // 1. Exact ID / catalogId / tenantId bindings always win
+    const exact = _tenantByCatalogId.get(bid) || _tenantById.get(bid) || (btid ? _tenantById.get(btid) : null);
+    if (exact) return exact;
 
-        // 2. Fallback by coordinates / shopName ONLY for tenants without a conflicting catalogId
-        const bName = String(b.name || b.title || '').trim().toLowerCase();
-        return tenants.find(t => {
-          if (t.catalogId && String(t.catalogId) !== bid) return false;
-          if (bName && String(t.id).toLowerCase() === bName) return true;
-          if (t.shopName && bName && String(t.shopName).trim().toLowerCase() === bName) return true;
-          if (t.customLat && b.lat && Math.abs(Number(t.customLat) - Number(b.lat)) < 0.0005 && Math.abs(Number(t.customLon) - Number(b.lon != null ? b.lon : b.lng)) < 0.0005) return true;
-          return false;
-        }) || null;
+    // 2. Fallback by coordinates / shopName ONLY for tenants without a conflicting catalogId
+    const bName = String(b.name || b.title || '').trim().toLowerCase();
+    if (bName) {
+      const byName = _tenantByName.get(bName);
+      if (byName && byName.length) {
+        for (let i = 0; i < byName.length; i++) {
+          const t = byName[i];
+          if (!t.catalogId || String(t.catalogId) === bid) return t;
+        }
       }
-    } catch (e) {}
+    }
+    if (b.lat && _tenantsWithCustomCoords.length) {
+      const bLat = Number(b.lat);
+      const bLon = Number(b.lon != null ? b.lon : b.lng);
+      for (let i = 0; i < _tenantsWithCustomCoords.length; i++) {
+        const t = _tenantsWithCustomCoords[i];
+        if (Math.abs(Number(t.customLat) - bLat) < 0.0005 && Math.abs(Number(t.customLon) - bLon) < 0.0005) return t;
+      }
+    }
     return null;
   }
 
@@ -1530,10 +1596,25 @@ body.dragging .map-ctrls{transition:opacity .2s}
     }, { passive: false });
   });
 
+  const GIS_HOSTS = {
+    UZ: '2gis.uz', KZ: '2gis.kz', KG: '2gis.kg', RU: '2gis.ru', AZ: '2gis.az',
+    AE: '2gis.ae', BY: '2gis.by', GE: '2gis.ge', AM: '2gis.am', TJ: '2gis.tj'
+  };
+  const gisHostFor = cc => GIS_HOSTS[cc] || '2gis.com';
+
   /* ================= detail ================= */
   function renderDetail(b) {
     const st = statusOf(b);
-    const near = DATA.filter(x => x.id !== b.id).map(x => ({ x, d: distKm(b, x) })).sort((p, q) => p.d - q.d).slice(0, 3);
+    let nearPool = [];
+    for (let i = 0; i < DATA.length; i++) {
+      const x = DATA[i];
+      if (x.id === b.id || x.countryCode !== b.countryCode) continue;
+      if (Math.abs(x.lat - b.lat) < 0.25 && Math.abs(x.lon - b.lon) < 0.35) nearPool.push(x);
+    }
+    if (nearPool.length < 3) {
+      nearPool = DATA.filter(x => x.id !== b.id && x.countryCode === b.countryCode);
+    }
+    const near = nearPool.map(x => ({ x, d: distKm(b, x) })).sort((p, q) => p.d - q.d).slice(0, 3);
     const partner = isPartnerTenant(b);
     const rent = getChairRentInfo(b);
     const stats = [];
@@ -1563,7 +1644,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
       }
     }
 
-    const gisHost = b.countryCode === 'UZ' ? '2gis.uz' : (b.countryCode === 'KZ' ? '2gis.kz' : '2gis.kg');
+    const gisHost = gisHostFor(b.countryCode);
     const link2gis = b.link || `https://${gisHost}/search/${encodeURIComponent(b.title + ' ' + (b.city || ''))}`;
     const linkYandex = `https://yandex.ru/maps/?text=${encodeURIComponent(b.title + ' ' + (b.address ? b.address + ' ' : '') + b.city)}&ll=${b.lon},${b.lat}&z=17`;
     const linkGoogle = `https://www.google.com/maps/search/?api=1&query=${b.lat},${b.lon}`;
@@ -1648,7 +1729,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
             <div class="owner-claim-t">${tr('claim_t')}</div>
             <div class="owner-claim-d">${tr('claim_d')}</div>
           </div>
-          <a class="owner-claim-btn" href="app.html?role=owner&claimId=${encodeURIComponent(b.id)}&name=${encodeURIComponent(b.title || b.name)}&city=${encodeURIComponent(b.city)}&phone=${encodeURIComponent(b.phone || '')}&insta=${encodeURIComponent(b.instaHandle || '')}">
+          <a class="owner-claim-btn" href="app.html?role=owner&claimId=${encodeURIComponent(b.id)}&name=${encodeURIComponent(b.title || b.name)}&city=${encodeURIComponent(b.city)}&phone=${encodeURIComponent(b.phone || '')}&insta=${encodeURIComponent(b.instagram || '')}">
             ${tr('claim_btn')}
           </a>
         </div>` : ''}
@@ -1691,7 +1772,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
     const b = byId.get(id);
     if (!b) return;
     if (!current.some(x => x.id === id)) {
+      state.country = b.countryCode || 'all';
       state.city = b.city; state.q = ''; $('#q').value = ''; $('#qClear').hidden = true; state.f.clear();
+      document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.toggle('on', c.dataset.country === state.country));
+      if ($('#logoTag')) $('#logoTag').textContent = state.country === 'all' ? '11 стран' : state.country;
       document.querySelectorAll('#filterChips .chip').forEach(c => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
       renderCityChips(); apply(false);
     }
@@ -1716,7 +1800,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
   /* ================= route / share ================= */
   function openRoute(b) {
     $('#routeTo').textContent = `${b.title} — ${fmtFullAddr(b)}`;
-    const gisHost = b.countryCode === 'UZ' ? '2gis.uz' : (b.countryCode === 'KZ' ? '2gis.kz' : '2gis.kg');
+    const gisHost = gisHostFor(b.countryCode);
     const fromStr = state.me ? `${state.me.lat},${state.me.lon}` : '';
     const fromGis = state.me ? `${state.me.lon}%2C${state.me.lat}` : '';
 
@@ -1877,12 +1961,50 @@ body.dragging .map-ctrls{transition:opacity .2s}
     apply(true);
   });
 
+  function detectCountryFromQuery(q) {
+    const s = normSearch(String(q || '').trim());
+    if (!s) return null;
+    if (/москв|питер|санкт|казан|сочи|новосиб|екатерин|самар|росси|краснодар|уфа|омск|перм|волгоград|воронеж|ростов|краснояр|тюмен|челябин/.test(s)) return 'RU';
+    if (/баку|гяндж|сумгаит|азерб|baku|azerb/.test(s)) return 'AZ';
+    if (/минск|гомел|брест|гродн|витебск|могилев|белар|minsk/.test(s)) return 'BY';
+    if (/тбилис|батум|кутаис|груз|tbilisi|batumi/.test(s)) return 'GE';
+    if (/ереван|гюмр|армен|yerevan/.test(s)) return 'AM';
+    if (/душанб|худжанд|таджик|бохтар|кулоб|dushanbe/.test(s)) return 'TJ';
+    if (/стамбул|анкар|антал|измир|турц|istanbul|ankara|antalya/.test(s)) return 'TR';
+    if (/дубай|абу.?даби|шардж|оаэ|dubai|uae/.test(s)) return 'AE';
+    return null;
+  }
+
   let qT;
   $('#q').addEventListener('input', e => {
     state.q = e.target.value;
     $('#qClear').hidden = !state.q;
     if (state.view === 'detail') closeDetail();
-    clearTimeout(qT); qT = setTimeout(() => apply(!!state.q.trim()), 250);
+    clearTimeout(qT);
+    qT = setTimeout(async () => {
+      const qTrim = state.q.trim();
+      const loader = window.BarberCatalogLoader;
+      if (qTrim && loader) {
+        const hintCC = detectCountryFromQuery(qTrim);
+        if (hintCC && loader.LAZY_COUNTRIES && loader.LAZY_COUNTRIES[hintCC] && !loader.isLoaded(hintCC)) {
+          try {
+            await loader.loadCountry(hintCC);
+            buildCatalogData();
+            renderCityChips();
+          } catch (_) {}
+        }
+      }
+      apply(!!qTrim);
+      if (qTrim && current.length === 0 && state.country === 'all' && loader && loader.LAZY_COUNTRIES) {
+        const unloaded = Object.keys(loader.LAZY_COUNTRIES).filter(cc => !loader.isLoaded(cc));
+        if (unloaded.length) {
+          await Promise.allSettled(unloaded.map(cc => loader.loadCountry(cc)));
+          buildCatalogData();
+          renderCityChips();
+          apply(true);
+        }
+      }
+    }, 250);
   });
   $('#q').addEventListener('focus', () => { if (!isDesktop() && sheetState === 'peek') setSheet('half'); });
   $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
@@ -1921,7 +2043,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
     if (state.f.has('fav')) {
       apply(false);
     } else {
-      renderList(current);
+      document.querySelectorAll(`button[data-fav-id="${String(b.id).replace(/"/g, '\\"')}"]`).forEach(btn => {
+        btn.classList.toggle('on', res.added);
+        btn.innerHTML = ICON.heart(res.added, 15);
+      });
     }
   }
 
@@ -1985,6 +2110,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
   function resetAll() {
     state.country = 'all'; state.city = 'all'; state.q = ''; state.f.clear();
     $('#q').value = ''; $('#qClear').hidden = true;
+    const logoTag = $('#logoTag');
+    if (logoTag) logoTag.textContent = '11 стран';
     document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.toggle('on', c.dataset.country === 'all'));
     document.querySelectorAll('#filterChips .chip').forEach(c => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
     if (state.view === 'detail') closeDetail();
@@ -2076,6 +2203,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     setChipLabel('#chip-top', 'f_top');
     setChipLabel('#chip-popular', 'f_pop');
     updateFavChipCount();
+    _overviewDirty = true;
     if ($('#routeModalTitle')) $('#routeModalTitle').textContent = tr('route_title');
     if ($('#routeClose')) $('#routeClose').textContent = tr('btn_cancel');
     renderCityChips();
