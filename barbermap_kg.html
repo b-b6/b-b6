@@ -1228,7 +1228,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
   });
   map.addLayer(cluster);
 
-  /* Level 1: Clean 11-country overview (exactly 1 non-overlapping 3D building per country at low zoom) */
+  /* Level 1: Clean 17-country overview (exactly 1 non-overlapping 3D building per country at low zoom) */
   const COUNTRY_OVERVIEW_COORDS = {
     RU: [57.5, 52.0],
     KZ: [48.6, 67.5],
@@ -1236,11 +1236,17 @@ body.dragging .map-ctrls{transition:opacity .2s}
     UZ: [41.5, 62.8],
     TJ: [38.0, 70.6],
     BY: [53.9, 27.6],
+    UA: [49.4, 31.4],
+    MD: [47.1, 28.6],
+    PL: [52.0, 19.4],
+    DE: [51.2, 10.4],
     TR: [39.0, 35.2],
     GE: [42.8, 42.8],
     AZ: [40.6, 49.6],
     AM: [39.4, 44.6],
-    AE: [24.6, 54.4]
+    SA: [24.2, 45.0],
+    AE: [24.6, 54.4],
+    KR: [36.5, 127.8]
   };
   const countryOverviewLayer = L.layerGroup();
   function isCountryOverviewMode() {
@@ -1377,11 +1383,11 @@ body.dragging .map-ctrls{transition:opacity .2s}
     map.stop();
     const p = viewPad();
     if (state.country === 'all' && state.city === 'all' && !state.q && state.f.size === 0 && !state.me) {
-      // Frame all 17 countries cleanly above the bottom sheet
-      const caBounds = L.latLngBounds([[22.0, 10.0], [60.0, 86.0]]);
+      // Frame Europe + Middle East + Central Asia cleanly above the bottom sheet (all 17 countries accessible)
+      const caBounds = L.latLngBounds([[20.0, 6.0], [60.0, 86.0]]);
       const tl = isDesktop() ? p.tl : [10, $('#topbar').getBoundingClientRect().bottom + 4];
       const br = isDesktop() ? p.br : [10, sheetH + 4];
-      const opts = { paddingTopLeft: tl, paddingBottomRight: br, maxZoom: isDesktop() ? 4 : 3.5 };
+      const opts = { paddingTopLeft: tl, paddingBottomRight: br, maxZoom: isDesktop() ? 3.5 : 3 };
       if (animate) map.flyToBounds(caBounds, { ...opts, duration: 0.6, easeLinearity: 0.25 });
       else map.fitBounds(caBounds, { ...opts, animate: false });
       syncMapLayerMode();
@@ -1967,14 +1973,23 @@ body.dragging .map-ctrls{transition:opacity .2s}
     if (!country) return;
     const loader = window.BarberCatalogLoader;
     const recenter = () => {
-      if (country === 'all') apply(true);
-      else if (country === 'UZ') focusOn(41.311, 69.279, 11);
-      else if (country === 'KG') focusOn(41.4, 74.7, isDesktop() ? 7 : 6.5);
-      else if (country === 'KZ') focusOn(43.238, 76.889, 11);
+      if (country === 'all') { apply(true); return; }
+      let lat, lon, z;
+      if (country === 'UZ') { lat = 41.311; lon = 69.279; z = 11; }
+      else if (country === 'KG') { lat = 41.4; lon = 74.7; z = isDesktop() ? 7 : 6.5; }
+      else if (country === 'KZ') { lat = 43.238; lon = 76.889; z = 11; }
       else if (loader && loader.LAZY_COUNTRIES && loader.LAZY_COUNTRIES[country]) {
-        const ctr = loader.LAZY_COUNTRIES[country].center;
-        focusOn(ctr[0], ctr[1], ctr[2]);
+        const meta = loader.LAZY_COUNTRIES[country];
+        if (meta.bbox) {
+          const p = viewPad();
+          const b = L.latLngBounds([[meta.bbox[0], meta.bbox[1]], [meta.bbox[2], meta.bbox[3]]]);
+          map.stop();
+          map.fitBounds(b, { paddingTopLeft: p.tl, paddingBottomRight: p.br, maxZoom: meta.center[2] || 7, animate: false });
+          return;
+        }
+        [lat, lon, z] = meta.center;
       }
+      if (lat != null) focusOn(lat, lon, z, false);
     };
     if (state.country === country) {
       requestAnimationFrame(recenter);
@@ -2013,7 +2028,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     if (state.view === 'detail') closeDetail();
     apply(country === 'all');
     if (country !== 'all') {
-      requestAnimationFrame(recenter);
+      recenter();
     }
   }
   $('#countryChips').addEventListener('click', e => {
@@ -2284,6 +2299,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     const sel = $('#langSelect');
     if (sel) sel.value = lang;
     if ($('#btnBackMenu')) $('#btnBackMenu').textContent = tr('menu');
+    if ($('#logoTag') && state.country === 'all') $('#logoTag').textContent = tr('countries_tag');
     if ($('#q')) $('#q').placeholder = tr('search_ph');
     const setCountryLabel = (code, key) => {
       const btn = document.querySelector(`#countryChips .chip[data-country="${code}"]`);
