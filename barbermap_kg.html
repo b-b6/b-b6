@@ -362,7 +362,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     <div class="brand-row">
       <a class="logo" href="#" id="logo">
         <span class="mk"><img src="assets/brand-logo.png" alt="BarberMap"></span>
-        Barber<span class="map-word">Map</span><span class="tag" id="logoTag">11 стран</span>
+        Barber<span class="map-word">Map</span><span class="tag" id="logoTag">17 стран</span>
       </a>
       <div style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;flex-shrink:0;">
         <span class="total" id="totalLabel"></span>
@@ -1368,8 +1368,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
     map.stop();
     const p = viewPad();
     if (state.country === 'all' && state.city === 'all' && !state.q && state.f.size === 0 && !state.me) {
-      // Frame all 11 countries cleanly above the bottom sheet
-      const caBounds = L.latLngBounds([[24.0, 27.0], [60.0, 86.0]]);
+      // Frame all 17 countries cleanly above the bottom sheet
+      const caBounds = L.latLngBounds([[22.0, 10.0], [60.0, 86.0]]);
       const tl = isDesktop() ? p.tl : [10, $('#topbar').getBoundingClientRect().bottom + 4];
       const br = isDesktop() ? p.br : [10, sheetH + 4];
       const opts = { paddingTopLeft: tl, paddingBottomRight: br, maxZoom: isDesktop() ? 4 : 3.5 };
@@ -1848,7 +1848,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
       state.country = b.countryCode || 'all';
       state.city = b.city; state.q = ''; $('#q').value = ''; $('#qClear').hidden = true; state.f.clear();
       document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.toggle('on', c.dataset.country === state.country));
-      if ($('#logoTag')) $('#logoTag').textContent = state.country === 'all' ? '11 стран' : state.country;
+      if ($('#logoTag')) $('#logoTag').textContent = state.country === 'all' ? tr('countries_tag') : state.country;
       document.querySelectorAll('#filterChips .chip').forEach(c => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
       renderCityChips(); apply(false);
     }
@@ -1955,9 +1955,23 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
   /* ================= events ================= */
   async function selectCountry(country) {
-    if (!country || state.country === country) return;
-    const b = document.querySelector(`#countryChips button[data-country="${country}"]`);
+    if (!country) return;
     const loader = window.BarberCatalogLoader;
+    const recenter = () => {
+      if (country === 'all') apply(true);
+      else if (country === 'UZ') focusOn(41.311, 69.279, 11);
+      else if (country === 'KG') focusOn(41.4, 74.7, isDesktop() ? 7 : 6.5);
+      else if (country === 'KZ') focusOn(43.238, 76.889, 11);
+      else if (loader && loader.LAZY_COUNTRIES && loader.LAZY_COUNTRIES[country]) {
+        const ctr = loader.LAZY_COUNTRIES[country].center;
+        focusOn(ctr[0], ctr[1], ctr[2]);
+      }
+    };
+    if (state.country === country) {
+      requestAnimationFrame(recenter);
+      return;
+    }
+    const b = document.querySelector(`#countryChips button[data-country="${country}"]`);
     if (country !== 'all' && loader && loader.LAZY_COUNTRIES && loader.LAZY_COUNTRIES[country] && !loader.isLoaded(country)) {
       if (b) b.disabled = true;
       toast(`${tr('loading_country')} ${tr('c_' + country.toLowerCase())}…`);
@@ -1982,22 +1996,15 @@ body.dragging .map-ctrls{transition:opacity .2s}
       b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
     const logoTag = $('#logoTag');
-    if (logoTag) logoTag.textContent = country === 'all' ? '11 стран' : country;
+    if (logoTag) logoTag.textContent = country === 'all' ? tr('countries_tag') : country;
     if (window.BarberCurrency && country !== 'all') {
       window.BarberCurrency.autoSelectByCountry(country);
     }
     renderCityChips();
     if (state.view === 'detail') closeDetail();
     apply(country === 'all');
-    if (country === 'UZ') {
-      focusOn(41.311, 69.279, 11);
-    } else if (country === 'KG') {
-      focusOn(41.4, 74.7, isDesktop() ? 7 : 6.5);
-    } else if (country === 'KZ') {
-      focusOn(43.238, 76.889, 11);
-    } else if (loader && loader.LAZY_COUNTRIES && loader.LAZY_COUNTRIES[country]) {
-      const ctr = loader.LAZY_COUNTRIES[country].center;
-      focusOn(ctr[0], ctr[1], ctr[2]);
+    if (country !== 'all') {
+      requestAnimationFrame(recenter);
     }
   }
   $('#countryChips').addEventListener('click', e => {
@@ -2199,7 +2206,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     }
     $('#q').value = ''; $('#qClear').hidden = true;
     const logoTag = $('#logoTag');
-    if (logoTag) logoTag.textContent = '11 стран';
+    if (logoTag) logoTag.textContent = tr('countries_tag');
     document.querySelectorAll('#countryChips .chip').forEach(c => c.classList.toggle('on', c.dataset.country === 'all'));
     document.querySelectorAll('#filterChips .chip').forEach(c => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
     if (state.view === 'detail') closeDetail();

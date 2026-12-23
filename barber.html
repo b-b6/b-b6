@@ -1532,7 +1532,7 @@
     <script src="assets/db.js?v=26"></script>
     <script src="assets/booking-logic.js?v=11"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
-    <script src="assets/barber.js?v=31"></script>
+    <script src="assets/barber.js?v=32"></script>
     <script src="assets/glisse-tabbar.js?v=1"></script>
     <script src="assets/glisse-dialog.js?v=1"></script>
     <script src="assets/qr-poster.js?v=2"></script>
@@ -1688,7 +1688,9 @@
             : (localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru');
         window.barberTr = function (k, fallback) {
             const d = BARBER_I18N[currentBarberLang] || BARBER_I18N.ru;
-            return (d && d[k]) || (BARBER_I18N.ru && BARBER_I18N.ru[k]) || fallback || k;
+            if (d && Object.prototype.hasOwnProperty.call(d, k)) return d[k];
+            if (BARBER_I18N.ru && Object.prototype.hasOwnProperty.call(BARBER_I18N.ru, k)) return BARBER_I18N.ru[k];
+            return fallback !== undefined ? fallback : k;
         };
 
         function formatIsoLocal(d) {
