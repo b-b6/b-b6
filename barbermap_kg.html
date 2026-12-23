@@ -516,7 +516,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <script src="barbershops_uz.js?v=18"></script>
 <script src="barbershops_kz.js?v=16"></script>
 <script src="assets/catalog-loader.js?v=8"></script>
-<script src="assets/db.js?v=24"></script>
+<script src="assets/db.js?v=25"></script>
 <script src="assets/mobile-bridge.js?v=23"></script>
 
 <script>
@@ -528,7 +528,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const normSearch = s => String(s || '').toLowerCase().replace(/[ё]/g, 'е').replace(/[ө]/g, 'о').replace(/[ү]/g, 'у').replace(/[ң]/g, 'н').replace(/[қ]/g, 'к').replace(/[ғ]/g, 'г');
   const plural = (n, f) => { const a = Math.abs(n) % 100, b = a % 10; return f[(a > 10 && a < 20) ? 2 : b === 1 ? 0 : (b >= 2 && b <= 4) ? 1 : 2]; };
-  let mapLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
+  let mapLang = (window.BarberLang && window.BarberLang.resolveInitial)
+    ? window.BarberLang.resolveInitial()
+    : (localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru');
   const MAP_I18N = {
     ru: {
       menu: '← Меню', search_ph: 'Поиск барбершопа, улицы или города',
@@ -2179,13 +2181,17 @@ body.dragging .map-ctrls{transition:opacity .2s}
   }, 60000);
 
   /* ================= init ================= */
-  function applyMapLang(lang) {
+  function applyMapLang(lang, isUserInitiated) {
     if (!MAP_I18N[lang]) lang = 'ru';
     mapLang = lang;
     W_BS = MAP_I18N[lang].w_bs;
     W_RV = MAP_I18N[lang].w_rv;
-    localStorage.setItem('barber_lang', lang);
-    localStorage.setItem('adminLang', lang);
+    if (window.BarberLang && window.BarberLang.save) {
+      window.BarberLang.save(lang);
+    } else {
+      localStorage.setItem('barber_lang', lang);
+      localStorage.setItem('adminLang', lang);
+    }
     if (window.BarberCurrency) window.BarberCurrency.syncByLang(lang);
     const sel = $('#langSelect');
     if (sel) sel.value = lang;
@@ -2224,12 +2230,18 @@ body.dragging .map-ctrls{transition:opacity .2s}
     renderCityChips();
     renderList(current);
     if (state.sel && byId.has(state.sel)) renderDetail(byId.get(state.sel));
+    if (isUserInitiated && window.BarberLang && window.BarberLang.showToast) {
+      window.BarberLang.showToast(lang);
+    }
   }
   if ($('#langSelect')) {
     $('#langSelect').value = mapLang;
-    $('#langSelect').addEventListener('change', e => applyMapLang(e.target.value));
+    $('#langSelect').addEventListener('change', e => applyMapLang(e.target.value, true));
   }
-  applyMapLang(mapLang);
+  applyMapLang(mapLang, false);
+  if (window.BarberLang && window.BarberLang.listenCrossTab) {
+    window.BarberLang.listenCrossTab(l => applyMapLang(l, false));
+  }
   if (!isDesktop()) setSheet('half');
 
   // URL Params GPS & filter handlers

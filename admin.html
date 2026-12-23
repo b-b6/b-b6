@@ -26,7 +26,7 @@
         gtag('config', 'G-ZW0TBKREBH');
     </script>
     <!-- Import DB Layer & Mobile Bridge (2.1MB country catalogs deferred!) -->
-    <script src="assets/db.js?v=24"></script>
+    <script src="assets/db.js?v=25"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
@@ -239,16 +239,16 @@
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                         <span>Звук</span>
                     </button>
-                    <select class="glisse-tb-select" id="lang-select" onchange="changeLanguage(this.value)" aria-label="Язык">
+                    <select class="glisse-tb-select" id="lang-select" onchange="changeLanguage(this.value, true)" aria-label="Язык">
                         <option value="ru">RU</option><option value="kg">KG</option><option value="uz">UZ</option><option value="kz">KZ</option><option value="en">EN</option>
                     </select>
-                    <a href="index.html" id="nav-back-to-booking" class="glisse-tb-pill" data-i18n="nav_back" title="Открыть страницу записи">
+                    <a href="index.html" id="nav-back-to-booking" class="glisse-tb-pill" title="Открыть страницу записи">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-                        <span>Сайт</span>
+                        <span data-i18n="nav_back">Сайт</span>
                     </a>
-                    <a href="app.html?client=1" class="glisse-tb-pill glisse-tb-accent" title="Перейти в главное меню (сессия сохраняется)" data-i18n="menu_btn">
+                    <a href="app.html?client=1" class="glisse-tb-pill glisse-tb-accent" title="Перейти в главное меню (сессия сохраняется)">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-                        <span>Меню</span>
+                        <span data-i18n="menu_btn">Меню</span>
                     </a>
                     <button type="button" class="glisse-tb-icon" onclick="confirmOwnerLogout()" title="Выйти из аккаунта" aria-label="Выйти из аккаунта">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -1054,7 +1054,7 @@
         </div>
     </div>
 
-    <script src="assets/admin.js?v=24"></script>
+    <script src="assets/admin.js?v=25"></script>
     <script src="assets/glisse-sidebar.js?v=1"></script>
     <script src="assets/glisse-dialog.js?v=1"></script>
     <script src="assets/qr-poster.js?v=2"></script>

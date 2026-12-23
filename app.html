@@ -36,7 +36,7 @@
         gtag('js', new Date());
         gtag('config', 'G-ZW0TBKREBH');
     </script>
-    <script src="assets/db.js?v=24"></script>
+    <script src="assets/db.js?v=25"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
@@ -1458,7 +1458,7 @@
             </a>
             <div style="display:flex; align-items:center; gap:8px;">
                 <button type="button" id="top-mode-shortcut" class="top-mode-toggle" onclick="toggleEntryMode()" data-i18n="top_for_partners">Для мастеров и салонов →</button>
-                <select id="lang-select" onchange="changeAppLang(this.value)" style="padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:12px; font-weight:700; cursor:pointer; outline:none;" aria-label="Язык и валюта">
+                <select id="lang-select" onchange="changeAppLang(this.value, true)" style="padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:12px; font-weight:700; cursor:pointer; outline:none;" aria-label="Язык и валюта">
                     <option value="ru">RU</option>
                     <option value="kg">KG</option>
                     <option value="uz">UZ</option>
@@ -2370,12 +2370,18 @@
             }
         };
 
-        let currentAppLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
-        function changeAppLang(lang) {
+        let currentAppLang = (window.BarberLang && window.BarberLang.resolveInitial)
+            ? window.BarberLang.resolveInitial()
+            : (localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru');
+        function changeAppLang(lang, isUserInitiated) {
             if (!APP_I18N[lang]) lang = 'ru';
             currentAppLang = lang;
-            localStorage.setItem('barber_lang', lang);
-            localStorage.setItem('adminLang', lang);
+            if (window.BarberLang && window.BarberLang.save) {
+                window.BarberLang.save(lang);
+            } else {
+                localStorage.setItem('barber_lang', lang);
+                localStorage.setItem('adminLang', lang);
+            }
             if (window.BarberCurrency) window.BarberCurrency.syncByLang(lang);
             const sel = document.getElementById('lang-select');
             if (sel) sel.value = lang;
@@ -2387,8 +2393,14 @@
                 const k = el.getAttribute('data-i18n-placeholder');
                 if (APP_I18N[lang][k]) el.placeholder = APP_I18N[lang][k];
             });
+            if (isUserInitiated && window.BarberLang && window.BarberLang.showToast) {
+                window.BarberLang.showToast(lang);
+            }
         }
-        changeAppLang(currentAppLang);
+        changeAppLang(currentAppLang, false);
+        if (window.BarberLang && window.BarberLang.listenCrossTab) {
+            window.BarberLang.listenCrossTab((l) => changeAppLang(l, false));
+        }
 
         async function getVerifiedTenantsList() {
             let list = [];

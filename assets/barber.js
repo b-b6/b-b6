@@ -390,10 +390,10 @@ function renderSoloHeader() {
     if (statusBtn && statusText) {
         if (soloProfile.active) {
             statusBtn.className = 'status-toggle-btn active';
-            statusText.textContent = 'Активен';
+            statusText.textContent = (window.barberTr ? window.barberTr('status_active', 'Активен') : 'Активен');
         } else {
             statusBtn.className = 'status-toggle-btn paused';
-            statusText.textContent = 'На паузе';
+            statusText.textContent = (window.barberTr ? window.barberTr('status_paused', 'На паузе') : 'На паузе');
         }
     }
 }
@@ -634,12 +634,13 @@ function renderSoloReviews() {
             summaryEl.textContent = `★ ${avg} · ${reviews.length}`;
         } else {
             summaryEl.className = 'push-status-pill off';
-            summaryEl.textContent = 'Пока нет отзывов';
+            summaryEl.textContent = (window.barberTr ? window.barberTr('reviews_empty_pill', 'Пока нет отзывов') : 'Пока нет отзывов');
         }
     }
 
     if (reviews.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center; padding:14px; font-size:12.5px; color:var(--text-muted); background:var(--bg-card); border-radius:12px;">Отзывов пока нет — после записи клиент сможет оценить вашу работу.</div>`;
+        const emptyDesc = window.barberTr ? window.barberTr('reviews_empty_desc', 'Отзывов пока нет — после записи клиент сможет оценить вашу работу.') : 'Отзывов пока нет — после записи клиент сможет оценить вашу работу.';
+        listEl.innerHTML = `<div style="text-align:center; padding:14px; font-size:12.5px; color:var(--text-muted); background:var(--bg-card); border-radius:12px;">${esc(emptyDesc)}</div>`;
         return;
     }
 
@@ -648,8 +649,10 @@ function renderSoloReviews() {
         const isVerified = (window.appDB && window.appDB.isReviewVerifiedVisit)
             ? window.appDB.isReviewVerifiedVisit(r, soloBookingsCache, true)
             : Boolean(r && r.verifiedVisit);
+        const verifiedLbl = window.barberTr ? window.barberTr('verified_visit_badge', '✓ Подтверждённый визит') : '✓ Подтверждённый визит';
+        const defComment = window.barberTr ? window.barberTr('review_default_comment', 'Отличная работа!') : 'Отличная работа!';
         const verifiedBadge = isVerified
-            ? `<span style="display:inline-flex;align-items:center;gap:3px;background:#dcfce7;color:#15803d;border:1px solid #86efac;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:800;">✓ Подтверждённый визит</span>`
+            ? `<span style="display:inline-flex;align-items:center;gap:3px;background:#dcfce7;color:#15803d;border:1px solid #86efac;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:800;">${esc(verifiedLbl)}</span>`
             : '';
         return `<div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px; margin-bottom:8px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
@@ -659,7 +662,7 @@ function renderSoloReviews() {
                 </div>
                 <span style="color:#f59e0b; font-size:13px; font-weight:800; flex-shrink:0;">${'★'.repeat(rat)}${'☆'.repeat(5 - rat)}</span>
             </div>
-            <div style="font-size:13px; color:var(--text-main); line-height:1.4;">${esc(r.comment || 'Отличная работа!')}</div>
+            <div style="font-size:13px; color:var(--text-main); line-height:1.4;">${esc(r.comment || defComment)}</div>
             <div style="font-size:11px; color:var(--text-muted); margin-top:6px;">${esc(r.date || '')}</div>
         </div>`;
     }).join('');
@@ -716,14 +719,17 @@ window.renderSoloSchedule = function () {
     if (statCompEl) {
         const payTotals = { cash: 0, transfer: 0, card: 0 };
         periodBookings.forEach(b => { if (b.status === 'completed' && payTotals[b.paymentMethod] !== undefined) payTotals[b.paymentMethod]++; });
+        const trB = (k, fb) => (window.barberTr ? window.barberTr(k, fb) : fb);
         const payStr = (payTotals.cash || payTotals.transfer || payTotals.card)
-            ? ` · нал ${payTotals.cash} / перевод ${payTotals.transfer} / карта ${payTotals.card}` : '';
-        statCompEl.textContent = `${completedCount} завершено${payStr}`;
+            ? ` · ${trB('pay_cash', 'нал')} ${payTotals.cash} / ${trB('pay_transfer', 'перевод')} ${payTotals.transfer} / ${trB('pay_card', 'карта')} ${payTotals.card}` : '';
+        statCompEl.textContent = `${completedCount} ${trB('stat_completed_word', 'выполнено')}${payStr}`;
     }
     const statLblEl = (typeof document.querySelector === 'function') ? document.querySelector('[data-i18n="stat_t_lbl"]') : null;
     if (statLblEl) {
-        if (!statLblEl.dataset.origLabel) statLblEl.dataset.origLabel = statLblEl.textContent;
-        statLblEl.textContent = periodMode === 'week' ? 'Записей за 7 дней' : (periodMode === 'month' ? 'Записей за месяц' : statLblEl.dataset.origLabel);
+        const trB = (k, fb) => (window.barberTr ? window.barberTr(k, fb) : fb);
+        statLblEl.textContent = periodMode === 'week'
+            ? trB('stat_week_lbl', 'Записей за 7 дней')
+            : (periodMode === 'month' ? trB('stat_month_lbl', 'Записей за месяц') : trB('stat_t_lbl', 'Записей сегодня'));
     }
     if (typeof renderSoloDormantClients === 'function') renderSoloDormantClients();
     if (statGrossEl) statGrossEl.textContent = fmtSolo(grossSum, activeCurr, true);

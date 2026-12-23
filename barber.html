@@ -893,7 +893,7 @@
 <body class="auth-pending">
     <div id="solo-auth-loader">
         <div class="solo-spin"></div>
-        <span>Проверяем доступ...</span>
+        <span data-i18n="auth_checking">Проверяем доступ...</span>
     </div>
 
     <!-- Top Header -->
@@ -914,7 +914,7 @@
                 <span id="solo-bell-badge" class="bell-badge" style="display:none;">0</span>
                 <span id="solo-push-dot" class="push-dot"></span>
             </button>
-            <select id="lang-select" onchange="changeBarberLang(this.value)" style="padding: 6px 8px; border-radius: 999px; border: 1px solid var(--navy-line); background: #fff; color: var(--navy); font-size: 11.5px; font-weight: 800; cursor:pointer; outline: none;" aria-label="Язык">
+            <select id="lang-select" onchange="changeBarberLang(this.value, true)" style="padding: 6px 8px; border-radius: 999px; border: 1px solid var(--navy-line); background: #fff; color: var(--navy); font-size: 11.5px; font-weight: 800; cursor:pointer; outline: none;" aria-label="Язык">
                 <option value="ru">RU</option>
                 <option value="kg">KG</option>
                 <option value="uz">UZ</option>
@@ -934,9 +934,9 @@
     <main class="container">
         <!-- Period switcher -->
         <div class="period-bar" id="solo-stats-period-bar">
-            <button type="button" class="period-pill active" data-period="day" onclick="setSoloStatsPeriod('day')">Сегодня</button>
-            <button type="button" class="period-pill" data-period="week" onclick="setSoloStatsPeriod('week')">7 дней</button>
-            <button type="button" class="period-pill" data-period="month" onclick="setSoloStatsPeriod('month')">Месяц</button>
+            <button type="button" class="period-pill active" data-period="day" onclick="setSoloStatsPeriod('day')" data-i18n="period_day">Сегодня</button>
+            <button type="button" class="period-pill" data-period="week" onclick="setSoloStatsPeriod('week')" data-i18n="period_week">7 дней</button>
+            <button type="button" class="period-pill" data-period="month" onclick="setSoloStatsPeriod('month')" data-i18n="period_month">Месяц</button>
         </div>
         <!-- Compact Personal Stats Strip -->
         <div class="stats-grid" style="margin-bottom:12px;">
@@ -963,7 +963,7 @@
                 <div class="uluto-week-top">
                     <span class="uluto-month-label" id="uluto-month-label">Календарь</span>
                     <div class="uluto-week-nav">
-                        <button type="button" class="uluto-week-btn" onclick="jumpSoloToday()">Сегодня</button>
+                        <button type="button" class="uluto-week-btn" onclick="jumpSoloToday()" data-i18n="btn_today">Сегодня</button>
                         <button type="button" class="uluto-week-btn" onclick="shiftSoloWeek(-7)" aria-label="Предыдущая неделя">‹</button>
                         <button type="button" class="uluto-week-btn" onclick="shiftSoloWeek(7)" aria-label="Следующая неделя">›</button>
                     </div>
@@ -991,7 +991,7 @@
 
             <div class="panel-card" id="solo-dormant-panel" style="display:none;">
                 <div class="panel-head">
-                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Пора напомнить (25+ дней)</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span data-i18n="dormant_title">Пора напомнить (25+ дней)</span></h2>
                     <span id="solo-dormant-count" class="push-status-pill on">0</span>
                 </div>
                 <div id="solo-dormant-list"></div>
@@ -999,8 +999,8 @@
 
             <div class="panel-card" id="solo-reviews-panel">
                 <div class="panel-head">
-                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Отзывы клиентов</h2>
-                    <span id="solo-reviews-summary" class="push-status-pill off">Пока нет отзывов</span>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span data-i18n="reviews_title">Отзывы клиентов</span></h2>
+                    <span id="solo-reviews-summary" class="push-status-pill off" data-i18n="reviews_empty_pill">Пока нет отзывов</span>
                 </div>
                 <div id="solo-reviews-list"></div>
             </div>
@@ -1010,9 +1010,9 @@
         <section id="tab-workdays" class="tab-section">
             <div class="panel-card">
                 <div class="panel-head">
-                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Мой график и статус</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <span data-i18n="work_title">Мой график и статус</span></h2>
                 </div>
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;" data-i18n="work_desc">
                     Выберите ваши рабочие дни недели. В выходные дни запись к вам автоматически закрыта.
                 </p>
 
@@ -1027,7 +1027,7 @@
                 </div>
 
                 <div style="margin-top: 16px;">
-                    <label style="font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 8px;">Быстрые шаблоны смен:</label>
+                    <label style="font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 8px;" data-i18n="work_presets_lbl">Быстрые шаблоны смен:</label>
                     <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;">
                         <button type="button" class="btn-outline" style="padding: 6px 11px; font-size: 12px;" onclick="applySoloHoursPreset('09:00','20:00')">09:00 – 20:00</button>
                         <button type="button" class="btn-outline" style="padding: 6px 11px; font-size: 12px;" onclick="applySoloHoursPreset('10:00','21:00')">10:00 – 21:00 (Стандарт)</button>
@@ -1038,7 +1038,7 @@
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                     <div class="form-group">
-                        <label>Открытие (Начало смены)</label>
+                        <label data-i18n="work_start_lbl">Открытие (Начало смены)</label>
                         <select id="solo-work-start" class="form-input" onchange="saveSoloProfile()">
                             <option value="06:00">06:00 (Утро)</option>
                             <option value="06:30">06:30</option>
@@ -1059,7 +1059,7 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Закрытие (Конец смены)</label>
+                        <label data-i18n="work_end_lbl">Закрытие (Конец смены)</label>
                         <select id="solo-work-end" class="form-input" onchange="saveSoloProfile()">
                             <option value="16:00">16:00</option>
                             <option value="17:00">17:00</option>
@@ -1084,7 +1084,7 @@
                 </div>
 
                 <div class="form-group" style="margin-top: 6px;">
-                    <label>Мой процент от стрижек (%)</label>
+                    <label data-i18n="work_comm_lbl">Мой процент от стрижек (%)</label>
                     <input type="number" id="solo-commission-input" class="form-input" min="10" max="100" step="5" value="100" onchange="saveSoloProfile()">
                     <small style="font-size: 11.5px; color: var(--text-muted); display: block; margin-top: 4px;">
                         Для частного соло-мастера на аренде кресла укажите 100%, для мастера на проценте — ваш % (например, 50% или 60%).
@@ -1097,13 +1097,13 @@
         <section id="tab-services" class="tab-section">
             <div class="panel-card">
                 <div class="panel-head">
-                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg> Мои услуги и цены</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg> <span data-i18n="srv_title">Мои услуги и цены</span></h2>
                 </div>
 
                 <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
-                    <input type="text" id="new-srv-name" class="form-input" placeholder="Название услуги (напр. Стрижка + Борода)">
+                    <input type="text" id="new-srv-name" class="form-input" data-i18n-placeholder="srv_name_ph" placeholder="Название услуги (напр. Стрижка + Борода)">
                     <div style="display: grid; grid-template-columns: 1fr 140px 85px; gap: 8px;">
-                        <input type="number" id="new-srv-price" class="form-input" placeholder="Цена">
+                        <input type="number" id="new-srv-price" class="form-input" data-i18n-placeholder="srv_price_ph" placeholder="Цена">
                         <select id="new-srv-curr" class="form-input" style="font-weight: 700; cursor: pointer; background: var(--bg-card); color: var(--gold); border-color: var(--burgundy-line);" onchange="this.dataset.userChanged='1'">
                             <option value="KGS">🇰🇬 KGS (сом)</option>
                             <option value="RUB">🇷🇺 RUB (руб)</option>
@@ -1114,7 +1114,7 @@
                         <input type="number" id="new-srv-dur" class="form-input" placeholder="Мин" value="45" title="Длительность (минут)">
                     </div>
                 </div>
-                <button class="btn-gold" style="width: 100%; margin-bottom: 16px;" onclick="addSoloService()">
+                <button class="btn-gold" style="width: 100%; margin-bottom: 16px;" onclick="addSoloService()" data-i18n="srv_add_btn">
                     + Добавить услугу в мой прайс
                 </button>
 
@@ -1128,30 +1128,30 @@
         <section id="tab-settings" class="tab-section">
             <div class="panel-card" style="text-align: center;">
                 <div class="panel-head" style="justify-content: center;">
-                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg> Личный QR-код мастера (Без выбора мастера)</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg> <span data-i18n="qr_title">Личный QR-код мастера (Без выбора мастера)</span></h2>
                 </div>
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;" data-i18n="qr_desc">
                     Клиент сканирует этот QR-код и сразу попадает на выбор вашей услуги и времени (шаг выбора мастера пропускается автоматически).
                 </p>
 
                 <div id="solo-qr-container" style="background: #fff; padding: 16px; border-radius: 16px; display: inline-block; margin-bottom: 14px;"></div>
 
                 <div class="form-group" style="text-align: left;">
-                    <label>Прямая ссылка для Instagram / WhatsApp (Deep Link):</label>
+                    <label data-i18n="qr_link_lbl">Прямая ссылка для Instagram / WhatsApp (Deep Link):</label>
                     <input type="text" id="solo-direct-link" class="form-input" readonly onclick="this.select()">
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                    <button class="btn-gold" onclick="copySoloLink()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Скопировать ссылку</button>
-                    <button class="btn-outline" onclick="openSoloClientPreview()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Открыть как клиент</button>
-                    <button type="button" class="btn-outline" onclick="window.BarberQRPoster && window.BarberQRPoster.downloadSolo('poster')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg> Постер на зеркало</button>
-                    <button type="button" class="btn-outline" onclick="window.BarberQRPoster && window.BarberQRPoster.downloadSolo('story')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg> Для Stories (9:16)</button>
+                    <button class="btn-gold" onclick="copySoloLink()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> <span data-i18n="btn_copy_link">Скопировать ссылку</span></button>
+                    <button class="btn-outline" onclick="openSoloClientPreview()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> <span data-i18n="btn_preview_client">Открыть как клиент</span></button>
+                    <button type="button" class="btn-outline" onclick="window.BarberQRPoster && window.BarberQRPoster.downloadSolo('poster')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg> <span data-i18n="btn_poster">Постер на зеркало</span></button>
+                    <button type="button" class="btn-outline" onclick="window.BarberQRPoster && window.BarberQRPoster.downloadSolo('story')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg> <span data-i18n="btn_story">Для Stories (9:16)</span></button>
                 </div>
             </div>
 
             <div class="panel-card">
                 <div class="panel-head">
-                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Профиль соло-мастера</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> <span data-i18n="profile_title">Профиль соло-мастера</span></h2>
                 </div>
                 <div style="display:flex; align-items:center; gap:14px; padding:12px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:16px; margin-bottom:14px;">
                     <div id="solo-photo-preview-box" style="width:68px; height:68px; border-radius:16px; background:var(--navy); color:#fff; font-weight:800; font-size:24px; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; border:2px solid var(--burgundy-line);">
@@ -1529,10 +1529,10 @@
         </button>
     </nav>
 
-    <script src="assets/db.js?v=24"></script>
+    <script src="assets/db.js?v=25"></script>
     <script src="assets/booking-logic.js?v=11"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
-    <script src="assets/barber.js?v=29"></script>
+    <script src="assets/barber.js?v=30"></script>
     <script src="assets/glisse-tabbar.js?v=1"></script>
     <script src="assets/glisse-dialog.js?v=1"></script>
     <script src="assets/qr-poster.js?v=2"></script>
@@ -1542,42 +1542,104 @@
     <script>
         const BARBER_I18N = {
             ru: {
-                status_active: 'Активен', menu_btn: '← Меню',
+                status_active: 'Активен', status_paused: 'На паузе', menu_btn: '← Меню', auth_checking: 'Проверяем доступ...',
                 cw_banner_t: 'Ищете кресло для работы со своими клиентами?', cw_banner_d: 'Свободные оборудованные кресла в барбершопах города', cw_banner_btn: 'Найти кресло на карте →',
-                stat_t_lbl: 'Записей сегодня', stat_gross_lbl: 'Оборот по слотам', stat_gross_sub: 'Личные услуги', stat_net_lbl: 'Мой заработок', stat_net_sub: 'Чистыми на руки',
-                sched_title: 'Расписание на день', btn_add_bk: '+ Запись', btn_yest: '◀ Вчера', btn_tom: 'Завтра ▶',
+                period_day: 'Сегодня', period_week: '7 дней', period_month: 'Месяц',
+                stat_t_lbl: 'Записей сегодня', stat_week_lbl: 'Записей за 7 дней', stat_month_lbl: 'Записей за месяц',
+                stat_completed_word: 'выполнено', pay_cash: 'нал', pay_transfer: 'перевод', pay_card: 'карта',
+                stat_gross_lbl: 'Оборот по слотам', stat_gross_sub: 'Личные услуги', stat_net_lbl: 'Мой заработок', stat_net_sub: 'Чистыми на руки',
+                btn_today: 'Сегодня', sched_title: 'Расписание на день', btn_add_bk: '+ Запись', btn_yest: '◀ Вчера', btn_tom: 'Завтра ▶',
+                dormant_title: 'Пора напомнить (25+ дней)', reviews_title: 'Отзывы клиентов', reviews_empty_pill: 'Пока нет отзывов',
+                reviews_empty_desc: 'Отзывов пока нет — после записи клиент сможет оценить вашу работу.', verified_visit_badge: '✓ Подтверждённый визит', review_default_comment: 'Отличная работа!',
+                work_title: 'Мой график и статус', work_desc: 'Выберите ваши рабочие дни недели. В выходные дни запись к вам автоматически закрыта.',
+                work_presets_lbl: 'Быстрые шаблоны смен:', work_start_lbl: 'Открытие (Начало смены)', work_end_lbl: 'Закрытие (Конец смены)', work_comm_lbl: 'Мой процент от стрижек (%)',
+                srv_title: 'Мои услуги и цены', srv_name_ph: 'Название услуги (напр. Стрижка + Борода)', srv_price_ph: 'Цена', srv_add_btn: '+ Добавить услугу в мой прайс',
+                qr_title: 'Личный QR-код мастера (Без выбора мастера)', qr_desc: 'Клиент сканирует этот QR-код и сразу попадает на выбор вашей услуги и времени (шаг выбора мастера пропускается автоматически).',
+                qr_link_lbl: 'Прямая ссылка для Instagram / WhatsApp (Deep Link):', btn_copy_link: 'Скопировать ссылку', btn_preview_client: 'Открыть как клиент',
+                btn_poster: 'Постер на зеркало', btn_story: 'Для Stories (9:16)', profile_title: 'Профиль соло-мастера',
                 nav_sched: 'Календарь', nav_work: 'График', nav_srv: 'Услуги', nav_qr: 'Ещё'
             },
             kg: {
-                status_active: 'Активдүү', menu_btn: '← Меню',
+                status_active: 'Активдүү', status_paused: 'Тыныгууда', menu_btn: '← Меню', auth_checking: 'Кирүү текшерилүүдө...',
                 cw_banner_t: 'Өз кардарларыңыз менен иштөө үчүн кресло издеп жатасызбы?', cw_banner_d: 'Шаардагы барбершоптордо бош жабдылган креслолор', cw_banner_btn: 'Картадан кресло табуу →',
-                stat_t_lbl: 'Бүгүнкү жазуулар', stat_gross_lbl: 'Жалпы сумма', stat_gross_sub: 'Жеке кызматтар', stat_net_lbl: 'Менин кирешем', stat_net_sub: 'Таза киреше',
-                sched_title: 'Күндүк график', btn_add_bk: '+ Жазуу', btn_yest: '◀ Кечээ', btn_tom: 'Эртең ▶',
+                period_day: 'Бүгүн', period_week: '7 күн', period_month: 'Ай',
+                stat_t_lbl: 'Бүгүнкү жазуулар', stat_week_lbl: '7 күндүк жазуулар', stat_month_lbl: 'Бир айлык жазуулар',
+                stat_completed_word: 'аткарылды', pay_cash: 'нак', pay_transfer: 'которуу', pay_card: 'карта',
+                stat_gross_lbl: 'Жалпы сумма', stat_gross_sub: 'Жеке кызматтар', stat_net_lbl: 'Менин кирешем', stat_net_sub: 'Таза киреше',
+                btn_today: 'Бүгүн', sched_title: 'Күндүк график', btn_add_bk: '+ Жазуу', btn_yest: '◀ Кечээ', btn_tom: 'Эртең ▶',
+                dormant_title: 'Эскертүү керек (25+ күн)', reviews_title: 'Кардарлардын пикирлери', reviews_empty_pill: 'Пикир жок',
+                reviews_empty_desc: 'Азырынча пикирлер жок — жазуудан кийин кардар сиздин ишиңизге баа бере алат.', verified_visit_badge: '✓ Тастыкталган баруу', review_default_comment: 'Мыкты иш!',
+                work_title: 'Менин графигим жана статусум', work_desc: 'Иш күндөрүңүздү тандаңыз. Дем алыш күндөрү сизге жазылуу автоматтык түрдө жабылат.',
+                work_presets_lbl: 'Даяр смена үлгүлөрү:', work_start_lbl: 'Ачылышы (Башталышы)', work_end_lbl: 'Жабылышы (Аягы)', work_comm_lbl: 'Кыркуудан үлүшүм (%)',
+                srv_title: 'Менин кызматтарым жана бааларым', srv_name_ph: 'Кызматтын аталышы (мис. Кыркуу + Сакал)', srv_price_ph: 'Баасы', srv_add_btn: '+ Кызмат кошуу',
+                qr_title: 'Чебердин жеке QR-коду', qr_desc: 'Кардар бул QR-кодду сканерлеп, дароо сиздин кызматты жана убакытты тандайт.',
+                qr_link_lbl: 'Instagram / WhatsApp үчүн түз шилтеме:', btn_copy_link: 'Шилтемени көчүрүү', btn_preview_client: 'Кардар катары ачуу',
+                btn_poster: 'Күзгүгө постер', btn_story: 'Stories үчүн (9:16)', profile_title: 'Соло-чебердин профили',
                 nav_sched: 'Календарь', nav_work: 'График', nav_srv: 'Кызматтар', nav_qr: 'Дагы'
             },
             uz: {
-                status_active: 'Faol', menu_btn: '← Menyu',
+                status_active: 'Faol', status_paused: 'Pauzada', menu_btn: '← Menyu', auth_checking: 'Kirish tekshirilmoqda...',
                 cw_banner_t: 'O\'z mijozlaringiz bilan ishlash uchun kreslo qidiryapsizmi?', cw_banner_d: 'Shahar barbershoplarida bo\'sh jihozlangan kreslolar', cw_banner_btn: 'Xaritadan kreslo topish →',
-                stat_t_lbl: 'Bugungi yozuvlar', stat_gross_lbl: 'Umumiy aylanma', stat_gross_sub: 'Shaxsiy xizmatlar', stat_net_lbl: 'Mening daromadim', stat_net_sub: 'Sof daromad',
-                sched_title: 'Kunlik jadval', btn_add_bk: '+ Yozish', btn_yest: '◀ Kecha', btn_tom: 'Ertaga ▶',
+                period_day: 'Bugun', period_week: '7 kun', period_month: 'Oy',
+                stat_t_lbl: 'Bugungi yozuvlar', stat_week_lbl: '7 kunlik yozuvlar', stat_month_lbl: 'Oylik yozuvlar',
+                stat_completed_word: 'bajarildi', pay_cash: 'naqd', pay_transfer: 'o\'tkazma', pay_card: 'karta',
+                stat_gross_lbl: 'Umumiy aylanma', stat_gross_sub: 'Shaxsiy xizmatlar', stat_net_lbl: 'Mening daromadim', stat_net_sub: 'Sof daromad',
+                btn_today: 'Bugun', sched_title: 'Kunlik jadval', btn_add_bk: '+ Yozish', btn_yest: '◀ Kecha', btn_tom: 'Ertaga ▶',
+                dormant_title: 'Eslatish kerak (25+ kun)', reviews_title: 'Mijozlar sharhlari', reviews_empty_pill: 'Sharhlar yo\'q',
+                reviews_empty_desc: 'Hozircha sharhlar yo\'q — tashrifdan so\'ng mijoz ishingizni baholashi mumkin.', verified_visit_badge: '✓ Tasdiqlangan tashrif', review_default_comment: 'Ajoyib ish!',
+                work_title: 'Mening jadvalim va holatim', work_desc: 'Ish kunlaringizni tanlang. Dam olish kunlari sizga yozilish avtomatik yopiladi.',
+                work_presets_lbl: 'Tezkor smena shablonlari:', work_start_lbl: 'Ochilish (Smena boshi)', work_end_lbl: 'Yopilish (Smena oxiri)', work_comm_lbl: 'Soch kesishdan ulushim (%)',
+                srv_title: 'Mening xizmatlarim va narxlarim', srv_name_ph: 'Xizmat nomi (mas. Soch + Soqol)', srv_price_ph: 'Narxi', srv_add_btn: '+ Xizmat qo\'shish',
+                qr_title: 'Ustaning shaxsiy QR-kodi', qr_desc: 'Mijoz ushbu QR-kodni skanerlab, darhol xizmatingiz va vaqtingizni tanlaydi.',
+                qr_link_lbl: 'Instagram / WhatsApp uchun to\'g\'ridan-to\'g\'ri havola:', btn_copy_link: 'Havolani nusxalash', btn_preview_client: 'Mijoz sifatida ochish',
+                btn_poster: 'Ko\'zguga poster', btn_story: 'Stories uchun (9:16)', profile_title: 'Solo-usta profili',
                 nav_sched: 'Kalendar', nav_work: 'Jadval', nav_srv: 'Xizmatlar', nav_qr: 'Yana'
             },
             kz: {
-                status_active: 'Белсенді', menu_btn: '← Мәзір',
+                status_active: 'Белсенді', status_paused: 'Кідірісте', menu_btn: '← Мәзір', auth_checking: 'Кіру тексерілуде...',
                 cw_banner_t: 'Өз клиенттеріңізбен жұмыс істеуге кресло іздеп жүрсіз бе?', cw_banner_d: 'Қала барбершоптарындағы бос жабдықталған креслолар', cw_banner_btn: 'Картадан кресло табу →',
-                stat_t_lbl: 'Бүгінгі жазылулар', stat_gross_lbl: 'Жалпы айналым', stat_gross_sub: 'Жеке қызметтер', stat_net_lbl: 'Менің табысым', stat_net_sub: 'Таза қолға',
-                sched_title: 'Күндік кесте', btn_add_bk: '+ Жазу', btn_yest: '◀ Кеше', btn_tom: 'Ертең ▶',
+                period_day: 'Бүгін', period_week: '7 күн', period_month: 'Ай',
+                stat_t_lbl: 'Бүгінгі жазылулар', stat_week_lbl: '7 күндік жазылулар', stat_month_lbl: 'Айлық жазылулар',
+                stat_completed_word: 'орындалды', pay_cash: 'қолма-қол', pay_transfer: 'аударым', pay_card: 'карта',
+                stat_gross_lbl: 'Жалпы айналым', stat_gross_sub: 'Жеке қызметтер', stat_net_lbl: 'Менің табысым', stat_net_sub: 'Таза қолға',
+                btn_today: 'Бүгін', sched_title: 'Күндік кесте', btn_add_bk: '+ Жазу', btn_yest: '◀ Кеше', btn_tom: 'Ертең ▶',
+                dormant_title: 'Еске салу керек (25+ күн)', reviews_title: 'Клиенттер пікірлері', reviews_empty_pill: 'Пікір жоқ',
+                reviews_empty_desc: 'Әзірге пікірлер жоқ — жазылудан кейін клиент жұмысыңызды бағалай алады.', verified_visit_badge: '✓ Расталған сапар', review_default_comment: 'Керемет жұмыс!',
+                work_title: 'Менің кестем және мәртебем', work_desc: 'Жұмыс күндеріңізді таңдаңыз. Демалыс күндері сізге жазылу автоматты түрде жабылады.',
+                work_presets_lbl: 'Жылдам ауысым үлгілері:', work_start_lbl: 'Ашылуы (Ауысым басы)', work_end_lbl: 'Жабылуы (Ауысым соңы)', work_comm_lbl: 'Шаш қиюдан үлесім (%)',
+                srv_title: 'Менің қызметтерім мен бағаларым', srv_name_ph: 'Қызмет атауы (мыс. Шаш + Сақал)', srv_price_ph: 'Бағасы', srv_add_btn: '+ Қызмет қосу',
+                qr_title: 'Шебердің жеке QR-коды', qr_desc: 'Клиент осы QR-кодты сканерлеп, бірден қызмет пен уақытты таңдайды.',
+                qr_link_lbl: 'Instagram / WhatsApp үшін тікелей сілтеме:', btn_copy_link: 'Сілтемені көшіру', btn_preview_client: 'Клиент ретінде ашу',
+                btn_poster: 'Айнаға постер', btn_story: 'Stories үшін (9:16)', profile_title: 'Соло-шебер профилі',
                 nav_sched: 'Күнтізбе', nav_work: 'Кесте', nav_srv: 'Қызметтер', nav_qr: 'Тағы'
             },
             en: {
-                status_active: 'Active', menu_btn: '← Menu',
+                status_active: 'Active', status_paused: 'Paused', menu_btn: '← Menu', auth_checking: 'Verifying access...',
                 cw_banner_t: 'Looking for a chair to work with your clients?', cw_banner_d: 'Available equipped chairs in city barbershops', cw_banner_btn: 'Find a chair on the map →',
-                stat_t_lbl: 'Bookings today', stat_gross_lbl: 'Gross revenue', stat_gross_sub: 'Personal services', stat_net_lbl: 'My earnings', stat_net_sub: 'Net take-home',
-                sched_title: 'Day Schedule', btn_add_bk: '+ Booking', btn_yest: '◀ Yesterday', btn_tom: 'Tomorrow ▶',
+                period_day: 'Today', period_week: '7 days', period_month: 'Month',
+                stat_t_lbl: 'Bookings today', stat_week_lbl: 'Last 7 days', stat_month_lbl: 'This month',
+                stat_completed_word: 'completed', pay_cash: 'cash', pay_transfer: 'transfer', pay_card: 'card',
+                stat_gross_lbl: 'Gross revenue', stat_gross_sub: 'Personal services', stat_net_lbl: 'My earnings', stat_net_sub: 'Net take-home',
+                btn_today: 'Today', sched_title: 'Day Schedule', btn_add_bk: '+ Booking', btn_yest: '◀ Yesterday', btn_tom: 'Tomorrow ▶',
+                dormant_title: 'Follow up (25+ days)', reviews_title: 'Client Reviews', reviews_empty_pill: 'No reviews yet',
+                reviews_empty_desc: 'No reviews yet — clients can rate your work after their visit.', verified_visit_badge: '✓ Verified visit', review_default_comment: 'Great work!',
+                work_title: 'My Schedule & Status', work_desc: 'Choose your working days. Bookings are automatically closed on days off.',
+                work_presets_lbl: 'Quick shift presets:', work_start_lbl: 'Open (Shift start)', work_end_lbl: 'Close (Shift end)', work_comm_lbl: 'My commission (%)',
+                srv_title: 'My Services & Prices', srv_name_ph: 'Service name (e.g. Haircut + Beard)', srv_price_ph: 'Price', srv_add_btn: '+ Add service',
+                qr_title: 'Personal Barber QR Code', qr_desc: 'Clients scan this QR code and jump straight to picking your service and time.',
+                qr_link_lbl: 'Direct link for Instagram / WhatsApp:', btn_copy_link: 'Copy link', btn_preview_client: 'Preview as client',
+                btn_poster: 'Mirror poster', btn_story: 'For Stories (9:16)', profile_title: 'Solo Barber Profile',
                 nav_sched: 'Calendar', nav_work: 'Hours', nav_srv: 'Services', nav_qr: 'More'
             }
         };
-        let currentBarberLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
+        window.BARBER_I18N = BARBER_I18N;
+        let currentBarberLang = (window.BarberLang && window.BarberLang.resolveInitial)
+            ? window.BarberLang.resolveInitial()
+            : (localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru');
+        window.barberTr = function (k, fallback) {
+            const d = BARBER_I18N[currentBarberLang] || BARBER_I18N.ru;
+            return (d && d[k]) || (BARBER_I18N.ru && BARBER_I18N.ru[k]) || fallback || k;
+        };
 
         function formatIsoLocal(d) {
             const y = d.getFullYear();
@@ -1604,15 +1666,25 @@
             const monday = new Date(anchor);
             monday.setDate(anchor.getDate() + diffToMon);
 
-            const locMap = { ru: 'ru-RU', kg: 'ru-RU', uz: 'uz-UZ', kz: 'kk-KZ', en: 'en-US' };
+            const kgMonths = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+            const locMap = { ru: 'ru-RU', kg: 'ky-KG', uz: 'uz-Latn-UZ', kz: 'kk-KZ', en: 'en-US' };
             const loc = locMap[currentBarberLang] || 'ru-RU';
             if (monthLbl) {
-                monthLbl.textContent = anchor.toLocaleDateString(loc, { month: 'long', year: 'numeric' });
+                if (currentBarberLang === 'kg') {
+                    monthLbl.textContent = `${kgMonths[anchor.getMonth()]} ${anchor.getFullYear()}`;
+                } else {
+                    monthLbl.textContent = anchor.toLocaleDateString(loc, { month: 'long', year: 'numeric' });
+                }
             }
 
-            const wdNames = currentBarberLang === 'en'
-                ? ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
-                : ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
+            const wdMap = {
+                ru: ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'],
+                kg: ['дш', 'шш', 'шр', 'бш', 'жм', 'иш', 'жш'],
+                uz: ['du', 'se', 'ch', 'pa', 'ju', 'sh', 'ya'],
+                kz: ['дс', 'сс', 'ср', 'бс', 'жм', 'сб', 'жс'],
+                en: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
+            };
+            const wdNames = wdMap[currentBarberLang] || wdMap.ru;
 
             strip.innerHTML = '';
             for (let i = 0; i < 7; i++) {
@@ -1700,11 +1772,15 @@
             }, { passive: true });
         })();
 
-        function changeBarberLang(lang) {
+        function changeBarberLang(lang, isUserInitiated) {
             if (!BARBER_I18N[lang]) lang = 'ru';
             currentBarberLang = lang;
-            localStorage.setItem('barber_lang', lang);
-            localStorage.setItem('adminLang', lang);
+            if (window.BarberLang && window.BarberLang.save) {
+                window.BarberLang.save(lang);
+            } else {
+                localStorage.setItem('barber_lang', lang);
+                localStorage.setItem('adminLang', lang);
+            }
             if (window.BarberCurrency) window.BarberCurrency.syncByLang(lang);
             const sel = document.getElementById('lang-select');
             if (sel) sel.value = lang;
@@ -1712,11 +1788,23 @@
                 const k = el.getAttribute('data-i18n');
                 if (BARBER_I18N[lang][k]) el.innerHTML = BARBER_I18N[lang][k];
             });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const k = el.getAttribute('data-i18n-placeholder');
+                if (BARBER_I18N[lang][k]) el.placeholder = BARBER_I18N[lang][k];
+            });
+            if (typeof renderSoloHeader === 'function') renderSoloHeader();
             if (typeof renderSoloSchedule === 'function') renderSoloSchedule();
             if (typeof renderSoloServices === 'function') renderSoloServices();
+            if (typeof renderSoloReviews === 'function') renderSoloReviews();
             renderSoloWeekStrip();
+            if (isUserInitiated && window.BarberLang && window.BarberLang.showToast) {
+                window.BarberLang.showToast(lang);
+            }
         }
-        changeBarberLang(currentBarberLang);
+        changeBarberLang(currentBarberLang, false);
+        if (window.BarberLang && window.BarberLang.listenCrossTab) {
+            window.BarberLang.listenCrossTab((l) => changeBarberLang(l, false));
+        }
         setTimeout(renderSoloWeekStrip, 300);
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(function () {});

@@ -12,7 +12,14 @@ const i18n = {
                 auth_modal_title_booking: "Быстрый вход", auth_modal_desc_booking: "Войдите, чтобы получать бонусы и сохранять историю ваших записей, или продолжите без регистрации.", auth_modal_title_review: "Вход для отзыва", auth_modal_desc_review: "Войдите через Google — после этого откроется форма отзыва о мастере.", auth_guest_skip: "Пропустить и записаться", review_auth_later: "Позже", review_auth_gate: "Чтобы оставить отзыв о мастере, войдите через Google.", review_auth_btn: "Войти и оставить отзыв",
                 stat_masters: "Мастеров", stat_today: "Сегодня", stat_rating: "Рейтинг", stat_total: "Клиентов",
                 ai_promo_title: "Интеллектуальный подбор", ai_promo_desc: "Глубокий анализ лица и подбор идеального образа с помощью нейросети",
-                chat_header: "Барбер-Ассистент", chat_welcome: "Привет! Я ваш персональный ИИ-ассистент. Отвечу на любые вопросы о стрижках, мастерах и ценах. Как я могу вам помочь?", chat_typing: "Бот печатает...", chat_placeholder: "Спросите что-нибудь..."
+                chat_header: "Барбер-Ассистент", chat_welcome: "Привет! Я ваш персональный ИИ-ассистент. Отвечу на любые вопросы о стрижках, мастерах и ценах. Как я могу вам помочь?", chat_typing: "Бот печатает...", chat_placeholder: "Спросите что-нибудь...",
+                msg_err_fill: "Пожалуйста, заполните все поля корректно.",
+                msg_tg_format: "🔥 Новая запись!\\nИмя: {name}\\nТелефон: {phone}\\nУслуга: {service}\\nМастер: {master}\\nДата: {date} в {time}\\nЦена: {price} сом",
+                def_review: "Отличная стрижка!",
+                day_today: "Сегодня", day_tomorrow: "Завтра", mode_solo: "Личная запись к мастеру",
+                step_solo_1: "1. Услуга", step_solo_2: "2. Время", step_solo_3: "3. Бронь",
+                tip_day_over: "Рабочий день уже закончился", tip_day_closed: "Выходной / закрытая дата", tip_master_off: "Выходной у мастера",
+                no_dates_2w: "Нет доступных дат в ближайшие 2 недели"
             },
             en: {
                 menu_btn: "← Menu", back_to_map: "Back to map", mode_online: "Online Booking",
@@ -30,7 +37,11 @@ const i18n = {
                 chat_header: "Barber Assistant", chat_welcome: "Hi! I'm your personal AI Assistant. Ask me anything about haircuts, masters, or pricing. How can I help you?", chat_typing: "Bot is typing...", chat_placeholder: "Ask something...",
                 msg_err_fill: "Please fill all fields correctly.",
                 msg_tg_format: "🔥 New booking!\\nName: {name}\\nPhone: {phone}\\nService: {service}\\nMaster: {master}\\nDate: {date} at {time}\\nPrice: {price} сом",
-                def_review: "The haircut was great!"
+                def_review: "The haircut was great!",
+                day_today: "Today", day_tomorrow: "Tomorrow", mode_solo: "Direct booking with barber",
+                step_solo_1: "1. Service", step_solo_2: "2. Time", step_solo_3: "3. Confirm",
+                tip_day_over: "Working day has ended", tip_day_closed: "Day off / closed date", tip_master_off: "Barber's day off",
+                no_dates_2w: "No available dates in the next 2 weeks"
             },
             uz: {
                 menu_btn: "← Menyu", back_to_map: "Xaritaga qaytish", mode_online: "Onlayn yozilish",
@@ -48,7 +59,11 @@ const i18n = {
                 chat_header: "Barber Yordamchi", chat_welcome: "Salom! Men shaxsiy AI yordamchingizman. Menga soch turmaklari, ustalar va narxlar haqida savol berishingiz mumkin. Qanday yordam bera olaman?", chat_typing: "Bot yozmoqda...", chat_placeholder: "Biror narsa so'rang...",
                 msg_err_fill: "Iltimos, barcha maydonlarni to'g'ri to'ldiring.",
                 msg_tg_format: "🔥 Yangi yozuv!\\nIsm: {name}\\nTelefon: {phone}\\nXizmat: {service}\\nUsta: {master}\\nSana: {date} soat {time}\\nNarxi: {price} сом",
-                def_review: "Soch turmagi ajoyib!"
+                def_review: "Soch turmagi ajoyib!",
+                day_today: "Bugun", day_tomorrow: "Ertaga", mode_solo: "Ustaga shaxsiy yozilish",
+                step_solo_1: "1. Xizmat", step_solo_2: "2. Vaqt", step_solo_3: "3. Tasdiq",
+                tip_day_over: "Ish kuni yakunlangan", tip_day_closed: "Dam olish / yopiq sana", tip_master_off: "Ustaning dam olish kuni",
+                no_dates_2w: "Yaqin 2 hafta ichida bo'sh sana yo'q"
             },
             kg: {
                 menu_btn: "← Меню", back_to_map: "Картага кайтуу", mode_online: "Онлайн-жазылуу",
@@ -66,7 +81,11 @@ const i18n = {
                 chat_header: "Чачтарач жардамчысы", chat_welcome: "Салам! Мен сиздин жеке ЖИ жардамчыңызмын. Чач кыркуу, чеберлер жана баалар жөнүндө сураңыз. Кантип жардам бере алам?", chat_typing: "Бот жазып жатат...", chat_placeholder: "Бир нерсе сураңыз...",
                 msg_err_fill: "Сураныч, бардык талааларды туура толтуруңуз.",
                 msg_tg_format: "🔥 Жаңы жазуу!\\nАты: {name}\\nТелефон: {phone}\\nКызмат: {service}\\nЧебер: {master}\\nДата: {date} саат {time}\\nБаасы: {price} сом",
-                def_review: "Чач кыркуу сонун болду!"
+                def_review: "Чач кыркуу сонун болду!",
+                day_today: "Бүгүн", day_tomorrow: "Эртең", mode_solo: "Чеберге жеке жазылуу",
+                step_solo_1: "1. Кызмат", step_solo_2: "2. Убакыт", step_solo_3: "3. Бронь",
+                tip_day_over: "Иш күнү аяктады", tip_day_closed: "Дем алыш / жабык күн", tip_master_off: "Чебердин дем алышы",
+                no_dates_2w: "Жакынкы 2 жумада бош күн жок"
             },
             kz: {
                 menu_btn: "← Мәзір", back_to_map: "Картаға оралу", mode_online: "Онлайн-жазылу",
@@ -84,17 +103,29 @@ const i18n = {
                 chat_header: "Барбер-Көмекші", chat_welcome: "Сәлем! Мен сіздің жеке ЖИ-көмекшіңізбін. Шаш үлгілері, шеберлер мен бағалар туралы кез келген сұраққа жауап беремін!", chat_typing: "Бот жазуда...", chat_placeholder: "Бірдеңе сұраңыз...",
                 msg_err_fill: "Барлық өрістерді дұрыс толтырыңыз.",
                 msg_tg_format: "🔥 Жаңа жазылу!\\nАты: {name}\\nТелефон: {phone}\\nҚызмет: {service}\\nШебер: {master}\\nКүні: {date} сағат {time}\\nБағасы: {price} сом",
-                def_review: "Шаш қию өте керемет болды!"
+                def_review: "Шаш қию өте керемет болды!",
+                day_today: "Бүгін", day_tomorrow: "Ертең", mode_solo: "Шеберге жеке жазылу",
+                step_solo_1: "1. Қызмет", step_solo_2: "2. Уақыт", step_solo_3: "3. Бронь",
+                tip_day_over: "Жұмыс күні аяқталды", tip_day_closed: "Демалыс / жабық күн", tip_master_off: "Шебердің демалысы",
+                no_dates_2w: "Алдағы 2 аптада бос күн жоқ"
             }
         };
 
         const locales = { ru: 'ru-RU', en: 'en-US', uz: 'uz-Latn-UZ', kg: 'ky-KG', kz: 'kk-KZ' };
-        let currentLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
+        let currentLang = (window.BarberLang && window.BarberLang.resolveInitial)
+            ? window.BarberLang.resolveInitial()
+            : (localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru');
         if (!i18n[currentLang]) currentLang = 'ru';
 
-        function changeLanguage(lang) {
+        function changeLanguage(lang, isUserInitiated) {
             if (!i18n[lang]) lang = 'ru';
-            currentLang = lang; localStorage.setItem('barber_lang', lang); localStorage.setItem('adminLang', lang);
+            currentLang = lang;
+            if (window.BarberLang && window.BarberLang.save) {
+                window.BarberLang.save(lang);
+            } else {
+                localStorage.setItem('barber_lang', lang);
+                localStorage.setItem('adminLang', lang);
+            }
             if (window.BarberCurrency) window.BarberCurrency.syncByLang(lang);
             const langSel = document.getElementById('lang-select');
             if (langSel) langSel.value = lang;
@@ -106,8 +137,15 @@ const i18n = {
             if(currentStep === 3) renderDates();
             if(currentStep === 4) updateSummary();
             loadMyBookings();
+            if (typeof renderPublicReviews === 'function') renderPublicReviews();
             const authOv = document.getElementById('auth-modal-overlay');
             if (authOv && authOv.style.display === 'flex') applyAuthModalConfig(authModalMode);
+            if (isUserInitiated && window.BarberLang && window.BarberLang.showToast) {
+                window.BarberLang.showToast(lang);
+            }
+        }
+        if (window.BarberLang && window.BarberLang.listenCrossTab) {
+            window.BarberLang.listenCrossTab((l) => changeLanguage(l, false));
         }
 
         function fmtPrice(amount, baseCurr) {
@@ -364,7 +402,8 @@ const i18n = {
                 const firstMaster = Array.isArray(store.masters) && store.masters[0] ? store.masters[0] : null;
                 const soloPhoto = st.soloMasterPhoto || (firstMaster && firstMaster.photo) || (catShop && (catShop.avatar || catShop.photo)) || '';
 
-                if (badgeTextEl) badgeTextEl.textContent = 'Личная запись к мастеру';
+                const Lcur = i18n[currentLang] || i18n.ru;
+                if (badgeTextEl) badgeTextEl.textContent = Lcur.mode_solo || 'Личная запись к мастеру';
                 applyHeaderAvatar(soloPhoto, soloName);
                 document.title = soloName + ' — Онлайн-запись';
                 document.querySelectorAll('[data-i18n="title"]').forEach(el => { el.textContent = soloName; });
@@ -378,9 +417,9 @@ const i18n = {
                 });
 
                 if (step2Pill) step2Pill.style.display = 'none';
-                if (step1Pill) step1Pill.textContent = '1. Услуга';
-                if (step3Pill) step3Pill.textContent = '2. Время';
-                if (step4Pill) step4Pill.textContent = '3. Бронь';
+                if (step1Pill) step1Pill.textContent = Lcur.step_solo_1 || '1. Услуга';
+                if (step3Pill) step3Pill.textContent = Lcur.step_solo_2 || '2. Время';
+                if (step4Pill) step4Pill.textContent = Lcur.step_solo_3 || '3. Бронь';
                 if (aiWrap) aiWrap.style.display = 'none';
 
                 window._currentShopFavMeta = {
@@ -787,11 +826,12 @@ const i18n = {
                 let isDateDisabled = isClosedBySalon || masterNotWorking || todayIsOver;
                 
                 let card = document.createElement('div'); card.className = `date-card ${isDateDisabled ? 'disabled' : ''}`;
-                const dayLabel = i === 0 ? 'Сегодня' : (i === 1 ? 'Завтра' : d.toLocaleDateString(locales[currentLang], { weekday: 'short' }));
+                const Ldate = i18n[currentLang] || i18n.ru;
+                const dayLabel = i === 0 ? (Ldate.day_today || 'Сегодня') : (i === 1 ? (Ldate.day_tomorrow || 'Завтра') : d.toLocaleDateString(locales[currentLang] || 'ru-RU', { weekday: 'short' }));
                 card.innerHTML = `<div class="day">${dayLabel}</div><div class="num">${d.getDate()}</div>`;
-                if (todayIsOver) card.title = 'Рабочий день уже закончился';
-                else if (isClosedBySalon) card.title = 'Выходной / закрытая дата';
-                else if (masterNotWorking) card.title = 'Выходной у мастера';
+                if (todayIsOver) card.title = Ldate.tip_day_over || 'Рабочий день уже закончился';
+                else if (isClosedBySalon) card.title = Ldate.tip_day_closed || 'Выходной / закрытая дата';
+                else if (masterNotWorking) card.title = Ldate.tip_master_off || 'Выходной у мастера';
                 
                 if (!isDateDisabled) {
                     card.onclick = () => selectDate(isoDate, card);
@@ -811,7 +851,7 @@ const i18n = {
                     if (tp) tp.style.display = 'none';
                     const btn3 = document.getElementById('btn-next-3');
                     if (btn3) btn3.disabled = true;
-                    container.insertAdjacentHTML('beforeend', `<div style="grid-column:1/-1; padding:14px; text-align:center; color:var(--text-muted); font-size:0.88rem;">Нет доступных дат в ближайшие 2 недели</div>`);
+                    container.insertAdjacentHTML('beforeend', `<div style="grid-column:1/-1; padding:14px; text-align:center; color:var(--text-muted); font-size:0.88rem;">${(i18n[currentLang] || i18n.ru).no_dates_2w || 'Нет доступных дат в ближайшие 2 недели'}</div>`);
                 }
             }
         }

@@ -23,7 +23,7 @@
         gtag('config', 'G-ZW0TBKREBH');
     </script>
     <!-- Import DB Layer for Firebase AI key access -->
-    <script src="assets/db.js?v=24"></script>
+    <script src="assets/db.js?v=25"></script>
     <link rel="stylesheet" href="styles/ai_style.css?v=2">
 
     <script>
@@ -210,12 +210,12 @@
         style="position: fixed; top: 15px; right: 20px; z-index:200; background: var(--surface); color: var(--text-main); border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; cursor: pointer; transition: var(--transition); display:flex; align-items:center; gap:6px;"><i
             data-lucide="sun" id="theme-icon" style="width:18px;height:18px;"></i></button>
     <div class="lang-switcher" style="top: 15px; right: 80px;">
-        <select class="lang-select" id="lang-select" onchange="changeLanguage(this.value)" aria-label="Язык и валюта">
-            <option value="ru">🇷🇺 RU · руб</option>
-            <option value="kg">🇰🇬 KG · сом</option>
-            <option value="uz">🇺🇿 UZ · сум</option>
-            <option value="kz">🇰🇿 KZ · ₸</option>
-            <option value="en">🇬🇧 EN · $</option>
+        <select class="lang-select" id="lang-select" onchange="changeLanguage(this.value, true)" aria-label="Язык и валюта">
+            <option value="ru">RU</option>
+            <option value="kg">KG</option>
+            <option value="uz">UZ</option>
+            <option value="kz">KZ</option>
+            <option value="en">EN</option>
         </select>
     </div>
     <a href="barbermap_kg.html" id="ai-nav-back" class="back-link" data-i18n="nav_back">← На сайт записи</a>

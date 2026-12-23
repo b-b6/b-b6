@@ -1776,4 +1776,168 @@ window.BarberCurrency = (function() {
     };
 })();
 
+// ═══ UNIFIED LANGUAGE MANAGER (URL ?lang= > localStorage > Cookie > navigator.language) ═══
+window.BarberLang = (function () {
+    const SUPPORTED = ['ru', 'kg', 'uz', 'kz', 'en'];
+    const HTML_LANG = { ru: 'ru', kg: 'ky', uz: 'uz', kz: 'kk', en: 'en' };
+    const LABELS = {
+        ru: '🇷🇺 Русский',
+        kg: '🇰🇬 Кыргызча',
+        uz: "🇺🇿 O'zbekcha",
+        kz: '🇰🇿 Қазақша',
+        en: '🇬🇧 English'
+    };
+    const COOKIE_NAME = 'bm_lang_v1';
+    const COOKIE_MAX_AGE = 180 * 86400; // 180 days
+
+    function normalize(raw) {
+        const s = String(raw || '').trim().toLowerCase();
+        if (s === 'ky' || s === 'kg' || s.startsWith('ky-') || s.startsWith('kg-')) return 'kg';
+        if (s === 'kk' || s === 'kz' || s.startsWith('kk-') || s.startsWith('kz-')) return 'kz';
+        if (s === 'uz' || s.startsWith('uz-')) return 'uz';
+        if (s === 'en' || s.startsWith('en-')) return 'en';
+        if (s === 'ru' || s.startsWith('ru-')) return 'ru';
+        return '';
+    }
+
+    function readCookie() {
+        try {
+            const parts = String(document.cookie || '').split(';');
+            const prefix = COOKIE_NAME + '=';
+            for (let i = 0; i < parts.length; i++) {
+                const c = parts[i].trim();
+                if (c.startsWith(prefix)) {
+                    return normalize(decodeURIComponent(c.slice(prefix.length)));
+                }
+            }
+        } catch (_) {}
+        return '';
+    }
+
+    function writeCookie(lang) {
+        try {
+            const norm = normalize(lang) || 'ru';
+            const secure = (typeof location !== 'undefined' && location.protocol === 'https:') ? '; Secure' : '';
+            document.cookie = `${COOKIE_NAME}=${encodeURIComponent(norm)}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
+        } catch (_) {}
+    }
+
+    function applyHtmlLang(lang) {
+        try {
+            if (typeof document !== 'undefined' && document.documentElement) {
+                document.documentElement.lang = HTML_LANG[normalize(lang) || 'ru'] || 'ru';
+            }
+        } catch (_) {}
+    }
+
+    function save(lang) {
+        const norm = normalize(lang) || 'ru';
+        try {
+            localStorage.setItem('barber_lang', norm);
+            localStorage.setItem('adminLang', norm);
+        } catch (_) {}
+        writeCookie(norm);
+        applyHtmlLang(norm);
+        return norm;
+    }
+
+    function resolveInitial() {
+        try {
+            // 1. Explicit URL parameter ?lang=
+            if (typeof window !== 'undefined' && window.location && window.location.search) {
+                const p = new URLSearchParams(window.location.search);
+                const fromUrl = normalize(p.get('lang'));
+                if (fromUrl) {
+                    save(fromUrl);
+                    return fromUrl;
+                }
+            }
+        } catch (_) {}
+
+        try {
+            // 2. Saved localStorage preference
+            const stored = normalize(localStorage.getItem('barber_lang') || localStorage.getItem('adminLang'));
+            if (stored) {
+                writeCookie(stored);
+                applyHtmlLang(stored);
+                return stored;
+            }
+        } catch (_) {}
+
+        // 3. First-party cookie backup (survives iOS PWA / storage cleanup)
+        const fromCookie = readCookie();
+        if (fromCookie) {
+            save(fromCookie);
+            return fromCookie;
+        }
+
+        // 4. Browser language detection
+        let detected = 'ru';
+        try {
+            const nav = (typeof navigator !== 'undefined' && (navigator.language || (navigator.languages && navigator.languages[0]))) || 'ru';
+            detected = normalize(nav) || 'ru';
+        } catch (_) {}
+        applyHtmlLang(detected);
+        return detected;
+    }
+
+    let _toastTimer = null;
+    function showToast(lang) {
+        try {
+            if (typeof document === 'undefined' || !document.body) return;
+            const norm = normalize(lang) || 'ru';
+            let el = document.getElementById('bm-lang-toast');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'bm-lang-toast';
+                el.setAttribute('role', 'status');
+                el.setAttribute('aria-live', 'polite');
+                el.style.cssText = 'position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom, 0px));transform:translate(-50%, 14px);opacity:0;z-index:99999;pointer-events:none;background:rgba(28,28,30,0.92);color:#f5f5f7;border:1px solid rgba(255,255,255,0.16);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);padding:9px 16px;border-radius:999px;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;font-weight:700;letter-spacing:-0.01em;box-shadow:0 12px 32px rgba(0,0,0,0.34);transition:opacity 0.22s ease, transform 0.26s cubic-bezier(0.22,1,0.36,1);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;';
+                document.body.appendChild(el);
+            }
+            const currSym = (window.BarberCurrency && window.BarberCurrency.symbol) ? window.BarberCurrency.symbol(false) : '';
+            const label = LABELS[norm] || LABELS.ru;
+            el.textContent = currSym ? `${label} · ${currSym}` : label;
+            void el.offsetWidth;
+            el.style.opacity = '1';
+            el.style.transform = 'translate(-50%, 0)';
+            clearTimeout(_toastTimer);
+            _toastTimer = setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translate(-50%, 10px)';
+            }, 1600);
+        } catch (_) {}
+    }
+
+    function listenCrossTab(onChange) {
+        if (typeof window === 'undefined' || typeof onChange !== 'function') return;
+        window.addEventListener('storage', (e) => {
+            if (!e || (e.key !== 'barber_lang' && e.key !== 'adminLang')) return;
+            const next = normalize(e.newValue);
+            if (!next) return;
+            applyHtmlLang(next);
+            try { onChange(next); } catch (_) {}
+        });
+    }
+
+    try {
+        applyHtmlLang(resolveInitial());
+    } catch (_) {}
+
+    return {
+        SUPPORTED,
+        HTML_LANG,
+        LABELS,
+        normalize,
+        readCookie,
+        writeCookie,
+        applyHtmlLang,
+        save,
+        resolveInitial,
+        showToast,
+        listenCrossTab
+    };
+})();
+
+
 

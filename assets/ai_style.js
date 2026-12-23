@@ -1027,7 +1027,9 @@ const MORPHOLOGY_DB = {
     }
 };
 
-let currentLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
+let currentLang = (window.BarberLang && window.BarberLang.resolveInitial)
+    ? window.BarberLang.resolveInitial()
+    : (localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru');
 if (!i18n[currentLang]) currentLang = 'ru';
 let currentFaceData = null;
 let currentLandmarks = null;
@@ -1035,11 +1037,15 @@ let preparedScanCanvas = null;
 let mediaPipeLandmarker = null;
 let mediaPipeInitPromise = null;
 
-function changeLanguage(lang) {
+function changeLanguage(lang, isUserInitiated) {
     if (!i18n[lang]) lang = 'ru';
     currentLang = lang;
-    localStorage.setItem('barber_lang', lang);
-    localStorage.setItem('adminLang', lang);
+    if (window.BarberLang && window.BarberLang.save) {
+        window.BarberLang.save(lang);
+    } else {
+        localStorage.setItem('barber_lang', lang);
+        localStorage.setItem('adminLang', lang);
+    }
     const sel = document.getElementById('lang-select');
     if (sel) sel.value = lang;
     if (window.BarberCurrency) window.BarberCurrency.syncByLang(lang);
@@ -1061,6 +1067,12 @@ function changeLanguage(lang) {
     if (catModal && catModal.style.display === 'flex') {
         renderCatalogCards(activeCatalogCategory);
     }
+    if (isUserInitiated && window.BarberLang && window.BarberLang.showToast) {
+        window.BarberLang.showToast(lang);
+    }
+}
+if (window.BarberLang && window.BarberLang.listenCrossTab) {
+    window.BarberLang.listenCrossTab((l) => changeLanguage(l, false));
 }
 
 // Initialize MediaPipe FaceLandmarker using CPU delegate for 100% iOS Safari & Android reliability

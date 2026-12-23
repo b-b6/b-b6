@@ -19,7 +19,9 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
         // Removed local getAdminPin to force Firebase validation
 
-        let currentAdminLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
+        let currentAdminLang = (window.BarberLang && window.BarberLang.resolveInitial)
+            ? window.BarberLang.resolveInitial()
+            : (localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru');
         const adminI18n = {
             ru: {
                 admin_title: '<span class="accent-text">Админ</span> Панель',
@@ -140,12 +142,16 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
         if (!adminI18n[currentAdminLang]) currentAdminLang = 'ru';
 
-        window.changeLanguage = function(lang) {
+        window.changeLanguage = function(lang, isUserInitiated) {
             if (!adminI18n[lang]) lang = 'ru';
             currentAdminLang = lang;
             window.currentLang = lang; // For compatibility
-            localStorage.setItem('adminLang', lang);
-            localStorage.setItem('barber_lang', lang);
+            if (window.BarberLang && window.BarberLang.save) {
+                window.BarberLang.save(lang);
+            } else {
+                localStorage.setItem('adminLang', lang);
+                localStorage.setItem('barber_lang', lang);
+            }
             if (window.BarberCurrency) window.BarberCurrency.syncByLang(lang);
             let sel = document.getElementById('lang-select');
             if(sel) sel.value = lang;
@@ -154,12 +160,23 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 let key = el.getAttribute('data-i18n');
                 if(adminI18n[lang] && adminI18n[lang][key]) el.innerHTML = adminI18n[lang][key];
             });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                let key = el.getAttribute('data-i18n-placeholder');
+                if(adminI18n[lang] && adminI18n[lang][key]) el.placeholder = adminI18n[lang][key];
+            });
+
+            if (isUserInitiated && window.BarberLang && window.BarberLang.showToast) {
+                window.BarberLang.showToast(lang);
+            }
 
             if(document.getElementById('admin-services-list') && document.getElementById('admin-services-list').innerHTML !== '') {
                 loadAdminData();
                 updateCoworkingPreview();
             }
         };
+        if (window.BarberLang && window.BarberLang.listenCrossTab) {
+            window.BarberLang.listenCrossTab((l) => window.changeLanguage(l, false));
+        }
 
         function fmtAdminPrice(amount, baseCurr) {
             const base = baseCurr || (store.settings && store.settings.currency) || 'KGS';
@@ -209,6 +226,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         }
 
         async function initAdmin() {
+            window.changeLanguage(currentAdminLang, false);
             const urlParams = new URLSearchParams(window.location.search);
             const urlTenantId = urlParams.get('id') || urlParams.get('shop');
             let savedSession = window.BarberMobileBridge ? window.BarberMobileBridge.getSession() : null;
@@ -2763,7 +2781,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 });
             }
             if(mMaster && masters) {
-                const anyStr = currentAdminLang === 'ru' ? 'Любой мастер' : (currentAdminLang === 'en' ? 'Any master' : (currentAdminLang === 'uz' ? 'Istalgan usta' : 'Каалаган чебер'));
+                const anyStr = currentAdminLang === 'ru' ? 'Любой мастер' : (currentAdminLang === 'en' ? 'Any master' : (currentAdminLang === 'uz' ? 'Istalgan usta' : (currentAdminLang === 'kz' ? 'Кез келген шебер' : 'Каалаган чебер')));
                 mMaster.innerHTML = `<option value="any">${anyStr}</option>`;
                 masters.forEach(m => mMaster.innerHTML += `<option value="${esc(m.id)}">${esc(m.name)}</option>`);
             }
