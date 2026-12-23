@@ -1,0 +1,718 @@
+rules_version = '2';
+
+// ===============================================================
+// BarberMap Cloud Firestore Security Rules (Project: barberuz-1a897)
+// ===============================================================
+//
+// Assumed Data Model (Derived directly from assets/db.js, assets/app.js,
+// assets/admin.js, assets/barber.js, assets/mobile-bridge.js,
+// assets/super_admin.js, app.html, barbermap_kg.html, super_admin.html)
+//
+// Note: BarberMap uses direct document paths (doc/getDoc/setDoc/onSnapshot/
+// runTransaction) — no collection() queries, getDocs(), or deleteDoc() calls.
+//
+// ---------------------------------------------------------------
+// 1. global/saas
+//    Fields:
+//      - tenants: list<map> (required, max 5000)
+//        Each tenant entry:
+//          id, pin, role ('owner'|'master'), shopName, name, email,
+//          ownerEmail, ownerUid, phone, city, address, catalogId,
+//          instagram, workFormat, isSoloMaster, status, createdAt, emailBoundAt
+//    Access:
+//      - Read: public (needed by unauthenticated catalog/URL resolution & _worker.js)
+//      - Create / Delete: super admin only
+//      - Update: super admin, OR authenticated partner appending 1 self-owned
+//        tenant or updating in-place without shrinking the registry.
+//
+// 2. global/settings
+//    Fields:
+//      - superAdminPhone: string (optional, <= 40)
+//      - Non-secret SaaS settings (max 20 keys).
+//      - Secret keys FORBIDDEN: aiKey, openrouter_api_key, chatbot_api_key,
+//        telegram_bot_token, sms_eskiz_password (stored in Cloudflare KV).
+//    Access:
+//      - Read: authenticated users (app.html reads superAdminPhone post-signup)
+//      - Create / Update / Delete: super admin only
+//
+// 3. global/access_requests
+//    Fields:
+//      - requests: list<map> (required, max 2000)
+//        Each entry: reqId, role ('owner'|'master'), email, authUid, name,
+//        phone, address, catalogId, shopInsta, status ('pending'|'approved'|'rejected'),
+//        assignedId, issuedId, issuedPin, autoProvisioned, createdAt, approvedAt, rejectedAt
+//    Access:
+//      - Read / Delete: super admin only (contains applicant PII & issued PINs)
+//      - Create / Update: super admin, OR authenticated user prepending 1 valid
+//        'pending' request bound to their own authUid (non-shrinking).
+//
+// 4. global/data_locations
+//    Fields:
+//      - items: map<pointId, map> (required, max 5000 entries)
+//        Each pin: id, name, city, address, lat, lon, rating, reviews, hours,
+//        phone, updatedAt, isSolo?, active?, tenantId?, spec?, avatar?, chairRent?
+//    Access:
+//      - Read: public (map pins for barbermap_kg.html)
+//      - Create / Delete: super admin only
+//      - Update: super admin, OR authenticated partner mutating at most 1 key
+//        per transaction (prevents wiping or bulk-overwriting map pins).
+//
+// 5. global/client_favs_{uid}
+//    Fields:
+//      - uid: string (required, immutable, must equal request.auth.uid)
+//      - items: list<map> (required, max 200)
+//      - deleted: map<string, number> (required, max 200)
+//      - updatedAt: int|float (required, > 0)
+//    Access:
+//      - Read / Create / Update / Delete: owner only (docId == 'client_favs_' + auth.uid)
+//
+// 6. global/site_views
+//    Fields:
+//      - totalViews: int|float (required, monotonic +1 on update)
+//      - totalUniqueVisitors: int|float (optional, monotonic +0/+1 on update)
+//      - updatedAt: string (required, <= 40)
+//      - days: map (optional, max 2000)
+//      - pages: map (optional, max 50)
+//      - sources: map (optional, max 50)
+//      - devices: map (optional, max 20)
+//      - tenants: map (optional, max 5000)
+//    Access:
+//      - Read / Delete: super admin only
+//      - Create / Update: super admin, OR public atomic +1 counter increment
+//
+// 7. global/site_views_recent
+//    Fields:
+//      - items: list<map> (required, max 25) — contains visitor emails/@usernames
+//      - updatedAt: string (required, <= 40)
+//    Access:
+//      - Read / Create / Update / Delete: super admin only
+//
+// 8. tenants/{tenantId}/data/barber_bookings
+//    Fields:
+//      - items: list<map> (required, max 5000)
+//      - updatedAt: string (optional, <= 40)
+//    Access:
+//      - Read: public (slot availability check for unauthenticated booking flow)
+//      - Create: super admin, OR public creating initial doc with <= 1 valid booking
+//      - Update: super admin, OR non-destructive booking flow (unauthenticated:
+//        append 1 valid booking or modify in place without shrinking; authenticated:
+//        also allows removing at most 1 entry or adding a break entry)
+//      - Delete: super admin only
+//
+// 9. tenants/{tenantId}/data/barber_settings
+//    Fields:
+//      - items: map (required, max 150) — secret fields FORBIDDEN
+//      - updatedAt: string (optional, <= 40)
+//    Access:
+//      - Read: public (booking UI needs shopName, hours, address, currency, design)
+//      - Create / Update: super admin or authenticated partner
+//      - Delete: super admin only
+//
+// 10. tenants/{tenantId}/data/barber_masters (max 200 items)
+//     tenants/{tenantId}/data/barber_services (max 300 items)
+//     tenants/{tenantId}/data/barber_products (max 500 items)
+//     Fields: { items: list, updatedAt?: string }
+//     Access:
+//       - Read: public (catalog)
+//       - Create / Update: super admin or authenticated partner
+//       - Delete: super admin only
+//
+// 11. tenants/{tenantId}/data/barber_reviews
+//     Fields: { items: list (max 2000), updatedAt?: string }
+//     Access:
+//       - Read: public
+//       - Create / Update: super admin, OR authenticated user appending 1 valid
+//         review (or updating in place without shrinking)
+//       - Delete: super admin only
+//
+// 12. tenants/{tenantId}/data/last_push
+//     Fields: { id: string, title: string, body: string, booking: map, timestamp: number }
+//     Access:
+//       - Read: authenticated users (contains latest booking info)
+//       - Create / Update: anyone with valid schema (public booking push trigger)
+//       - Delete: super admin only
+//
+// ===============================================================
+// LEGACY ARCHITECTURE & PIN LOGIN TRADEOFFS (READ BEFORE DEPLOY)
+// ===============================================================
+// 1. Legacy PIN login (without Firebase Auth):
+//    Partners who sign in ONLY via the legacy 4-digit PIN (sessionStorage,
+//    request.auth == null) will be BLOCKED from editing barber_settings,
+//    barber_masters, barber_services, barber_products, global/saas,
+//    global/data_locations, reading last_push, and deleting bookings.
+//    They must sign in with Firebase Auth (Google or Email/Password) for
+//    write access. To support PIN login securely, exchange PINs for Firebase
+//    Custom Tokens on a backend endpoint (_worker.js).
+//
+// 2. Single-document array/map limitations (CEL has no loops):
+//    - global/saas: Stores all tenants (including legacy `pin`) in one publicly
+//      readable array. Firestore rules cannot enforce per-tenant isolation on
+//      in-place array updates or hide `pin` from public reads. Migrate each
+//      tenant to `tenants/{tenantId}` (with `ownerUid`/`ownerEmail`) and move
+//      PIN hashes to server-side KV or a super-admin-only doc.
+//    - global/data_locations: Single map document limits partner isolation to
+//      `affectedKeys().size() <= 1`. Migrate to `locations/{pointId}` docs.
+//    - global/access_requests: Read is locked to super admin to protect PII.
+//      Because app.html reads + unshifts + rewrites the full array, non-admin
+//      submissions will fail with permission-denied until migrated to a
+//      `access_requests/{reqId}` create-only collection or backend POST API.
+//    - global/site_views_recent: Locked to super admin because `userLabel` can
+//      contain emails/@usernames; client tx gracefully ignores denial.
+//    - tenants/{tenantId}/data/barber_bookings: Public booking flow requires
+//      reading slot availability from the same array doc that holds client
+//      names/phones. Split into public `availability/{date}` (slot times only)
+//      and private `bookings/{bookingId}` (owner/admin readable) for strict PII
+//      protection.
+//    - Multi-tenant ownership: Because `ownerUid`/`ownerEmail` live inside the
+//      `global/saas` array (not a keyed document), rules can require
+//      `isAuthenticated()` on tenant writes but cannot verify that `auth.uid`
+//      owns a specific `{tenantId}` until custom claims or per-tenant docs exist.
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isSuperAdmin() {
+      return isAuthenticated() &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email is string &&
+             request.auth.token.email.lower() == 'neymff007@gmail.com';
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == resource.data.uid;
+    }
+
+    function isNumber(val) {
+      return val is int || val is float;
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function validStringValue(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function validOptionalStringIn(mapData, key, minLen, maxLen) {
+      return !(key in mapData) ||
+             mapData[key] == null ||
+             (mapData[key] is string && mapData[key].size() >= minLen && mapData[key].size() <= maxLen);
+    }
+
+    function validOptionalNumberIn(mapData, key, minVal, maxVal) {
+      return !(key in mapData) ||
+             mapData[key] == null ||
+             (isNumber(mapData[key]) && mapData[key] >= minVal && mapData[key] <= maxVal);
+    }
+
+    function isValidTenantId(tenantId) {
+      return tenantId is string && tenantId.matches('^[a-zA-Z0-9_-]{1,64}$');
+    }
+
+    function isValidUpdatedAt(data) {
+      return !('updatedAt' in data) ||
+             validStringValue(data.updatedAt, 0, 40) ||
+             (isNumber(data.updatedAt) && data.updatedAt > 0);
+    }
+
+    function hasNoForbiddenSecrets(mapData) {
+      return !('telegram_bot_token' in mapData) &&
+             !('sms_eskiz_password' in mapData) &&
+             !('aiKey' in mapData) &&
+             !('openrouter_api_key' in mapData) &&
+             !('chatbot_api_key' in mapData);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    // --- global/saas ---
+    function isValidGlobalSaas(data) {
+      return data.keys().hasOnly(['tenants']) &&
+             data.keys().hasAll(['tenants']) &&
+             data.tenants is list &&
+             data.tenants.size() <= 5000;
+    }
+
+    function isValidNewSelfTenant(t) {
+      return isAuthenticated() &&
+             t is map &&
+             t.size() <= 30 &&
+             ('id' in t) && validStringValue(t.id, 1, 64) &&
+             ('role' in t) && t.role in ['owner', 'master'] &&
+             ('ownerUid' in t) && t.ownerUid == request.auth.uid &&
+             validOptionalStringIn(t, 'ownerEmail', 0, 160) &&
+             (
+               !(request.auth.token.email is string) ||
+               !('ownerEmail' in t) ||
+               t.ownerEmail == null ||
+               t.ownerEmail == '' ||
+               t.ownerEmail.lower() == request.auth.token.email.lower()
+             ) &&
+             validOptionalStringIn(t, 'name', 0, 120) &&
+             validOptionalStringIn(t, 'shopName', 0, 120) &&
+             validOptionalStringIn(t, 'email', 0, 160) &&
+             validOptionalStringIn(t, 'phone', 0, 40) &&
+             validOptionalStringIn(t, 'city', 0, 80) &&
+             validOptionalStringIn(t, 'address', 0, 240) &&
+             validOptionalStringIn(t, 'instagram', 0, 100) &&
+             validOptionalStringIn(t, 'catalogId', 0, 120) &&
+             validOptionalStringIn(t, 'workFormat', 0, 60) &&
+             validOptionalStringIn(t, 'pin', 0, 16) &&
+             validOptionalStringIn(t, 'status', 0, 32) &&
+             validOptionalStringIn(t, 'createdAt', 0, 60);
+    }
+
+    // --- global/settings ---
+    function isValidGlobalSettings(data) {
+      return data is map &&
+             data.size() <= 20 &&
+             hasNoForbiddenSecrets(data) &&
+             validOptionalStringIn(data, 'superAdminPhone', 0, 40);
+    }
+
+    // --- global/access_requests ---
+    function isValidAccessRequestsDoc(data) {
+      return data.keys().hasOnly(['requests']) &&
+             data.keys().hasAll(['requests']) &&
+             data.requests is list &&
+             data.requests.size() <= 2000;
+    }
+
+    function isValidNewAccessRequest(req) {
+      return isAuthenticated() &&
+             req is map &&
+             req.size() <= 20 &&
+             req.keys().hasOnly([
+               'reqId', 'role', 'email', 'authUid', 'name', 'phone',
+               'address', 'catalogId', 'shopInsta', 'status', 'createdAt'
+             ]) &&
+             ('reqId' in req) && validStringValue(req.reqId, 1, 80) &&
+             ('role' in req) && req.role in ['owner', 'master'] &&
+             ('status' in req) && req.status == 'pending' &&
+             ('authUid' in req) && req.authUid == request.auth.uid &&
+             validOptionalStringIn(req, 'email', 0, 160) &&
+             validOptionalStringIn(req, 'name', 1, 120) &&
+             validOptionalStringIn(req, 'phone', 0, 40) &&
+             validOptionalStringIn(req, 'address', 0, 240) &&
+             validOptionalStringIn(req, 'catalogId', 0, 120) &&
+             validOptionalStringIn(req, 'shopInsta', 0, 100) &&
+             validOptionalStringIn(req, 'createdAt', 0, 60);
+    }
+
+    // --- global/data_locations ---
+    function isValidDataLocations(data) {
+      return data.keys().hasOnly(['items']) &&
+             data.keys().hasAll(['items']) &&
+             data.items is map &&
+             data.items.size() <= 5000;
+    }
+
+    // --- global/client_favs_{uid} ---
+    function isValidClientFavs(data, favDocId) {
+      return data.keys().hasOnly(['uid', 'items', 'deleted', 'updatedAt']) &&
+             data.keys().hasAll(['uid', 'items', 'deleted', 'updatedAt']) &&
+             data.uid == request.auth.uid &&
+             favDocId == 'client_favs_' + data.uid &&
+             data.items is list && data.items.size() <= 200 &&
+             data.deleted is map && data.deleted.size() <= 200 &&
+             isNumber(data.updatedAt) && data.updatedAt > 0;
+    }
+
+    // --- global/site_views ---
+    function isValidSiteViewsShape(data) {
+      return data.keys().hasOnly([
+               'totalViews', 'totalUniqueVisitors', 'updatedAt',
+               'days', 'pages', 'sources', 'devices', 'tenants'
+             ]) &&
+             validOptionalStringIn(data, 'updatedAt', 0, 40) &&
+             (!('totalViews' in data) || (isNumber(data.totalViews) && data.totalViews >= 0)) &&
+             (!('totalUniqueVisitors' in data) || (isNumber(data.totalUniqueVisitors) && data.totalUniqueVisitors >= 0)) &&
+             (!('days' in data) || (data.days is map && data.days.size() <= 2000)) &&
+             (!('pages' in data) || (data.pages is map && data.pages.size() <= 50)) &&
+             (!('sources' in data) || (data.sources is map && data.sources.size() <= 50)) &&
+             (!('devices' in data) || (data.devices is map && data.devices.size() <= 20)) &&
+             (!('tenants' in data) || (data.tenants is map && data.tenants.size() <= 5000));
+    }
+
+    function isValidPublicSiteViewsIncrement() {
+      let curTotal = ('totalViews' in resource.data && isNumber(resource.data.totalViews)) ? resource.data.totalViews : 0;
+      let curUniq = ('totalUniqueVisitors' in resource.data && isNumber(resource.data.totalUniqueVisitors)) ? resource.data.totalUniqueVisitors : 0;
+      return isValidSiteViewsShape(request.resource.data) &&
+             ('totalViews' in request.resource.data) &&
+             request.resource.data.totalViews == curTotal + 1 &&
+             (
+               !('totalUniqueVisitors' in request.resource.data) ||
+               request.resource.data.totalUniqueVisitors == curUniq ||
+               request.resource.data.totalUniqueVisitors == curUniq + 1
+             );
+    }
+
+    // --- global/site_views_recent ---
+    function isValidSiteViewsRecent(data) {
+      return data.keys().hasOnly(['items', 'updatedAt']) &&
+             data.keys().hasAll(['items']) &&
+             data.items is list && data.items.size() <= 25 &&
+             validOptionalStringIn(data, 'updatedAt', 0, 40);
+    }
+
+    // --- tenants/{tenantId}/data/barber_bookings ---
+    function isValidBookingsDoc(data) {
+      return data.keys().hasOnly(['items', 'updatedAt']) &&
+             data.keys().hasAll(['items']) &&
+             data.items is list &&
+             data.items.size() <= 5000 &&
+             isValidUpdatedAt(data);
+    }
+
+    function isValidNewBookingEntry(b) {
+      return b is map &&
+             b.size() <= 40 &&
+             ('id' in b) && validStringValue(string(b.id), 1, 80) &&
+             ('date' in b) && validStringValue(b.date, 8, 20) &&
+             ('time' in b) && validStringValue(b.time, 4, 16) &&
+             validOptionalNumberIn(b, 'duration', 5, 720) &&
+             validOptionalNumberIn(b, 'price', 0, 100000000) &&
+             validOptionalStringIn(b, 'service', 0, 200) &&
+             validOptionalStringIn(b, 'serviceKey', 0, 100) &&
+             validOptionalStringIn(b, 'currency', 0, 12) &&
+             validOptionalStringIn(b, 'masterId', 0, 80) &&
+             validOptionalStringIn(b, 'masterName', 0, 120) &&
+             validOptionalStringIn(b, 'name', 0, 120) &&
+             validOptionalStringIn(b, 'phone', 0, 40) &&
+             validOptionalStringIn(b, 'comment', 0, 500) &&
+             validOptionalStringIn(b, 'timestamp', 0, 60) &&
+             validOptionalStringIn(b, 'authUid', 0, 128) &&
+             validOptionalStringIn(b, 'authType', 0, 32) &&
+             validOptionalStringIn(b, 'telegramUsername', 0, 80) &&
+             (
+               (('isBreak' in b) && b.isBreak == true && isAuthenticated()) ||
+               (
+                 (!('isBreak' in b) || b.isBreak == false) &&
+                 ('status' in b) && b.status in ['confirmed', 'pending_confirmation']
+               )
+             );
+    }
+
+    // --- tenants/{tenantId}/data/barber_settings ---
+    function isValidSettingsDoc(data) {
+      return data.keys().hasOnly(['items', 'updatedAt']) &&
+             data.keys().hasAll(['items']) &&
+             data.items is map &&
+             data.items.size() <= 150 &&
+             hasNoForbiddenSecrets(data.items) &&
+             validOptionalStringIn(data.items, 'shopName', 0, 160) &&
+             validOptionalStringIn(data.items, 'soloMasterName', 0, 120) &&
+             validOptionalStringIn(data.items, 'soloPin', 0, 16) &&
+             validOptionalStringIn(data.items, 'adminPin', 0, 16) &&
+             validOptionalStringIn(data.items, 'phone', 0, 40) &&
+             validOptionalStringIn(data.items, 'city', 0, 80) &&
+             validOptionalStringIn(data.items, 'address', 0, 300) &&
+             validOptionalStringIn(data.items, 'instagram', 0, 120) &&
+             validOptionalStringIn(data.items, 'sms_template', 0, 500) &&
+             validOptionalStringIn(data.items, 'solo_push_topic', 0, 120) &&
+             validOptionalStringIn(data.items, 'currency', 0, 12) &&
+             isValidUpdatedAt(data);
+    }
+
+    // --- tenants/{tenantId}/data/barber_{masters,services,products} ---
+    function isValidCatalogItemsDoc(data, maxItems) {
+      return data.keys().hasOnly(['items', 'updatedAt']) &&
+             data.keys().hasAll(['items']) &&
+             data.items is list &&
+             data.items.size() <= maxItems &&
+             isValidUpdatedAt(data);
+    }
+
+    // --- tenants/{tenantId}/data/barber_reviews ---
+    function isValidReviewsDoc(data) {
+      return data.keys().hasOnly(['items', 'updatedAt']) &&
+             data.keys().hasAll(['items']) &&
+             data.items is list &&
+             data.items.size() <= 2000 &&
+             isValidUpdatedAt(data);
+    }
+
+    function isValidReviewEntry(r) {
+      return r is map &&
+             r.size() <= 20 &&
+             ('id' in r) && validStringValue(string(r.id), 1, 80) &&
+             ('masterId' in r) && validStringValue(string(r.masterId), 1, 80) &&
+             ('rating' in r) && isNumber(r.rating) && r.rating >= 1 && r.rating <= 5 &&
+             validOptionalStringIn(r, 'masterName', 0, 120) &&
+             validOptionalStringIn(r, 'clientName', 0, 120) &&
+             validOptionalStringIn(r, 'authUid', 0, 128) &&
+             validOptionalStringIn(r, 'phoneSig', 0, 64) &&
+             validOptionalStringIn(r, 'verifiedBookingId', 0, 80) &&
+             (!('verifiedVisit' in r) || r.verifiedVisit is bool) &&
+             validOptionalStringIn(r, 'comment', 0, 1000) &&
+             validOptionalStringIn(r, 'date', 0, 40) &&
+             (!('authUid' in r) || r.authUid == '' || r.authUid == request.auth.uid);
+    }
+
+    // --- tenants/{tenantId}/data/last_push ---
+    function isValidLastPushDoc(data) {
+      return data.keys().hasOnly(['id', 'title', 'body', 'booking', 'timestamp']) &&
+             data.keys().hasAll(['id', 'title', 'body', 'booking', 'timestamp']) &&
+             validStringValue(string(data.id), 1, 80) &&
+             validStringValue(data.title, 0, 200) &&
+             validStringValue(data.body, 0, 1000) &&
+             data.booking is map && data.booking.size() <= 35 &&
+             isNumber(data.timestamp) && data.timestamp > 0;
+    }
+
+    // ===============================================================
+    // Global SaaS Documents (/global/*)
+    // ===============================================================
+
+    // Global tenant registry (public read for catalog ID resolution & _worker.js)
+    match /global/saas {
+      allow read: if true;
+      allow create: if isSuperAdmin() && isValidGlobalSaas(request.resource.data);
+      allow update: if isValidGlobalSaas(request.resource.data) && (
+        isSuperAdmin() ||
+        (
+          isAuthenticated() &&
+          ('tenants' in resource.data) &&
+          resource.data.tenants is list &&
+          request.resource.data.tenants.size() >= resource.data.tenants.size() &&
+          request.resource.data.tenants.size() <= resource.data.tenants.size() + 1 &&
+          (
+            request.resource.data.tenants.size() == resource.data.tenants.size() ||
+            isValidNewSelfTenant(request.resource.data.tenants[request.resource.data.tenants.size() - 1])
+          )
+        )
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // Global non-secret settings (superAdminPhone etc.; AI keys live in server KV)
+    match /global/settings {
+      allow read: if isAuthenticated();
+      allow create, update: if isSuperAdmin() && isValidGlobalSettings(request.resource.data);
+      allow delete: if isSuperAdmin();
+    }
+
+    // Partner access requests (PII & issued PINs — read restricted to super admin)
+    match /global/access_requests {
+      allow read: if isSuperAdmin();
+      allow create: if isValidAccessRequestsDoc(request.resource.data) && (
+        isSuperAdmin() ||
+        (
+          isAuthenticated() &&
+          request.resource.data.requests.size() == 1 &&
+          isValidNewAccessRequest(request.resource.data.requests[0])
+        )
+      );
+      allow update: if isValidAccessRequestsDoc(request.resource.data) && (
+        isSuperAdmin() ||
+        (
+          isAuthenticated() &&
+          ('requests' in resource.data) &&
+          resource.data.requests is list &&
+          request.resource.data.requests.size() == resource.data.requests.size() + 1 &&
+          isValidNewAccessRequest(request.resource.data.requests[0])
+        )
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // Public map pins for barbermap_kg.html
+    match /global/data_locations {
+      allow read: if true;
+      allow create: if isSuperAdmin() && isValidDataLocations(request.resource.data);
+      allow update: if isValidDataLocations(request.resource.data) && (
+        isSuperAdmin() ||
+        (
+          isAuthenticated() &&
+          ('items' in resource.data) &&
+          resource.data.items is map &&
+          request.resource.data.items.diff(resource.data.items).affectedKeys().size() <= 1
+        )
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // Aggregate page-view analytics (public atomic +1 increments; super admin read)
+    match /global/site_views {
+      allow read: if isSuperAdmin();
+      allow create: if (isSuperAdmin() && isValidSiteViewsShape(request.resource.data)) ||
+                       (
+                         isValidSiteViewsShape(request.resource.data) &&
+                         ('totalViews' in request.resource.data) &&
+                         request.resource.data.totalViews == 1 &&
+                         (!('totalUniqueVisitors' in request.resource.data) || request.resource.data.totalUniqueVisitors in [0, 1])
+                       );
+      allow update: if (isSuperAdmin() && isValidSiteViewsShape(request.resource.data)) ||
+                       isValidPublicSiteViewsIncrement();
+      allow delete: if isSuperAdmin();
+    }
+
+    // Recent visitor log (may contain emails / Telegram usernames — super admin only)
+    match /global/site_views_recent {
+      allow read, delete: if isSuperAdmin();
+      allow create, update: if isSuperAdmin() && isValidSiteViewsRecent(request.resource.data);
+    }
+
+    // Per-user client favorites synced across devices: /global/client_favs_{uid}
+    match /global/{favDocId} {
+      allow read: if isAuthenticated() &&
+                     favDocId.matches('^client_favs_.+$') &&
+                     favDocId == 'client_favs_' + request.auth.uid;
+      allow create: if isAuthenticated() &&
+                       favDocId.matches('^client_favs_.+$') &&
+                       favDocId == 'client_favs_' + request.auth.uid &&
+                       isValidClientFavs(request.resource.data, favDocId) &&
+                       uidUnchanged();
+      allow update: if isAuthenticated() &&
+                       favDocId.matches('^client_favs_.+$') &&
+                       favDocId == 'client_favs_' + request.auth.uid &&
+                       isValidClientFavs(request.resource.data, favDocId) &&
+                       uidNotModified() &&
+                       areImmutableFieldsUnchanged(['uid']);
+      allow delete: if isAuthenticated() &&
+                       favDocId.matches('^client_favs_.+$') &&
+                       favDocId == 'client_favs_' + request.auth.uid &&
+                       (resource == null || !('uid' in resource.data) || resource.data.uid == request.auth.uid);
+    }
+
+    // ===============================================================
+    // Per-Tenant Data Documents (/tenants/{tenantId}/data/{docType})
+    // ===============================================================
+
+    // Bookings (public slot availability read + booking/reschedule/cancel writes)
+    match /tenants/{tenantId}/data/barber_bookings {
+      allow read: if isValidTenantId(tenantId);
+      allow create: if isValidTenantId(tenantId) &&
+                       isValidBookingsDoc(request.resource.data) && (
+                         isSuperAdmin() ||
+                         request.resource.data.items.size() == 0 ||
+                         (
+                           request.resource.data.items.size() == 1 &&
+                           isValidNewBookingEntry(request.resource.data.items[0])
+                         )
+                       );
+      allow update: if isValidTenantId(tenantId) &&
+                       isValidBookingsDoc(request.resource.data) && (
+                         isSuperAdmin() ||
+                         (
+                           ('items' in resource.data) &&
+                           resource.data.items is list &&
+                           (
+                             // Unauthenticated public booking/cancel/reschedule: never delete items
+                             (
+                               request.resource.data.items.size() >= resource.data.items.size() &&
+                               request.resource.data.items.size() <= resource.data.items.size() + 1
+                             ) ||
+                             // Authenticated partner: allow deleting at most 1 entry (cancel/remove break)
+                             (
+                               isAuthenticated() &&
+                               request.resource.data.items.size() == resource.data.items.size() - 1
+                             )
+                           ) &&
+                           (
+                             request.resource.data.items.size() <= resource.data.items.size() ||
+                             isValidNewBookingEntry(request.resource.data.items[request.resource.data.items.size() - 1])
+                           )
+                         )
+                       );
+      allow delete: if isSuperAdmin() && isValidTenantId(tenantId);
+    }
+
+    // Tenant settings (public read for booking page; secrets strictly forbidden)
+    match /tenants/{tenantId}/data/barber_settings {
+      allow read: if isValidTenantId(tenantId);
+      allow create, update: if isValidTenantId(tenantId) &&
+                               isValidSettingsDoc(request.resource.data) &&
+                               (isSuperAdmin() || isAuthenticated());
+      allow delete: if isSuperAdmin() && isValidTenantId(tenantId);
+    }
+
+    // Public catalogs: masters, services, products
+    match /tenants/{tenantId}/data/barber_masters {
+      allow read: if isValidTenantId(tenantId);
+      allow create, update: if isValidTenantId(tenantId) &&
+                               isValidCatalogItemsDoc(request.resource.data, 200) &&
+                               (isSuperAdmin() || isAuthenticated());
+      allow delete: if isSuperAdmin() && isValidTenantId(tenantId);
+    }
+
+    match /tenants/{tenantId}/data/barber_services {
+      allow read: if isValidTenantId(tenantId);
+      allow create, update: if isValidTenantId(tenantId) &&
+                               isValidCatalogItemsDoc(request.resource.data, 300) &&
+                               (isSuperAdmin() || isAuthenticated());
+      allow delete: if isSuperAdmin() && isValidTenantId(tenantId);
+    }
+
+    match /tenants/{tenantId}/data/barber_products {
+      allow read: if isValidTenantId(tenantId);
+      allow create, update: if isValidTenantId(tenantId) &&
+                               isValidCatalogItemsDoc(request.resource.data, 500) &&
+                               (isSuperAdmin() || isAuthenticated());
+      allow delete: if isSuperAdmin() && isValidTenantId(tenantId);
+    }
+
+    // Client reviews (public read; authenticated users can append 1 valid review)
+    match /tenants/{tenantId}/data/barber_reviews {
+      allow read: if isValidTenantId(tenantId);
+      allow create: if isValidTenantId(tenantId) &&
+                       isValidReviewsDoc(request.resource.data) && (
+                         isSuperAdmin() ||
+                         (
+                           isAuthenticated() &&
+                           request.resource.data.items.size() == 1 &&
+                           isValidReviewEntry(request.resource.data.items[0])
+                         )
+                       );
+      allow update: if isValidTenantId(tenantId) &&
+                       isValidReviewsDoc(request.resource.data) && (
+                         isSuperAdmin() ||
+                         (
+                           isAuthenticated() &&
+                           ('items' in resource.data) &&
+                           resource.data.items is list &&
+                           request.resource.data.items.size() >= resource.data.items.size() &&
+                           request.resource.data.items.size() <= resource.data.items.size() + 1 &&
+                           (
+                             request.resource.data.items.size() == resource.data.items.size() ||
+                             isValidReviewEntry(request.resource.data.items[request.resource.data.items.size() - 1])
+                           )
+                         )
+                       );
+      allow delete: if isSuperAdmin() && isValidTenantId(tenantId);
+    }
+
+    // Real-time push event triggered by booking/cancellation (read requires auth)
+    match /tenants/{tenantId}/data/last_push {
+      allow read: if isValidTenantId(tenantId) && isAuthenticated();
+      allow create, update: if isValidTenantId(tenantId) &&
+                               isValidLastPushDoc(request.resource.data);
+      allow delete: if isSuperAdmin() && isValidTenantId(tenantId);
+    }
+
+    // ===============================================================
+    // Default Deny Everything Else
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

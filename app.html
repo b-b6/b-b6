@@ -36,7 +36,7 @@
         gtag('js', new Date());
         gtag('config', 'G-ZW0TBKREBH');
     </script>
-    <script src="assets/db.js?v=25"></script>
+    <script src="assets/db.js?v=26"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
@@ -1492,7 +1492,7 @@
                                 <div class="hero-photo-overlay">
                                     <div class="hero-photo-top-row">
                                         <span class="hero-glass-pill"><span class="hero-glass-star">★</span> 4.9 · Top Barbers</span>
-                                        <span class="hero-glass-pill" style="background:rgba(22,163,74,0.82); border-color:rgba(255,255,255,0.22);">Онлайн 24/7</span>
+                                        <span class="hero-glass-pill" style="background:rgba(22,163,74,0.82); border-color:rgba(255,255,255,0.22);" data-i18n="pill_online_247">Онлайн 24/7</span>
                                     </div>
                                     <div class="hero-photo-caption">
                                         <div>
@@ -1504,8 +1504,8 @@
                             </div>
                             <div class="preview-card">
                                 <div class="preview-top" style="margin-bottom:10px;">
-                                    <div style="font-size:13px; font-weight:800; color:var(--navy);">Ближайшие свободные окна сегодня</div>
-                                    <span class="preview-badge-open">Свободно</span>
+                                    <div style="font-size:13px; font-weight:800; color:var(--navy);" data-i18n="preview_free_today">Ближайшие свободные окна сегодня</div>
+                                    <span class="preview-badge-open" data-i18n="preview_free_badge">Свободно</span>
                                 </div>
                                 <div class="preview-slots">
                                     <div class="preview-slot">11:00</div>
@@ -1529,8 +1529,8 @@
                         <div class="hero-visual-stack" aria-hidden="true">
                             <div class="preview-card">
                                 <div class="preview-top" style="margin-bottom:10px;">
-                                    <div style="font-size:13.5px; font-weight:800; color:var(--navy);">Расписание на сегодня</div>
-                                    <span class="preview-badge-open">+3 записи онлайн</span>
+                                    <div style="font-size:13.5px; font-weight:800; color:var(--navy);" data-i18n="preview_sched_today">Расписание на сегодня</div>
+                                    <span class="preview-badge-open" data-i18n="preview_3_online">+3 записи онлайн</span>
                                 </div>
                                 <div class="preview-timeline-row busy">
                                     <span><b>11:00</b> · Азамат — Стрижка + борода</span>
@@ -2102,7 +2102,9 @@
                 req_ig_btn: "Написать в Instagram @tu1anow",
                 req_wa_btn: "💬 Или отправить запрос в WhatsApp",
                 req_err_msg: "Укажите название и ваш номер телефона",
-                gps_toast: "📍 Запрос разрешения на геолокацию (GPS)..."
+                gps_toast: "📍 Запрос разрешения на геолокацию (GPS)...",
+                pill_online_247: "Онлайн 24/7", preview_free_today: "Ближайшие свободные окна сегодня", preview_free_badge: "Свободно",
+                preview_sched_today: "Расписание на сегодня", preview_3_online: "+3 записи онлайн"
             },
             kg: {
                 tab_client: "Кардар",
@@ -2168,7 +2170,9 @@
                 req_ig_btn: "Instagram @tu1anow баракчасына жазуу",
                 req_wa_btn: "💬 Же WhatsApp аркылуу жиберүү",
                 req_err_msg: "Аталышын жана телефон номериңизди жазыңыз",
-                gps_toast: "📍 Геолокация (GPS) суралууда..."
+                gps_toast: "📍 Геолокация (GPS) суралууда...",
+                pill_online_247: "Онлайн 24/7", preview_free_today: "Бүгүнкү бош убакыттар", preview_free_badge: "Бош",
+                preview_sched_today: "Бүгүнкү график", preview_3_online: "+3 онлайн жазуу"
             },
             uz: {
                 tab_client: "Mijoz",
@@ -2234,7 +2238,9 @@
                 req_ig_btn: "Instagram @tu1anow ga yozish",
                 req_wa_btn: "💬 Yoki WhatsApp orqali yuborish",
                 req_err_msg: "Salon nomi va telefon raqamingizni kiriting",
-                gps_toast: "📍 Geolokatsiya (GPS) so'ralmoqda..."
+                gps_toast: "📍 Geolokatsiya (GPS) so'ralmoqda...",
+                pill_online_247: "Onlayn 24/7", preview_free_today: "Bugungi bo'sh vaqtlar", preview_free_badge: "Bo'sh",
+                preview_sched_today: "Bugungi jadval", preview_3_online: "+3 onlayn yozuv"
             },
             kz: {
                 tab_client: "Клиент",
@@ -2300,7 +2306,9 @@
                 req_ig_btn: "Instagram @tu1anow парақшасына жазу",
                 req_wa_btn: "💬 Немесе WhatsApp арқылы жіберу",
                 req_err_msg: "Атауын және телефон нөміріңізді көрсетіңіз",
-                gps_toast: "📍 Геолокация (GPS) сұралуда..."
+                gps_toast: "📍 Геолокация (GPS) сұралуда...",
+                pill_online_247: "Онлайн 24/7", preview_free_today: "Бүгінгі бос уақыттар", preview_free_badge: "Бос",
+                preview_sched_today: "Бүгінгі кесте", preview_3_online: "+3 онлайн жазылу"
             },
             en: {
                 tab_client: "Client",
@@ -2366,7 +2374,9 @@
                 req_ig_btn: "Message on Instagram @tu1anow",
                 req_wa_btn: "💬 Or send request via WhatsApp",
                 req_err_msg: "Please enter your name and phone number",
-                gps_toast: "📍 Requesting GPS location..."
+                gps_toast: "📍 Requesting GPS location...",
+                pill_online_247: "Online 24/7", preview_free_today: "Next open slots today", preview_free_badge: "Open",
+                preview_sched_today: "Today's schedule", preview_3_online: "+3 online bookings"
             }
         };
 

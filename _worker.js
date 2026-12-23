@@ -10,6 +10,31 @@ const TENANT_ID_RE = /^[a-zA-Z0-9_-]{1,64}$/;
 const SUPER_ADMIN_EMAILS = new Set(['neymff007@gmail.com']);
 const GOOGLE_JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 const ALLOWED_ORIGIN_RE = /^(https:\/\/([a-z0-9-]+\.)?barbermap-com\.pages\.dev|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/i;
+const NOTIFY_RATE_LIMIT = new Map();
+const NOTIFY_WINDOW_MS = 60000;
+const NOTIFY_MAX_PER_WINDOW = 8;
+
+function checkNotifyRateLimit(ip, tenantId) {
+    const now = Date.now();
+    const key = `${ip}|${tenantId}`;
+    let hits = NOTIFY_RATE_LIMIT.get(key);
+    if (!Array.isArray(hits)) hits = [];
+    hits = hits.filter(ts => now - ts < NOTIFY_WINDOW_MS);
+    if (hits.length >= NOTIFY_MAX_PER_WINDOW) {
+        NOTIFY_RATE_LIMIT.set(key, hits);
+        return false;
+    }
+    hits.push(now);
+    NOTIFY_RATE_LIMIT.set(key, hits);
+    if (NOTIFY_RATE_LIMIT.size > 500) {
+        for (const [k, arr] of NOTIFY_RATE_LIMIT.entries()) {
+            const fresh = arr.filter(ts => now - ts < NOTIFY_WINDOW_MS);
+            if (!fresh.length) NOTIFY_RATE_LIMIT.delete(k);
+            else NOTIFY_RATE_LIMIT.set(k, fresh);
+        }
+    }
+    return true;
+}
 
 function getCorsHeaders(request) {
     const origin = request.headers.get('Origin') || '';
@@ -298,12 +323,23 @@ async function handleApi(request, env) {
 
     // 2. Public booking notification (reads secrets server-side; never returns them)
     if (path === '/api/notify/booking' && request.method === 'POST') {
+        const origin = request.headers.get('Origin') || '';
+        if (origin && !ALLOWED_ORIGIN_RE.test(origin)) {
+            return jsonResponse(request, { ok: false, error: 'Forbidden origin' }, 403);
+        }
         const body = await readJsonBody(request);
         if (!body || !TENANT_ID_RE.test(String(body.tenantId || ''))) {
             return jsonResponse(request, { ok: false, error: 'Invalid tenantId' }, 400);
         }
         const tenantId = String(body.tenantId);
         const entry = (body.entry && typeof body.entry === 'object') ? body.entry : {};
+        if (!clampStr(entry.name || '', 80) || !clampStr(entry.date || '', 20) || !clampStr(entry.time || '', 15)) {
+            return jsonResponse(request, { ok: false, error: 'Missing required booking fields' }, 400);
+        }
+        const clientIp = request.headers.get('CF-Connecting-IP') || 'unknown';
+        if (!checkNotifyRateLimit(clientIp, tenantId)) {
+            return jsonResponse(request, { ok: false, error: 'Too many notifications, try again shortly' }, 429);
+        }
         const isCancelled = Boolean(body.isCancelled || entry.status === 'cancelled');
         const secrets = await getTenantSecrets(env, tenantId);
 

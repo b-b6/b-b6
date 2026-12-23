@@ -1330,7 +1330,8 @@
             const el = document.getElementById(containerId);
             if (!el) return;
             if (!Array.isArray(entries) || entries.length === 0) {
-                el.innerHTML = `<div class="sa-an-sub">${emptyText || 'Пока нет данных'}</div>`;
+                const escEmpty = window.escapeHTML ? window.escapeHTML(String(emptyText || 'Пока нет данных')) : String(emptyText || 'Пока нет данных');
+                el.innerHTML = `<div class="sa-an-sub">${escEmpty}</div>`;
                 return;
             }
             const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');

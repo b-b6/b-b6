@@ -593,9 +593,10 @@ function renderSoloUpcomingBanner(dateStr, bookingsOnDate) {
             const doneTag = b.status === 'completed' ? '✓ ' : '';
             return `<span style="display:inline-flex; align-items:center; gap:4px; background:#fff; border:1px solid var(--burgundy-line); color:var(--navy); padding:4px 9px; border-radius:8px; font-size:11.5px; font-weight:700;">${doneTag}<b>${cTime}</b> · ${cName} (${cSrv})</span>`;
         }).join('');
+        const trB = (k, fb) => (window.barberTr ? window.barberTr(k, fb) : fb);
         bannerEl.style.display = 'block';
         bannerEl.innerHTML = `<div style="background:var(--burgundy-soft); border:1px solid var(--burgundy-line); border-radius:14px; padding:11px 13px;">
-            <div style="font-size:12px; font-weight:800; color:var(--burgundy); margin-bottom:7px; display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Записи на ${esc(dateStr)} (${clientBookingsOnDate.length}):</div>
+            <div style="font-size:12px; font-weight:800; color:var(--burgundy); margin-bottom:7px; display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ${esc(trB('bookings_on_date', 'Записи на'))} ${esc(dateStr)} (${clientBookingsOnDate.length}):</div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">${badges}</div>
         </div>`;
         return;
@@ -607,10 +608,11 @@ function renderSoloUpcomingBanner(dateStr, bookingsOnDate) {
 
     if (futureBookings.length > 0) {
         const nextB = futureBookings[0];
+        const trB = (k, fb) => (window.barberTr ? window.barberTr(k, fb) : fb);
         bannerEl.style.display = 'block';
         bannerEl.innerHTML = `<div style="background:var(--navy-soft); border:1px solid var(--navy-line); border-radius:14px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <div style="font-size:12px; color:var(--navy); font-weight:700; display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>На ${esc(dateStr)} записей нет. Ближайшая: <b>${esc(nextB.date)} в ${esc(nextB.time || '')}</b> (${esc(nextB.name || 'Клиент')})</span></div>
-            <button type="button" class="btn-outline" style="padding:5px 10px; font-size:11.5px;" onclick="jumpToNotifBooking('${esc(nextB.date)}')">Открыть →</button>
+            <div style="font-size:12px; color:var(--navy); font-weight:700; display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>${esc(trB('empty_day_on', 'На'))} ${esc(dateStr)} ${esc(trB('empty_day_none', 'записей нет. Ближайшая:'))} <b>${esc(nextB.date)} ${esc(trB('word_at', 'в'))} ${esc(nextB.time || '')}</b> (${esc(nextB.name || trB('word_client', 'Клиент'))})</span></div>
+            <button type="button" class="btn-outline" style="padding:5px 10px; font-size:11.5px;" onclick="jumpToNotifBooking('${esc(nextB.date)}')">${esc(trB('btn_open_day', 'Открыть →'))}</button>
         </div>`;
         return;
     }
@@ -778,6 +780,7 @@ window.renderSoloSchedule = function () {
         return { b, startM, endM: startM + durM, durM };
     });
 
+    const trB = (k, fb) => (window.barberTr ? window.barberTr(k, fb) : fb);
     container.innerHTML = sortedTimes.map((timeStr, idx) => {
         const booking = bookings.find(b => b.time === timeStr);
         if (booking) {
@@ -786,17 +789,17 @@ window.renderSoloSchedule = function () {
                     <div class="slot-row" style="background:rgba(255,251,235,0.88); border:1px dashed #f59e0b; padding:10px 14px; border-radius:14px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between;">
                         <div class="slot-time" style="color:#b45309; font-weight:800; font-size:15px;">${esc(timeStr)}</div>
                         <div class="slot-info" style="display:flex; align-items:center; gap:8px;">
-                            <span style="font-size:13px; font-weight:700; color:#b45309; display:inline-flex; align-items:center; gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg> Перерыв / Обед</span>
-                            <span style="font-size:11px; color:#d97706; background:#fef3c7; border:1px solid #fde68a; padding:2px 7px; border-radius:6px; font-weight:600;">Онлайн закрыто</span>
+                            <span style="font-size:13px; font-weight:700; color:#b45309; display:inline-flex; align-items:center; gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg> ${esc(trB('break_lbl', 'Перерыв / Обед'))}</span>
+                            <span style="font-size:11px; color:#d97706; background:#fef3c7; border:1px solid #fde68a; padding:2px 7px; border-radius:6px; font-weight:600;">${esc(trB('break_closed', 'Онлайн закрыто'))}</span>
                         </div>
                         <div class="slot-actions">
-                            <button class="btn-outline" style="padding:6px 11px; font-size:11.5px; border-color:#f59e0b; color:#b45309; background:#fff;" onclick="toggleSoloBreak('${esc(timeStr)}')">Снять</button>
+                            <button class="btn-outline" style="padding:6px 11px; font-size:11.5px; border-color:#f59e0b; color:#b45309; background:#fff;" onclick="toggleSoloBreak('${esc(timeStr)}')">${esc(trB('btn_remove_break', 'Снять'))}</button>
                         </div>
                     </div>
                 `;
             }
             const isDone = booking.status === 'completed';
-            const clientName = esc(booking.name || booking.clientName || 'Клиент');
+            const clientName = esc(booking.name || booking.clientName || trB('word_client', 'Клиент'));
             const clientPhone = esc(booking.phone || booking.clientPhone || '—');
             const serviceName = esc(booking.service || booking.serviceName || 'Стрижка');
             const cleanPhone = (window.BarberMobileBridge && window.BarberMobileBridge.normalizeWhatsAppPhone)
@@ -805,7 +808,8 @@ window.renderSoloSchedule = function () {
             const masterCutRaw = (Number(booking.price) || 0) * (pct / 100);
             const masterCut = (booking.currency === 'USD') ? Math.round(masterCutRaw * 100) / 100 : Math.round(masterCutRaw);
             const bDur = (BL && BL.getBookingDuration) ? BL.getBookingDuration(booking, soloServicesCache) : (Number(booking.duration) || 45);
-            const durTag = bDur > 30 ? `<span style="font-size:11px; color:var(--text-muted); margin-left:6px;">(${bDur} мин)</span>` : '';
+            const durTag = bDur > 30 ? `<span style="font-size:11px; color:var(--text-muted); margin-left:6px;">(${bDur} ${esc(trB('word_min', 'мин'))})</span>` : '';
+            const payLblMap = { cash: trB('pay_cash', 'нал'), transfer: trB('pay_transfer', 'перевод'), card: trB('pay_card', 'карта') };
             return `
                 <div class="slot-row ${isDone ? 'completed' : 'booked'}">
                     <div class="slot-time">${esc(timeStr)}</div>
@@ -821,10 +825,10 @@ window.renderSoloSchedule = function () {
                         </div>
                     </div>
                     <div class="slot-actions">
-                        ${!isDone ? `<button class="btn-gold" style="padding: 6px 10px; font-size: 11.5px;" onclick="openSoloPayModal('${esc(booking.id)}')" title="Отметить выполненным">Готово</button>` : `<span style="color: var(--green); font-size: 12px; font-weight: 800;">Оплачено${booking.paymentMethod ? ' · ' + ({ cash: 'нал', transfer: 'перевод', card: 'карта' }[booking.paymentMethod] || '') : ''}</span>`}
-                        ${cleanPhone ? `<button type="button" class="btn-outline" style="padding: 6px 9px; border-color:rgba(22,163,74,0.4); color:#15803d; font-weight:800; display:inline-flex; align-items:center; gap:4px;" onclick="openSoloBookingWhatsApp('${esc(booking.id)}')" title="Отправить талон клиенту в WhatsApp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WA</button>` : ''}
-                        <button type="button" class="btn-outline" style="padding: 6px 8px; display:inline-flex; align-items:center;" onclick="copySoloBookingTicket('${esc(booking.id)}')" title="Скопировать текст талона"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
-                        <button type="button" class="btn-outline" style="padding: 6px 8px; color: #ef4444; display:inline-flex; align-items:center;" onclick="cancelSoloBooking('${esc(booking.id)}')" title="Отменить запись"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                        ${!isDone ? `<button class="btn-gold" style="padding: 6px 10px; font-size: 11.5px;" onclick="openSoloPayModal('${esc(booking.id)}')" title="${esc(trB('btn_done', 'Готово'))}">${esc(trB('btn_done', 'Готово'))}</button>` : `<span style="color: var(--green); font-size: 12px; font-weight: 800;">${esc(trB('lbl_paid', 'Оплачено'))}${booking.paymentMethod && payLblMap[booking.paymentMethod] ? ' · ' + esc(payLblMap[booking.paymentMethod]) : ''}</span>`}
+                        ${cleanPhone ? `<button type="button" class="btn-outline" style="padding: 6px 9px; border-color:rgba(22,163,74,0.4); color:#15803d; font-weight:800; display:inline-flex; align-items:center; gap:4px;" onclick="openSoloBookingWhatsApp('${esc(booking.id)}')" title="WhatsApp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WA</button>` : ''}
+                        <button type="button" class="btn-outline" style="padding: 6px 8px; display:inline-flex; align-items:center;" onclick="copySoloBookingTicket('${esc(booking.id)}')" title="${esc(trB('btn_copy_link', 'Копировать'))}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+                        <button type="button" class="btn-outline" style="padding: 6px 8px; color: #ef4444; display:inline-flex; align-items:center;" onclick="cancelSoloBooking('${esc(booking.id)}')" title="${esc(trB('btn_cancel', 'Отменить'))}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                     </div>
                 </div>
             `;
@@ -833,17 +837,17 @@ window.renderSoloSchedule = function () {
         const slotM = slotOffsets[idx] !== undefined ? slotOffsets[idx] : parseMinutes(timeStr);
         const ongoing = activeDayBookings.find(item => item.b.time !== timeStr && item.startM < slotM + 30 && item.endM > slotM);
         if (ongoing) {
-            const oClient = esc(ongoing.b.name || ongoing.b.clientName || (ongoing.b.isBreak ? 'Перерыв' : 'Клиент'));
+            const oClient = esc(ongoing.b.name || ongoing.b.clientName || (ongoing.b.isBreak ? trB('break_short', 'Перерыв') : trB('word_client', 'Клиент')));
             const oUntil = fmtMinsToHHMM(ongoing.endM);
             return `
                 <div class="slot-row booked" style="opacity:0.75; background:rgba(248,250,252,0.85);">
                     <div class="slot-time" style="color:var(--text-muted);">${esc(timeStr)}</div>
                     <div class="slot-info" style="display:flex; align-items:center; gap:7px;">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        <span style="font-size:12.5px; color:var(--text-muted); font-weight:700;">Занято до ${esc(oUntil)} (${oClient})</span>
+                        <span style="font-size:12.5px; color:var(--text-muted); font-weight:700;">${esc(trB('busy_until', 'Занято до'))} ${esc(oUntil)} (${oClient})</span>
                     </div>
                     <div class="slot-actions">
-                        <span style="font-size:11px; color:var(--text-muted); font-weight:600;">Занято</span>
+                        <span style="font-size:11px; color:var(--text-muted); font-weight:600;">${esc(trB('lbl_busy', 'Занято'))}</span>
                     </div>
                 </div>
             `;
@@ -853,11 +857,11 @@ window.renderSoloSchedule = function () {
             <div class="slot-row free">
                 <div class="slot-time" style="color: var(--text-muted);">${esc(timeStr)}</div>
                 <div class="slot-info" style="display: flex; align-items: center;">
-                    <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">Свободное окно</span>
+                    <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">${esc(trB('free_slot', 'Свободное окно'))}</span>
                 </div>
                 <div class="slot-actions" style="display:flex; gap:6px;">
-                    <button class="btn-outline" onclick="openAddBookingModal('${esc(timeStr)}')">+ Записать</button>
-                    <button class="btn-outline" style="color:#b45309; border-color:rgba(217,119,6,0.32); padding:6px 8px; display:inline-flex; align-items:center;" onclick="toggleSoloBreak('${esc(timeStr)}')" title="Поставить перерыв / Обед"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></button>
+                    <button class="btn-outline" onclick="openAddBookingModal('${esc(timeStr)}')">${esc(trB('btn_book_slot', '+ Записать'))}</button>
+                    <button class="btn-outline" style="color:#b45309; border-color:rgba(217,119,6,0.32); padding:6px 8px; display:inline-flex; align-items:center;" onclick="toggleSoloBreak('${esc(timeStr)}')" title="${esc(trB('break_lbl', 'Перерыв / Обед'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></button>
                 </div>
             </div>
         `;
@@ -956,7 +960,9 @@ function renderSoloPortfolioEditor() {
     const list = (soloSettingsCache && Array.isArray(soloSettingsCache.portfolio)) ? soloSettingsCache.portfolio : [];
     if (cnt) cnt.textContent = `${list.length} / ${PORTFOLIO_MAX}`;
     if (!list.length) {
-        grid.innerHTML = '<div class="portfolio-empty">Добавьте фото своих работ — клиенты выбирают глазами</div>';
+        const empTxt = window.barberTr ? window.barberTr('portfolio_empty', 'Добавьте фото своих работ — клиенты выбирают глазами') : 'Добавьте фото своих работ — клиенты выбирают глазами';
+        const escEmp = window.escapeHTML ? window.escapeHTML(empTxt) : empTxt;
+        grid.innerHTML = `<div class="portfolio-empty">${escEmp}</div>`;
         return;
     }
     const esc = (s) => window.escapeHTML ? window.escapeHTML(String(s || '')) : String(s || '');
@@ -2142,11 +2148,28 @@ window.connectSoloTelegramStep1 = async function () {
             if (msgEl) msgEl.textContent = '⚠️ Не удалось получить имя бота. Войдите через Google/Email или укажите токен своего бота ниже.';
             return;
         }
-        const botUsername = data.username;
+        const botUsername = String(data.username || '').trim();
+        if (!/^[a-zA-Z0-9_]{3,64}$/.test(botUsername)) {
+            if (msgEl) msgEl.textContent = '⚠️ Получено некорректное имя Telegram-бота.';
+            return;
+        }
         const deepLink = `https://t.me/${botUsername}?start=${encodeURIComponent(soloPendingTgBindCode)}`;
-        window.open(deepLink, '_blank');
+        window.open(deepLink, '_blank', 'noopener,noreferrer');
         if (msgEl) {
-            msgEl.innerHTML = `1️⃣ Откройте <a href="${deepLink}" target="_blank" rel="noopener" style="color:var(--burgundy); font-weight:800;">@${botUsername}</a>, нажмите <b>START</b>, затем нажмите кнопку «2. Привязать мой чат».`;
+            msgEl.textContent = '';
+            msgEl.appendChild(document.createTextNode('1️⃣ Откройте '));
+            const a = document.createElement('a');
+            a.href = deepLink;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.style.cssText = 'color:var(--burgundy); font-weight:800;';
+            a.textContent = '@' + botUsername;
+            msgEl.appendChild(a);
+            msgEl.appendChild(document.createTextNode(', нажмите '));
+            const b = document.createElement('b');
+            b.textContent = 'START';
+            msgEl.appendChild(b);
+            msgEl.appendChild(document.createTextNode(', затем нажмите кнопку «2. Привязать мой чат».'));
         }
     } catch (e) {
         if (msgEl) msgEl.textContent = '⚠️ Ошибка сети при обращении к серверу Telegram.';

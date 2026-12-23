@@ -26,7 +26,7 @@
         gtag('config', 'G-ZW0TBKREBH');
     </script>
     <!-- Import DB Layer & Mobile Bridge (2.1MB country catalogs deferred!) -->
-    <script src="assets/db.js?v=25"></script>
+    <script src="assets/db.js?v=26"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
@@ -102,17 +102,17 @@
             <div style="width:54px;height:54px;border-radius:16px;background:linear-gradient(180deg,#ffffff 0%,#f8f6f0 100%);border:1px solid rgba(15,23,42,0.08);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),0 6px 16px rgba(15,23,42,0.08);display:flex;align-items:center;justify-content:center;padding:6px;margin:0 auto 12px;">
                 <img src="assets/brand-logo.png" alt="BarberMap" style="width:100%;height:100%;object-fit:contain;">
             </div>
-            <h3 style="margin-bottom:4px; color:var(--text-main);">Кабинет салона</h3>
-            <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:16px;">Войдите, чтобы управлять записями</p>
+            <h3 style="margin-bottom:4px; color:var(--text-main);" data-i18n="auth_title">Кабинет салона</h3>
+            <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:16px;" data-i18n="auth_subtitle">Войдите, чтобы управлять записями</p>
 
             <button type="button" id="admin-google-login-btn" onclick="checkAdminGoogleLogin()" style="width:100%; height:44px; border-radius:12px; border:1px solid #dce4f0; background:#ffffff; color:#0f172a; font-family:inherit; font-size:0.88rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:9px; margin-bottom:12px;">
                 <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                <span>Войти через Google</span>
+                <span data-i18n="btn_google">Войти через Google</span>
             </button>
 
             <div style="display:flex; align-items:center; gap:10px; margin:12px 0; color:#94a3b8; font-size:0.78rem; font-weight:600;">
                 <span style="flex:1; height:1px; background:#e5eaf2;"></span>
-                <span>или</span>
+                <span data-i18n="or_word">или</span>
                 <span style="flex:1; height:1px; background:#e5eaf2;"></span>
             </div>
 
@@ -123,21 +123,21 @@
 
             <div id="admin-email-pane">
                 <input type="email" id="admin-email-login-input" class="form-control" placeholder="salon@gmail.com" autocomplete="email" style="margin-bottom:10px;">
-                <input type="password" id="admin-pass-login-input" class="form-control" placeholder="Пароль" autocomplete="current-password" onkeydown="if(event.key==='Enter')checkAdminEmailLogin()" style="margin-bottom:12px;">
-                <button type="button" id="admin-email-login-btn" class="btn" style="width:100%" onclick="checkAdminEmailLogin()">Войти →</button>
+                <input type="password" id="admin-pass-login-input" class="form-control" data-i18n-placeholder="ph_password" placeholder="Пароль" autocomplete="current-password" onkeydown="if(event.key==='Enter')checkAdminEmailLogin()" style="margin-bottom:12px;">
+                <button type="button" id="admin-email-login-btn" class="btn" style="width:100%" onclick="checkAdminEmailLogin()" data-i18n="btn_enter">Войти →</button>
             </div>
 
             <div id="admin-pin-pane" style="display:none;">
                 <input type="text" id="email-input" class="form-control" inputmode="numeric" pattern="[0-9]*" placeholder="Цифровой ID (напр. 1001)" oninput="this.value=this.value.replace(/\D/g,'')" style="margin-bottom:10px;">
                 <input type="password" id="pin-input" class="form-control" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="4-значный PIN" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" onkeydown="if(event.key==='Enter')checkPin()" style="margin-bottom:12px;">
-                <button type="button" class="btn" style="width:100%" onclick="checkPin()">Войти →</button>
+                <button type="button" class="btn" style="width:100%" onclick="checkPin()" data-i18n="btn_enter">Войти →</button>
             </div>
 
-            <p id="pin-error" style="color:var(--danger); margin-top:12px; display:none; font-size:0.85rem; font-weight:600;">Доступ запрещён: проверьте данные</p>
+            <p id="pin-error" style="color:var(--danger); margin-top:12px; display:none; font-size:0.85rem; font-weight:600;" data-i18n="auth_error">Доступ запрещён: проверьте данные</p>
             <div style="display:flex; align-items:center; justify-content:center; gap:14px; margin-top:15px; font-size:0.82rem; font-weight:700;">
-                <a href="app.html?switch_role=1" style="color:var(--text-muted); text-decoration:none;">← В меню</a>
+                <a href="app.html?switch_role=1" style="color:var(--text-muted); text-decoration:none;" data-i18n="back_menu">← В меню</a>
                 <span style="color:#cbd5e1;">·</span>
-                <a href="app.html?request_access=owner" style="color:var(--accent); text-decoration:none;">Создать кабинет</a>
+                <a href="app.html?request_access=owner" style="color:var(--accent); text-decoration:none;" data-i18n="btn_create_cabinet">Создать кабинет</a>
             </div>
         </div>
     </div>
@@ -160,12 +160,12 @@
 
             <div class="glisse-sb-search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-                <input type="search" id="glisse-sb-search" placeholder="Поиск" oninput="filterGlisseSidebar(this.value)" aria-label="Поиск по разделам">
+                <input type="search" id="glisse-sb-search" data-i18n-placeholder="sb_search_ph" placeholder="Поиск" oninput="filterGlisseSidebar(this.value)" aria-label="Поиск по разделам">
             </div>
 
             <nav class="glisse-sb-nav" aria-label="Разделы салона">
                 <div class="glisse-sb-group">
-                    <div class="glisse-sb-group-label">Основное</div>
+                    <div class="glisse-sb-group-label" data-i18n="sb_grp_main">Основное</div>
                     <button type="button" class="glisse-sb-item active" data-sb-tab="bookings" onclick="switchAdminTab('bookings', this)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                         <span data-i18n="tab_bookings">Записи</span>
@@ -185,7 +185,7 @@
                 </div>
 
                 <div class="glisse-sb-group">
-                    <div class="glisse-sb-group-label">Услуги и склад</div>
+                    <div class="glisse-sb-group-label" data-i18n="sb_grp_catalog">Услуги и склад</div>
                     <button type="button" class="glisse-sb-item" data-sb-tab="services" onclick="switchAdminTab('services', this)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                         <span data-i18n="tab_services">Услуги</span>
@@ -201,7 +201,7 @@
                 </div>
 
                 <div class="glisse-sb-group">
-                    <div class="glisse-sb-group-label">Бизнес</div>
+                    <div class="glisse-sb-group-label" data-i18n="sb_grp_biz">Бизнес</div>
                     <button type="button" class="glisse-sb-item" data-sb-tab="coworking" onclick="switchAdminTab('coworking', this)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>
                         <span data-i18n="tab_coworking">Коворкинг</span>
@@ -216,8 +216,8 @@
             <div class="glisse-sb-footer">
                 <span class="glisse-sb-avatar" id="glisse-sb-avatar">B</span>
                 <div class="glisse-sb-user-meta">
-                    <div class="glisse-sb-shop-name" id="glisse-sb-shop-name">Мой салон</div>
-                    <div class="glisse-sb-shop-sub">Салон · Онлайн</div>
+                    <div class="glisse-sb-shop-name" id="glisse-sb-shop-name" data-i18n="sb_shop_default">Мой салон</div>
+                    <div class="glisse-sb-shop-sub" data-i18n="sb_shop_sub">Салон · Онлайн</div>
                 </div>
                 <button type="button" class="glisse-sb-icon-btn" onclick="confirmOwnerLogout()" title="Выйти из аккаунта" aria-label="Выйти из аккаунта">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -237,7 +237,7 @@
                 <div class="glisse-toolbar-actions">
                     <button type="button" id="notif-toggle-btn" class="glisse-tb-pill" onclick="toggleNotifications()" title="Звуковые уведомления">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-                        <span>Звук</span>
+                        <span data-i18n="btn_sound">Звук</span>
                     </button>
                     <select class="glisse-tb-select" id="lang-select" onchange="changeLanguage(this.value, true)" aria-label="Язык">
                         <option value="ru">RU</option><option value="kg">KG</option><option value="uz">UZ</option><option value="kz">KZ</option><option value="en">EN</option>
@@ -1054,7 +1054,7 @@
         </div>
     </div>
 
-    <script src="assets/admin.js?v=25"></script>
+    <script src="assets/admin.js?v=26"></script>
     <script src="assets/glisse-sidebar.js?v=1"></script>
     <script src="assets/glisse-dialog.js?v=1"></script>
     <script src="assets/qr-poster.js?v=2"></script>
@@ -1062,19 +1062,19 @@
     <nav class="admin-bottom-nav glisse-tabbar" aria-label="Быстрая навигация">
         <button type="button" class="admin-bnav-btn glisse-tabbar-item active" data-admin-tab="bookings" onclick="switchAdminTab('bookings')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <span>Записи</span>
+            <span data-i18n="bnav_bookings">Записи</span>
         </button>
         <button type="button" class="admin-bnav-btn glisse-tabbar-item" data-admin-tab="clients" onclick="switchAdminTab('clients')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span>Клиенты</span>
+            <span data-i18n="bnav_clients">Клиенты</span>
         </button>
         <button type="button" class="admin-bnav-btn glisse-tabbar-item" data-admin-tab="stats" onclick="switchAdminTab('stats')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            <span>Обзор</span>
+            <span data-i18n="bnav_stats">Обзор</span>
         </button>
         <button type="button" class="admin-bnav-btn glisse-tabbar-item" data-admin-tab="settings" onclick="switchAdminTab('settings')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-            <span>Настройки</span>
+            <span data-i18n="bnav_settings">Настройки</span>
         </button>
     </nav>
     <script src="assets/glisse-tabbar.js?v=1"></script>

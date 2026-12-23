@@ -1159,41 +1159,41 @@
                         <img id="solo-photo-preview-img" alt="Фото профиля" style="display:none; width:100%; height:100%; object-fit:cover;">
                     </div>
                     <div style="flex:1; min-width:0;">
-                        <div style="font-size:13.5px; font-weight:800; color:var(--navy); margin-bottom:4px;">Фото профиля мастера</div>
-                        <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px; line-height:1.35;">Отображается клиентам при записи и на карте BarberMap</div>
+                        <div style="font-size:13.5px; font-weight:800; color:var(--navy); margin-bottom:4px;" data-i18n="photo_title">Фото профиля мастера</div>
+                        <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px; line-height:1.35;" data-i18n="photo_desc">Отображается клиентам при записи и на карте BarberMap</div>
                         <div style="display:flex; gap:6px; flex-wrap:wrap;">
                             <label style="display:inline-flex; align-items:center; gap:5px; padding:7px 12px; border-radius:10px; background:var(--burgundy); color:#fff; font-size:12px; font-weight:700; cursor:pointer;">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Загрузить фото
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> <span data-i18n="btn_upload_photo">Загрузить фото</span>
                                 <input type="file" id="solo-photo-file" accept="image/*" style="display:none;" onchange="handleSoloPhotoUpload(this)">
                             </label>
-                            <button type="button" id="solo-photo-remove-btn" class="btn-outline" style="display:none; padding:7px 10px; font-size:12px; color:var(--red);" onclick="removeSoloProfilePhoto()">Удалить</button>
+                            <button type="button" id="solo-photo-remove-btn" class="btn-outline" style="display:none; padding:7px 10px; font-size:12px; color:var(--red);" onclick="removeSoloProfilePhoto()" data-i18n="btn_delete">Удалить</button>
                         </div>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>Ваше имя (отображается клиентам)</label>
+                    <label data-i18n="lbl_your_name">Ваше имя (отображается клиентам)</label>
                     <input type="text" id="solo-name-input" class="form-input" placeholder="Например: Азамат (Top Barber)">
                 </div>
                 <div class="form-group">
-                    <label>Специализация</label>
+                    <label data-i18n="lbl_spec">Специализация</label>
                     <input type="text" id="solo-spec-input" class="form-input" placeholder="Fade / Борода / Классика">
                 </div>
                 <div class="form-group">
-                    <label>4-значный PIN-код для входа (ровно 4 цифры)</label>
+                    <label data-i18n="lbl_pin">4-значный PIN-код для входа (ровно 4 цифры)</label>
                     <input type="password" id="solo-pin-input" class="form-input" inputmode="numeric" maxlength="4" placeholder="1111" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
                 </div>
-                <button class="btn-gold" style="width: 100%;" onclick="saveSoloProfile(true)">Сохранить настройки профиля</button>
+                <button class="btn-gold" style="width: 100%;" onclick="saveSoloProfile(true)" data-i18n="btn_save_profile">Сохранить настройки профиля</button>
             </div>
 
             <!-- PORTFOLIO GALLERY -->
             <div class="panel-card" id="solo-portfolio-card">
                 <div class="panel-head">
-                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg> Портфолио работ</h2>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg> <span data-i18n="portfolio_title">Портфолио работ</span></h2>
                     <span id="solo-portfolio-count" class="push-status-pill off">0 / 8</span>
                 </div>
                 <div id="solo-portfolio-grid" class="portfolio-editor-grid"></div>
                 <label class="btn-gold" style="display:flex; align-items:center; justify-content:center; gap:7px; width:100%; cursor:pointer; margin-top:10px;">
-                    + Добавить фото
+                    <span data-i18n="btn_add_photo">+ Добавить фото</span>
                     <input type="file" accept="image/*" multiple style="display:none;" onchange="handleSoloPortfolioUpload(this)">
                 </label>
             </div>
@@ -1201,21 +1201,21 @@
             <!-- INTERACTIVE GEOLOCATION PIN FOR BARBERMAP -->
             <div class="panel-card" id="solo-map-pin-card">
                 <div class="panel-head">
-                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Моя геолокация на карте</h2>
-                    <span id="solo-map-status-pill" class="push-status-pill off">Не на карте</span>
+                    <h2 style="display:inline-flex; align-items:center; gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="map_title">Моя геолокация на карте</span></h2>
+                    <span id="solo-map-status-pill" class="push-status-pill off" data-i18n="map_not_on">Не на карте</span>
                 </div>
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.45;">
-                    Укажите точку, где вы принимаете клиентов. Перетащите метку пальцем или нажмите на нужное здание — клиенты найдут вас в поиске <b>BarberMap</b>.
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.45;" data-i18n="map_desc">
+                    Укажите точку, где вы принимаете клиентов. Перетащите метку пальцем или нажмите на нужное здание — клиенты найдут вас в поиске BarberMap.
                 </p>
 
                 <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--navy); margin-bottom:12px; cursor:pointer; background:var(--bg-card); padding:10px 12px; border-radius:12px; border:1px solid var(--border-color);">
                     <input type="checkbox" id="solo-map-visible" onchange="toggleSoloMapVisibility(this.checked)" style="width:18px; height:18px; accent-color:var(--burgundy);">
-                    <span>Показывать меня клиентам на общей карте BarberMap</span>
+                    <span data-i18n="map_visible_lbl">Показывать меня клиентам на общей карте BarberMap</span>
                 </label>
 
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:10px;">
-                    <button type="button" class="btn-outline" style="padding:9px 8px; font-size:12px; font-weight:700;" onclick="detectSoloLocationGPS()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg> Определить по GPS</button>
-                    <button type="button" class="btn-outline" style="padding:9px 8px; font-size:12px; font-weight:700; color:var(--navy);" onclick="openSoloPinOnBarberMap()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg> Посмотреть на карте</button>
+                    <button type="button" class="btn-outline" style="padding:9px 8px; font-size:12px; font-weight:700;" onclick="detectSoloLocationGPS()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg> <span data-i18n="btn_gps">Определить по GPS</span></button>
+                    <button type="button" class="btn-outline" style="padding:9px 8px; font-size:12px; font-weight:700; color:var(--navy);" onclick="openSoloPinOnBarberMap()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg> <span data-i18n="btn_view_map">Посмотреть на карте</span></button>
                 </div>
 
                 <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px;">
@@ -1256,7 +1256,7 @@
                     </div>
                 </div>
 
-                <button type="button" class="btn-gold" style="width: 100%;" onclick="saveSoloLocationCoordinates(this)">Применить и показать на карте</button>
+                <button type="button" class="btn-gold" style="width: 100%;" onclick="saveSoloLocationCoordinates(this)" data-i18n="btn_save_map">Применить и показать на карте</button>
                 <div id="solo-pin-save-status" style="margin-top:8px; font-size:12.5px; font-weight:700; color:var(--green); display:none;"></div>
             </div>
 
@@ -1303,7 +1303,7 @@
 
             <div class="panel-card" style="text-align:center;">
                 <button class="logout-btn" style="width:100%; margin:0;" onclick="logoutMasterSession()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Выйти из аккаунта (Сменить роль)
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> <span data-i18n="btn_logout">Выйти из аккаунта (Сменить роль)</span>
                 </button>
             </div>
         </section>
@@ -1529,10 +1529,10 @@
         </button>
     </nav>
 
-    <script src="assets/db.js?v=25"></script>
+    <script src="assets/db.js?v=26"></script>
     <script src="assets/booking-logic.js?v=11"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
-    <script src="assets/barber.js?v=30"></script>
+    <script src="assets/barber.js?v=31"></script>
     <script src="assets/glisse-tabbar.js?v=1"></script>
     <script src="assets/glisse-dialog.js?v=1"></script>
     <script src="assets/qr-poster.js?v=2"></script>
@@ -1557,7 +1557,17 @@
                 qr_title: 'Личный QR-код мастера (Без выбора мастера)', qr_desc: 'Клиент сканирует этот QR-код и сразу попадает на выбор вашей услуги и времени (шаг выбора мастера пропускается автоматически).',
                 qr_link_lbl: 'Прямая ссылка для Instagram / WhatsApp (Deep Link):', btn_copy_link: 'Скопировать ссылку', btn_preview_client: 'Открыть как клиент',
                 btn_poster: 'Постер на зеркало', btn_story: 'Для Stories (9:16)', profile_title: 'Профиль соло-мастера',
-                nav_sched: 'Календарь', nav_work: 'График', nav_srv: 'Услуги', nav_qr: 'Ещё'
+                nav_sched: 'Календарь', nav_work: 'График', nav_srv: 'Услуги', nav_qr: 'Ещё',
+                bookings_on_date: 'Записи на', empty_day_on: 'На', empty_day_none: 'записей нет. Ближайшая:', word_at: 'в', word_client: 'Клиент', btn_open_day: 'Открыть →',
+                break_lbl: 'Перерыв / Обед', break_short: 'Перерыв', break_closed: 'Онлайн закрыто', btn_remove_break: 'Снять',
+                word_min: 'мин', btn_done: 'Готово', lbl_paid: 'Оплачено', btn_cancel: 'Отменить', busy_until: 'Занято до', lbl_busy: 'Занято',
+                free_slot: 'Свободное окно', btn_book_slot: '+ Записать', portfolio_empty: 'Добавьте фото своих работ — клиенты выбирают глазами',
+                photo_title: 'Фото профиля мастера', photo_desc: 'Отображается клиентам при записи и на карте BarberMap', btn_upload_photo: 'Загрузить фото', btn_delete: 'Удалить',
+                lbl_your_name: 'Ваше имя (отображается клиентам)', lbl_spec: 'Специализация', lbl_pin: '4-значный PIN-код для входа (ровно 4 цифры)', btn_save_profile: 'Сохранить настройки профиля',
+                portfolio_title: 'Портфолио работ', btn_add_photo: '+ Добавить фото', map_title: 'Моя геолокация на карте', map_not_on: 'Не на карте',
+                map_desc: 'Укажите точку, где вы принимаете клиентов. Перетащите метку пальцем или нажмите на нужное здание — клиенты найдут вас в поиске BarberMap.',
+                map_visible_lbl: 'Показывать меня клиентам на общей карте BarberMap', btn_gps: 'Определить по GPS', btn_view_map: 'Посмотреть на карте',
+                btn_save_map: 'Применить и показать на карте', btn_logout: 'Выйти из аккаунта (Сменить роль)'
             },
             kg: {
                 status_active: 'Активдүү', status_paused: 'Тыныгууда', menu_btn: '← Меню', auth_checking: 'Кирүү текшерилүүдө...',
@@ -1575,7 +1585,17 @@
                 qr_title: 'Чебердин жеке QR-коду', qr_desc: 'Кардар бул QR-кодду сканерлеп, дароо сиздин кызматты жана убакытты тандайт.',
                 qr_link_lbl: 'Instagram / WhatsApp үчүн түз шилтеме:', btn_copy_link: 'Шилтемени көчүрүү', btn_preview_client: 'Кардар катары ачуу',
                 btn_poster: 'Күзгүгө постер', btn_story: 'Stories үчүн (9:16)', profile_title: 'Соло-чебердин профили',
-                nav_sched: 'Календарь', nav_work: 'График', nav_srv: 'Кызматтар', nav_qr: 'Дагы'
+                nav_sched: 'Календарь', nav_work: 'График', nav_srv: 'Кызматтар', nav_qr: 'Дагы',
+                bookings_on_date: 'Жазуулар:', empty_day_on: '', empty_day_none: 'күнү жазуу жок. Эң жакынкы:', word_at: 'саат', word_client: 'Кардар', btn_open_day: 'Ачуу →',
+                break_lbl: 'Тыныгуу / Түшкү тамак', break_short: 'Тыныгуу', break_closed: 'Онлайн жабык', btn_remove_break: 'Алуу',
+                word_min: 'мүн', btn_done: 'Даяр', lbl_paid: 'Төлөндү', btn_cancel: 'Жокко чыгаруу', busy_until: 'Бош эмес:', lbl_busy: 'Бош эмес',
+                free_slot: 'Бош убакыт', btn_book_slot: '+ Жазуу', portfolio_empty: 'Иштериңиздин сүрөтүн кошуңуз — кардарлар көзү менен тандайт',
+                photo_title: 'Чебердин профиль сүрөтү', photo_desc: 'Жазылууда жана BarberMap картасында көрүнөт', btn_upload_photo: 'Сүрөт жүктөө', btn_delete: 'Өчүрүү',
+                lbl_your_name: 'Атыңыз (кардарларга көрүнөт)', lbl_spec: 'Адистигиңиз', lbl_pin: 'Кирүү үчүн 4 орундуу PIN-код', btn_save_profile: 'Профиль жөндөөлөрүн сактоо',
+                portfolio_title: 'Иштердин портфолиосу', btn_add_photo: '+ Сүрөт кошуу', map_title: 'Картадагы геолокациям', map_not_on: 'Картада жок',
+                map_desc: 'Кардарларды кабыл алган жерди белгилеңиз — сизди BarberMap издөөсүнөн табышат.',
+                map_visible_lbl: 'Мени BarberMap картасында көрсөтүү', btn_gps: 'GPS боюнча табуу', btn_view_map: 'Картадан көрүү',
+                btn_save_map: 'Сактоо жана картада көрсөтүү', btn_logout: 'Аккаунттан чыгуу (Ролду алмаштыруу)'
             },
             uz: {
                 status_active: 'Faol', status_paused: 'Pauzada', menu_btn: '← Menyu', auth_checking: 'Kirish tekshirilmoqda...',
@@ -1593,7 +1613,17 @@
                 qr_title: 'Ustaning shaxsiy QR-kodi', qr_desc: 'Mijoz ushbu QR-kodni skanerlab, darhol xizmatingiz va vaqtingizni tanlaydi.',
                 qr_link_lbl: 'Instagram / WhatsApp uchun to\'g\'ridan-to\'g\'ri havola:', btn_copy_link: 'Havolani nusxalash', btn_preview_client: 'Mijoz sifatida ochish',
                 btn_poster: 'Ko\'zguga poster', btn_story: 'Stories uchun (9:16)', profile_title: 'Solo-usta profili',
-                nav_sched: 'Kalendar', nav_work: 'Jadval', nav_srv: 'Xizmatlar', nav_qr: 'Yana'
+                nav_sched: 'Kalendar', nav_work: 'Jadval', nav_srv: 'Xizmatlar', nav_qr: 'Yana',
+                bookings_on_date: 'Yozuvlar:', empty_day_on: '', empty_day_none: 'kuni yozuv yo\'q. Eng yaqin:', word_at: 'soat', word_client: 'Mijoz', btn_open_day: 'Ochish →',
+                break_lbl: 'Tanaffus / Tushlik', break_short: 'Tanaffus', break_closed: 'Onlayn yopiq', btn_remove_break: 'Olish',
+                word_min: 'daq', btn_done: 'Tayyor', lbl_paid: 'To\'langan', btn_cancel: 'Bekor qilish', busy_until: 'Band:', lbl_busy: 'Band',
+                free_slot: 'Bo\'sh vaqt', btn_book_slot: '+ Yozish', portfolio_empty: 'Ishlaringiz rasmini qo\'shing — mijozlar ko\'z bilan tanlaydi',
+                photo_title: 'Usta profil rasmi', photo_desc: 'Yozilishda va BarberMap xaritasida ko\'rinadi', btn_upload_photo: 'Rasm yuklash', btn_delete: 'O\'chirish',
+                lbl_your_name: 'Ismingiz (mijozlarga ko\'rinadi)', lbl_spec: 'Mutaxassislik', lbl_pin: 'Kirish uchun 4 xonali PIN-kod', btn_save_profile: 'Profil sozlamalarini saqlash',
+                portfolio_title: 'Ishlar portfoliosi', btn_add_photo: '+ Rasm qo\'shish', map_title: 'Xaritadagi geolokatsiyam', map_not_on: 'Xaritada yo\'q',
+                map_desc: 'Mijozlarni qabul qiladigan joyni belgilang — sizni BarberMap qidiruvidan topishadi.',
+                map_visible_lbl: 'Meni BarberMap xaritasida ko\'rsatish', btn_gps: 'GPS orqali aniqlash', btn_view_map: 'Xaritada ko\'rish',
+                btn_save_map: 'Saqlash va xaritada ko\'rsatish', btn_logout: 'Akkauntdan chiqish (Rolni almashtirish)'
             },
             kz: {
                 status_active: 'Белсенді', status_paused: 'Кідірісте', menu_btn: '← Мәзір', auth_checking: 'Кіру тексерілуде...',
@@ -1611,7 +1641,17 @@
                 qr_title: 'Шебердің жеке QR-коды', qr_desc: 'Клиент осы QR-кодты сканерлеп, бірден қызмет пен уақытты таңдайды.',
                 qr_link_lbl: 'Instagram / WhatsApp үшін тікелей сілтеме:', btn_copy_link: 'Сілтемені көшіру', btn_preview_client: 'Клиент ретінде ашу',
                 btn_poster: 'Айнаға постер', btn_story: 'Stories үшін (9:16)', profile_title: 'Соло-шебер профилі',
-                nav_sched: 'Күнтізбе', nav_work: 'Кесте', nav_srv: 'Қызметтер', nav_qr: 'Тағы'
+                nav_sched: 'Күнтізбе', nav_work: 'Кесте', nav_srv: 'Қызметтер', nav_qr: 'Тағы',
+                bookings_on_date: 'Жазылулар:', empty_day_on: '', empty_day_none: 'күні жазылу жоқ. Ең жақыны:', word_at: 'сағат', word_client: 'Клиент', btn_open_day: 'Ашу →',
+                break_lbl: 'Үзіліс / Түскі ас', break_short: 'Үзіліс', break_closed: 'Онлайн жабық', btn_remove_break: 'Алу',
+                word_min: 'мин', btn_done: 'Дайын', lbl_paid: 'Төленді', btn_cancel: 'Болдырмау', busy_until: 'Бос емес:', lbl_busy: 'Бос емес',
+                free_slot: 'Бос уақыт', btn_book_slot: '+ Жазу', portfolio_empty: 'Жұмыстарыңыздың суретін қосыңыз — клиенттер көзбен таңдайды',
+                photo_title: 'Шебер профилінің суреті', photo_desc: 'Жазылу кезінде және BarberMap картасында көрінеді', btn_upload_photo: 'Сурет жүктеу', btn_delete: 'Өшіру',
+                lbl_your_name: 'Атыңыз (клиенттерге көрінеді)', lbl_spec: 'Мамандануы', lbl_pin: 'Кіруге арналған 4 таңбалы PIN-код', btn_save_profile: 'Профиль баптауларын сақтау',
+                portfolio_title: 'Жұмыстар портфолиосы', btn_add_photo: '+ Сурет қосу', map_title: 'Картадағы геолокациям', map_not_on: 'Картада жоқ',
+                map_desc: 'Клиенттерді қабылдайтын орынды белгілеңіз — сізді BarberMap іздеуінен табады.',
+                map_visible_lbl: 'Мені BarberMap картасында көрсету', btn_gps: 'GPS арқылы табу', btn_view_map: 'Картадан көру',
+                btn_save_map: 'Сақтау және картада көрсету', btn_logout: 'Аккаунттан шығу (Рөлді ауыстыру)'
             },
             en: {
                 status_active: 'Active', status_paused: 'Paused', menu_btn: '← Menu', auth_checking: 'Verifying access...',
@@ -1629,7 +1669,17 @@
                 qr_title: 'Personal Barber QR Code', qr_desc: 'Clients scan this QR code and jump straight to picking your service and time.',
                 qr_link_lbl: 'Direct link for Instagram / WhatsApp:', btn_copy_link: 'Copy link', btn_preview_client: 'Preview as client',
                 btn_poster: 'Mirror poster', btn_story: 'For Stories (9:16)', profile_title: 'Solo Barber Profile',
-                nav_sched: 'Calendar', nav_work: 'Hours', nav_srv: 'Services', nav_qr: 'More'
+                nav_sched: 'Calendar', nav_work: 'Hours', nav_srv: 'Services', nav_qr: 'More',
+                bookings_on_date: 'Bookings on', empty_day_on: 'No bookings on', empty_day_none: 'Next:', word_at: 'at', word_client: 'Client', btn_open_day: 'Open →',
+                break_lbl: 'Break / Lunch', break_short: 'Break', break_closed: 'Closed online', btn_remove_break: 'Remove',
+                word_min: 'min', btn_done: 'Done', lbl_paid: 'Paid', btn_cancel: 'Cancel', busy_until: 'Busy until', lbl_busy: 'Busy',
+                free_slot: 'Open slot', btn_book_slot: '+ Book', portfolio_empty: 'Add photos of your work — clients choose visually',
+                photo_title: 'Barber profile photo', photo_desc: 'Shown to clients during booking and on the BarberMap map', btn_upload_photo: 'Upload photo', btn_delete: 'Delete',
+                lbl_your_name: 'Your name (shown to clients)', lbl_spec: 'Specialty', lbl_pin: '4-digit login PIN', btn_save_profile: 'Save profile settings',
+                portfolio_title: 'Work portfolio', btn_add_photo: '+ Add photo', map_title: 'My map location', map_not_on: 'Not on map',
+                map_desc: 'Set where you accept clients — they will find you in BarberMap search.',
+                map_visible_lbl: 'Show me to clients on BarberMap', btn_gps: 'Detect via GPS', btn_view_map: 'View on map',
+                btn_save_map: 'Apply & show on map', btn_logout: 'Sign out (Switch role)'
             }
         };
         window.BARBER_I18N = BARBER_I18N;

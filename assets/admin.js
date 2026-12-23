@@ -44,7 +44,15 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 mod_stats_title: 'Блок живой статистики', mod_stats_desc: 'Счетчики: мастеров, записей сегодня, рейтинг и клиенты',
                 mod_reviews_title: 'Отзывы клиентов', mod_reviews_desc: 'Блок реальных оценок и отзывов внизу страницы', btn_save_design: 'Сохранить настройки стиля',
                 set_sec_title: 'Безопасность (Логин и Пароль)', set_sec_desc: 'Измените свой логин (Email) и PIN-код для входа.', btn_change_pin: 'Изменить PIN-код',
-                msg_empty_bk: 'Пока нет ни одной записи.', msg_empty_rev: 'Отзывов пока нет', msg_no_data: 'Нет данных'
+                msg_empty_bk: 'Пока нет ни одной записи.', msg_empty_rev: 'Отзывов пока нет', msg_no_data: 'Нет данных',
+                auth_title: 'Кабинет салона', auth_subtitle: 'Войдите, чтобы управлять записями', btn_google: 'Войти через Google', or_word: 'или',
+                ph_password: 'Пароль', btn_enter: 'Войти →', back_menu: '← В меню', btn_create_cabinet: 'Создать кабинет',
+                sb_search_ph: 'Поиск', sb_grp_main: 'Основное', sb_grp_catalog: 'Услуги и склад', sb_grp_biz: 'Бизнес',
+                sb_shop_default: 'Мой салон', sb_shop_sub: 'Салон · Онлайн', btn_sound: 'Звук',
+                bnav_bookings: 'Записи', bnav_clients: 'Клиенты', bnav_stats: 'Обзор', bnav_settings: 'Настройки',
+                qr_download: 'Скачать QR', qr_copy_link: 'Ссылка', qr_poster: 'Постер на зеркало', qr_story: 'Для Stories (9:16)',
+                portfolio_title: 'Портфолио работ', portfolio_add_photo: 'Добавить фото',
+                pay_cash: 'Наличные', pay_transfer: 'Перевод', pay_card: 'Карта', btn_delete: 'Удалить'
             },
             en: {
                 admin_title: '<span class="accent-text">Admin</span> Panel',
@@ -67,7 +75,15 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 mod_stats_title: 'Live statistics block', mod_stats_desc: 'Counters: barbers, today\'s bookings, rating and clients',
                 mod_reviews_title: 'Customer reviews', mod_reviews_desc: 'Client ratings and feedback at the bottom of the page', btn_save_design: 'Save Style Settings',
                 set_sec_title: 'Security (Login & Password)', set_sec_desc: 'Change your login (Email) and PIN code.', btn_change_pin: 'Change PIN',
-                msg_empty_bk: 'No bookings yet.', msg_empty_rev: 'No reviews yet', msg_no_data: 'No data'
+                msg_empty_bk: 'No bookings yet.', msg_empty_rev: 'No reviews yet', msg_no_data: 'No data',
+                auth_title: 'Salon Cabinet', auth_subtitle: 'Sign in to manage bookings', btn_google: 'Sign in with Google', or_word: 'or',
+                ph_password: 'Password', btn_enter: 'Sign In →', back_menu: '← Menu', btn_create_cabinet: 'Create cabinet',
+                sb_search_ph: 'Search', sb_grp_main: 'Main', sb_grp_catalog: 'Services & Stock', sb_grp_biz: 'Business',
+                sb_shop_default: 'My Salon', sb_shop_sub: 'Salon · Online', btn_sound: 'Sound',
+                bnav_bookings: 'Bookings', bnav_clients: 'Clients', bnav_stats: 'Overview', bnav_settings: 'Settings',
+                qr_download: 'Download QR', qr_copy_link: 'Copy link', qr_poster: 'Mirror poster', qr_story: 'For Stories (9:16)',
+                portfolio_title: 'Work portfolio', portfolio_add_photo: 'Add photo',
+                pay_cash: 'Cash', pay_transfer: 'Transfer', pay_card: 'Card', btn_delete: 'Delete'
             },
             uz: {
                 admin_title: '<span class="accent-text">Admin</span> Panel',
@@ -90,7 +106,15 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 mod_stats_title: 'Jonli statistika bloki', mod_stats_desc: 'Ustalar, bugungi yozuvlar, reyting va mijozlar hisoblagichi',
                 mod_reviews_title: 'Mijozlar sharhlari', mod_reviews_desc: 'Sahifa pastidagi haqiqiy baholar va sharhlar', btn_save_design: 'Uslub sozlamalarini saqlash',
                 set_sec_title: 'Xavfsizlik (Login va Parol)', set_sec_desc: 'Login (Email) va PIN kodingizni o\'zgartiring.', btn_change_pin: 'PIN kodni o\'zgartirish',
-                msg_empty_bk: 'Hozircha hech qanday yozuv yo\'q.', msg_empty_rev: 'Hozircha sharhlar yo\'q', msg_no_data: 'Ma\'lumot yo\'q'
+                msg_empty_bk: 'Hozircha hech qanday yozuv yo\'q.', msg_empty_rev: 'Hozircha sharhlar yo\'q', msg_no_data: 'Ma\'lumot yo\'q',
+                auth_title: 'Salon kabineti', auth_subtitle: 'Yozuvlarni boshqarish uchun kiring', btn_google: 'Google orqali kirish', or_word: 'yoki',
+                ph_password: 'Parol', btn_enter: 'Kirish →', back_menu: '← Menyu', btn_create_cabinet: 'Kabinet yaratish',
+                sb_search_ph: 'Qidiruv', sb_grp_main: 'Asosiy', sb_grp_catalog: 'Xizmatlar va ombor', sb_grp_biz: 'Biznes',
+                sb_shop_default: 'Mening salonim', sb_shop_sub: 'Salon · Onlayn', btn_sound: 'Ovoz',
+                bnav_bookings: 'Yozuvlar', bnav_clients: 'Mijozlar', bnav_stats: 'Ko\'rinish', bnav_settings: 'Sozlamalar',
+                qr_download: 'QR yuklab olish', qr_copy_link: 'Havola', qr_poster: 'Ko\'zguga poster', qr_story: 'Stories uchun (9:16)',
+                portfolio_title: 'Ishlar portfoliosi', portfolio_add_photo: 'Rasm qo\'shish',
+                pay_cash: 'Naqd', pay_transfer: 'O\'tkazma', pay_card: 'Karta', btn_delete: 'O\'chirish'
             },
             kg: {
                 admin_title: '<span class="accent-text">Админ</span> Панель',
@@ -113,7 +137,15 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 mod_stats_title: 'Жандуу статистика блогу', mod_stats_desc: 'Усталар, бүгүнкү жазуулар, рейтинг жана кардарлар',
                 mod_reviews_title: 'Кардарлардын пикирлери', mod_reviews_desc: 'Беттин төмөн жагындагы кардарлардын баалоолору', btn_save_design: 'Стиль жөндөөлөрүн сактоо',
                 set_sec_title: 'Коопсуздук (Логин жана Сырсөз)', set_sec_desc: 'Логин (Email) жана PIN кодуңузду өзгөртүңүз.', btn_change_pin: 'PIN кодду өзгөртүү',
-                msg_empty_bk: 'Азырынча жазуулар жок.', msg_empty_rev: 'Азырынча пикирлер жок', msg_no_data: 'Маалымат жок'
+                msg_empty_bk: 'Азырынча жазуулар жок.', msg_empty_rev: 'Азырынча пикирлер жок', msg_no_data: 'Маалымат жок',
+                auth_title: 'Салон кабинети', auth_subtitle: 'Жазууларды башкаруу үчүн кириңиз', btn_google: 'Google аркылуу кирүү', or_word: 'же',
+                ph_password: 'Сырсөз', btn_enter: 'Кирүү →', back_menu: '← Меню', btn_create_cabinet: 'Кабинет түзүү',
+                sb_search_ph: 'Издөө', sb_grp_main: 'Негизги', sb_grp_catalog: 'Кызматтар жана склад', sb_grp_biz: 'Бизнес',
+                sb_shop_default: 'Менин салонум', sb_shop_sub: 'Салон · Онлайн', btn_sound: 'Үн',
+                bnav_bookings: 'Жазуулар', bnav_clients: 'Кардарлар', bnav_stats: 'Көрүнүш', bnav_settings: 'Жөндөөлөр',
+                qr_download: 'QR жүктөө', qr_copy_link: 'Шилтеме', qr_poster: 'Күзгүгө постер', qr_story: 'Stories үчүн (9:16)',
+                portfolio_title: 'Иштердин портфолиосу', portfolio_add_photo: 'Сүрөт кошуу',
+                pay_cash: 'Накталай', pay_transfer: 'Которуу', pay_card: 'Карта', btn_delete: 'Өчүрүү'
             },
             kz: {
                 admin_title: '<span class="accent-text">Админ</span> Панелі',
@@ -136,7 +168,15 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 mod_stats_title: 'Тірі статистика блогы', mod_stats_desc: 'Шеберлер, бүгінгі жазылулар, рейтинг және клиенттер',
                 mod_reviews_title: 'Клиенттер пікірлері', mod_reviews_desc: 'Беттің төменгі жағындағы шынайы бағалар мен пікірлер', btn_save_design: 'Стиль баптауларын сақтау',
                 set_sec_title: 'Қауіпсіздік (Логин және Құпиясөз)', set_sec_desc: 'Логин (Email) мен PIN кодыңызды өзгертіңіз.', btn_change_pin: 'PIN кодты өзгерту',
-                msg_empty_bk: 'Әзірге жазылулар жоқ.', msg_empty_rev: 'Әзірге пікірлер жоқ', msg_no_data: 'Деректер жоқ'
+                msg_empty_bk: 'Әзірге жазылулар жоқ.', msg_empty_rev: 'Әзірге пікірлер жоқ', msg_no_data: 'Деректер жоқ',
+                auth_title: 'Салон кабинеті', auth_subtitle: 'Жазылуларды басқару үшін кіріңіз', btn_google: 'Google арқылы кіру', or_word: 'немесе',
+                ph_password: 'Құпиясөз', btn_enter: 'Кіру →', back_menu: '← Мәзір', btn_create_cabinet: 'Кабинет ашу',
+                sb_search_ph: 'Іздеу', sb_grp_main: 'Негізгі', sb_grp_catalog: 'Қызметтер мен қойма', sb_grp_biz: 'Бизнес',
+                sb_shop_default: 'Менің салоным', sb_shop_sub: 'Салон · Онлайн', btn_sound: 'Дыбыс',
+                bnav_bookings: 'Жазылулар', bnav_clients: 'Клиенттер', bnav_stats: 'Шолу', bnav_settings: 'Баптаулар',
+                qr_download: 'QR жүктеу', qr_copy_link: 'Сілтеме', qr_poster: 'Айнаға постер', qr_story: 'Stories үшін (9:16)',
+                portfolio_title: 'Жұмыстар портфолиосы', portfolio_add_photo: 'Сурет қосу',
+                pay_cash: 'Қолма-қол', pay_transfer: 'Аударым', pay_card: 'Карта', btn_delete: 'Өшіру'
             }
         };
 
@@ -625,14 +665,15 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                     const waCleanPhone = (window.BarberMobileBridge && window.BarberMobileBridge.normalizeWhatsAppPhone)
                         ? window.BarberMobileBridge.normalizeWhatsAppPhone(b.phone || '')
                         : '';
+                    const _ai = adminI18n[currentAdminLang] || adminI18n.ru;
                     const payOptHtml = isCompleted
-                        ? `<select onchange="setAdminBookingPayment('${esc(b.id)}', this.value)" style="background:var(--bg-dark); border:1px solid var(--border); padding:6px 8px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer;"><option value="cash" ${(b.paymentMethod || 'cash') === 'cash' ? 'selected' : ''}>Наличные</option><option value="transfer" ${b.paymentMethod === 'transfer' ? 'selected' : ''}>Перевод</option><option value="card" ${b.paymentMethod === 'card' ? 'selected' : ''}>Карта</option></select>`
+                        ? `<select onchange="setAdminBookingPayment('${esc(b.id)}', this.value)" style="background:var(--bg-dark); border:1px solid var(--border); padding:6px 8px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer;"><option value="cash" ${(b.paymentMethod || 'cash') === 'cash' ? 'selected' : ''}>${esc(_ai.pay_cash || 'Наличные')}</option><option value="transfer" ${b.paymentMethod === 'transfer' ? 'selected' : ''}>${esc(_ai.pay_transfer || 'Перевод')}</option><option value="card" ${b.paymentMethod === 'card' ? 'selected' : ''}>${esc(_ai.pay_card || 'Карта')}</option></select>`
                         : '';
                     if (isCompleted) {
                         const pm = ['cash', 'transfer', 'card'].includes(b.paymentMethod) ? b.paymentMethod : 'cash';
                         payTotals[pm] += toAdminBaseAmount(b.price, b.currency);
                     }
-                    list.innerHTML += `<div class="booking-item" style="${isCancelled ? 'opacity: 0.5;' : ''} align-items: stretch; flex-direction: column;"><div style="display: flex; justify-content: space-between; align-items: flex-start;"><div class="booking-details" style="flex: 1;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 5px; flex-wrap:wrap; gap:6px;"><div style="display:flex; align-items:center;"><h4 style="margin:0;">${esc(b.date)} в ${esc(b.time)}</h4>${groupBadge}</div><select onchange="updateBookingStatus('${esc(b.id)}', this.value)" style="background:var(--bg-dark); color:${stColor}; border:1px solid var(--border); padding:4px 8px; border-radius:6px; outline:none; font-size:0.85rem; font-weight:600; cursor:pointer;"><option value="pending_confirmation" style="color:#f59e0b;" ${st === 'pending_confirmation' ? 'selected' : ''}>⏳ Требует звонка</option><option value="pending" style="color:#f1c40f;" ${st === 'pending' || st === 'confirmed' ? 'selected' : ''}>🟡 Ожидается</option><option value="in_progress" style="color:#1e90ff;" ${st === 'in_progress' ? 'selected' : ''}>🔵 В кресле</option><option value="completed" style="color:#2ed573;" ${st === 'completed' ? 'selected' : ''}>🟢 Завершено</option><option value="cancelled" style="color:#ff4757;" ${st === 'cancelled' ? 'selected' : ''}>🔴 Отменено</option></select></div><p><strong style="color: var(--text-main);">КЛИЕНТ:</strong> ${esc(b.name)} (${esc(b.phone || '—')})</p><p><strong style="color: var(--text-main);">УСЛУГА:</strong> ${esc(b.service)} - ${fmtAdminPrice(b.price, b.currency)}</p><p><strong style="color: var(--text-main);">МАСТЕР:</strong> ${esc(b.masterName || 'Любой')}</p></div><div style="display: flex; flex-direction: column; justify-content: flex-end; margin-left: 15px; gap: 6px;">${payOptHtml}${waCleanPhone ? `<button type="button" class="btn-outline" style="padding:7px 10px; font-size:0.8rem; border-color:#16a34a; color:#15803d; font-weight:700; white-space:nowrap;" onclick="openAdminBookingWhatsApp('${esc(b.id)}')">💬 WhatsApp</button>` : ''}<button class="btn-danger" onclick="deleteBooking('${esc(b.id)}')">Удалить</button></div></div></div>`;
+                    list.innerHTML += `<div class="booking-item" style="${isCancelled ? 'opacity: 0.5;' : ''} align-items: stretch; flex-direction: column;"><div style="display: flex; justify-content: space-between; align-items: flex-start;"><div class="booking-details" style="flex: 1;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 5px; flex-wrap:wrap; gap:6px;"><div style="display:flex; align-items:center;"><h4 style="margin:0;">${esc(b.date)} в ${esc(b.time)}</h4>${groupBadge}</div><select onchange="updateBookingStatus('${esc(b.id)}', this.value)" style="background:var(--bg-dark); color:${stColor}; border:1px solid var(--border); padding:4px 8px; border-radius:6px; outline:none; font-size:0.85rem; font-weight:600; cursor:pointer;"><option value="pending_confirmation" style="color:#f59e0b;" ${st === 'pending_confirmation' ? 'selected' : ''}>⏳ Требует звонка</option><option value="pending" style="color:#f1c40f;" ${st === 'pending' || st === 'confirmed' ? 'selected' : ''}>🟡 Ожидается</option><option value="in_progress" style="color:#1e90ff;" ${st === 'in_progress' ? 'selected' : ''}>🔵 В кресле</option><option value="completed" style="color:#2ed573;" ${st === 'completed' ? 'selected' : ''}>🟢 Завершено</option><option value="cancelled" style="color:#ff4757;" ${st === 'cancelled' ? 'selected' : ''}>🔴 Отменено</option></select></div><p><strong style="color: var(--text-main);">КЛИЕНТ:</strong> ${esc(b.name)} (${esc(b.phone || '—')})</p><p><strong style="color: var(--text-main);">УСЛУГА:</strong> ${esc(b.service)} - ${fmtAdminPrice(b.price, b.currency)}</p><p><strong style="color: var(--text-main);">МАСТЕР:</strong> ${esc(b.masterName || 'Любой')}</p></div><div style="display: flex; flex-direction: column; justify-content: flex-end; margin-left: 15px; gap: 6px;">${payOptHtml}${waCleanPhone ? `<button type="button" class="btn-outline" style="padding:7px 10px; font-size:0.8rem; border-color:#16a34a; color:#15803d; font-weight:700; white-space:nowrap;" onclick="openAdminBookingWhatsApp('${esc(b.id)}')">💬 WhatsApp</button>` : ''}<button class="btn-danger" onclick="deleteBooking('${esc(b.id)}')">${esc(_ai.btn_delete || 'Удалить')}</button></div></div></div>`;
                 });
             }
 

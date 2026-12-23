@@ -72,9 +72,9 @@ window.BarberCatalogLoader = (function() {
     },
     TR: {
       code: 'TR',
-      file: 'barbershops_tr.js?v=1',
+      file: 'barbershops_tr.js?v=2',
       varName: 'BARBERSHOPS_TR_DATA',
-      count: 110,
+      count: 856,
       flag: '🇹🇷',
       countryName: 'Турция',
       utcOffset: 3,
@@ -83,14 +83,80 @@ window.BarberCatalogLoader = (function() {
     },
     AE: {
       code: 'AE',
-      file: 'barbershops_ae.js?v=1',
+      file: 'barbershops_ae.js?v=2',
       varName: 'BARBERSHOPS_AE_DATA',
-      count: 83,
+      count: 184,
       flag: '🇦🇪',
       countryName: 'ОАЭ',
       utcOffset: 4,
       center: [25.2, 55.27, 8],
       bbox: [22.6, 51.5, 26.2, 56.5]
+    },
+    UA: {
+      code: 'UA',
+      file: 'barbershops_ua.js?v=1',
+      varName: 'BARBERSHOPS_UA_DATA',
+      count: 281,
+      flag: '🇺🇦',
+      countryName: 'Украина',
+      utcOffset: 2,
+      center: [50.45, 30.52, 6],
+      bbox: [44.3, 22.1, 52.4, 40.3]
+    },
+    MD: {
+      code: 'MD',
+      file: 'barbershops_md.js?v=1',
+      varName: 'BARBERSHOPS_MD_DATA',
+      count: 29,
+      flag: '🇲🇩',
+      countryName: 'Молдова',
+      utcOffset: 2,
+      center: [47.01, 28.86, 7],
+      bbox: [45.4, 26.6, 48.5, 30.2]
+    },
+    PL: {
+      code: 'PL',
+      file: 'barbershops_pl.js?v=1',
+      varName: 'BARBERSHOPS_PL_DATA',
+      count: 1208,
+      flag: '🇵🇱',
+      countryName: 'Польша',
+      utcOffset: 1,
+      center: [52.23, 19.14, 6],
+      bbox: [49.0, 14.1, 54.9, 24.2]
+    },
+    DE: {
+      code: 'DE',
+      file: 'barbershops_de.js?v=1',
+      varName: 'BARBERSHOPS_DE_DATA',
+      count: 1159,
+      flag: '🇩🇪',
+      countryName: 'Германия',
+      utcOffset: 1,
+      center: [51.16, 10.45, 6],
+      bbox: [47.2, 5.8, 55.1, 15.1]
+    },
+    SA: {
+      code: 'SA',
+      file: 'barbershops_sa.js?v=1',
+      varName: 'BARBERSHOPS_SA_DATA',
+      count: 45,
+      flag: '🇸🇦',
+      countryName: 'Саудовская Аравия',
+      utcOffset: 3,
+      center: [24.71, 46.68, 5],
+      bbox: [16.3, 34.5, 32.2, 55.7]
+    },
+    KR: {
+      code: 'KR',
+      file: 'barbershops_kr.js?v=1',
+      varName: 'BARBERSHOPS_KR_DATA',
+      count: 88,
+      flag: '🇰🇷',
+      countryName: 'Южная Корея',
+      utcOffset: 9,
+      center: [37.57, 127.0, 7],
+      bbox: [33.1, 125.0, 38.7, 130.9]
     }
   };
 
@@ -125,7 +191,7 @@ window.BarberCatalogLoader = (function() {
   }
 
   function detectCountryFromShopId(shopId) {
-    const m = String(shopId || '').trim().toLowerCase().match(/^(tj|az|ge|am|ru|by|tr|ae)-/);
+    const m = String(shopId || '').trim().toLowerCase().match(/^(tj|az|ge|am|ru|by|tr|ae|ua|md|pl|de|sa|kr)-/);
     return m ? m[1].toUpperCase() : null;
   }
 

@@ -19,7 +19,8 @@ const i18n = {
                 day_today: "Сегодня", day_tomorrow: "Завтра", mode_solo: "Личная запись к мастеру",
                 step_solo_1: "1. Услуга", step_solo_2: "2. Время", step_solo_3: "3. Бронь",
                 tip_day_over: "Рабочий день уже закончился", tip_day_closed: "Выходной / закрытая дата", tip_master_off: "Выходной у мастера",
-                no_dates_2w: "Нет доступных дат в ближайшие 2 недели"
+                no_dates_2w: "Нет доступных дат в ближайшие 2 недели",
+                or_upper: "ИЛИ", portfolio_label: "Работы", btn_leave_review: "Оставить отзыв", wa_step2_title: "Отправьте запись в барбершоп"
             },
             en: {
                 menu_btn: "← Menu", back_to_map: "Back to map", mode_online: "Online Booking",
@@ -41,7 +42,8 @@ const i18n = {
                 day_today: "Today", day_tomorrow: "Tomorrow", mode_solo: "Direct booking with barber",
                 step_solo_1: "1. Service", step_solo_2: "2. Time", step_solo_3: "3. Confirm",
                 tip_day_over: "Working day has ended", tip_day_closed: "Day off / closed date", tip_master_off: "Barber's day off",
-                no_dates_2w: "No available dates in the next 2 weeks"
+                no_dates_2w: "No available dates in the next 2 weeks",
+                or_upper: "OR", portfolio_label: "Portfolio", btn_leave_review: "Leave a review", wa_step2_title: "Send booking to barbershop"
             },
             uz: {
                 menu_btn: "← Menyu", back_to_map: "Xaritaga qaytish", mode_online: "Onlayn yozilish",
@@ -63,7 +65,8 @@ const i18n = {
                 day_today: "Bugun", day_tomorrow: "Ertaga", mode_solo: "Ustaga shaxsiy yozilish",
                 step_solo_1: "1. Xizmat", step_solo_2: "2. Vaqt", step_solo_3: "3. Tasdiq",
                 tip_day_over: "Ish kuni yakunlangan", tip_day_closed: "Dam olish / yopiq sana", tip_master_off: "Ustaning dam olish kuni",
-                no_dates_2w: "Yaqin 2 hafta ichida bo'sh sana yo'q"
+                no_dates_2w: "Yaqin 2 hafta ichida bo'sh sana yo'q",
+                or_upper: "YOKI", portfolio_label: "Ishlar", btn_leave_review: "Sharh qoldirish", wa_step2_title: "Yozuvni barbershopga yuboring"
             },
             kg: {
                 menu_btn: "← Меню", back_to_map: "Картага кайтуу", mode_online: "Онлайн-жазылуу",
@@ -85,7 +88,8 @@ const i18n = {
                 day_today: "Бүгүн", day_tomorrow: "Эртең", mode_solo: "Чеберге жеке жазылуу",
                 step_solo_1: "1. Кызмат", step_solo_2: "2. Убакыт", step_solo_3: "3. Бронь",
                 tip_day_over: "Иш күнү аяктады", tip_day_closed: "Дем алыш / жабык күн", tip_master_off: "Чебердин дем алышы",
-                no_dates_2w: "Жакынкы 2 жумада бош күн жок"
+                no_dates_2w: "Жакынкы 2 жумада бош күн жок",
+                or_upper: "ЖЕ", portfolio_label: "Иштер", btn_leave_review: "Пикир калтыруу", wa_step2_title: "Жазууну барбершопко жөнөтүңүз"
             },
             kz: {
                 menu_btn: "← Мәзір", back_to_map: "Картаға оралу", mode_online: "Онлайн-жазылу",
@@ -107,7 +111,8 @@ const i18n = {
                 day_today: "Бүгін", day_tomorrow: "Ертең", mode_solo: "Шеберге жеке жазылу",
                 step_solo_1: "1. Қызмет", step_solo_2: "2. Уақыт", step_solo_3: "3. Бронь",
                 tip_day_over: "Жұмыс күні аяқталды", tip_day_closed: "Демалыс / жабық күн", tip_master_off: "Шебердің демалысы",
-                no_dates_2w: "Алдағы 2 аптада бос күн жоқ"
+                no_dates_2w: "Алдағы 2 аптада бос күн жоқ",
+                or_upper: "НЕМЕСЕ", portfolio_label: "Жұмыстар", btn_leave_review: "Пікір қалдыру", wa_step2_title: "Жазылуды барбершопқа жіберіңіз"
             }
         };
 

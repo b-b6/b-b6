@@ -10,7 +10,7 @@
 <link rel="manifest" href="/api/manifest?role=client">
 <link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/pwa-icon-192.png">
-<title>BarberMap — Все барбершопы на карте (11 стран)</title>
+<title>BarberMap — Все барбершопы на карте (17 стран)</title>
 <meta name="description" content="Интерактивная карта барбершопов: Бишкек, Ташкент, Ош, Самарканд, Бухара. Цены, рейтинги, отзывы и онлайн-запись.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BarberMap">
@@ -390,7 +390,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
       <div class="chips" id="countryChips" role="group" aria-label="Страны" style="gap: 6px;">
         <button type="button" class="chip on" data-country="all" title="Все страны" aria-label="Все страны">
           <svg class="flag-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-          <small id="cntAll">15338</small>
+          <small id="cntAll">18995</small>
         </button>
         <button type="button" class="chip" data-country="KG" title="Кыргызстан" aria-label="Кыргызстан">
           <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#E8112D"/><circle cx="12" cy="8" r="3.6" fill="none" stroke="#FFEF00" stroke-width="1.4" stroke-dasharray="1.1 1.1"/><circle cx="12" cy="8" r="2.2" fill="#E8112D" stroke="#FFEF00" stroke-width="1"/><path d="M10.4 7.2c1 .5 2.2.5 3.2 0M10.4 8.8c1-.5 2.2-.5 3.2 0" stroke="#FFEF00" stroke-width=".6" fill="none"/></svg>
@@ -430,11 +430,35 @@ body.dragging .map-ctrls{transition:opacity .2s}
         </button>
         <button type="button" class="chip" data-country="TR" title="Турция" aria-label="Турция">
           <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#E30A17"/><circle cx="9.6" cy="8" r="3.6" fill="#FFFFFF"/><circle cx="10.6" cy="8" r="2.9" fill="#E30A17"/><polygon points="15,8 16.4,8.5 16.4,10 17.3,8.8 18.7,9.2 17.8,8 18.7,6.8 17.3,7.2 16.4,6 16.4,7.5" fill="#FFFFFF"/></svg>
-          <small id="cntTR">110</small>
+          <small id="cntTR">856</small>
         </button>
         <button type="button" class="chip" data-country="AE" title="ОАЭ" aria-label="ОАЭ">
           <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#00732F"/><rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/><rect y="10.67" width="24" height="5.33" fill="#000000"/><rect width="6.2" height="16" fill="#FF0000"/></svg>
-          <small id="cntAE">83</small>
+          <small id="cntAE">184</small>
+        </button>
+        <button type="button" class="chip" data-country="UA" title="Украина" aria-label="Украина">
+          <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#005BBB"/><rect y="8" width="24" height="8" fill="#FFD500"/></svg>
+          <small id="cntUA">281</small>
+        </button>
+        <button type="button" class="chip" data-country="MD" title="Молдова" aria-label="Молдова">
+          <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#0046AE"/><rect x="8" width="8" height="16" fill="#FFD200"/><rect x="16" width="8" height="16" fill="#CC092F"/><circle cx="12" cy="8" r="1.8" fill="#784C1C"/></svg>
+          <small id="cntMD">29</small>
+        </button>
+        <button type="button" class="chip" data-country="PL" title="Польша" aria-label="Польша">
+          <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#FFFFFF"/><rect y="8" width="24" height="8" fill="#DC143C"/></svg>
+          <small id="cntPL">1208</small>
+        </button>
+        <button type="button" class="chip" data-country="DE" title="Германия" aria-label="Германия">
+          <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#000000"/><rect y="5.33" width="24" height="5.34" fill="#DD0000"/><rect y="10.67" width="24" height="5.33" fill="#FFCE00"/></svg>
+          <small id="cntDE">1159</small>
+        </button>
+        <button type="button" class="chip" data-country="SA" title="Саудовская Аравия" aria-label="Саудовская Аравия">
+          <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#006C35"/><path d="M5.5 7h13M7 10.6h10" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/><path d="M15.8 9.9l1.4.7-1.4.7" stroke="#FFFFFF" stroke-width=".9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <small id="cntSA">45</small>
+        </button>
+        <button type="button" class="chip" data-country="KR" title="Южная Корея" aria-label="Южная Корея">
+          <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#FFFFFF"/><circle cx="12" cy="8" r="3.4" fill="#CD2E3A"/><path d="M8.6 8a3.4 3.4 0 0 0 6.8 0 1.7 1.7 0 0 1-3.4 0 1.7 1.7 0 0 0-3.4 0z" fill="#0047A0"/><path d="M4.2 3.2l2.2 1.5M17.6 4.7l2.2-1.5M4.2 12.8l2.2-1.5M17.6 11.3l2.2 1.5" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/></svg>
+          <small id="cntKR">88</small>
         </button>
       </div>
     </div>
@@ -515,8 +539,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <script src="barbershops_kg.js?v=19"></script>
 <script src="barbershops_uz.js?v=18"></script>
 <script src="barbershops_kz.js?v=16"></script>
-<script src="assets/catalog-loader.js?v=8"></script>
-<script src="assets/db.js?v=25"></script>
+<script src="assets/catalog-loader.js?v=9"></script>
+<script src="assets/db.js?v=26"></script>
 <script src="assets/mobile-bridge.js?v=23"></script>
 
 <script>
@@ -535,9 +559,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
     ru: {
       menu: '← Меню', search_ph: 'Поиск барбершопа, улицы или города',
       c_all: 'Все страны', c_kg: 'Кыргызстан', c_uz: 'Узбекистан', c_kz: 'Казахстан',
-      c_tj: 'Таджикистан', c_az: 'Азербайджан', c_ge: 'Грузия', c_am: 'Армения', c_ru: 'Россия', c_by: 'Беларусь', c_tr: 'Турция', c_ae: 'ОАЭ', all_cities: 'Все города',
+      c_tj: 'Таджикистан', c_az: 'Азербайджан', c_ge: 'Грузия', c_am: 'Армения', c_ru: 'Россия', c_by: 'Беларусь', c_tr: 'Турция', c_ae: 'ОАЭ', c_ua: 'Украина', c_md: 'Молдова', c_pl: 'Польша', c_de: 'Германия', c_sa: 'Саудовская Аравия', c_kr: 'Южная Корея', all_cities: 'Все города',
       t_all: 'Все страны', t_kg: 'Весь Кыргызстан', t_uz: 'Весь Узбекистан', t_kz: 'Весь Казахстан',
-      t_tj: 'Таджикистан', t_az: 'Азербайджан', t_ge: 'Грузия', t_am: 'Армения', t_ru: 'Россия', t_by: 'Беларусь', t_tr: 'Турция', t_ae: 'ОАЭ',
+      t_tj: 'Таджикистан', t_az: 'Азербайджан', t_ge: 'Грузия', t_am: 'Армения', t_ru: 'Россия', t_by: 'Беларусь', t_tr: 'Турция', t_ae: 'ОАЭ', t_ua: 'Украина', t_md: 'Молдова', t_pl: 'Польша', t_de: 'Германия', t_sa: 'Саудовская Аравия', t_kr: 'Южная Корея',
       s_rec: 'Рекомендуемые', s_rating: 'По рейтингу', s_reviews: 'По отзывам', s_near: 'Ближе ко мне',
       f_open: 'Открыто сейчас', f_fav: 'Избранное', fav_added: 'Добавлено в избранное', fav_removed: 'Убрано из избранного', empty_fav_b: 'В избранном пока пусто', empty_fav_d: 'Нажмите на иконку сердца на карточке любого барбершопа или мастера, чтобы сохранить сюда.', empty_fav_btn: 'Показать все точки', f_solo: 'Соло-мастера', solo_kind: 'Соло-мастер', f_cw: 'Аренда кресел', f_top: 'Рейтинг 4.5+', f_pop: '50+ отзывов',
       w_bs: ['барбершоп', 'барбершопа', 'барбершопов'], w_rv: ['отзыв', 'отзыва', 'отзывов'],
@@ -553,14 +577,21 @@ body.dragging .map-ctrls{transition:opacity .2s}
       lbl_addr: 'Адрес', btn_copy: 'Копировать', lbl_hours: 'Часы работы', daily: 'Ежедневно', not_spec: 'Не указаны',
       lbl_phone: 'Телефон', btn_call: 'Позвонить', phone_maps: 'Актуален в 2GIS / Яндекс', wa_chat: 'Онлайн-чат', btn_write: 'Написать', btn_open: 'Открыть',
       nearby: 'Ближайшие барбершопы', note: 'Данные проверены по официальным справочникам 2GIS и Яндекс Карты.',
-      route_title: 'Построить маршрут', btn_cancel: 'Отмена'
+      route_title: 'Построить маршрут', btn_cancel: 'Отмена',
+      countries_tag: '17 стран', show_more: 'Показать ещё', aria_back: 'Назад', aria_share: 'Поделиться',
+      toast_link_copied: 'Ссылка скопирована', toast_addr_copied: 'Адрес скопирован',
+      loading_country: 'Загружаем', err_load_country: 'Не удалось загрузить каталог страны',
+      layer_sat: 'Спутник', layer_map: 'Схема',
+      geo_unavail: 'Геолокация недоступна', geo_loading: 'Определяем местоположение…',
+      geo_near: 'Показываем ближайшие', geo_err: 'Не удалось определить местоположение',
+      unit_hour: '/ч', unit_day: '/день'
     },
     kg: {
       menu: '← Меню', search_ph: 'Барбершоп, көчө же шаар издөө',
       c_all: 'Бардык өлкөлөр', c_kg: 'Кыргызстан', c_uz: 'Өзбекстан', c_kz: 'Казакстан',
-      c_tj: 'Тажикстан', c_az: 'Азербайжан', c_ge: 'Грузия', c_am: 'Армения', c_ru: 'Россия', c_by: 'Беларусь', c_tr: 'Түркия', c_ae: 'БАЭ', all_cities: 'Бардык шаарлар',
+      c_tj: 'Тажикстан', c_az: 'Азербайжан', c_ge: 'Грузия', c_am: 'Армения', c_ru: 'Россия', c_by: 'Беларусь', c_tr: 'Түркия', c_ae: 'БАЭ', c_ua: 'Украина', c_md: 'Молдова', c_pl: 'Польша', c_de: 'Германия', c_sa: 'Сауд Арабиясы', c_kr: 'Түштүк Корея', all_cities: 'Бардык шаарлар',
       t_all: 'Бардык өлкөлөр', t_kg: 'Бүткүл Кыргызстан', t_uz: 'Бүткүл Өзбекстан', t_kz: 'Бүткүл Казакстан',
-      t_tj: 'Тажикстан', t_az: 'Азербайжан', t_ge: 'Грузия', t_am: 'Армения', t_ru: 'Россия', t_by: 'Беларусь', t_tr: 'Түркия', t_ae: 'БАЭ',
+      t_tj: 'Тажикстан', t_az: 'Азербайжан', t_ge: 'Грузия', t_am: 'Армения', t_ru: 'Россия', t_by: 'Беларусь', t_tr: 'Түркия', t_ae: 'БАЭ', t_ua: 'Украина', t_md: 'Молдова', t_pl: 'Польша', t_de: 'Германия', t_sa: 'Сауд Арабиясы', t_kr: 'Түштүк Корея',
       s_rec: 'Сунушталгандар', s_rating: 'Рейтинг боюнча', s_reviews: 'Пикирлер боюнча', s_near: 'Мага жакын',
       f_open: 'Азыр ачык', f_fav: 'Тандалмалар', fav_added: 'Тандалмаларга кошулду', fav_removed: 'Тандалмалардан өчүрүлдү', empty_fav_b: 'Тандалмалар азырынча бош', empty_fav_d: 'Сактоо үчүн каалаган барбершоптун же чебердин жүрөкчө белгисин басыңыз.', empty_fav_btn: 'Бардыгын көрсөтүү', f_solo: 'Соло-чеберлер', solo_kind: 'Соло-чебер', f_cw: 'Кресло ижарасы', f_top: 'Рейтинг 4.5+', f_pop: '50+ пикир',
       w_bs: ['барбершоп', 'барбершоп', 'барбершоп'], w_rv: ['пикир', 'пикир', 'пикир'],
@@ -576,14 +607,21 @@ body.dragging .map-ctrls{transition:opacity .2s}
       lbl_addr: 'Дарек', btn_copy: 'Көчүрүү', lbl_hours: 'Иштөө убактысы', daily: 'Күн сайын', not_spec: 'Көрсөтүлгөн эмес',
       lbl_phone: 'Телефон', btn_call: 'Чалуу', phone_maps: '2GIS / Яндекс картада бар', wa_chat: 'Онлайн-чат', btn_write: 'Жазуу', btn_open: 'Ачуу',
       nearby: 'Жакын жердеги барбершоптор', note: 'Маалыматтар 2GIS жана Яндекс Карталар расмий каталогдору боюнча текшерилген.',
-      route_title: 'Маршрут түзүү', btn_cancel: 'Жокко чыгаруу'
+      route_title: 'Маршрут түзүү', btn_cancel: 'Жокко чыгаруу',
+      countries_tag: '17 өлкө', show_more: 'Дагы көрсөтүү', aria_back: 'Артка', aria_share: 'Бөлүшүү',
+      toast_link_copied: 'Шилтеме көчүрүлдү', toast_addr_copied: 'Дарек көчүрүлдү',
+      loading_country: 'Жүктөлүүдө:', err_load_country: 'Өлкө каталогун жүктөп болгон жок',
+      layer_sat: 'Спутник', layer_map: 'Схема',
+      geo_unavail: 'Геолокация жеткиликсиз', geo_loading: 'Жайгашкан жер аныкталууда…',
+      geo_near: 'Эң жакындары көрсөтүлүүдө', geo_err: 'Жайгашкан жерди аныктап болгон жок',
+      unit_hour: '/с', unit_day: '/күн'
     },
     uz: {
       menu: '← Menyu', search_ph: 'Barbershop, ko\'cha yoki shahar qidirish',
       c_all: 'Barcha davlatlar', c_kg: 'Qirg\'iziston', c_uz: 'O\'zbekiston', c_kz: 'Qozog\'iston',
-      c_tj: 'Tojikiston', c_az: 'Ozarbayjon', c_ge: 'Gruziya', c_am: 'Armaniston', c_ru: 'Rossiya', c_by: 'Belarus', c_tr: 'Turkiya', c_ae: 'BAA', all_cities: 'Barcha shaharlar',
+      c_tj: 'Tojikiston', c_az: 'Ozarbayjon', c_ge: 'Gruziya', c_am: 'Armaniston', c_ru: 'Rossiya', c_by: 'Belarus', c_tr: 'Turkiya', c_ae: 'BAA', c_ua: 'Ukraina', c_md: 'Moldova', c_pl: 'Polsha', c_de: 'Germaniya', c_sa: 'Saudiya Arabistoni', c_kr: 'Janubiy Koreya', all_cities: 'Barcha shaharlar',
       t_all: 'Barcha davlatlar', t_kg: 'Butun Qirg\'iziston', t_uz: 'Butun O\'zbekiston', t_kz: 'Butun Qozog\'iston',
-      t_tj: 'Tojikiston', t_az: 'Ozarbayjon', t_ge: 'Gruziya', t_am: 'Armaniston', t_ru: 'Rossiya', t_by: 'Belarus', t_tr: 'Turkiya', t_ae: 'BAA',
+      t_tj: 'Tojikiston', t_az: 'Ozarbayjon', t_ge: 'Gruziya', t_am: 'Armaniston', t_ru: 'Rossiya', t_by: 'Belarus', t_tr: 'Turkiya', t_ae: 'BAA', t_ua: 'Ukraina', t_md: 'Moldova', t_pl: 'Polsha', t_de: 'Germaniya', t_sa: 'Saudiya Arabistoni', t_kr: 'Janubiy Koreya',
       s_rec: 'Tavsiya etilgan', s_rating: 'Reyting bo\'yicha', s_reviews: 'Sharhlar bo\'yicha', s_near: 'Menga yaqin',
       f_open: 'Hozir ochiq', f_fav: 'Saralanganlar', fav_added: 'Saralanganlarga qo\'shildi', fav_removed: 'Saralanganlardan olib tashlandi', empty_fav_b: 'Saralanganlar hozircha bo\'sh', empty_fav_d: 'Saqlash uchun istalgan barbershop yoki ustadagi yurak belgisini bosing.', empty_fav_btn: 'Barchasini ko\'rsatish', f_solo: 'Solo ustalar', solo_kind: 'Solo usta', f_cw: 'Kreslo ijarasi', f_top: 'Reyting 4.5+', f_pop: '50+ sharhlar',
       w_bs: ['barbershop', 'barbershop', 'barbershoplar'], w_rv: ['sharh', 'sharh', 'sharhlar'],
@@ -599,14 +637,21 @@ body.dragging .map-ctrls{transition:opacity .2s}
       lbl_addr: 'Manzil', btn_copy: 'Nusxalash', lbl_hours: 'Ish vaqti', daily: 'Har kuni', not_spec: 'Ko\'rsatilmagan',
       lbl_phone: 'Telefon', btn_call: 'Qo\'ng\'iroq', phone_maps: '2GIS / Yandex xaritada mavjud', wa_chat: 'Onlayn-chat', btn_write: 'Yozish', btn_open: 'Ochish',
       nearby: 'Yaqin atrofdagi barbershoplar', note: 'Ma\'lumotlar 2GIS va Yandex Xaritalar rasmiy ma\'lumotnomalari orqali tekshirilgan.',
-      route_title: 'Marshrut tuzish', btn_cancel: 'Bekor qilish'
+      route_title: 'Marshrut tuzish', btn_cancel: 'Bekor qilish',
+      countries_tag: '17 davlat', show_more: 'Yana ko\'rsatish', aria_back: 'Orqaga', aria_share: 'Ulashish',
+      toast_link_copied: 'Havola nusxalandi', toast_addr_copied: 'Manzil nusxalandi',
+      loading_country: 'Yuklanmoqda:', err_load_country: 'Davlat katalogini yuklab bo\'lmadi',
+      layer_sat: 'Sun\'iy yo\'ldosh', layer_map: 'Xarita',
+      geo_unavail: 'Geolokatsiya mavjud emas', geo_loading: 'Joylashuv aniqlanmoqda…',
+      geo_near: 'Eng yaqinlari ko\'rsatilmoqda', geo_err: 'Joylashuvni aniqlab bo\'lmadi',
+      unit_hour: '/s', unit_day: '/kun'
     },
     kz: {
       menu: '← Мәзір', search_ph: 'Барбершоп, көше немесе қала іздеу',
       c_all: 'Барлық елдер', c_kg: 'Қырғызстан', c_uz: 'Өзбекстан', c_kz: 'Қазақстан',
-      c_tj: 'Тәжікстан', c_az: 'Әзербайжан', c_ge: 'Грузия', c_am: 'Армения', c_ru: 'Ресей', c_by: 'Беларусь', c_tr: 'Түркия', c_ae: 'БАӘ', all_cities: 'Барлық қалалар',
+      c_tj: 'Тәжікстан', c_az: 'Әзербайжан', c_ge: 'Грузия', c_am: 'Армения', c_ru: 'Ресей', c_by: 'Беларусь', c_tr: 'Түркия', c_ae: 'БАӘ', c_ua: 'Украина', c_md: 'Молдова', c_pl: 'Польша', c_de: 'Германия', c_sa: 'Сауд Арабиясы', c_kr: 'Оңтүстік Корея', all_cities: 'Барлық қалалар',
       t_all: 'Барлық елдер', t_kg: 'Бүкіл Қырғызстан', t_uz: 'Бүкіл Өзбекстан', t_kz: 'Бүкіл Қазақстан',
-      t_tj: 'Тәжікстан', t_az: 'Әзербайжан', t_ge: 'Грузия', t_am: 'Армения', t_ru: 'Ресей', t_by: 'Беларусь', t_tr: 'Түркия', t_ae: 'БАӘ',
+      t_tj: 'Тәжікстан', t_az: 'Әзербайжан', t_ge: 'Грузия', t_am: 'Армения', t_ru: 'Ресей', t_by: 'Беларусь', t_tr: 'Түркия', t_ae: 'БАӘ', t_ua: 'Украина', t_md: 'Молдова', t_pl: 'Польша', t_de: 'Германия', t_sa: 'Сауд Арабиясы', t_kr: 'Оңтүстік Корея',
       s_rec: 'Ұсынылғандар', s_rating: 'Рейтинг бойынша', s_reviews: 'Пікірлер бойынша', s_near: 'Маған жақын',
       f_open: 'Қазір ашық', f_fav: 'Таңдаулылар', fav_added: 'Таңдаулыларға қосылды', fav_removed: 'Таңдаулылардан алынды', empty_fav_b: 'Таңдаулылар тізімі бос', empty_fav_d: 'Сақтау үшін кез келген барбершоп немесе шебер картасындағы жүрекше белгісін басыңыз.', empty_fav_btn: 'Барлығын көрсету', f_solo: 'Соло-шеберлер', solo_kind: 'Соло-шебер', f_cw: 'Кресло жалдау', f_top: 'Рейтинг 4.5+', f_pop: '50+ пікір',
       w_bs: ['барбершоп', 'барбершоп', 'барбершоп'], w_rv: ['пікір', 'пікір', 'пікір'],
@@ -622,14 +667,21 @@ body.dragging .map-ctrls{transition:opacity .2s}
       lbl_addr: 'Мекенжай', btn_copy: 'Көшіру', lbl_hours: 'Жұмыс уақыты', daily: 'Күн сайын', not_spec: 'Көрсетілмеген',
       lbl_phone: 'Телефон', btn_call: 'Қоңырау шалу', phone_maps: '2GIS / Яндекс картада бар', wa_chat: 'Онлайн-чат', btn_write: 'Жазу', btn_open: 'Ашу',
       nearby: 'Жақын маңдағы барбершоптар', note: 'Деректер 2GIS және Яндекс Карталар ресми анықтамалықтары бойынша тексерілген.',
-      route_title: 'Бағыт құру', btn_cancel: 'Болдырмау'
+      route_title: 'Бағыт құру', btn_cancel: 'Болдырмау',
+      countries_tag: '17 ел', show_more: 'Тағы көрсету', aria_back: 'Артқа', aria_share: 'Бөлісу',
+      toast_link_copied: 'Сілтеме көшірілді', toast_addr_copied: 'Мекенжай көшірілді',
+      loading_country: 'Жүктелуде:', err_load_country: 'Ел каталогын жүктеу мүмкін болмады',
+      layer_sat: 'Спутник', layer_map: 'Схема',
+      geo_unavail: 'Геолокация қолжетімсіз', geo_loading: 'Орналасқан жер анықталуда…',
+      geo_near: 'Ең жақындары көрсетілуде', geo_err: 'Орналасқан жерді анықтау мүмкін болмады',
+      unit_hour: '/с', unit_day: '/күн'
     },
     en: {
       menu: '← Menu', search_ph: 'Search barbershop, street or city',
       c_all: 'All Countries', c_kg: 'Kyrgyzstan', c_uz: 'Uzbekistan', c_kz: 'Kazakhstan',
-      c_tj: 'Tajikistan', c_az: 'Azerbaijan', c_ge: 'Georgia', c_am: 'Armenia', c_ru: 'Russia', c_by: 'Belarus', c_tr: 'Turkey', c_ae: 'UAE', all_cities: 'All cities',
+      c_tj: 'Tajikistan', c_az: 'Azerbaijan', c_ge: 'Georgia', c_am: 'Armenia', c_ru: 'Russia', c_by: 'Belarus', c_tr: 'Turkey', c_ae: 'UAE', c_ua: 'Ukraine', c_md: 'Moldova', c_pl: 'Poland', c_de: 'Germany', c_sa: 'Saudi Arabia', c_kr: 'South Korea', all_cities: 'All cities',
       t_all: 'All Countries', t_kg: 'All Kyrgyzstan', t_uz: 'All Uzbekistan', t_kz: 'All Kazakhstan',
-      t_tj: 'Tajikistan', t_az: 'Azerbaijan', t_ge: 'Georgia', t_am: 'Armenia', t_ru: 'Russia', t_by: 'Belarus', t_tr: 'Turkey', t_ae: 'UAE',
+      t_tj: 'Tajikistan', t_az: 'Azerbaijan', t_ge: 'Georgia', t_am: 'Armenia', t_ru: 'Russia', t_by: 'Belarus', t_tr: 'Turkey', t_ae: 'UAE', t_ua: 'Ukraine', t_md: 'Moldova', t_pl: 'Poland', t_de: 'Germany', t_sa: 'Saudi Arabia', t_kr: 'South Korea',
       s_rec: 'Recommended', s_rating: 'Top Rated', s_reviews: 'Most Reviewed', s_near: 'Nearest to me',
       f_open: 'Open now', f_fav: 'Favorites', fav_added: 'Added to Favorites', fav_removed: 'Removed from Favorites', empty_fav_b: 'No favorites saved yet', empty_fav_d: 'Tap the heart button on any barbershop or barber card to save it here.', empty_fav_btn: 'Show all shops', f_solo: 'Solo Barbers', solo_kind: 'Solo Barber', f_cw: 'Chair Rental', f_top: 'Rating 4.5+', f_pop: '50+ reviews',
       w_bs: ['barbershop', 'barbershops', 'barbershops'], w_rv: ['review', 'reviews', 'reviews'],
@@ -645,7 +697,14 @@ body.dragging .map-ctrls{transition:opacity .2s}
       lbl_addr: 'Address', btn_copy: 'Copy', lbl_hours: 'Working hours', daily: 'Daily', not_spec: 'Not specified',
       lbl_phone: 'Phone', btn_call: 'Call', phone_maps: 'Available in 2GIS / Yandex', wa_chat: 'Online chat', btn_write: 'Message', btn_open: 'Open',
       nearby: 'Nearby barbershops', note: 'Data verified via official 2GIS and Yandex Maps directories.',
-      route_title: 'Get Directions', btn_cancel: 'Cancel'
+      route_title: 'Get Directions', btn_cancel: 'Cancel',
+      countries_tag: '17 countries', show_more: 'Show more', aria_back: 'Back', aria_share: 'Share',
+      toast_link_copied: 'Link copied', toast_addr_copied: 'Address copied',
+      loading_country: 'Loading', err_load_country: 'Failed to load country catalog',
+      layer_sat: 'Satellite', layer_map: 'Map',
+      geo_unavail: 'Geolocation unavailable', geo_loading: 'Finding your location…',
+      geo_near: 'Showing nearest shops', geo_err: 'Could not detect location',
+      unit_hour: '/h', unit_day: '/day'
     }
   };
   if (!MAP_I18N[mapLang]) mapLang = 'ru';
@@ -689,26 +748,32 @@ body.dragging .map-ctrls{transition:opacity .2s}
   }
   const COUNTRY_FLAGS = {
     KG: '🇰🇬', UZ: '🇺🇿', KZ: '🇰🇿', TJ: '🇹🇯', AZ: '🇦🇿', GE: '🇬🇪',
-    AM: '🇦🇲', RU: '🇷🇺', BY: '🇧🇾', TR: '🇹🇷', AE: '🇦🇪'
+    AM: '🇦🇲', RU: '🇷🇺', BY: '🇧🇾', TR: '🇹🇷', AE: '🇦🇪', UA: '🇺🇦',
+    MD: '🇲🇩', PL: '🇵🇱', DE: '🇩🇪', SA: '🇸🇦', KR: '🇰🇷'
   };
   const COUNTRY_UTC = {
-    KG: 6, UZ: 5, KZ: 5, TJ: 5, AZ: 4, GE: 4, AM: 4, AE: 4, RU: 3, BY: 3, TR: 3
+    KG: 6, UZ: 5, KZ: 5, TJ: 5, AZ: 4, GE: 4, AM: 4, AE: 4, RU: 3, BY: 3, TR: 3,
+    UA: 2, MD: 2, PL: 1, DE: 1, SA: 3, KR: 9
   };
   const COUNTRY_NAMES_RU = {
     KG: 'Кыргызстан', UZ: 'Узбекистан', KZ: 'Казахстан', TJ: 'Таджикистан',
     AZ: 'Азербайджан', GE: 'Грузия', AM: 'Армения', RU: 'Россия',
-    BY: 'Беларусь', TR: 'Турция', AE: 'ОАЭ'
+    BY: 'Беларусь', TR: 'Турция', AE: 'ОАЭ', UA: 'Украина',
+    MD: 'Молдова', PL: 'Польша', DE: 'Германия', SA: 'Саудовская Аравия', KR: 'Южная Корея'
   };
   const COUNTRY_BY_NAME = {
     'Кыргызстан': 'KG', 'Узбекистан': 'UZ', 'Казахстан': 'KZ',
     'Таджикистан': 'TJ', 'Азербайджан': 'AZ', 'Грузия': 'GE',
-    'Армения': 'AM', 'Россия': 'RU', 'Беларусь': 'BY', 'Турция': 'TR', 'ОАЭ': 'AE'
+    'Армения': 'AM', 'Россия': 'RU', 'Беларусь': 'BY', 'Турция': 'TR', 'ОАЭ': 'AE',
+    'Украина': 'UA', 'Молдова': 'MD', 'Польша': 'PL', 'Германия': 'DE',
+    'Саудовская Аравия': 'SA', 'Южная Корея': 'KR'
   };
   const DIAL_PREFIX = {
     KG: '996', UZ: '998', KZ: '7', TJ: '992', AZ: '994', GE: '995',
-    AM: '374', RU: '7', BY: '375', TR: '90', AE: '971'
+    AM: '374', RU: '7', BY: '375', TR: '90', AE: '971',
+    UA: '380', MD: '373', PL: '48', DE: '49', SA: '966', KR: '82'
   };
-  const ALL_CODES = ['KG', 'UZ', 'KZ', 'TJ', 'AZ', 'GE', 'AM', 'RU', 'BY', 'TR', 'AE'];
+  const ALL_CODES = ['KG', 'UZ', 'KZ', 'TJ', 'AZ', 'GE', 'AM', 'RU', 'BY', 'TR', 'AE', 'UA', 'MD', 'PL', 'DE', 'SA', 'KR'];
   function localMinutesForShop(b) {
     const d = new Date();
     const cc = b && b.countryCode;
@@ -964,7 +1029,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
         const rawIdLower = String(b.id || '').toLowerCase();
         let countryCode = COUNTRY_BY_NAME[b.country] || '';
         if (!countryCode) {
-          const idPrefixMatch = rawIdLower.match(/^(kg|uz|kz|tj|az|ge|am|ru|by|tr|ae)-/);
+          const idPrefixMatch = rawIdLower.match(/^(kg|uz|kz|tj|az|ge|am|ru|by|tr|ae|ua|md|pl|de|sa|kr)-/);
           if (idPrefixMatch) countryCode = idPrefixMatch[1].toUpperCase();
         }
         if (!countryCode) {
@@ -1481,7 +1546,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     const partner = isPartnerTenant(b);
     const rent = getChairRentInfo(b);
     const fmtPrice = (val, short) => window.BarberCurrency ? window.BarberCurrency.format(val, (rent && rent.currencyCode) || 'KGS', short) : (val + (short ? ' с' : ' сом'));
-    const rentBadge = rent ? `<span style="font-size:11px;font-weight:700;color:#7dd3fc;background:rgba(14,165,233,.18);padding:2px 7px;border-radius:999px;border:1px solid rgba(56,189,248,.32);">${tr('chair_short')} ${rent.priceHour ? fmtPrice(rent.priceHour, true) + '/ч' : (fmtPrice(rent.priceDay, true) + '/день')}</span>` : '';
+    const rentBadge = rent ? `<span style="font-size:11px;font-weight:700;color:#7dd3fc;background:rgba(14,165,233,.18);padding:2px 7px;border-radius:999px;border:1px solid rgba(56,189,248,.32);">${tr('chair_short')} ${rent.priceHour ? fmtPrice(rent.priceHour, true) + tr('unit_hour') : (fmtPrice(rent.priceDay, true) + tr('unit_day'))}</span>` : '';
     const boundT = resolveBoundTenant(b);
     const isSoloTarget = Boolean(b.isSolo || (boundT && boundT.role === 'master'));
     const soloBadge = isSoloTarget ? `<span style="font-size:11px;font-weight:700;color:#93c5fd;background:rgba(59,130,246,.18);padding:2px 7px;border-radius:999px;border:1px solid rgba(96,165,250,.32);">✂️ ${esc(tr('solo_kind'))}</span>` : '';
@@ -1522,7 +1587,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
     el.insertAdjacentHTML('beforeend', current.slice(renderedCount, nextEnd).map(b => card(b)).join(''));
     renderedCount = nextEnd;
     if (renderedCount < current.length) {
-      el.insertAdjacentHTML('beforeend', `<div id="listLoadMoreBtn" style="padding:12px 20px;text-align:center;"><button type="button" class="btn ghost sm" data-act="more">Показать ещё (${current.length - renderedCount})</button></div>`);
+      el.insertAdjacentHTML('beforeend', `<div id="listLoadMoreBtn" style="padding:12px 20px;text-align:center;"><button type="button" class="btn ghost sm" data-act="more">${esc(tr('show_more'))} (${current.length - renderedCount})</button></div>`);
     }
   }
 
@@ -1663,10 +1728,10 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
     $('#detailView').innerHTML = `
       <div class="d-bar" id="dBar">
-        <button class="d-back" data-act="back" aria-label="Назад">${ICON.back}<span>${tr('back_list')}</span></button>
+        <button class="d-back" data-act="back" aria-label="${esc(tr('aria_back'))}">${ICON.back}<span>${tr('back_list')}</span></button>
         <div style="display:flex;align-items:center;gap:6px;">
           <button type="button" class="fav-btn${isFavShop(b) ? ' on' : ''}" data-act="fav" title="${esc(tr('f_fav'))}" aria-label="${esc(tr('f_fav'))}">${ICON.heart(isFavShop(b), 16)}</button>
-          <button class="icon-btn" data-act="share" aria-label="Поделиться">${ICON.share}</button>
+          <button class="icon-btn" data-act="share" aria-label="${esc(tr('aria_share'))}">${ICON.share}</button>
         </div>
       </div>
       <div class="d-body">
@@ -1832,7 +1897,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
   async function share(b) {
     const url = location.href.split('#')[0] + '#' + encodeURIComponent(b.id);
     if (navigator.share) { try { await navigator.share({ title: b.title, text: `${b.title} — ${fmtFullAddr(b)}`, url }); } catch (e) {} }
-    else copy(url, 'Ссылка скопирована');
+    else copy(url, tr('toast_link_copied'));
   }
 
   /* ================= bottom sheet (mobile) ================= */
@@ -1895,12 +1960,12 @@ body.dragging .map-ctrls{transition:opacity .2s}
     const loader = window.BarberCatalogLoader;
     if (country !== 'all' && loader && loader.LAZY_COUNTRIES && loader.LAZY_COUNTRIES[country] && !loader.isLoaded(country)) {
       if (b) b.disabled = true;
-      toast(`Загружаем ${tr('c_' + country.toLowerCase())}…`);
+      toast(`${tr('loading_country')} ${tr('c_' + country.toLowerCase())}…`);
       try {
         await loader.loadCountry(country);
         buildCatalogData();
       } catch (err) {
-        toast('Не удалось загрузить каталог страны');
+        toast(tr('err_load_country'));
         if (b) b.disabled = false;
         return;
       }
@@ -1986,6 +2051,12 @@ body.dragging .map-ctrls{transition:opacity .2s}
     if (/душанб|худжанд|таджик|бохтар|кулоб|dushanbe/.test(s)) return 'TJ';
     if (/стамбул|анкар|антал|измир|турц|istanbul|ankara|antalya/.test(s)) return 'TR';
     if (/дубай|абу.?даби|шардж|оаэ|dubai|uae/.test(s)) return 'AE';
+    if (/киев|львов|одесс|днепр|харьк|украин|kyiv|lviv|odesa/.test(s)) return 'UA';
+    if (/кишинев|кишинёв|молдов|бельц|chisinau|moldova/.test(s)) return 'MD';
+    if (/варшав|краков|вроцлав|гданьск|познан|польш|warsaw|krakow|wroclaw|poland/.test(s)) return 'PL';
+    if (/берлин|мюнхен|гамбург|кельн|кёльн|франкфурт|герман|berlin|munich|hamburg|germany/.test(s)) return 'DE';
+    if (/эр.?рияд|рияд|джидд|мекк|медин|сауд|riyadh|jeddah|saudi/.test(s)) return 'SA';
+    if (/сеул|пусан|инчхон|коре|seoul|busan|korea/.test(s)) return 'KR';
     return null;
   }
 
@@ -2101,7 +2172,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
       else if (act === 'fav') await handleMapFavToggle(b.id);
       else if (act === 'share') share(b);
       else if (act === 'route') openRoute(b);
-      else if (act === 'copy') copy(fmtFullAddr(b), 'Адрес скопирован');
+      else if (act === 'copy') copy(fmtFullAddr(b), tr('toast_addr_copied'));
       return;
     }
     if (e.target.closest('a')) return;
@@ -2140,13 +2211,13 @@ body.dragging .map-ctrls{transition:opacity .2s}
     layerKey = layerKey === 'light' ? 'sat' : 'light';
     LAYERS[layerKey].addTo(map);
     $('#btnLayer').classList.toggle('on', layerKey === 'sat');
-    toast(layerKey === 'sat' ? 'Спутник' : 'Схема');
+    toast(layerKey === 'sat' ? tr('layer_sat') : tr('layer_map'));
   });
 
   let meMarker = null;
   function locate(sortNear) {
-    if (!navigator.geolocation) { toast('Геолокация недоступна'); return; }
-    toast('Определяем местоположение…');
+    if (!navigator.geolocation) { toast(tr('geo_unavail')); return; }
+    toast(tr('geo_loading'));
     navigator.geolocation.getCurrentPosition(p => {
       state.me = { lat: p.coords.latitude, lon: p.coords.longitude };
       const ll = [state.me.lat, state.me.lon];
@@ -2158,8 +2229,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
       apply(false);
       focusOn(ll[0], ll[1], 14);
       if (!isDesktop()) setSheet('half');
-      toast('Показываем ближайшие');
-    }, () => toast('Не удалось определить местоположение'), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+      toast(tr('geo_near'));
+    }, () => toast(tr('geo_err')), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
   }
   $('#btnLocate').addEventListener('click', () => locate(true));
 
