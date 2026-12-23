@@ -999,6 +999,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
 
         // SETTINGS & SCHEDULE
         async function renderSettingsTab() {
+            // Render QR immediately so it never waits on cloud round-trips
+            generateQR();
             let set = await window.appDB.getSettings();
             Object.assign(store.settings, set);
             renderAdminPortfolioEditor();
@@ -1059,8 +1061,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 dListEl.innerHTML = dDates.map(d => `<span class="tag">${esc(d)} <button onclick="removeDisabledDate('${esc(d)}')">&times;</button></span>`).join('');
             }
             
-            // Restore Telegram wizard state
-            tgRestoreWizardState();
+            // Restore Telegram wizard state safely
+            try { tgRestoreWizardState(); } catch (e) { console.warn('tgRestoreWizardState error:', e); }
             
             // Generate QR code for booking link
             generateQR();
@@ -1070,42 +1072,78 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         }
 
         // ═══ QR CODE FUNCTIONS ═══
+        let _adminQrRetryCount = 0;
+        let _adminQrFallbackLoading = false;
+
         function generateQR() {
             const bookingUrl = getBookingUrl();
-            if (!bookingUrl) return;
+            if (!bookingUrl) return false;
+
+            const mbLink = document.getElementById('my-booking-link');
+            if (mbLink && !mbLink.textContent.trim()) {
+                mbLink.href = bookingUrl;
+                mbLink.innerText = bookingUrl;
+            }
+
+            if (typeof window.qrcode !== 'function') {
+                if (_adminQrRetryCount < 16) {
+                    _adminQrRetryCount++;
+                    if (_adminQrRetryCount === 2 && !_adminQrFallbackLoading) {
+                        _adminQrFallbackLoading = true;
+                        const s = document.createElement('script');
+                        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+                        s.async = true;
+                        s.onload = () => generateQR();
+                        document.head.appendChild(s);
+                    }
+                    setTimeout(() => generateQR(), 250);
+                }
+                return false;
+            }
             
             try {
-                const qr = qrcode(0, 'M');
+                const qr = window.qrcode(0, 'M');
                 qr.addData(bookingUrl);
                 qr.make();
                 
                 const canvas = document.getElementById('qr-canvas');
-                if (!canvas) return;
-                const ctx = canvas.getContext('2d');
-                const size = 200;
-                canvas.width = size;
-                canvas.height = size;
-                
+                if (!canvas) return false;
                 const moduleCount = qr.getModuleCount();
-                const cellSize = size / moduleCount;
-                
-                // White background
+                const quiet = 2;
+                const totalModules = moduleCount + quiet * 2;
+                const scale = Math.max(4, Math.floor(400 / totalModules));
+                const pxSize = totalModules * scale;
+
+                canvas.width = pxSize;
+                canvas.height = pxSize;
+                canvas.style.width = '200px';
+                canvas.style.height = '200px';
+                canvas.style.display = 'block';
+                canvas.style.imageRendering = 'pixelated';
+
+                const ctx = canvas.getContext('2d');
+                // White background with clean quiet zone
                 ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, size, size);
+                ctx.fillRect(0, 0, pxSize, pxSize);
                 
-                // Draw QR modules
-                ctx.fillStyle = '#000000';
+                // Crisp integer-aligned QR modules
+                ctx.fillStyle = '#06141B';
                 for (let row = 0; row < moduleCount; row++) {
                     for (let col = 0; col < moduleCount; col++) {
                         if (qr.isDark(row, col)) {
-                            ctx.fillRect(col * cellSize, row * cellSize, cellSize + 0.5, cellSize + 0.5);
+                            ctx.fillRect((col + quiet) * scale, (row + quiet) * scale, scale, scale);
                         }
                     }
                 }
+                canvas.dataset.qrReady = '1';
+                _adminQrRetryCount = 0;
+                return true;
             } catch(e) {
                 console.warn('QR generation failed', e);
+                return false;
             }
         }
+        window.generateQR = generateQR;
 
         function getBookingUrl() {
             const tenantId = window.appDB.tenantId;
@@ -1270,8 +1308,15 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         function downloadQR() {
             const canvas = document.getElementById('qr-canvas');
             if (!canvas) return;
+            if (canvas.dataset.qrReady !== '1') {
+                generateQR();
+            }
+            if (canvas.dataset.qrReady !== '1') {
+                alert('QR-код ещё загружается, попробуйте через секунду.');
+                return;
+            }
             
-            // Create a larger version for download (400x400)
+            // Create a crisp version for download
             const downloadCanvas = document.createElement('canvas');
             downloadCanvas.width = 460;
             downloadCanvas.height = 520;
@@ -1281,7 +1326,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, 460, 520);
             
-            // Draw QR code centered
+            // Draw QR code centered without blur
+            ctx.imageSmoothingEnabled = false;
             ctx.drawImage(canvas, 30, 30, 400, 400);
             
             // Add shop name text below
@@ -1736,10 +1782,14 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             const chatId = store.settings.telegram_chat_id || (String(store.settings.telegram_bot_token || '').includes('@@') ? String(store.settings.telegram_bot_token).split('@@')[1] : '');
             if (store.settings.telegram_connected || chatId) {
                 tgWizardChatId = String(chatId || '');
-                document.getElementById('tg-step-1').style.display = 'none';
-                document.getElementById('tg-step-2').style.display = 'none';
-                document.getElementById('tg-step-3').style.display = 'block';
-                document.getElementById('tg-found-chatid').textContent = tgWizardChatId || 'OK';
+                const s1 = document.getElementById('tg-step-1');
+                const s2 = document.getElementById('tg-step-2');
+                const s3 = document.getElementById('tg-step-3');
+                const fc = document.getElementById('tg-found-chatid');
+                if (s1) s1.style.display = 'none';
+                if (s2) s2.style.display = 'none';
+                if (s3) s3.style.display = 'block';
+                if (fc) fc.textContent = tgWizardChatId || 'OK';
                 tgShowStatus('Telegram подключен и работает! 🎉', 'success');
             }
         }

@@ -42,14 +42,36 @@
         return lines.slice(0, maxLines);
     }
 
-    function getQrSource(selector) {
+    function canvasHasDarkPixels(c) {
+        try {
+            if (!c || !c.width || !c.height) return false;
+            const ctx = c.getContext('2d');
+            if (!ctx) return false;
+            const data = ctx.getImageData(0, 0, c.width, c.height).data;
+            const step = Math.max(4, Math.floor(data.length / 4000) * 4);
+            for (let i = 0; i < data.length; i += step) {
+                if (data[i + 3] > 200 && (data[i] < 120 || data[i + 1] < 120 || data[i + 2] < 120)) {
+                    return true;
+                }
+            }
+        } catch (_) {}
+        return false;
+    }
+
+    async function getQrSourceAsync(selector) {
         const root = typeof selector === 'string' ? document.querySelector(selector) : selector;
         if (!root) return null;
-        if (root.tagName === 'CANVAS') return root;
+        if (root.tagName === 'CANVAS') {
+            return canvasHasDarkPixels(root) ? root : null;
+        }
         const c = root.querySelector('canvas');
-        if (c && c.width > 0 && c.height > 0) return c;
+        if (c && canvasHasDarkPixels(c)) return c;
         const img = root.querySelector('img');
-        if (img && img.src) return img;
+        if (img && img.src) {
+            if (img.complete && img.naturalWidth > 0) return img;
+            const loaded = await loadImg(img.src);
+            if (loaded && loaded.naturalWidth > 0) return loaded;
+        }
         return null;
     }
 
@@ -172,7 +194,7 @@
         ctx.strokeStyle = '#e2e8f0';
         ctx.stroke();
 
-        const qrSrc = getQrSource(opts.qrSelector);
+        const qrSrc = opts.qrSource || await getQrSourceAsync(opts.qrSelector);
         if (qrSrc) {
             ctx.save();
             ctx.imageSmoothingEnabled = false;
@@ -211,7 +233,18 @@
     }
 
     async function downloadPoster(opts) {
-        const canvas = await renderPosterCanvas(opts || {});
+        const cfg = opts || {};
+        let qrSrc = await getQrSourceAsync(cfg.qrSelector);
+        if (!qrSrc && typeof cfg.ensureQr === 'function') {
+            try { cfg.ensureQr(); } catch (_) {}
+            await new Promise(function (r) { setTimeout(r, 120); });
+            qrSrc = await getQrSourceAsync(cfg.qrSelector);
+        }
+        if (!qrSrc) {
+            alert('QR-код ещё не готов. Подождите секунду и попробуйте снова.');
+            return false;
+        }
+        const canvas = await renderPosterCanvas(Object.assign({}, cfg, { qrSource: qrSrc }));
         const safeName = String((opts && opts.title) || 'barbermap')
             .toLowerCase()
             .replace(/[^a-z0-9а-яё_-]+/gi, '_')
@@ -245,7 +278,14 @@
             const title = (nameEl && (nameEl.value || nameEl.textContent) || 'Мой профиль').trim();
             const subtitle = (addrEl && (addrEl.value || addrEl.textContent) || 'Личная запись к мастеру').trim();
             const url = (linkEl && linkEl.value) || window.location.origin;
-            return downloadPoster({ mode: mode || 'poster', qrSelector: '#solo-qr-container', title: title, subtitle: subtitle, url: url });
+            return downloadPoster({
+                mode: mode || 'poster',
+                qrSelector: '#solo-qr-container',
+                ensureQr: function () { if (typeof window.renderSoloQRCode === 'function') window.renderSoloQRCode(); },
+                title: title,
+                subtitle: subtitle,
+                url: url
+            });
         },
         downloadAdmin: function (mode) {
             const nameEl = document.getElementById('set_shop_name');
@@ -254,7 +294,14 @@
             const title = (nameEl && nameEl.value) || (document.getElementById('header-shop-name')?.textContent || 'Мой барбершоп').replace(/^—\s*|\s*\(ID:.*\)$/g, '').trim();
             const subtitle = (addrEl && addrEl.value) || 'Онлайн-запись в барбершоп';
             const url = tid ? (window.location.origin + '/?id=' + encodeURIComponent(tid)) : window.location.origin;
-            return downloadPoster({ mode: mode || 'poster', qrSelector: '#qr-canvas', title: title, subtitle: subtitle, url: url });
+            return downloadPoster({
+                mode: mode || 'poster',
+                qrSelector: '#qr-canvas',
+                ensureQr: function () { if (typeof window.generateQR === 'function') window.generateQR(); },
+                title: title,
+                subtitle: subtitle,
+                url: url
+            });
         }
     };
 })();

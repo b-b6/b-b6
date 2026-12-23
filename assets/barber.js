@@ -97,6 +97,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         renderWorkDaysUI();
         renderSoloSchedule();
         renderSoloReviews();
+        try { renderSoloQRCode(); } catch (_) {}
         if (typeof window.renderSoloWeekStrip === 'function') window.renderSoloWeekStrip();
     } else {
         // STRICT TENANT ISOLATION FOR SOLO MASTER (first-time / uncached auth verification)
@@ -194,14 +195,14 @@ window.addEventListener('DOMContentLoaded', async () => {
         renderSoloServices(),
         refreshBookingsAndRender()
     ]);
-    renderSoloHeader();
-    renderWorkDaysUI();
-    renderSoloSchedule();
-    syncSoloPushUI();
-    renderSoloNotifFeed();
-    renderSoloQRCode();
-    initSubscriptions();
-    startSoloReminderTicker();
+    try { renderSoloHeader(); } catch (e) { console.error('renderSoloHeader error:', e); }
+    try { renderWorkDaysUI(); } catch (e) { console.error('renderWorkDaysUI error:', e); }
+    try { renderSoloSchedule(); } catch (e) { console.error('renderSoloSchedule error:', e); }
+    try { syncSoloPushUI(); } catch (e) { console.error('syncSoloPushUI error:', e); }
+    try { renderSoloNotifFeed(); } catch (e) { console.error('renderSoloNotifFeed error:', e); }
+    try { renderSoloQRCode(); } catch (e) { console.error('renderSoloQRCode error:', e); }
+    try { initSubscriptions(); } catch (e) { console.error('initSubscriptions error:', e); }
+    try { startSoloReminderTicker(); } catch (e) { console.error('startSoloReminderTicker error:', e); }
 
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
@@ -1359,23 +1360,109 @@ function getSoloBookingUrl() {
     return `${base}/book.html?id=${encodeURIComponent(tenantId)}&solo=1`;
 }
 
+let _soloQrRetryCount = 0;
+let _soloQrFallbackLoading = false;
+
+function drawQrCanvasFallback(container, url, displaySize) {
+    if (typeof window.qrcode !== 'function') return false;
+    try {
+        const qr = window.qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        const moduleCount = qr.getModuleCount();
+        const quiet = 2;
+        const totalModules = moduleCount + quiet * 2;
+        const scale = Math.max(4, Math.floor(400 / totalModules));
+        const pxSize = totalModules * scale;
+        const canvas = document.createElement('canvas');
+        canvas.width = pxSize;
+        canvas.height = pxSize;
+        canvas.style.width = `${displaySize}px`;
+        canvas.style.height = `${displaySize}px`;
+        canvas.style.display = 'block';
+        canvas.style.imageRendering = 'pixelated';
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, pxSize, pxSize);
+        ctx.fillStyle = '#06141B';
+        for (let r = 0; r < moduleCount; r++) {
+            for (let c = 0; c < moduleCount; c++) {
+                if (qr.isDark(r, c)) {
+                    ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+                }
+            }
+        }
+        container.innerHTML = '';
+        container.appendChild(canvas);
+        return true;
+    } catch (e) {
+        console.warn('Solo QR canvas fallback failed:', e);
+        return false;
+    }
+}
+
 function renderSoloQRCode() {
     const url = getSoloBookingUrl();
     const input = document.getElementById('solo-direct-link');
     if (input) input.value = url;
 
     const qrBox = document.getElementById('solo-qr-container');
-    if (qrBox && window.QRCode) {
-        qrBox.innerHTML = '';
-        new QRCode(qrBox, {
-            text: url,
-            width: 180,
-            height: 180,
-            colorDark: '#06141B',
-            colorLight: '#ffffff'
-        });
+    if (!qrBox) return false;
+
+    if (typeof window.qrcode === 'function') {
+        if (drawQrCanvasFallback(qrBox, url, 180)) {
+            _soloQrRetryCount = 0;
+            return true;
+        }
     }
+
+    if (typeof window.QRCode === 'function') {
+        try {
+            qrBox.innerHTML = '';
+            new window.QRCode(qrBox, {
+                text: url,
+                width: 220,
+                height: 220,
+                colorDark: '#06141B',
+                colorLight: '#ffffff',
+                correctLevel: (window.QRCode.CorrectLevel && window.QRCode.CorrectLevel.M) || 0
+            });
+            const elCanvas = qrBox.querySelector('canvas');
+            const elImg = qrBox.querySelector('img');
+            if (elImg) {
+                elImg.style.width = '180px';
+                elImg.style.height = '180px';
+                elImg.style.display = 'block';
+                elImg.style.imageRendering = 'pixelated';
+            }
+            if (elCanvas) {
+                elCanvas.style.width = '180px';
+                elCanvas.style.height = '180px';
+                elCanvas.style.imageRendering = 'pixelated';
+            }
+            _soloQrRetryCount = 0;
+            return true;
+        } catch (e) {
+            console.warn('Solo QRCode render failed:', e);
+        }
+    }
+
+    // Retry while deferred QR CDN loads; inject backup CDN after 2 attempts
+    if (_soloQrRetryCount < 16) {
+        _soloQrRetryCount++;
+        if (_soloQrRetryCount === 2 && !_soloQrFallbackLoading) {
+            _soloQrFallbackLoading = true;
+            const s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+            s.async = true;
+            s.onload = () => renderSoloQRCode();
+            document.head.appendChild(s);
+        }
+        setTimeout(() => renderSoloQRCode(), 250);
+    }
+    return false;
 }
+window.renderSoloQRCode = renderSoloQRCode;
 
 window.copySoloLink = function () {
     const url = getSoloBookingUrl();
@@ -1401,6 +1488,11 @@ window.switchSoloTab = function (tabId, btnEl) {
     if (btnEl) btnEl.classList.add('active');
 
     if (tabId === 'settings') {
+        const qrBox = document.getElementById('solo-qr-container');
+        const linkIn = document.getElementById('solo-direct-link');
+        if ((qrBox && !qrBox.querySelector('canvas, img')) || (linkIn && !linkIn.value)) {
+            renderSoloQRCode();
+        }
         setTimeout(() => initSoloLocationMap(), 120);
     }
     const fab = document.getElementById('solo-fab-add');
@@ -1855,7 +1947,9 @@ function syncSoloPushUI() {
 
     const tgPill = document.getElementById('tg-status-pill');
     const tgInput = document.getElementById('solo-tg-token');
-    if (tgInput && !tgInput.value && tgVal) tgInput.value = tgVal;
+    if (tgInput) {
+        tgInput.placeholder = tgConnected ? 'Подключено (сохранено на сервере)' : 'Токен бота (сохраняется на сервере)';
+    }
     if (tgPill) {
         if (tgConnected) {
             tgPill.className = 'push-status-pill on';
