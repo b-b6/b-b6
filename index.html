@@ -62,7 +62,7 @@
 
     <!-- Core Logic & Mobile Bridge (2.1MB country catalogs deferred so profile renders immediately!) -->
     <script src="assets/booking-logic.js?v=11"></script>
-    <script src="assets/db.js?v=26"></script>
+    <script src="assets/db.js?v=27"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
@@ -193,6 +193,13 @@
                         <option value="uz">UZ</option>
                         <option value="kz">KZ</option>
                         <option value="en">EN</option>
+                    </select>
+                    <select class="top-nav-pill" id="currency-select" onchange="changeCurrency(this.value)" aria-label="Валюта">
+                        <option value="KGS">KGS</option>
+                        <option value="UZS">UZS</option>
+                        <option value="KZT">KZT</option>
+                        <option value="RUB">RUB</option>
+                        <option value="USD">USD</option>
                     </select>
                     <a href="app.html?client=1" class="top-nav-pill bm-menu-pill" title="В главное меню" data-i18n="menu_btn">
                         Меню

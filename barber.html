@@ -921,6 +921,13 @@
                 <option value="kz">KZ</option>
                 <option value="en">EN</option>
             </select>
+            <select id="currency-select" onchange="changeBarberCurrency(this.value)" style="padding: 6px 8px; border-radius: 999px; border: 1px solid var(--navy-line); background: #fff; color: var(--navy); font-size: 11.5px; font-weight: 800; cursor:pointer; outline: none;" aria-label="Валюта">
+                <option value="KGS">KGS</option>
+                <option value="UZS">UZS</option>
+                <option value="KZT">KZT</option>
+                <option value="RUB">RUB</option>
+                <option value="USD">USD</option>
+            </select>
             <button class="status-toggle-btn active" id="status-toggle-btn" onclick="toggleMasterActiveStatus()">
                 <span class="status-dot"></span>
                 <span id="status-toggle-text" data-i18n="status_active">Активен</span>
@@ -1529,7 +1536,7 @@
         </button>
     </nav>
 
-    <script src="assets/db.js?v=26"></script>
+    <script src="assets/db.js?v=27"></script>
     <script src="assets/booking-logic.js?v=11"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
     <script src="assets/barber.js?v=32"></script>
@@ -1853,7 +1860,16 @@
                 window.BarberLang.showToast(lang);
             }
         }
+        function changeBarberCurrency(code) {
+            if (window.BarberCurrency) window.BarberCurrency.setActive(code, true);
+            if (typeof renderSoloHeader === 'function') renderSoloHeader();
+            if (typeof renderSoloSchedule === 'function') renderSoloSchedule();
+            if (typeof renderSoloServices === 'function') renderSoloServices();
+        }
         changeBarberLang(currentBarberLang, false);
+        if (window.BarberCurrency && window.BarberCurrency.syncCurrencySelects) {
+            window.BarberCurrency.syncCurrencySelects();
+        }
         if (window.BarberLang && window.BarberLang.listenCrossTab) {
             window.BarberLang.listenCrossTab((l) => changeBarberLang(l, false));
         }

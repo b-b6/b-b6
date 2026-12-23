@@ -36,7 +36,7 @@
         gtag('js', new Date());
         gtag('config', 'G-ZW0TBKREBH');
     </script>
-    <script src="assets/db.js?v=26"></script>
+    <script src="assets/db.js?v=27"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
@@ -1458,12 +1458,19 @@
             </a>
             <div style="display:flex; align-items:center; gap:8px;">
                 <button type="button" id="top-mode-shortcut" class="top-mode-toggle" onclick="toggleEntryMode()" data-i18n="top_for_partners">Для мастеров и салонов →</button>
-                <select id="lang-select" onchange="changeAppLang(this.value, true)" style="padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:12px; font-weight:700; cursor:pointer; outline:none;" aria-label="Язык и валюта">
+                <select id="lang-select" onchange="changeAppLang(this.value, true)" style="padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:12px; font-weight:700; cursor:pointer; outline:none;" aria-label="Язык">
                     <option value="ru">RU</option>
                     <option value="kg">KG</option>
                     <option value="uz">UZ</option>
                     <option value="kz">KZ</option>
                     <option value="en">EN</option>
+                </select>
+                <select id="currency-select" onchange="changeAppCurrency(this.value)" style="padding:7px 9px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:12px; font-weight:700; cursor:pointer; outline:none;" aria-label="Валюта">
+                    <option value="KGS">KGS</option>
+                    <option value="UZS">UZS</option>
+                    <option value="KZT">KZT</option>
+                    <option value="RUB">RUB</option>
+                    <option value="USD">USD</option>
                 </select>
             </div>
         </header>
@@ -2407,7 +2414,13 @@
                 window.BarberLang.showToast(lang);
             }
         }
+        function changeAppCurrency(code) {
+            if (window.BarberCurrency) window.BarberCurrency.setActive(code, true);
+        }
         changeAppLang(currentAppLang, false);
+        if (window.BarberCurrency && window.BarberCurrency.syncCurrencySelects) {
+            window.BarberCurrency.syncCurrencySelects();
+        }
         if (window.BarberLang && window.BarberLang.listenCrossTab) {
             window.BarberLang.listenCrossTab((l) => changeAppLang(l, false));
         }

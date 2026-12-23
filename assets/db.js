@@ -1583,6 +1583,12 @@ window.BarberCurrency = (function() {
         BYN: { code: 'BYN', symbol: 'BYN', short: 'BYN', flag: '🇧🇾', label: '🇧🇾 BYN', fullLabel: '🇧🇾 BYN', rateFromKGS: 0.037, step: 1 },
         TRY: { code: 'TRY', symbol: '₺', short: '₺', flag: '🇹🇷', label: '🇹🇷 TRY', fullLabel: '🇹🇷 TRY (₺)', rateFromKGS: 0.4, step: 10 },
         AED: { code: 'AED', symbol: 'AED', short: 'AED', flag: '🇦🇪', label: '🇦🇪 AED', fullLabel: '🇦🇪 AED', rateFromKGS: 0.042, step: 5 },
+        UAH: { code: 'UAH', symbol: '₴', short: '₴', flag: '🇺🇦', label: '🇺🇦 UAH', fullLabel: '🇺🇦 UAH (₴)', rateFromKGS: 0.47, step: 10 },
+        MDL: { code: 'MDL', symbol: 'L', short: 'L', flag: '🇲🇩', label: '🇲🇩 MDL', fullLabel: '🇲🇩 MDL (L)', rateFromKGS: 0.205, step: 10 },
+        PLN: { code: 'PLN', symbol: 'zł', short: 'zł', flag: '🇵🇱', label: '🇵🇱 PLN', fullLabel: '🇵🇱 PLN (zł)', rateFromKGS: 0.046, step: 5 },
+        EUR: { code: 'EUR', symbol: '€', short: '€', flag: '🇪🇺', label: '🇪🇺 EUR', fullLabel: '🇪🇺 EUR (€)', rateFromKGS: 0.0106, step: 1 },
+        SAR: { code: 'SAR', symbol: 'SAR', short: 'SAR', flag: '🇸🇦', label: '🇸🇦 SAR', fullLabel: '🇸🇦 SAR', rateFromKGS: 0.043, step: 5 },
+        KRW: { code: 'KRW', symbol: '₩', short: '₩', flag: '🇰🇷', label: '🇰🇷 KRW', fullLabel: '🇰🇷 KRW (₩)', rateFromKGS: 16.0, step: 1000 },
         USD: { code: 'USD', symbol: '$', short: '$', flag: '🇺🇸', label: '🇺🇸 USD', fullLabel: '🇺🇸 USD ($)', rateFromKGS: 1 / 87.5, step: 0.5 }
     };
 
@@ -1601,6 +1607,12 @@ window.BarberCurrency = (function() {
             if (tz.includes('minsk')) return 'BYN';
             if (tz.includes('istanbul')) return 'TRY';
             if (tz.includes('dubai')) return 'AED';
+            if (tz.includes('kyiv') || tz.includes('kiev')) return 'UAH';
+            if (tz.includes('chisinau')) return 'MDL';
+            if (tz.includes('warsaw')) return 'PLN';
+            if (tz.includes('berlin') || tz.includes('vienna') || tz.includes('paris')) return 'EUR';
+            if (tz.includes('riyadh')) return 'SAR';
+            if (tz.includes('seoul')) return 'KRW';
             if (tz.includes('bishkek')) return 'KGS';
         } catch (e) {}
         return 'KGS';
@@ -1620,6 +1632,12 @@ window.BarberCurrency = (function() {
         if (idStr.startsWith('by-') || ctry.includes('белар') || ctry === 'by') return 'BYN';
         if (idStr.startsWith('tr-') || ctry.includes('турц') || ctry === 'tr') return 'TRY';
         if (idStr.startsWith('ae-') || ctry.includes('оаэ') || ctry.includes('эмират') || ctry === 'ae') return 'AED';
+        if (idStr.startsWith('ua-') || ctry.includes('украин') || ctry === 'ua') return 'UAH';
+        if (idStr.startsWith('md-') || ctry.includes('молдов') || ctry === 'md') return 'MDL';
+        if (idStr.startsWith('pl-') || ctry.includes('польш') || ctry === 'pl') return 'PLN';
+        if (idStr.startsWith('de-') || ctry.includes('герман') || ctry === 'de') return 'EUR';
+        if (idStr.startsWith('sa-') || ctry.includes('сауд') || ctry === 'sa') return 'SAR';
+        if (idStr.startsWith('kr-') || ctry.includes('коре') || ctry === 'kr') return 'KRW';
         if (idStr.startsWith('kg-') || ctry.includes('кыргыз') || ctry === 'kg') return 'KGS';
         return null;
     }
@@ -1667,6 +1685,28 @@ window.BarberCurrency = (function() {
         return currencyForLang(curLang);
     }
 
+    function syncCurrencySelects(code) {
+        try {
+            if (typeof document === 'undefined' || !document.querySelectorAll) return;
+            const active = (code && CURRENCIES[code]) ? code : getActive();
+            const codes = Object.keys(CURRENCIES);
+            document.querySelectorAll('#currency-select, #currencySelect').forEach(sel => {
+                if (!sel) return;
+                if (!sel.options || sel.options.length !== codes.length) {
+                    const useFull = sel.getAttribute('data-curr-full') === '1';
+                    sel.innerHTML = '';
+                    codes.forEach(cCode => {
+                        const opt = document.createElement('option');
+                        opt.value = cCode;
+                        opt.textContent = useFull ? CURRENCIES[cCode].fullLabel : cCode;
+                        sel.appendChild(opt);
+                    });
+                }
+                sel.value = active;
+            });
+        } catch (e) {}
+    }
+
     function updateUnifiedSelectLabels() {
         document.querySelectorAll('#lang-select, #langSelect').forEach(sel => {
             if (!sel || !sel.options) return;
@@ -1680,10 +1720,38 @@ window.BarberCurrency = (function() {
                 else if (opt.value === 'en') opt.textContent = isFull ? 'English' : 'EN';
             });
         });
+        syncCurrencySelects();
     }
 
     function syncSelects(code) {
         updateUnifiedSelectLabels();
+        syncCurrencySelects(code);
+    }
+
+    let _currToastTimer = null;
+    function showToast(code) {
+        try {
+            if (typeof document === 'undefined' || !document.body) return;
+            const c = CURRENCIES[code || getActive()];
+            if (!c) return;
+            let el = document.getElementById('bm-lang-toast');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'bm-lang-toast';
+                el.style.cssText = 'position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(12px);z-index:99999;background:rgba(28,28,30,0.88);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);color:#f5f5f7;border:1px solid rgba(255,255,255,0.16);box-shadow:0 12px 32px rgba(0,0,0,0.38);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:-0.01em;pointer-events:none;opacity:0;transition:opacity 0.22s ease,transform 0.28s cubic-bezier(0.22,1,0.36,1);white-space:nowrap;';
+                document.body.appendChild(el);
+            }
+            el.textContent = `${c.flag} ${c.code} · ${c.symbol}`;
+            requestAnimationFrame(() => {
+                el.style.opacity = '1';
+                el.style.transform = 'translateX(-50%) translateY(0)';
+            });
+            clearTimeout(_currToastTimer);
+            _currToastTimer = setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(-50%) translateY(10px)';
+            }, 1800);
+        } catch (_) {}
     }
 
     function setActive(code, isManual) {
@@ -1692,10 +1760,16 @@ window.BarberCurrency = (function() {
         if (isManual) localStorage.setItem('barber_currency_manual', '1');
         syncSelects(code);
         window.dispatchEvent(new CustomEvent('barber:currency', { detail: { currency: code } }));
+        if (isManual) showToast(code);
         return code;
     }
 
     function syncByLang(lang) {
+        if (localStorage.getItem('barber_currency_manual') === '1') {
+            const manual = getActive();
+            syncSelects(manual);
+            return manual;
+        }
         let targetCurr = getActive();
         if (lang === 'kg') targetCurr = 'KGS';
         else if (lang === 'uz') targetCurr = 'UZS';
@@ -1708,12 +1782,17 @@ window.BarberCurrency = (function() {
             }
         }
         localStorage.setItem('barber_currency', targetCurr);
-        updateUnifiedSelectLabels();
+        syncSelects(targetCurr);
         window.dispatchEvent(new CustomEvent('barber:currency', { detail: { currency: targetCurr } }));
         return targetCurr;
     }
 
     function autoSelectByCountry(shopOrCountry, city) {
+        if (localStorage.getItem('barber_currency_manual') === '1') {
+            const manual = getActive();
+            syncSelects(manual);
+            return manual;
+        }
         const shopCurr = detectCountryCurrency(shopOrCountry, city);
         const curLang = localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru';
         const targetCurr = shopCurr || (curLang === 'en' ? 'USD' : detectTimezoneCountryCurr()) || 'KGS';
@@ -1723,7 +1802,7 @@ window.BarberCurrency = (function() {
         } else {
             localStorage.removeItem('barber_currency_shop');
         }
-        updateUnifiedSelectLabels();
+        syncSelects(targetCurr);
         return targetCurr;
     }
 
@@ -1749,9 +1828,9 @@ window.BarberCurrency = (function() {
         const c = CURRENCIES[targetCode] || CURRENCIES.KGS;
         const val = convert(amount, fromCode || 'KGS', targetCode);
         const sym = useShort ? c.short : c.symbol;
-        if (c.code === 'USD') {
+        if (c.code === 'USD' || c.code === 'EUR') {
             const strVal = Number.isInteger(val) ? String(val) : val.toFixed(2).replace(/\.00$/, '');
-            return '$' + strVal;
+            return c.symbol + strVal;
         }
         return val.toLocaleString('ru-RU') + ' ' + sym;
     }
@@ -1772,6 +1851,8 @@ window.BarberCurrency = (function() {
         format,
         symbol,
         syncSelects,
+        syncCurrencySelects,
+        showToast,
         updateUnifiedSelectLabels
     };
 })();

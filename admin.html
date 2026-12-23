@@ -26,7 +26,7 @@
         gtag('config', 'G-ZW0TBKREBH');
     </script>
     <!-- Import DB Layer & Mobile Bridge (2.1MB country catalogs deferred!) -->
-    <script src="assets/db.js?v=26"></script>
+    <script src="assets/db.js?v=27"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
@@ -241,6 +241,9 @@
                     </button>
                     <select class="glisse-tb-select" id="lang-select" onchange="changeLanguage(this.value, true)" aria-label="Язык">
                         <option value="ru">RU</option><option value="kg">KG</option><option value="uz">UZ</option><option value="kz">KZ</option><option value="en">EN</option>
+                    </select>
+                    <select class="glisse-tb-select" id="currency-select" onchange="changeAdminCurrency(this.value)" aria-label="Валюта">
+                        <option value="KGS">KGS</option><option value="UZS">UZS</option><option value="KZT">KZT</option><option value="RUB">RUB</option><option value="USD">USD</option>
                     </select>
                     <a href="index.html" id="nav-back-to-booking" class="glisse-tb-pill" title="Открыть страницу записи">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
