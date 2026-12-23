@@ -180,6 +180,7 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             }
         };
 
+        if (window.BM_I18N_ADMIN_EXTRA) Object.assign(adminI18n, window.BM_I18N_ADMIN_EXTRA);
         if (!adminI18n[currentAdminLang]) currentAdminLang = 'ru';
 
         window.changeLanguage = function(lang, isUserInitiated) {

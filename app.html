@@ -36,7 +36,8 @@
         gtag('js', new Date());
         gtag('config', 'G-ZW0TBKREBH');
     </script>
-    <script src="assets/db.js?v=27"></script>
+    <script src="assets/db.js?v=28"></script>
+    <script src="assets/i18n-app.js?v=1"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
@@ -2391,6 +2392,7 @@
             ? window.BarberLang.resolveInitial()
             : (localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru');
         function changeAppLang(lang, isUserInitiated) {
+            if (window.BM_I18N_APP_EXTRA) Object.assign(APP_I18N, window.BM_I18N_APP_EXTRA);
             if (!APP_I18N[lang]) lang = 'ru';
             currentAppLang = lang;
             if (window.BarberLang && window.BarberLang.save) {

@@ -355,7 +355,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
 </head>
 <body>
 
-<div id="map"></div>
+<div id="map" dir="ltr"></div>
 
 <aside id="side">
   <header id="topbar">
@@ -547,7 +547,8 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <script src="barbershops_uz.js?v=18"></script>
 <script src="barbershops_kz.js?v=16"></script>
 <script src="assets/catalog-loader.js?v=9"></script>
-<script src="assets/db.js?v=27"></script>
+<script src="assets/db.js?v=28"></script>
+<script src="assets/i18n-map.js?v=1"></script>
 <script src="assets/mobile-bridge.js?v=23"></script>
 
 <script>
@@ -714,6 +715,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
       unit_hour: '/h', unit_day: '/day'
     }
   };
+  if (window.BM_I18N_MAP_EXTRA) Object.assign(MAP_I18N, window.BM_I18N_MAP_EXTRA);
   if (!MAP_I18N[mapLang]) mapLang = 'ru';
   const tr = k => (MAP_I18N[mapLang] && MAP_I18N[mapLang][k]) || MAP_I18N.ru[k] || k;
   let W_BS = MAP_I18N[mapLang].w_bs;
@@ -2267,6 +2269,7 @@ body.dragging .map-ctrls{transition:opacity .2s}
 
   /* ================= init ================= */
   function applyMapLang(lang, isUserInitiated) {
+    if (window.BM_I18N_MAP_EXTRA) Object.assign(MAP_I18N, window.BM_I18N_MAP_EXTRA);
     if (!MAP_I18N[lang]) lang = 'ru';
     mapLang = lang;
     W_BS = MAP_I18N[lang].w_bs;

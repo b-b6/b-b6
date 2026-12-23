@@ -1643,10 +1643,13 @@ window.BarberCurrency = (function() {
     }
 
     function currencyForLang(lang) {
-        if (lang === 'en') return 'USD';
-        if (lang === 'uz') return 'UZS';
-        if (lang === 'kz') return 'KZT';
-        if (lang === 'kg') return 'KGS';
+        const map = {
+            en: 'USD', uz: 'UZS', kz: 'KZT', kg: 'KGS',
+            tr: 'TRY', pl: 'PLN', de: 'EUR', uk: 'UAH',
+            az: 'AZN', ka: 'GEL', hy: 'AMD', tg: 'TJS',
+            ar: 'SAR', ko: 'KRW', ro: 'MDL'
+        };
+        if (map[lang]) return map[lang];
         // Russian is spoken across KG, UZ, KZ — never force Russian Rubles; use local regional currency
         if (lang === 'ru') return detectTimezoneCountryCurr() || 'KGS';
         return detectTimezoneCountryCurr() || 'KGS';
@@ -1662,6 +1665,17 @@ window.BarberCurrency = (function() {
                 else if (navLang.startsWith('kk') || navLang.startsWith('kz')) detectedLang = 'kz';
                 else if (navLang.startsWith('ky') || navLang.startsWith('kg')) detectedLang = 'kg';
                 else if (navLang.startsWith('en')) detectedLang = 'en';
+                else if (navLang.startsWith('tr')) detectedLang = 'tr';
+                else if (navLang.startsWith('pl')) detectedLang = 'pl';
+                else if (navLang.startsWith('de')) detectedLang = 'de';
+                else if (navLang.startsWith('uk')) detectedLang = 'uk';
+                else if (navLang.startsWith('az')) detectedLang = 'az';
+                else if (navLang.startsWith('ka')) detectedLang = 'ka';
+                else if (navLang.startsWith('hy')) detectedLang = 'hy';
+                else if (navLang.startsWith('tg')) detectedLang = 'tg';
+                else if (navLang.startsWith('ar')) detectedLang = 'ar';
+                else if (navLang.startsWith('ko')) detectedLang = 'ko';
+                else if (navLang.startsWith('ro')) detectedLang = 'ro';
                 localStorage.setItem('barber_lang', detectedLang);
                 localStorage.setItem('adminLang', detectedLang);
             }
@@ -1708,17 +1722,34 @@ window.BarberCurrency = (function() {
     }
 
     function updateUnifiedSelectLabels() {
+        const LANG_ORDER = ['ru', 'kg', 'uz', 'kz', 'en', 'tr', 'pl', 'de', 'uk', 'az', 'ka', 'hy', 'tg', 'ar', 'ko', 'ro'];
+        const LANG_FULL = {
+            ru: 'Русский', kg: 'Кыргызча', uz: "O'zbek", kz: 'Қазақша', en: 'English',
+            tr: 'Türkçe', pl: 'Polski', de: 'Deutsch', uk: 'Українська',
+            az: 'Azərbaycan', ka: 'ქართული', hy: 'Հայերեն', tg: 'Тоҷикӣ',
+            ar: 'العربية', ko: '한국어', ro: 'Română'
+        };
         document.querySelectorAll('#lang-select, #langSelect').forEach(sel => {
             if (!sel || !sel.options) return;
             const opts = Array.from(sel.options);
             const isFull = opts.some(o => /Русский|English|Кыргызча|O'zbek|Қазақша/.test(o.textContent || ''));
-            opts.forEach(opt => {
-                if (opt.value === 'ru') opt.textContent = isFull ? 'Русский' : 'RU';
-                else if (opt.value === 'kg') opt.textContent = isFull ? 'Кыргызча' : 'KG';
-                else if (opt.value === 'uz') opt.textContent = isFull ? "O'zbek" : 'UZ';
-                else if (opt.value === 'kz') opt.textContent = isFull ? 'Қазақша' : 'KZ';
-                else if (opt.value === 'en') opt.textContent = isFull ? 'English' : 'EN';
-            });
+            const curVal = sel.value || localStorage.getItem('barber_lang') || 'ru';
+            if (opts.length !== LANG_ORDER.length && typeof document !== 'undefined' && document.createElement) {
+                sel.innerHTML = '';
+                LANG_ORDER.forEach(code => {
+                    const opt = document.createElement('option');
+                    opt.value = code;
+                    opt.textContent = isFull ? LANG_FULL[code] : code.toUpperCase();
+                    sel.appendChild(opt);
+                });
+                sel.value = LANG_FULL[curVal] ? curVal : 'ru';
+            } else {
+                opts.forEach(opt => {
+                    if (LANG_FULL[opt.value]) {
+                        opt.textContent = isFull ? LANG_FULL[opt.value] : opt.value.toUpperCase();
+                    }
+                });
+            }
         });
         syncCurrencySelects();
     }
@@ -1771,11 +1802,15 @@ window.BarberCurrency = (function() {
             return manual;
         }
         let targetCurr = getActive();
-        if (lang === 'kg') targetCurr = 'KGS';
-        else if (lang === 'uz') targetCurr = 'UZS';
-        else if (lang === 'kz') targetCurr = 'KZT';
-        else if (lang === 'en') targetCurr = 'USD';
-        else if (lang === 'ru') {
+        const langCurrMap = {
+            kg: 'KGS', uz: 'UZS', kz: 'KZT', en: 'USD',
+            tr: 'TRY', pl: 'PLN', de: 'EUR', uk: 'UAH',
+            az: 'AZN', ka: 'GEL', hy: 'AMD', tg: 'TJS',
+            ar: 'SAR', ko: 'KRW', ro: 'MDL'
+        };
+        if (langCurrMap[lang]) {
+            targetCurr = langCurrMap[lang];
+        } else if (lang === 'ru') {
             // Keep KG/UZ/KZ local currency when switching to Russian UI
             if (targetCurr === 'RUB' || targetCurr === 'USD') {
                 targetCurr = detectTimezoneCountryCurr() || 'KGS';
@@ -1859,14 +1894,30 @@ window.BarberCurrency = (function() {
 
 // ═══ UNIFIED LANGUAGE MANAGER (URL ?lang= > localStorage > Cookie > navigator.language) ═══
 window.BarberLang = (function () {
-    const SUPPORTED = ['ru', 'kg', 'uz', 'kz', 'en'];
-    const HTML_LANG = { ru: 'ru', kg: 'ky', uz: 'uz', kz: 'kk', en: 'en' };
+    const SUPPORTED = ['ru', 'kg', 'uz', 'kz', 'en', 'tr', 'pl', 'de', 'uk', 'az', 'ka', 'hy', 'tg', 'ar', 'ko', 'ro'];
+    const HTML_LANG = {
+        ru: 'ru', kg: 'ky', uz: 'uz', kz: 'kk', en: 'en',
+        tr: 'tr', pl: 'pl', de: 'de', uk: 'uk',
+        az: 'az', ka: 'ka', hy: 'hy', tg: 'tg',
+        ar: 'ar', ko: 'ko', ro: 'ro'
+    };
     const LABELS = {
         ru: '🇷🇺 Русский',
         kg: '🇰🇬 Кыргызча',
         uz: "🇺🇿 O'zbekcha",
         kz: '🇰🇿 Қазақша',
-        en: '🇬🇧 English'
+        en: '🇬🇧 English',
+        tr: '🇹🇷 Türkçe',
+        pl: '🇵🇱 Polski',
+        de: '🇩🇪 Deutsch',
+        uk: '🇺🇦 Українська',
+        az: '🇦🇿 Azərbaycan',
+        ka: '🇬🇪 ქართული',
+        hy: '🇦🇲 Հայերեն',
+        tg: '🇹🇯 Тоҷикӣ',
+        ar: '🇸🇦 العربية',
+        ko: '🇰🇷 한국어',
+        ro: '🇷🇴 Română'
     };
     const COOKIE_NAME = 'bm_lang_v1';
     const COOKIE_MAX_AGE = 180 * 86400; // 180 days
@@ -1878,6 +1929,17 @@ window.BarberLang = (function () {
         if (s === 'uz' || s.startsWith('uz-')) return 'uz';
         if (s === 'en' || s.startsWith('en-')) return 'en';
         if (s === 'ru' || s.startsWith('ru-')) return 'ru';
+        if (s === 'tr' || s.startsWith('tr-')) return 'tr';
+        if (s === 'pl' || s.startsWith('pl-')) return 'pl';
+        if (s === 'de' || s.startsWith('de-')) return 'de';
+        if (s === 'uk' || s === 'ua' || s.startsWith('uk-') || s.startsWith('ua-')) return 'uk';
+        if (s === 'az' || s.startsWith('az-')) return 'az';
+        if (s === 'ka' || s === 'ge' || s.startsWith('ka-') || s.startsWith('ge-')) return 'ka';
+        if (s === 'hy' || s === 'am' || s.startsWith('hy-') || s.startsWith('am-')) return 'hy';
+        if (s === 'tg' || s === 'tj' || s.startsWith('tg-') || s.startsWith('tj-')) return 'tg';
+        if (s === 'ar' || s.startsWith('ar-')) return 'ar';
+        if (s === 'ko' || s === 'kr' || s.startsWith('ko-') || s.startsWith('kr-')) return 'ko';
+        if (s === 'ro' || s === 'md' || s.startsWith('ro-') || s.startsWith('md-')) return 'ro';
         return '';
     }
 
@@ -1906,7 +1968,9 @@ window.BarberLang = (function () {
     function applyHtmlLang(lang) {
         try {
             if (typeof document !== 'undefined' && document.documentElement) {
-                document.documentElement.lang = HTML_LANG[normalize(lang) || 'ru'] || 'ru';
+                const norm = normalize(lang) || 'ru';
+                document.documentElement.lang = HTML_LANG[norm] || 'ru';
+                document.documentElement.dir = norm === 'ar' ? 'rtl' : 'ltr';
             }
         } catch (_) {}
     }

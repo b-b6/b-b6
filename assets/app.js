@@ -120,6 +120,7 @@ const i18n = {
         let currentLang = (window.BarberLang && window.BarberLang.resolveInitial)
             ? window.BarberLang.resolveInitial()
             : (localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru');
+        if (window.BM_I18N_INDEX_EXTRA) Object.assign(i18n, window.BM_I18N_INDEX_EXTRA);
         if (!i18n[currentLang]) currentLang = 'ru';
 
         function changeLanguage(lang, isUserInitiated) {

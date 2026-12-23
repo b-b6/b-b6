@@ -1536,7 +1536,8 @@
         </button>
     </nav>
 
-    <script src="assets/db.js?v=27"></script>
+    <script src="assets/db.js?v=28"></script>
+    <script src="assets/i18n-barber.js?v=1"></script>
     <script src="assets/booking-logic.js?v=11"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
     <script src="assets/barber.js?v=32"></script>
@@ -1690,6 +1691,7 @@
             }
         };
         window.BARBER_I18N = BARBER_I18N;
+        if (window.BM_I18N_BARBER_EXTRA) Object.assign(BARBER_I18N, window.BM_I18N_BARBER_EXTRA);
         let currentBarberLang = (window.BarberLang && window.BarberLang.resolveInitial)
             ? window.BarberLang.resolveInitial()
             : (localStorage.getItem('barber_lang') || localStorage.getItem('adminLang') || 'ru');
