@@ -1123,12 +1123,145 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             
             // Restore Telegram wizard state safely
             try { tgRestoreWizardState(); } catch (e) { console.warn('tgRestoreWizardState error:', e); }
+            try { refreshAdminWebPushStatus(); } catch (_) {}
             
             // Generate QR code for booking link
             generateQR();
 
             // Initialize Interactive Geolocation Map Pin ("Точка на карте")
             setTimeout(() => initAdminLocationMap(set), 150);
+        }
+
+        // ═══ WEB PUSH NOTIFICATIONS ═══
+        async function refreshAdminWebPushStatus() {
+            const statusEl = document.getElementById('webpush-status');
+            const iosHintEl = document.getElementById('webpush-ios-hint');
+            const enableBtn = document.getElementById('webpush-enable-btn');
+            const testBtn = document.getElementById('webpush-test-btn');
+            const disableBtn = document.getElementById('webpush-disable-btn');
+            if (!statusEl || !window.BarberMobileBridge || !window.BarberMobileBridge.getWebPushStatus) return;
+
+            const tenantId = (window.appDB && window.appDB.tenantId) ? String(window.appDB.tenantId) : '';
+            const status = await window.BarberMobileBridge.getWebPushStatus(tenantId);
+
+            if (iosHintEl) {
+                iosHintEl.style.display = status.needsHomeScreen ? 'block' : 'none';
+            }
+
+            if (status.needsHomeScreen) {
+                statusEl.style.background = 'rgba(245, 158, 11, 0.1)';
+                statusEl.style.borderColor = 'rgba(245, 158, 11, 0.35)';
+                statusEl.style.color = '#fbbf24';
+                statusEl.textContent = '📱 На iPhone откройте админку через «На экран Домой» для получения Push.';
+                if (enableBtn) enableBtn.style.display = 'none';
+                if (testBtn) testBtn.style.display = 'none';
+                if (disableBtn) disableBtn.style.display = 'none';
+                return;
+            }
+
+            if (!status.supported) {
+                statusEl.style.background = 'rgba(239, 68, 68, 0.1)';
+                statusEl.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+                statusEl.style.color = '#f87171';
+                statusEl.textContent = '⚠️ Этот браузер не поддерживает Web Push.';
+                if (enableBtn) enableBtn.style.display = 'none';
+                if (testBtn) testBtn.style.display = 'none';
+                if (disableBtn) disableBtn.style.display = 'none';
+                return;
+            }
+
+            if (status.permission === 'denied') {
+                statusEl.style.background = 'rgba(239, 68, 68, 0.1)';
+                statusEl.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+                statusEl.style.color = '#f87171';
+                statusEl.textContent = '🔕 Уведомления запрещены в настройках браузера. Разрешите их в настройках сайта.';
+                if (enableBtn) enableBtn.style.display = 'inline-flex';
+                if (testBtn) testBtn.style.display = 'none';
+                if (disableBtn) disableBtn.style.display = 'none';
+                return;
+            }
+
+            if (status.subscribed && status.serverCount > 0) {
+                statusEl.style.background = 'rgba(34, 197, 94, 0.12)';
+                statusEl.style.borderColor = 'rgba(34, 197, 94, 0.35)';
+                statusEl.style.color = '#4ade80';
+                statusEl.textContent = `✅ Push-уведомления включены (подключено устройств: ${status.serverCount}).`;
+                if (enableBtn) enableBtn.style.display = 'none';
+                if (testBtn) testBtn.style.display = 'inline-flex';
+                if (disableBtn) disableBtn.style.display = 'inline-flex';
+            } else {
+                statusEl.style.background = 'rgba(255,255,255,0.04)';
+                statusEl.style.borderColor = 'var(--border)';
+                statusEl.style.color = 'var(--text-muted)';
+                statusEl.textContent = '⭕ Уведомления на этом устройстве ещё не включены.';
+                if (enableBtn) enableBtn.style.display = 'inline-flex';
+                if (testBtn) testBtn.style.display = status.serverCount > 0 ? 'inline-flex' : 'none';
+                if (disableBtn) disableBtn.style.display = 'none';
+            }
+        }
+
+        async function enableAdminWebPush(btn) {
+            const statusEl = document.getElementById('webpush-status');
+            if (!window.BarberMobileBridge || !window.BarberMobileBridge.subscribeWebPush) return;
+            const origText = btn ? btn.textContent : '';
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ Подключаем...'; }
+            try {
+                const tenantId = (window.appDB && window.appDB.tenantId) ? String(window.appDB.tenantId) : '';
+                const res = await window.BarberMobileBridge.subscribeWebPush(tenantId, 'owner');
+                if (res && res.ok) {
+                    await refreshAdminWebPushStatus();
+                } else if (statusEl) {
+                    const reasonMap = {
+                        ios_home_screen_required: '📱 На iPhone сначала добавьте страницу «На экран Домой».',
+                        permission_denied: '🔕 Доступ к уведомлениям отклонён в браузере.',
+                        permission_default: 'ℹ️ Вы не подтвердили разрешение на уведомления.',
+                        auth_required: '🔐 Войдите в админку через Google/Email или обновите страницу.'
+                    };
+                    statusEl.style.background = 'rgba(239, 68, 68, 0.1)';
+                    statusEl.style.color = '#f87171';
+                    statusEl.textContent = reasonMap[res && res.reason] || ('❌ Ошибка подключения: ' + ((res && res.reason) || 'unknown'));
+                }
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = origText; }
+            }
+        }
+
+        async function sendTestAdminWebPush(btn) {
+            const statusEl = document.getElementById('webpush-status');
+            const origText = btn ? btn.textContent : '';
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ Отправка...'; }
+            try {
+                const tenantId = (window.appDB && window.appDB.tenantId) ? String(window.appDB.tenantId) : '';
+                const { res, data } = await apiAuthPost('/api/push/test', { tenantId });
+                if (res.ok && data && data.ok) {
+                    if (statusEl) {
+                        statusEl.style.background = 'rgba(34, 197, 94, 0.12)';
+                        statusEl.style.color = '#4ade80';
+                        statusEl.textContent = data.sent > 0
+                            ? `🔔 Тест отправлен на ${data.sent} из ${data.total} устройств!`
+                            : '⚠️ Подписки найдены, но доставка не подтвердилась. Переподключите устройство.';
+                    }
+                } else if (statusEl) {
+                    statusEl.textContent = '❌ Не удалось отправить тест: ' + ((data && data.error) || 'error');
+                }
+            } catch (e) {
+                if (statusEl) statusEl.textContent = '❌ Ошибка сети при отправке теста.';
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = origText; }
+            }
+        }
+
+        async function disableAdminWebPush(btn) {
+            if (!window.BarberMobileBridge || !window.BarberMobileBridge.unsubscribeWebPush) return;
+            const origText = btn ? btn.textContent : '';
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ Отключаем...'; }
+            try {
+                const tenantId = (window.appDB && window.appDB.tenantId) ? String(window.appDB.tenantId) : '';
+                await window.BarberMobileBridge.unsubscribeWebPush(tenantId);
+                await refreshAdminWebPushStatus();
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = origText; }
+            }
         }
 
         // ═══ QR CODE FUNCTIONS ═══

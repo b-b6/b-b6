@@ -241,6 +241,241 @@ async function readJsonBody(request) {
     }
 }
 
+const VAPID_CONTACT_SUB = 'mailto:support@barbermap.app';
+const PUSH_MAX_DEVICES = 12;
+
+function uint8ToBase64Url(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+
+function concatUint8Arrays(arrays) {
+    let total = 0;
+    for (let i = 0; i < arrays.length; i++) total += arrays[i].length;
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (let i = 0; i < arrays.length; i++) {
+        out.set(arrays[i], offset);
+        offset += arrays[i].length;
+    }
+    return out;
+}
+
+async function hmacSha256(keyBytes, dataBytes) {
+    const cryptoKey = await crypto.subtle.importKey(
+        'raw',
+        keyBytes,
+        { name: 'HMAC', hash: 'SHA-256' },
+        false,
+        ['sign']
+    );
+    const sig = await crypto.subtle.sign('HMAC', cryptoKey, dataBytes);
+    return new Uint8Array(sig);
+}
+
+async function getOrCreateVapidKeys(env) {
+    if (!env || !env.BARBERMAP_SECRETS) return null;
+    try {
+        const raw = await env.BARBERMAP_SECRETS.get('global:vapid');
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.publicKey && parsed.privateJwk) {
+                return parsed;
+            }
+        }
+    } catch (_) {}
+
+    const kp = await crypto.subtle.generateKey(
+        { name: 'ECDSA', namedCurve: 'P-256' },
+        true,
+        ['sign', 'verify']
+    );
+    const rawPub = new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey));
+    const privateJwk = await crypto.subtle.exportKey('jwk', kp.privateKey);
+    const vapid = {
+        publicKey: uint8ToBase64Url(rawPub),
+        privateJwk,
+        createdAt: new Date().toISOString()
+    };
+    await env.BARBERMAP_SECRETS.put('global:vapid', JSON.stringify(vapid));
+    return vapid;
+}
+
+async function createVapidJwt(audience, vapid) {
+    const enc = new TextEncoder();
+    const headerB64 = uint8ToBase64Url(enc.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
+    const claimsB64 = uint8ToBase64Url(enc.encode(JSON.stringify({
+        aud: audience,
+        exp: Math.floor(Date.now() / 1000) + 12 * 3600,
+        sub: VAPID_CONTACT_SUB
+    })));
+    const signingInput = headerB64 + '.' + claimsB64;
+    const privKey = await crypto.subtle.importKey(
+        'jwk',
+        vapid.privateJwk,
+        { name: 'ECDSA', namedCurve: 'P-256' },
+        false,
+        ['sign']
+    );
+    const sigBuf = await crypto.subtle.sign(
+        { name: 'ECDSA', hash: 'SHA-256' },
+        privKey,
+        enc.encode(signingInput)
+    );
+    return signingInput + '.' + uint8ToBase64Url(new Uint8Array(sigBuf));
+}
+
+async function encryptWebPushPayload(subscription, payloadStr) {
+    const p256dhStr = subscription && subscription.keys && subscription.keys.p256dh;
+    const authStr = subscription && subscription.keys && subscription.keys.auth;
+    if (!p256dhStr || !authStr) throw new Error('Missing push subscription keys');
+
+    const uaPublicBytes = base64UrlToUint8Array(p256dhStr);
+    const authSecret = base64UrlToUint8Array(authStr);
+    if (uaPublicBytes.length !== 65 || authSecret.length < 16) {
+        throw new Error('Invalid push subscription key lengths');
+    }
+
+    const uaPublicKey = await crypto.subtle.importKey(
+        'raw',
+        uaPublicBytes,
+        { name: 'ECDH', namedCurve: 'P-256' },
+        false,
+        []
+    );
+    const ephemeralKp = await crypto.subtle.generateKey(
+        { name: 'ECDH', namedCurve: 'P-256' },
+        true,
+        ['deriveBits']
+    );
+    const asPublicBytes = new Uint8Array(await crypto.subtle.exportKey('raw', ephemeralKp.publicKey));
+    const ecdhSecret = new Uint8Array(
+        await crypto.subtle.deriveBits(
+            { name: 'ECDH', public: uaPublicKey },
+            ephemeralKp.privateKey,
+            256
+        )
+    );
+
+    const enc = new TextEncoder();
+    const prkKey = await hmacSha256(authSecret, ecdhSecret);
+    const keyInfo = concatUint8Arrays([
+        enc.encode('WebPush: info\0'),
+        uaPublicBytes,
+        asPublicBytes,
+        new Uint8Array([1])
+    ]);
+    const ikm = await hmacSha256(prkKey, keyInfo);
+
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const prk = await hmacSha256(salt, ikm);
+
+    const cekFull = await hmacSha256(prk, concatUint8Arrays([
+        enc.encode('Content-Encoding: aes128gcm\0'),
+        new Uint8Array([1])
+    ]));
+    const cek = cekFull.slice(0, 16);
+
+    const nonceFull = await hmacSha256(prk, concatUint8Arrays([
+        enc.encode('Content-Encoding: nonce\0'),
+        new Uint8Array([1])
+    ]));
+    const nonce = nonceFull.slice(0, 12);
+
+    const plaintext = concatUint8Arrays([enc.encode(payloadStr), new Uint8Array([2])]);
+    const aesKey = await crypto.subtle.importKey('raw', cek, { name: 'AES-GCM' }, false, ['encrypt']);
+    const cipherBuf = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv: nonce, tagLength: 128 },
+        aesKey,
+        plaintext
+    );
+
+    const header = new Uint8Array(86);
+    header.set(salt, 0);
+    const view = new DataView(header.buffer);
+    view.setUint32(16, 4096, false);
+    header[20] = 65;
+    header.set(asPublicBytes, 21);
+
+    return concatUint8Arrays([header, new Uint8Array(cipherBuf)]);
+}
+
+async function sendWebPushToSubscription(subscription, payloadObj, vapid) {
+    if (!subscription || !subscription.endpoint) return { ok: false, expired: true };
+    const endpointUrl = new URL(subscription.endpoint);
+    const audience = endpointUrl.origin;
+    const jwt = await createVapidJwt(audience, vapid);
+    const encryptedBody = await encryptWebPushPayload(subscription, JSON.stringify(payloadObj));
+
+    const res = await fetch(subscription.endpoint, {
+        method: 'POST',
+        headers: {
+            'Authorization': 'vapid t=' + jwt + ', k=' + vapid.publicKey,
+            'Content-Encoding': 'aes128gcm',
+            'Content-Type': 'application/octet-stream',
+            'TTL': '86400',
+            'Urgency': 'high'
+        },
+        body: encryptedBody
+    });
+    const expired = res.status === 404 || res.status === 410;
+    return { ok: res.ok, status: res.status, expired };
+}
+
+async function getTenantPushSubscriptions(env, tenantId) {
+    if (!env || !env.BARBERMAP_SECRETS || !TENANT_ID_RE.test(tenantId)) return [];
+    try {
+        const raw = await env.BARBERMAP_SECRETS.get('push:tenant:' + tenantId);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+        return [];
+    }
+}
+
+async function saveTenantPushSubscriptions(env, tenantId, list) {
+    if (!env || !env.BARBERMAP_SECRETS || !TENANT_ID_RE.test(tenantId)) return;
+    const trimmed = Array.isArray(list) ? list.slice(0, PUSH_MAX_DEVICES) : [];
+    if (!trimmed.length) {
+        await env.BARBERMAP_SECRETS.delete('push:tenant:' + tenantId);
+        return;
+    }
+    await env.BARBERMAP_SECRETS.put('push:tenant:' + tenantId, JSON.stringify(trimmed));
+}
+
+async function sendWebPushForTenant(env, tenantId, payloadObj) {
+    const subs = await getTenantPushSubscriptions(env, tenantId);
+    if (!subs.length) return { sent: 0, total: 0 };
+    const vapid = await getOrCreateVapidKeys(env);
+    if (!vapid) return { sent: 0, total: subs.length };
+
+    let sent = 0;
+    const kept = [];
+    let pruned = false;
+
+    for (let i = 0; i < subs.length; i++) {
+        const sub = subs[i];
+        try {
+            const res = await sendWebPushToSubscription(sub, payloadObj, vapid);
+            if (res.ok) sent++;
+            if (res.expired) {
+                pruned = true;
+            } else {
+                kept.push(sub);
+            }
+        } catch (_) {
+            kept.push(sub);
+        }
+    }
+
+    if (pruned) {
+        await saveTenantPushSubscriptions(env, tenantId, kept);
+    }
+    return { sent, total: kept.length };
+}
+
 async function handleApi(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
@@ -257,6 +492,15 @@ async function handleApi(request, env) {
             kvReady: Boolean(env.BARBERMAP_SECRETS),
             tgPlatformReady: Boolean(env.PLATFORM_TG_BOT_TOKEN)
         });
+    }
+
+    // 1a. Public VAPID key for Web Push subscription
+    if (path === '/api/push/vapid-public-key' && request.method === 'GET') {
+        const vapid = await getOrCreateVapidKeys(env);
+        if (!vapid || !vapid.publicKey) {
+            return jsonResponse(request, { ok: false, error: 'KV unavailable for VAPID' }, 500);
+        }
+        return jsonResponse(request, { ok: true, publicKey: vapid.publicKey });
     }
 
     // 1b. Dynamic per-role / per-cabinet PWA manifest
@@ -400,7 +644,38 @@ async function handleApi(request, env) {
             }
         }
 
-        return jsonResponse(request, { ok: true, telegramSent, ntfySent });
+        let pushSent = 0;
+        try {
+            const pushTitle = isCancelled
+                ? ('❌ Отмена записи (' + clampStr(entry.time || '', 15) + ')')
+                : (entry.isGroupBooking
+                    ? ('🚨 Групповая бронь (' + clampStr(entry.time || '', 15) + ')')
+                    : ('✂️ Новая запись на ' + clampStr(entry.time || '', 15) + '!'));
+            const pushBody = clampStr(entry.name || 'Клиент', 60) +
+                (entry.phone ? (' (' + clampStr(entry.phone, 30) + ')') : '') +
+                ' • ' + clampStr(entry.service || 'Стрижка', 80) +
+                (entry.masterName ? (' • ' + clampStr(entry.masterName, 40)) : '') +
+                (entry.date ? (' (' + clampStr(entry.date, 20) + ')') : '');
+            const pushRes = await sendWebPushForTenant(env, tenantId, {
+                notification: {
+                    title: pushTitle,
+                    body: pushBody,
+                    icon: '/assets/pwa-icon-192.png',
+                    badge: '/assets/pwa-icon-192.png',
+                    tag: 'booking-' + tenantId + '-' + (isCancelled ? 'cancel' : 'new'),
+                    renotify: true,
+                    requireInteraction: true,
+                    data: {
+                        tenantId: tenantId,
+                        role: 'owner',
+                        url: '/admin.html?id=' + encodeURIComponent(tenantId)
+                    }
+                }
+            });
+            pushSent = pushRes.sent || 0;
+        } catch (_) {}
+
+        return jsonResponse(request, { ok: true, telegramSent, ntfySent, pushSent });
     }
 
     // All endpoints below require a verified Firebase Auth ID token
@@ -450,6 +725,72 @@ async function handleApi(request, env) {
     if (path === '/api/secrets/status') {
         const secrets = await getTenantSecrets(env, tenantId);
         return jsonResponse(request, { ok: true, ...summarizeTenantSecrets(secrets) });
+    }
+
+    // 4b. Web Push subscription status & management
+    if (path === '/api/push/status') {
+        const subs = await getTenantPushSubscriptions(env, tenantId);
+        const vapid = await getOrCreateVapidKeys(env);
+        return jsonResponse(request, {
+            ok: true,
+            count: subs.length,
+            publicKey: vapid ? vapid.publicKey : null
+        });
+    }
+
+    if (path === '/api/push/subscribe') {
+        const sub = body.subscription || {};
+        const endpoint = String(sub.endpoint || '').trim();
+        const p256dh = sub.keys && String(sub.keys.p256dh || '').trim();
+        const auth = sub.keys && String(sub.keys.auth || '').trim();
+        if (!endpoint.startsWith('https://') || !p256dh || !auth) {
+            return jsonResponse(request, { ok: false, error: 'Invalid Web Push subscription' }, 400);
+        }
+        const subs = await getTenantPushSubscriptions(env, tenantId);
+        const filtered = subs.filter(item => item && item.endpoint !== endpoint);
+        filtered.unshift({
+            endpoint: clampStr(endpoint, 1000),
+            keys: {
+                p256dh: clampStr(p256dh, 256),
+                auth: clampStr(auth, 128)
+            },
+            role: clampStr(body.role || 'owner', 24),
+            userAgent: clampStr(body.userAgent || '', 160),
+            updatedAt: new Date().toISOString()
+        });
+        await saveTenantPushSubscriptions(env, tenantId, filtered);
+        return jsonResponse(request, { ok: true, count: Math.min(filtered.length, PUSH_MAX_DEVICES) });
+    }
+
+    if (path === '/api/push/unsubscribe') {
+        const endpoint = String(body.endpoint || '').trim();
+        if (!endpoint) {
+            await saveTenantPushSubscriptions(env, tenantId, []);
+            return jsonResponse(request, { ok: true, count: 0 });
+        }
+        const subs = await getTenantPushSubscriptions(env, tenantId);
+        const filtered = subs.filter(item => item && item.endpoint !== endpoint);
+        await saveTenantPushSubscriptions(env, tenantId, filtered);
+        return jsonResponse(request, { ok: true, count: filtered.length });
+    }
+
+    if (path === '/api/push/test') {
+        const res = await sendWebPushForTenant(env, tenantId, {
+            notification: {
+                title: '🔔 BarberMap — Тест Web Push',
+                body: 'Уведомления на телефон работают, даже когда сайт закрыт!',
+                icon: '/assets/pwa-icon-192.png',
+                badge: '/assets/pwa-icon-192.png',
+                tag: 'test-push-' + tenantId,
+                renotify: true,
+                data: {
+                    tenantId: tenantId,
+                    role: 'owner',
+                    url: '/admin.html?id=' + encodeURIComponent(tenantId)
+                }
+            }
+        });
+        return jsonResponse(request, { ok: true, sent: res.sent, total: res.total });
     }
 
     // 5. Save tenant secrets into KV

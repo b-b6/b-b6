@@ -618,15 +618,200 @@
             return this.getCustomLocationsLocal();
         },
 
-        // ─── 5. FCM PUSH NOTIFICATIONS & BOOKING ALERTS ───
+        // ─── 5. WEB PUSH NOTIFICATIONS & BOOKING ALERTS ───
+        urlBase64ToUint8Array(base64String) {
+            const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+            const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+            const rawData = atob(base64);
+            const outputArray = new Uint8Array(rawData.length);
+            for (let i = 0; i < rawData.length; ++i) {
+                outputArray[i] = rawData.charCodeAt(i);
+            }
+            return outputArray;
+        },
+
+        getWebPushSupportInfo() {
+            const ua = navigator.userAgent || '';
+            const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const isStandalone = Boolean(
+                (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+                window.navigator.standalone === true
+            );
+            const supported = Boolean(
+                'Notification' in window &&
+                'serviceWorker' in navigator &&
+                'PushManager' in window
+            );
+            const permission = ('Notification' in window) ? Notification.permission : 'unsupported';
+            return {
+                supported,
+                permission,
+                isIos,
+                isStandalone,
+                needsHomeScreen: isIos && !isStandalone
+            };
+        },
+
+        async _resolveAuthToken(explicitToken) {
+            if (explicitToken) return explicitToken;
+            try {
+                if (window.appDB && typeof window.appDB.getIdToken === 'function') {
+                    return await window.appDB.getIdToken();
+                }
+            } catch (_) {}
+            return '';
+        },
+
+        async subscribeWebPush(tenantId, role = 'owner', authToken = null, opts = {}) {
+            const info = this.getWebPushSupportInfo();
+            if (!info.supported) {
+                return { ok: false, reason: info.needsHomeScreen ? 'ios_home_screen_required' : 'unsupported', info };
+            }
+            if (!tenantId) {
+                return { ok: false, reason: 'missing_tenant', info };
+            }
+
+            let perm = Notification.permission;
+            if (perm === 'default' && opts.requestPermission !== false && !opts.silent) {
+                try {
+                    perm = await Notification.requestPermission();
+                } catch (_) {}
+            }
+            if (perm !== 'granted') {
+                return { ok: false, reason: perm === 'denied' ? 'permission_denied' : 'permission_default', info: this.getWebPushSupportInfo() };
+            }
+
+            try {
+                const reg = await navigator.serviceWorker.register('sw.js');
+                await navigator.serviceWorker.ready;
+                const keyRes = await fetch('/api/push/vapid-public-key');
+                const keyData = await keyRes.json().catch(() => null);
+                if (!keyRes.ok || !keyData || !keyData.publicKey) {
+                    return { ok: false, reason: 'vapid_key_unavailable', info: this.getWebPushSupportInfo() };
+                }
+
+                let sub = await reg.pushManager.getSubscription();
+                const expectedKey = this.urlBase64ToUint8Array(keyData.publicKey);
+                if (!sub) {
+                    sub = await reg.pushManager.subscribe({
+                        userVisibleOnly: true,
+                        applicationServerKey: expectedKey
+                    });
+                }
+
+                const token = await this._resolveAuthToken(authToken);
+                if (!token) {
+                    return { ok: false, reason: 'auth_required', subscription: sub.toJSON(), info: this.getWebPushSupportInfo() };
+                }
+
+                const subJson = sub.toJSON();
+                const saveRes = await fetch('/api/push/subscribe', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        tenantId: String(tenantId),
+                        role: String(role || 'owner'),
+                        subscription: subJson,
+                        userAgent: (navigator.userAgent || '').slice(0, 160)
+                    })
+                });
+                const saveData = await saveRes.json().catch(() => null);
+                if (!saveRes.ok || !saveData || !saveData.ok) {
+                    return { ok: false, reason: (saveData && saveData.error) || 'subscribe_api_error', info: this.getWebPushSupportInfo() };
+                }
+                return { ok: true, count: saveData.count || 1, endpoint: subJson.endpoint, info: this.getWebPushSupportInfo() };
+            } catch (e) {
+                return { ok: false, reason: (e && e.message) || 'subscribe_failed', info: this.getWebPushSupportInfo() };
+            }
+        },
+
+        async unsubscribeWebPush(tenantId, authToken = null) {
+            let endpoint = '';
+            try {
+                if ('serviceWorker' in navigator) {
+                    const reg = await navigator.serviceWorker.getRegistration('sw.js') || await navigator.serviceWorker.ready;
+                    if (reg && reg.pushManager) {
+                        const sub = await reg.pushManager.getSubscription();
+                        if (sub) {
+                            endpoint = sub.endpoint || '';
+                            await sub.unsubscribe().catch(() => {});
+                        }
+                    }
+                }
+            } catch (_) {}
+
+            const token = await this._resolveAuthToken(authToken);
+            if (token && tenantId) {
+                try {
+                    const res = await fetch('/api/push/unsubscribe', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({
+                            tenantId: String(tenantId),
+                            endpoint
+                        })
+                    });
+                    const data = await res.json().catch(() => null);
+                    return { ok: Boolean(res.ok && data && data.ok), count: data ? data.count : 0 };
+                } catch (_) {}
+            }
+            return { ok: true, count: 0 };
+        },
+
+        async getWebPushStatus(tenantId, authToken = null) {
+            const info = this.getWebPushSupportInfo();
+            let subscribed = false;
+            let endpoint = '';
+            if (info.supported) {
+                try {
+                    const reg = await navigator.serviceWorker.getRegistration('sw.js') || await navigator.serviceWorker.ready;
+                    if (reg && reg.pushManager) {
+                        const sub = await reg.pushManager.getSubscription();
+                        if (sub) {
+                            subscribed = true;
+                            endpoint = sub.endpoint || '';
+                        }
+                    }
+                } catch (_) {}
+            }
+            let serverCount = 0;
+            const token = await this._resolveAuthToken(authToken);
+            if (token && tenantId) {
+                try {
+                    const res = await fetch('/api/push/status', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ tenantId: String(tenantId) })
+                    });
+                    const data = await res.json().catch(() => null);
+                    if (res.ok && data && data.ok) {
+                        serverCount = Number(data.count || 0);
+                    }
+                } catch (_) {}
+            }
+            return { ...info, subscribed, endpoint, serverCount };
+        },
+
         async registerPushNotifications(tenantId, role) {
             postToNative('REGISTER_FCM', { tenantId, role });
             try {
-                if ('Notification' in window && Notification.permission === 'default') {
-                    await Notification.requestPermission();
-                }
                 if ('serviceWorker' in navigator) {
                     await navigator.serviceWorker.register('sw.js').catch(() => {});
+                }
+                if ('Notification' in window && Notification.permission === 'default') {
+                    await Notification.requestPermission().catch(() => {});
+                }
+                if ('Notification' in window && Notification.permission === 'granted' && tenantId) {
+                    await this.subscribeWebPush(tenantId, role || 'owner', null, { silent: true }).catch(() => {});
                 }
             } catch (e) {}
         },
