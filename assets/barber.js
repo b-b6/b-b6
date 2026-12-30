@@ -2010,7 +2010,7 @@ function syncSoloPushUI() {
         }
     }
 
-    const anyBgReady = (ntfyEnabled && ntfyConfirmed && Boolean(topic)) || Boolean(tgConnected);
+    const anyBgReady = soloWebPushActive || (ntfyEnabled && ntfyConfirmed && Boolean(topic)) || Boolean(tgConnected);
     const pushDot = document.getElementById('solo-push-dot');
     if (pushDot) pushDot.classList.toggle('on', anyBgReady);
 
@@ -2022,13 +2022,150 @@ function syncSoloPushUI() {
     const summaryBox = document.getElementById('settings-push-channels-summary');
     if (summaryBox) {
         summaryBox.innerHTML = `
+            <div>🔔 Web Push на телефон: ${soloWebPushActive ? `<span style="color:var(--green);">Подключен (${soloWebPushCount || 1})</span>` : '<span style="color:#b45309;">Не включен</span>'}</div>
             <div>📲 Системный ПУШ (ntfy): ${ntfyEnabled && ntfyConfirmed ? '<span style="color:var(--green);">Подключен</span>' : '<span style="color:#b45309;">Не привязан</span>'}</div>
             <div>⏰ Напоминание до стрижки: ${remMin > 0 ? `<span style="color:var(--green);">За ${remMin} мин</span>` : '<span style="color:#b45309;">Выключено</span>'}</div>
             <div>🤖 Telegram ПУШ: ${tgConnected ? '<span style="color:var(--green);">Подключен</span>' : '<span style="color:#b45309;">Не подключен</span>'}</div>
             <div>🌐 Браузер / Звук: ${('Notification' in window && Notification.permission === 'granted') ? '<span style="color:var(--green);">Разрешён</span>' : '<span style="color:#b45309;">Не разрешён</span>'}</div>
         `;
     }
+    refreshSoloWebPushStatus().catch(() => {});
 }
+
+let soloWebPushActive = false;
+let soloWebPushCount = 0;
+
+window.refreshSoloWebPushStatus = async function () {
+    const pill = document.getElementById('solo-webpush-pill');
+    const statusEl = document.getElementById('solo-webpush-status');
+    const iosHintEl = document.getElementById('solo-webpush-ios-hint');
+    const enableBtn = document.getElementById('solo-webpush-enable-btn');
+    const testBtn = document.getElementById('solo-webpush-test-btn');
+    const disableBtn = document.getElementById('solo-webpush-disable-btn');
+    if (!window.BarberMobileBridge || !window.BarberMobileBridge.getWebPushStatus) return;
+
+    const tid = (window.appDB && window.appDB.tenantId) ? String(window.appDB.tenantId) : '';
+    const st = await window.BarberMobileBridge.getWebPushStatus(tid);
+    const nextActive = Boolean(st.subscribed && st.serverCount > 0);
+    const nextCount = Number(st.serverCount || 0);
+    const stateChanged = (nextActive !== soloWebPushActive) || (nextCount !== soloWebPushCount);
+    soloWebPushActive = nextActive;
+    soloWebPushCount = nextCount;
+
+    if (iosHintEl) iosHintEl.style.display = st.needsHomeScreen ? 'block' : 'none';
+
+    if (pill && statusEl) {
+        if (st.needsHomeScreen) {
+            pill.className = 'push-status-pill off';
+            pill.textContent = 'Нужен PWA';
+            statusEl.textContent = '📱 На iPhone добавьте кабинет «На экран Домой» и откройте его с главного экрана.';
+            if (enableBtn) enableBtn.style.display = 'none';
+            if (testBtn) testBtn.style.display = 'none';
+            if (disableBtn) disableBtn.style.display = 'none';
+        } else if (!st.supported) {
+            pill.className = 'push-status-pill off';
+            pill.textContent = 'Недоступно';
+            statusEl.textContent = '⚠️ Этот браузер не поддерживает фоновые Web Push уведомления.';
+            if (enableBtn) enableBtn.style.display = 'none';
+            if (testBtn) testBtn.style.display = 'none';
+            if (disableBtn) disableBtn.style.display = 'none';
+        } else if (st.permission === 'denied') {
+            pill.className = 'push-status-pill off';
+            pill.textContent = 'Запрещено';
+            statusEl.textContent = '🔕 Уведомления запрещены в настройках браузера. Разрешите их для этого сайта.';
+            if (enableBtn) enableBtn.style.display = 'inline-block';
+            if (testBtn) testBtn.style.display = 'none';
+            if (disableBtn) disableBtn.style.display = 'none';
+        } else if (nextActive) {
+            pill.className = 'push-status-pill on';
+            pill.textContent = '✅ Подключен';
+            statusEl.textContent = `Уведомления активны на этом телефоне (подключено устройств: ${nextCount}).`;
+            if (enableBtn) enableBtn.style.display = 'none';
+            if (testBtn) testBtn.style.display = 'inline-block';
+            if (disableBtn) disableBtn.style.display = 'inline-block';
+        } else {
+            pill.className = 'push-status-pill off';
+            pill.textContent = 'Не включен';
+            statusEl.textContent = 'Мгновенные уведомления на экран блокировки, даже когда сайт и браузер закрыты.';
+            if (enableBtn) enableBtn.style.display = 'inline-block';
+            if (testBtn) testBtn.style.display = nextCount > 0 ? 'inline-block' : 'none';
+            if (disableBtn) disableBtn.style.display = 'none';
+        }
+    }
+
+    if (stateChanged) {
+        const summaryBox = document.getElementById('settings-push-channels-summary');
+        if (summaryBox) {
+            const firstRow = summaryBox.firstElementChild;
+            if (firstRow) {
+                firstRow.innerHTML = `🔔 Web Push на телефон: ${soloWebPushActive ? `<span style="color:var(--green);">Подключен (${soloWebPushCount || 1})</span>` : '<span style="color:#b45309;">Не включен</span>'}`;
+            }
+        }
+    }
+};
+
+window.enableSoloWebPush = async function (btn) {
+    const statusEl = document.getElementById('solo-webpush-status');
+    if (!window.BarberMobileBridge || !window.BarberMobileBridge.subscribeWebPush) return;
+    const orig = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Подключаем...'; }
+    try {
+        const tid = (window.appDB && window.appDB.tenantId) ? String(window.appDB.tenantId) : '';
+        const res = await window.BarberMobileBridge.subscribeWebPush(tid, 'master');
+        if (res && res.ok) {
+            await window.refreshSoloWebPushStatus();
+            syncSoloPushUI();
+        } else if (statusEl) {
+            const map = {
+                ios_home_screen_required: '📱 На iPhone сначала добавьте кабинет «На экран Домой».',
+                permission_denied: '🔕 Доступ к уведомлениям отклонён в браузере.',
+                permission_default: 'ℹ️ Вы не подтвердили разрешение на уведомления.',
+                auth_required: '🔐 Войдите через Google/Email или обновите страницу кабинета.'
+            };
+            statusEl.textContent = map[res && res.reason] || ('❌ Ошибка: ' + ((res && res.reason) || 'unknown'));
+        }
+    } finally {
+        if (btn) { btn.disabled = false; btn.textContent = orig; }
+    }
+};
+
+window.sendTestSoloWebPush = async function (btn) {
+    const statusEl = document.getElementById('solo-webpush-status');
+    const orig = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Отправка...'; }
+    try {
+        const tid = (window.appDB && window.appDB.tenantId) ? String(window.appDB.tenantId) : '';
+        const { status, data } = await soloApiPost('/api/push/test', { tenantId: tid });
+        if (status >= 200 && status < 300 && data && data.ok) {
+            if (statusEl) {
+                statusEl.textContent = data.sent > 0
+                    ? `🔔 Тестовый ПУШ отправлен на ${data.sent} из ${data.total} устройств!`
+                    : '⚠️ Подписки найдены, но доставка не подтвердилась. Переподключите устройство.';
+            }
+        } else if (statusEl) {
+            statusEl.textContent = '❌ Ошибка отправки теста: ' + ((data && data.error) || 'error');
+        }
+    } catch (_) {
+        if (statusEl) statusEl.textContent = '❌ Ошибка сети при отправке теста.';
+    } finally {
+        if (btn) { btn.disabled = false; btn.textContent = orig; }
+    }
+};
+
+window.disableSoloWebPush = async function (btn) {
+    if (!window.BarberMobileBridge || !window.BarberMobileBridge.unsubscribeWebPush) return;
+    const orig = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Отключаем...'; }
+    try {
+        const tid = (window.appDB && window.appDB.tenantId) ? String(window.appDB.tenantId) : '';
+        await window.BarberMobileBridge.unsubscribeWebPush(tid);
+        soloWebPushActive = false;
+        await window.refreshSoloWebPushStatus();
+        syncSoloPushUI();
+    } finally {
+        if (btn) { btn.disabled = false; btn.textContent = orig; }
+    }
+};
 
 async function markNtfyLinked() {
     try { localStorage.setItem(getNtfyConfirmKey(), '1'); } catch (e) {}

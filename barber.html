@@ -1401,6 +1401,25 @@
                 </div>
             </div>
 
+            <!-- 1. Native Web Push (no external app needed) -->
+            <div id="solo-webpush-box" class="push-channel-box" style="border-color: var(--burgundy-line); background: #fff; margin-bottom: 12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                    <div style="font-size: 14px; font-weight: 800; color: var(--navy);">0. ПУШ прямо на телефон (без приложений)</div>
+                    <span id="solo-webpush-pill" class="push-status-pill off">Не включен</span>
+                </div>
+                <p id="solo-webpush-status" style="font-size: 12px; color: var(--text-muted); line-height: 1.45; margin-bottom: 10px;">
+                    Мгновенные уведомления на экран блокировки, даже когда сайт и браузер закрыты.
+                </p>
+                <div id="solo-webpush-ios-hint" style="display:none; padding: 9px 11px; border-radius: 9px; margin-bottom: 10px; font-size: 11.5px; line-height: 1.4; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #92400e;">
+                    📱 <b>Для iPhone / iPad (iOS 16.4+):</b> нажмите «Поделиться» в Safari → <b>«На экран Домой»</b>, откройте кабинет с главного экрана и включите ПУШ здесь.
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" id="solo-webpush-enable-btn" class="btn-gold" style="flex:1; padding:9px 12px; font-size:12.5px;" onclick="enableSoloWebPush(this)">Включить ПУШ на этом телефоне</button>
+                    <button type="button" id="solo-webpush-test-btn" class="btn-outline" style="padding:9px 12px; font-size:12px; display:none;" onclick="sendTestSoloWebPush(this)">Тест ПУШ</button>
+                    <button type="button" id="solo-webpush-disable-btn" class="btn-outline" style="padding:9px 12px; font-size:12px; color:#dc2626; border-color:rgba(220,38,38,0.35); display:none;" onclick="disableSoloWebPush(this)">Отключить</button>
+                </div>
+            </div>
+
             <!-- 2. System Push via ntfy (works with site closed, TikTok open, screen OFF) -->
             <div id="solo-push-setup-anchor" class="push-channel-box" style="border-color: var(--burgundy-line); background: #fff;">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
@@ -1539,8 +1558,8 @@
     <script src="assets/db.js?v=28"></script>
     <script src="assets/i18n-barber.js?v=1"></script>
     <script src="assets/booking-logic.js?v=11"></script>
-    <script src="assets/mobile-bridge.js?v=23"></script>
-    <script src="assets/barber.js?v=32"></script>
+    <script src="assets/mobile-bridge.js?v=24"></script>
+    <script src="assets/barber.js?v=33"></script>
     <script src="assets/glisse-tabbar.js?v=1"></script>
     <script src="assets/glisse-dialog.js?v=1"></script>
     <script src="assets/qr-poster.js?v=2"></script>

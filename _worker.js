@@ -406,7 +406,21 @@ async function sendWebPushToSubscription(subscription, payloadObj, vapid) {
     const endpointUrl = new URL(subscription.endpoint);
     const audience = endpointUrl.origin;
     const jwt = await createVapidJwt(audience, vapid);
-    const encryptedBody = await encryptWebPushPayload(subscription, JSON.stringify(payloadObj));
+    let finalPayload = payloadObj;
+    if (subscription.role === 'master' && payloadObj && payloadObj.notification && payloadObj.notification.data && payloadObj.notification.data.tenantId) {
+        finalPayload = {
+            ...payloadObj,
+            notification: {
+                ...payloadObj.notification,
+                data: {
+                    ...payloadObj.notification.data,
+                    role: 'master',
+                    url: '/barber.html?id=' + encodeURIComponent(payloadObj.notification.data.tenantId)
+                }
+            }
+        };
+    }
+    const encryptedBody = await encryptWebPushPayload(subscription, JSON.stringify(finalPayload));
 
     const res = await fetch(subscription.endpoint, {
         method: 'POST',
