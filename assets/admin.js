@@ -340,12 +340,17 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             } else {
                 sessionStorage.setItem('adminAuth', 'true');
                 sessionStorage.setItem('adminAuthTenantId', activeTenantId);
-                if (matchedByFirebaseAuth && authUser && !tenantRecord.ownerUid && authUser.uid && window.appDB.bindEmailToTenant) {
-                    try { tenantRecord = await window.appDB.bindEmailToTenant(tenantRecord.id, authUser); } catch (_) {}
+                if (matchedByFirebaseAuth && window.appDB.canAutoBackfillOwnerUid && window.appDB.canAutoBackfillOwnerUid(tenantRecord, authUser) && window.appDB.bindEmailToTenant) {
+                    try { tenantRecord = await window.appDB.bindEmailToTenant(tenantRecord.id, authUser, { onlyIfSameEmail: true }); } catch (_) {}
                 }
                 document.body.classList.remove('auth-locked');
                 document.getElementById('auth-overlay').style.display = 'none';
-                if (window.BarberMobileBridge && window.BarberMobileBridge.mountPartnerEmailBindBanner) {
+                const isSuperAdminInspectingOther = Boolean(
+                    authUser &&
+                    window.appDB.isSuperAdminEmail && window.appDB.isSuperAdminEmail(authUser.email) &&
+                    window.appDB.isDirectTenantOwner && !window.appDB.isDirectTenantOwner(tenantRecord, authUser)
+                );
+                if (!isSuperAdminInspectingOther && window.BarberMobileBridge && window.BarberMobileBridge.mountPartnerEmailBindBanner) {
                     window.BarberMobileBridge.mountPartnerEmailBindBanner({
                         tenantRecord: tenantRecord,
                         role: 'owner',
@@ -430,7 +435,13 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             sessionStorage.setItem('adminAuth', 'true');
             sessionStorage.setItem('adminAuthTenantId', String(t.id));
             if (user && user.email) localStorage.setItem('last_partner_email', user.email);
-            if (window.BarberMobileBridge) {
+            const isSuperAdminInspectingOther = Boolean(
+                user &&
+                window.appDB &&
+                window.appDB.isSuperAdminEmail && window.appDB.isSuperAdminEmail(user.email) &&
+                window.appDB.isDirectTenantOwner && !window.appDB.isDirectTenantOwner(t, user)
+            );
+            if (window.BarberMobileBridge && !isSuperAdminInspectingOther) {
                 await window.BarberMobileBridge.saveSession({
                     role: 'owner',
                     tenantId: String(t.id),
@@ -504,8 +515,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
                 if (!matched) {
                     throw new Error('К этому Email ещё не привязан кабинет салона (или заявка ждёт одобрения админа).');
                 }
-                if (!matched.ownerUid && user.uid && window.appDB.bindEmailToTenant && !window.appDB.isSuperAdminEmail(user.email)) {
-                    try { matched = await window.appDB.bindEmailToTenant(matched.id, user); } catch (_) {}
+                if (window.appDB.canAutoBackfillOwnerUid && window.appDB.canAutoBackfillOwnerUid(matched, user) && window.appDB.bindEmailToTenant) {
+                    try { matched = await window.appDB.bindEmailToTenant(matched.id, user, { onlyIfSameEmail: true }); } catch (_) {}
                 }
                 await completeAdminOverlayLogin(matched, user);
             } catch (e) {

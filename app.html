@@ -36,7 +36,7 @@
         gtag('js', new Date());
         gtag('config', 'G-ZW0TBKREBH');
     </script>
-    <script src="assets/db.js?v=28"></script>
+    <script src="assets/db.js?v=29"></script>
     <script src="assets/i18n-app.js?v=1"></script>
     <script src="assets/mobile-bridge.js?v=23"></script>
     <script src="barbershops_kg.js?v=20" defer></script>
@@ -2595,17 +2595,61 @@
             listEl.innerHTML = '';
             tenantsList.forEach(t => {
                 const r = (t.role === 'master') ? 'master' : 'owner';
-                const title = esc(t.shopName || t.name || (r === 'master' ? `Мастер #${t.id}` : `Салон #${t.id}`));
+                const rawTitle = t.shopName || t.name || (r === 'master' ? `Мастер #${t.id}` : `Салон #${t.id}`);
+                const title = esc(rawTitle);
                 const cityPart = t.address || t.city ? ` · ${esc(t.city || t.address)}` : '';
-                const sub = (r === 'master' ? `Мастер · ID ${esc(t.id)}` : `Салон · ID ${esc(t.id)}`) + cityPart;
+                const contactRaw = t.phone || ((t.email && t.email !== '—' && (!authUser || String(t.email).toLowerCase() !== String(authUser.email || '').toLowerCase())) ? t.email : '');
+                const contactPart = contactRaw ? ` · ${esc(contactRaw)}` : '';
+                const sub = (r === 'master' ? `Мастер · ID ${esc(t.id)}` : `Салон · ID ${esc(t.id)}`) + cityPart + contactPart;
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex;align-items:stretch;gap:6px;';
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'role-card';
+                btn.style.flex = '1';
+                btn.style.minWidth = '0';
                 btn.innerHTML = `<div class="role-icon"><i data-lucide="${r === 'master' ? 'scissors' : 'building-2'}" style="width:18px;height:18px;"></i></div>
-                    <div class="role-info"><div class="role-title">${title}</div><div class="role-desc">${sub}</div></div>
+                    <div class="role-info" style="min-width:0;"><div class="role-title">${title}</div><div class="role-desc" style="overflow:hidden;text-overflow:ellipsis;">${sub}</div></div>
                     <i data-lucide="chevron-right" class="role-arrow"></i>`;
                 btn.onclick = () => enterPartnerCabinet(r, t, authUser);
-                listEl.appendChild(btn);
+                row.appendChild(btn);
+
+                if (authUser && authUser.email && window.appDB && window.appDB.unbindEmailFromTenant) {
+                    const unbindBtn = document.createElement('button');
+                    unbindBtn.type = 'button';
+                    unbindBtn.title = 'Отвязать от этого Google-аккаунта';
+                    unbindBtn.style.cssText = 'flex:none;padding:0 11px;border-radius:14px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;';
+                    unbindBtn.textContent = '✕ Отвязать';
+                    unbindBtn.onclick = async (ev) => {
+                        ev.stopPropagation();
+                        if (!confirm(`Отвязать кабинет «${rawTitle}» (ID ${t.id}) от Google-аккаунта ${authUser.email}?\n\nСам кабинет, записи и PIN клиента сохранятся — он просто исчезнет из вашего списка входа.`)) {
+                            return;
+                        }
+                        unbindBtn.disabled = true;
+                        unbindBtn.textContent = '...';
+                        try {
+                            await window.appDB.unbindEmailFromTenant(t.id);
+                            if (window.BarberMobileBridge && window.BarberMobileBridge.getSession) {
+                                const curSess = window.BarberMobileBridge.getSession();
+                                if (curSess && String(curSess.tenantId) === String(t.id) && window.BarberMobileBridge.clearSession) {
+                                    await window.BarberMobileBridge.clearSession();
+                                }
+                            }
+                            const remaining = tenantsList.filter(item => String(item.id) !== String(t.id));
+                            if (remaining.length > 0) {
+                                openAccountPickerModal(remaining, authUser, roleCtx);
+                            } else {
+                                closeRoleModals();
+                            }
+                        } catch (err) {
+                            unbindBtn.disabled = false;
+                            unbindBtn.textContent = '✕ Отвязать';
+                            alert((err && err.message) || 'Не удалось отвязать кабинет.');
+                        }
+                    };
+                    row.appendChild(unbindBtn);
+                }
+                listEl.appendChild(row);
             });
             modal.classList.add('active');
             if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
@@ -3959,8 +4003,8 @@
 
                 if (matched) {
                     const matchedRole = matched.role === 'master' ? 'master' : 'owner';
-                    if (!matched.ownerUid && user.uid && window.appDB.bindEmailToTenant) {
-                        try { matched = await window.appDB.bindEmailToTenant(matched.id, user); } catch (_) {}
+                    if (window.appDB.canAutoBackfillOwnerUid && window.appDB.canAutoBackfillOwnerUid(matched, user) && window.appDB.bindEmailToTenant) {
+                        try { matched = await window.appDB.bindEmailToTenant(matched.id, user, { onlyIfSameEmail: true }); } catch (_) {}
                     }
                     await enterPartnerCabinet(matchedRole, matched, user);
                     return;

@@ -622,7 +622,7 @@
 
                 const hasBoundEmail = Boolean(t.ownerEmail && String(t.ownerEmail).includes('@'));
                 const emailBadge = hasBoundEmail
-                    ? `<div style="display:inline-flex;align-items:center;gap:4px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:3px 9px;border-radius:999px;font-size:0.76rem;font-weight:800;margin-bottom:3px;">🔐 ${esc(t.ownerEmail)}</div>`
+                    ? `<div style="display:inline-flex;align-items:center;gap:4px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:3px 6px 3px 9px;border-radius:999px;font-size:0.76rem;font-weight:800;margin-bottom:3px;">🔐 ${esc(t.ownerEmail)}<button type="button" onclick="quickUnbindTenantEmail('${esc(t.id)}')" title="Отвязать Email от кабинета" style="margin-left:4px;border:none;background:rgba(6,95,70,0.12);color:#065f46;border-radius:999px;width:18px;height:18px;line-height:16px;font-size:11px;font-weight:900;cursor:pointer;padding:0;">✕</button></div>`
                     : `<div style="display:inline-flex;align-items:center;gap:4px;background:#fffbeb;color:#92400e;border:1px solid #fde68a;padding:3px 9px;border-radius:999px;font-size:0.75rem;font-weight:700;margin-bottom:3px;">🔑 Только PIN</div>`;
                 const contactExtra = (t.phone || (t.email && t.email !== '—' && t.email !== t.ownerEmail))
                     ? `<div style="font-size:0.78rem;color:var(--text-muted);">${esc(t.phone || t.email)}</div>`
@@ -850,16 +850,23 @@
             });
         }
 
-        function loginAsTenantFromSA(id, name, role) {
-            if (window.BarberMobileBridge) {
-                window.BarberMobileBridge.saveSession({
-                    role: role,
-                    tenantId: String(id),
-                    masterId: String(id),
-                    masterName: name,
-                    shopName: name
-                });
+        async function quickUnbindTenantEmail(id) {
+            const target = tenants.find(t => String(t.id) === String(id));
+            if (!target) return;
+            const label = target.shopName || target.name || `ID ${target.id}`;
+            if (!confirm(`Отвязать Email «${target.ownerEmail || ''}» от кабинета «${label}» (ID ${target.id})?\n\nСам кабинет, записи и PIN клиента сохранятся.`)) {
+                return;
             }
+            try {
+                await window.appDB.unbindEmailFromTenant(id);
+                tenants = await window.appDB.getGlobalTenants();
+                renderTenants();
+            } catch (e) {
+                alert((e && e.message) || 'Не удалось отвязать Email от кабинета.');
+            }
+        }
+
+        function loginAsTenantFromSA(id, name, role) {
             if (role === 'master') {
                 sessionStorage.setItem('barberSoloAuth', 'true');
                 sessionStorage.setItem('barberSoloAuthTenantId', String(id));

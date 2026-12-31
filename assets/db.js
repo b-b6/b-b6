@@ -737,17 +737,34 @@ class BarberDB {
         return this.getSuperAdminEmails().includes(norm);
     }
 
+    isDirectTenantOwner(tenant, user) {
+        if (!tenant || !user) return false;
+        const uUid = String(user.uid || '').trim();
+        const uEmail = this.normalizeEmail(user.email);
+        if (!uEmail && !uUid) return false;
+        const tUid = String(tenant.ownerUid || '').trim();
+        const tEmail = this.normalizeEmail(tenant.ownerEmail);
+        if (tUid && uUid && tUid === uUid) return true;
+        if (tEmail && uEmail && tEmail.includes('@') && tEmail === uEmail) return true;
+        return false;
+    }
+
+    canAutoBackfillOwnerUid(tenant, user) {
+        if (!tenant || !user || tenant.ownerUid) return false;
+        const uUid = String(user.uid || '').trim();
+        const uEmail = this.normalizeEmail(user.email);
+        const tEmail = this.normalizeEmail(tenant.ownerEmail);
+        if (!uUid || !uEmail || !tEmail || !tEmail.includes('@')) return false;
+        return tEmail === uEmail;
+    }
+
     matchTenantOwner(tenant, user) {
         if (!tenant || !user) return false;
         const uUid = String(user.uid || '').trim();
         const uEmail = this.normalizeEmail(user.email);
         if (!uEmail && !uUid) return false;
         if (this.isSuperAdminEmail(uEmail)) return true;
-        const tUid = String(tenant.ownerUid || '').trim();
-        const tEmail = this.normalizeEmail(tenant.ownerEmail);
-        if (tUid && uUid && tUid === uUid) return true;
-        if (tEmail && uEmail && tEmail.includes('@') && tEmail === uEmail) return true;
-        return false;
+        return this.isDirectTenantOwner(tenant, user);
     }
 
     resolvePartnerTenants(user, tenantsList, preferredRole) {
@@ -949,8 +966,9 @@ class BarberDB {
 
     async bindEmailToTenant(tenantId, user, extraFields = {}) {
         const cleanId = String(tenantId || '').trim();
-        const cleanEmail = this.normalizeEmail((user && user.email) || extraFields.ownerEmail);
-        const uid = String((user && user.uid) || extraFields.ownerUid || '').trim();
+        const { force = false, onlyIfSameEmail = false, ...restExtra } = extraFields || {};
+        const cleanEmail = this.normalizeEmail((user && user.email) || restExtra.ownerEmail);
+        const uid = String((user && user.uid) || restExtra.ownerUid || '').trim();
         if (!cleanId || !cleanEmail || !cleanEmail.includes('@')) {
             throw new Error('Недостаточно данных для привязки Email к кабинету.');
         }
@@ -958,13 +976,41 @@ class BarberDB {
         const idx = list.findIndex(t => String(t.id) === cleanId);
         if (idx === -1) throw new Error(`Кабинет ID ${cleanId} не найден в базе.`);
         const cur = list[idx];
+        const curOwnerEmail = this.normalizeEmail(cur.ownerEmail);
+        if (onlyIfSameEmail && curOwnerEmail !== cleanEmail) {
+            return cur;
+        }
+        if (!force && curOwnerEmail && curOwnerEmail.includes('@') && curOwnerEmail !== cleanEmail) {
+            throw new Error('Этот кабинет уже привязан к другому Email.');
+        }
         const updated = {
             ...cur,
             ownerEmail: cleanEmail,
             ownerUid: uid || cur.ownerUid || '',
             email: (cur.email && cur.email !== '—') ? cur.email : cleanEmail,
             emailBoundAt: new Date().toISOString(),
-            ...extraFields
+            ...restExtra
+        };
+        list[idx] = updated;
+        await this.saveGlobalTenants(list);
+        return updated;
+    }
+
+    async unbindEmailFromTenant(tenantId) {
+        const cleanId = String(tenantId || '').trim();
+        if (!cleanId) throw new Error('Не указан ID кабинета.');
+        const list = await this.getGlobalTenants();
+        const idx = list.findIndex(t => String(t.id) === cleanId);
+        if (idx === -1) throw new Error(`Кабинет ID ${cleanId} не найден в базе.`);
+        const cur = list[idx];
+        const prevOwner = this.normalizeEmail(cur.ownerEmail);
+        const prevContact = this.normalizeEmail(cur.email);
+        const updated = {
+            ...cur,
+            ownerEmail: '',
+            ownerUid: '',
+            emailBoundAt: '',
+            email: (prevOwner && prevContact === prevOwner) ? (cur.phone || '—') : (cur.email || '—')
         };
         list[idx] = updated;
         await this.saveGlobalTenants(list);

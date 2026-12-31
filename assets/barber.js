@@ -85,6 +85,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     );
 
     let masterRecord = cachedMasterRec;
+    let isSuperAdminInspectingOther = false;
     if (hasLocalSessionAuth) {
         sessionStorage.setItem('barberSoloAuth', 'true');
         sessionStorage.setItem('barberSoloAuthTenantId', tenantId);
@@ -161,12 +162,18 @@ window.addEventListener('DOMContentLoaded', async () => {
         sessionStorage.setItem('barberSoloAuth', 'true');
         sessionStorage.setItem('barberSoloAuthTenantId', tenantId);
         document.body.classList.remove('auth-pending');
-        if (matchedMasterAuth && authUser && !masterRecord.ownerUid && authUser.uid && window.appDB.bindEmailToTenant) {
-            try { masterRecord = await window.appDB.bindEmailToTenant(masterRecord.id, authUser); } catch (_) {}
+        isSuperAdminInspectingOther = Boolean(
+            authUser &&
+            window.appDB &&
+            window.appDB.isSuperAdminEmail && window.appDB.isSuperAdminEmail(authUser.email) &&
+            window.appDB.isDirectTenantOwner && !window.appDB.isDirectTenantOwner(masterRecord, authUser)
+        );
+        if (matchedMasterAuth && window.appDB.canAutoBackfillOwnerUid && window.appDB.canAutoBackfillOwnerUid(masterRecord, authUser) && window.appDB.bindEmailToTenant) {
+            try { masterRecord = await window.appDB.bindEmailToTenant(masterRecord.id, authUser, { onlyIfSameEmail: true }); } catch (_) {}
         }
     }
 
-    if (window.BarberMobileBridge && window.BarberMobileBridge.mountPartnerEmailBindBanner) {
+    if (!isSuperAdminInspectingOther && window.BarberMobileBridge && window.BarberMobileBridge.mountPartnerEmailBindBanner) {
         window.BarberMobileBridge.mountPartnerEmailBindBanner({
             tenantRecord: masterRecord,
             role: 'master',
