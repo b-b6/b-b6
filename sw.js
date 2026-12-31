@@ -7,6 +7,14 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(self.clients.claim());
 });
 
+// Minimal pass-through fetch handler for broad Android/Chrome/Samsung Internet PWA installability
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
+  event.respondWith(fetch(event.request));
+});
+
 self.addEventListener('push', (event) => {
   let payload = {};
   try {
@@ -21,7 +29,7 @@ self.addEventListener('push', (event) => {
   const title = notif.title || '✂️ Новая запись в барбершоп!';
   const body = notif.body || 'Проверьте панель управления';
   const data = Object.assign({}, payload.data || {}, {
-    url: notif.url || (payload.data && payload.data.url) || '/admin.html'
+    url: notif.url || (payload.data && payload.data.url) || '/admin'
   });
 
   const options = {
@@ -44,7 +52,7 @@ self.addEventListener('notificationclick', (event) => {
   const rawUrl = data.url || '';
   const targetUrl = (typeof rawUrl === 'string' && /^\/[a-zA-Z0-9_.\-/?=&%]+$/.test(rawUrl))
     ? rawUrl
-    : '/admin.html';
+    : '/admin';
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
