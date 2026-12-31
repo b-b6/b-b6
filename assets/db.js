@@ -134,6 +134,7 @@ class BarberDB {
                 this.fsTools = { doc, setDoc, getDoc, onSnapshot, runTransaction, increment };
                 
                 const config = JSON.parse(configStr);
+                this.firebaseApiKey = config.apiKey;
                 const app = initializeApp(config);
                 this.fs = getFirestore(app);
                 this.app = app;
@@ -868,7 +869,7 @@ class BarberDB {
         const code = String((err && err.code) || '');
         const map = {
             'auth/email-already-in-use': 'Этот Email уже зарегистрирован. Нажмите «Войти» или введите пароль от этого аккаунта.',
-            'auth/invalid-credential': 'Неверный Email или пароль. Проверьте данные или нажмите «Забыли пароль?».',
+            'auth/invalid-credential': 'Неверный Email или пароль. Если Gmail был привязан через Super Admin без пароля — нажмите «Войти через Google» или задайте пароль (от 6 символов) в Super Admin.',
             'auth/wrong-password': 'Неверный пароль. Попробуйте ещё раз или сбросьте пароль.',
             'auth/user-not-found': 'Аккаунт с таким Email не найден. Нажмите «Зарегистрироваться и запросить доступ».',
             'auth/invalid-email': 'Введите корректный Email (например, name@gmail.com).',
@@ -948,7 +949,7 @@ class BarberDB {
     async signInWithEmail(email, password) {
         const cleanEmail = this.normalizeEmail(email);
         if (!cleanEmail || !cleanEmail.includes('@')) throw new Error('Введите корректный Email (например, name@gmail.com).');
-        if (!password || String(password).length < 4) throw new Error('Введите пароль.');
+        if (!password || String(password).length < 6) throw new Error('Пароль должен быть минимум 6 символов (старый 4-значный PIN отключён). Нажмите «Войти через Google» выше или задайте пароль от 6 символов в Super Admin.');
         const { auth, authTools } = await this._loadAuthSDK();
         try {
             const cred = await authTools.signInWithEmailAndPassword(auth, cleanEmail, String(password));
@@ -986,6 +987,43 @@ class BarberDB {
             friendly.code = err && err.code;
             throw friendly;
         }
+    }
+
+    async provisionPartnerAuthAccount(email, password) {
+        const cleanEmail = this.normalizeEmail(email);
+        const cleanPass = String(password || '');
+        if (!cleanEmail || !cleanEmail.includes('@')) {
+            throw new Error('Введите корректный Email (например, barber@gmail.com).');
+        }
+        if (cleanPass.length < 6) {
+            throw new Error('Пароль для входа по Email должен быть минимум 6 символов.');
+        }
+        await this.initPromise;
+        const apiKey = this.firebaseApiKey || 'AIzaSyDQvE3XhMCae6rmpYMhmTA057KG0CuT0t4';
+        const resp = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email: cleanEmail,
+                password: cleanPass,
+                returnSecureToken: false
+            })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data && data.localId) {
+            return { created: true, uid: String(data.localId), email: cleanEmail };
+        }
+        const errMsg = String((data && data.error && data.error.message) || '');
+        if (errMsg.includes('EMAIL_EXISTS')) {
+            return { created: false, alreadyExists: true, uid: '', email: cleanEmail };
+        }
+        if (errMsg.includes('WEAK_PASSWORD')) {
+            throw new Error('Пароль слишком простой — укажите минимум 6 символов.');
+        }
+        if (errMsg.includes('INVALID_EMAIL')) {
+            throw new Error('Некорректный формат Email.');
+        }
+        throw new Error('Не удалось создать пароль в Firebase Auth: ' + (errMsg || `HTTP ${resp.status}`));
     }
 
     async sendResetPassword(email) {

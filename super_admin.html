@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/pwa-icon-192.png">
     <title>BarberMap — Super Admin</title>
-    <script src="assets/db.js?v=30"></script>
+    <script src="assets/db.js?v=31"></script>
     <script src="assets/mobile-bridge.js?v=25"></script>
     <script src="assets/auth-core.js?v=1"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
@@ -150,7 +150,7 @@
                             <th>Салон / Мастер</th>
                             <th>Роль</th>
                             <th>Цифровой ID (только цифры)</th>
-                            <th>PIN-пароль (4 цифры)</th>
+                            <th>Вход в кабинет</th>
                             <th>Email (Этап 1) / Контакт</th>
                             <th>Дата выдачи</th>
                             <th>Управление доступом</th>
@@ -523,7 +523,7 @@
     <div class="modal-overlay" id="modal-add" style="align-items:flex-start; padding-top:20px; overflow-y:auto;">
         <div class="modal" id="modal-add-inner" style="max-width:620px; max-height:92vh; overflow-y:auto; padding:24px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h2 id="modal-add-title" style="margin:0; font-size:1.2rem; color:#0c192c; display:flex; align-items:center; gap:8px;"><i data-lucide="key-round" style="width:20px;height:20px;color:#7a1c2d;"></i> Выдать доступ (ID + PIN) и привязать с карты</h2>
+                <h2 id="modal-add-title" style="margin:0; font-size:1.2rem; color:#0c192c; display:flex; align-items:center; gap:8px;"><i data-lucide="key-round" style="width:20px;height:20px;color:#7a1c2d;"></i> Выдать доступ (Google / Email) и привязать с карты</h2>
                 <i data-lucide="x" style="cursor:pointer; color:var(--text-muted);" onclick="closeModal('add')"></i>
             </div>
 
@@ -594,16 +594,18 @@
                 </div>
                 <div class="form-group" style="margin-bottom:0;">
                     <label style="display:flex; justify-content:space-between; align-items:center;">
-                        <span>PIN-пароль (4 цифры)</span>
-                        <button type="button" onclick="generateFourDigitPin()" style="background:none; border:none; color:#7a1c2d; font-size:11px; font-weight:800; cursor:pointer;">🎲 Авто</button>
+                        <span>Пароль для Email (мин. 6 знаков)</span>
+                        <button type="button" onclick="generateSixDigitPassword()" style="background:none; border:none; color:#7a1c2d; font-size:11px; font-weight:800; cursor:pointer;">🎲 6 цифр</button>
                     </label>
-                    <input type="text" id="t_pin" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" placeholder="Напр.: 4829" style="font-weight:800; letter-spacing:2px;">
+                    <input type="text" id="t_owner_password" placeholder="Напр.: 773184 (или вход через Google)" style="font-weight:800; letter-spacing:1px;">
+                    <input type="hidden" id="t_pin">
                 </div>
             </div>
 
             <div class="form-group" style="margin-top:12px; margin-bottom:10px;">
                 <label>📧 Email для входа владельца / мастера (Gmail)</label>
                 <input type="email" id="t_owner_email" placeholder="barber@gmail.com (привязывает вход по Email)">
+                <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px; line-height:1.35;">Клиент сможет войти в 1 клик кнопкой <b>«Войти через Google»</b> или по этому Email и заданному выше паролю (от 6 символов).</div>
             </div>
 
             <div class="form-group" style="margin-bottom:14px;">
@@ -659,7 +661,7 @@
         </div>
     </div>
 
-    <script src="assets/super_admin.js?v=22"></script>
+    <script src="assets/super_admin.js?v=23"></script>
     <script>
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {

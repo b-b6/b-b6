@@ -36,7 +36,7 @@
         gtag('js', new Date());
         gtag('config', 'G-ZW0TBKREBH');
     </script>
-    <script src="assets/db.js?v=30"></script>
+    <script src="assets/db.js?v=31"></script>
     <script src="assets/auth-core.js?v=1"></script>
     <script src="assets/i18n-app.js?v=1"></script>
     <script src="assets/mobile-bridge.js?v=25"></script>
@@ -1745,6 +1745,11 @@
 
             <!-- Блок входа по Email и паролю -->
             <div id="owner-email-pane">
+                <button type="button" class="google-btn-uluto" style="margin-bottom:0;" onclick="loginPartnerWithGoogle('owner')">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    <span>Войти через Google</span>
+                </button>
+                <div class="partner-divider" style="margin:12px 0;">или по Email и паролю</div>
                 <div class="form-group">
                     <label>Email</label>
                     <input type="email" id="owner-email-input" class="inp" placeholder="name@gmail.com" autocomplete="email">
@@ -1785,6 +1790,11 @@
 
             <!-- Блок входа по Email и паролю -->
             <div id="master-email-pane">
+                <button type="button" class="google-btn-uluto" style="margin-bottom:0;" onclick="loginPartnerWithGoogle('master')">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    <span>Войти через Google</span>
+                </button>
+                <div class="partner-divider" style="margin:12px 0;">или по Email и паролю</div>
                 <div class="form-group">
                     <label>Email</label>
                     <input type="email" id="master-email-input" class="inp" placeholder="barber@gmail.com" autocomplete="email">
@@ -3124,13 +3134,20 @@
                 if (!user || !user.email) throw new Error('Не удалось получить Email из Google');
 
                 const tenants = await getVerifiedTenantsList();
-                const matches = window.appDB.resolvePartnerTenants
-                    ? window.appDB.resolvePartnerTenants(user, tenants, isAny ? '' : r)
+                const searchRole = (isAny || unifiedPartnerLoginActive) ? '' : r;
+                let matches = window.appDB.resolvePartnerTenants
+                    ? window.appDB.resolvePartnerTenants(user, tenants, searchRole)
                     : [];
+                if (matches.length === 0 && searchRole && window.appDB.resolvePartnerTenants) {
+                    matches = window.appDB.resolvePartnerTenants(user, tenants, '');
+                }
 
                 if (matches.length === 1) {
                     if (statusBox) statusBox.style.display = 'none';
-                    const only = matches[0];
+                    let only = matches[0];
+                    if (window.appDB.canAutoBackfillOwnerUid && window.appDB.canAutoBackfillOwnerUid(only, user) && window.appDB.bindEmailToTenant) {
+                        try { only = await window.appDB.bindEmailToTenant(only.id, user, { onlyIfSameEmail: true }); } catch (_) {}
+                    }
                     await enterPartnerCabinet(only.role === 'master' ? 'master' : 'owner', only, user);
                     return;
                 }

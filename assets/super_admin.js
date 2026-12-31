@@ -262,6 +262,13 @@
         let saBindCustomMarker = null;
         let saBindTargetTenantId = null;
 
+        const _lastProvisionedPasswords = {};
+
+        function generateSixDigitPassword() {
+            const el = document.getElementById('t_owner_password');
+            if (el) el.value = String(Math.floor(100000 + Math.random() * 900000));
+        }
+
         function openAddAccessModal(preselectedCatalogId, preselectedCatalogName) {
             saBindTargetTenantId = null;
             const roleEl = document.getElementById('t_role');
@@ -269,13 +276,18 @@
             if (roleEl) { roleEl.disabled = false; roleEl.value = 'owner'; }
             if (idEl) { idEl.disabled = false; }
             const titleEl = document.getElementById('modal-add-title');
-            if (titleEl) titleEl.innerHTML = '<i data-lucide="key-round" style="width:20px;height:20px;color:#7a1c2d;"></i> Выдать доступ (ID + PIN) и привязать с карты';
+            if (titleEl) titleEl.innerHTML = '<i data-lucide="key-round" style="width:20px;height:20px;color:#7a1c2d;"></i> Выдать доступ (Google / Email) и привязать с карты';
             const submitEl = document.getElementById('modal-add-submit-btn');
             if (submitEl) submitEl.innerHTML = 'Создать и выдать доступ <i data-lucide="check" style="width:16px; margin-left:6px; vertical-align:middle;"></i>';
 
             document.getElementById('t_name').value = '';
             const ownerEmailEl = document.getElementById('t_owner_email');
             if (ownerEmailEl) ownerEmailEl.value = '';
+            const ownerPassEl = document.getElementById('t_owner_password');
+            if (ownerPassEl) {
+                ownerPassEl.value = '';
+                ownerPassEl.placeholder = 'Напр.: 773184 (или вход через Google)';
+            }
             document.getElementById('t_email').value = '';
             document.getElementById('t_catalog_search').value = '';
             document.getElementById('t_catalog_id').value = '';
@@ -322,6 +334,11 @@
             if (nameEl) nameEl.value = t.shopName || '';
             const ownerEmailEl = document.getElementById('t_owner_email');
             if (ownerEmailEl) ownerEmailEl.value = t.ownerEmail || '';
+            const ownerPassEl = document.getElementById('t_owner_password');
+            if (ownerPassEl) {
+                ownerPassEl.value = '';
+                ownerPassEl.placeholder = 'Задать пароль (мин. 6 знаков) или пусто для Google';
+            }
             if (emailEl) emailEl.value = (t.email && t.email !== '—') ? t.email : '';
             if (titleEl) titleEl.innerHTML = `<i data-lucide="map-pin" style="width:20px;height:20px;color:#7a1c2d;"></i> Карта и Email кабинета #${t.id}`;
             if (submitEl) submitEl.innerHTML = '💾 Сохранить карту и Email';
@@ -654,14 +671,15 @@
                         </span>
                     </td>
                     <td>
-                        <span style="display:inline-block; background:#fbf0f2; color:#7a1c2d; border:1px solid #f0cdd3; padding:5px 12px; border-radius:8px; font-family:monospace; font-size:1rem; font-weight:800; letter-spacing:2px;">
-                            ${esc(t.pin)}
-                        </span>
+                        ${hasBoundEmail
+                            ? `<span style="display:inline-block; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:5px 10px; border-radius:8px; font-size:0.78rem; font-weight:800;">Google / Email</span>`
+                            : `<span style="display:inline-block; background:#fef2f2; color:#991b1b; border:1px solid #fecaca; padding:5px 10px; border-radius:8px; font-size:0.78rem; font-weight:800;">Нужен Email</span>`
+                        }
                     </td>
                     <td class="link-text">${emailBadge}${contactExtra}</td>
                     <td style="color: var(--text-muted);">${esc(t.createdAt || '-')}</td>
                     <td style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                        <button class="btn-link" onclick="copyCredentialsForClient('${esc(t.id)}', '${esc(t.pin)}', '${esc((t.shopName || '').replace(/'/g, ''))}', '${isMaster ? 'master' : 'owner'}')" title="Скопировать ID и PIN для отправки в WhatsApp">
+                        <button class="btn-link" onclick="copyCredentialsForClient('${esc(t.id)}')" title="Скопировать инструкцию входа для отправки клиенту">
                             <i data-lucide="copy" style="width:13px;height:13px;"></i> Доступ
                         </button>
                         <button class="btn-link" style="background:#0c192c; color:#fff;" onclick="loginAsTenantFromSA('${esc(t.id)}', '${esc((t.shopName || '').replace(/'/g, ''))}', '${isMaster ? 'master' : 'owner'}')" title="Войти в этот кабинет">
@@ -710,8 +728,8 @@
             const ownerEmail = ownerEmailRaw
                 ? (window.appDB ? window.appDB.normalizeEmail(ownerEmailRaw) : ownerEmailRaw.toLowerCase())
                 : '';
+            const ownerPassword = (document.getElementById('t_owner_password')?.value || '').trim();
             const email = document.getElementById('t_email').value.trim();
-            const pin = document.getElementById('t_pin').value.trim().replace(/\D/g, '');
             const id = document.getElementById('t_id').value.trim().replace(/\D/g, '');
             const name = document.getElementById('t_name').value.trim();
             const catalogId = document.getElementById('t_catalog_id') ? document.getElementById('t_catalog_id').value.trim() : '';
@@ -720,15 +738,33 @@
 
             if (!name) return alert('Укажите название барбершопа или имя мастера!');
             if (ownerEmail && !ownerEmail.includes('@')) return alert('Введите корректный Email для входа (например: name@gmail.com)!');
+            if (ownerPassword && !ownerEmail) return alert('Укажите Email клиента, чтобы задать пароль!');
+            if (ownerPassword && ownerPassword.length < 6) return alert('Пароль должен быть минимум 6 символов (4-значный PIN больше не используется)! Нажмите «🎲 6 цифр».');
             if (!/^\d+$/.test(id)) return alert('Цифровой ID должен состоять ТОЛЬКО из цифр (например: 1001)!');
-            if (!/^\d{4}$/.test(pin)) return alert('PIN-пароль должен состоять ровно из 4 цифр (например: 4829)!');
             if (!saBindTargetTenantId && tenants.find(t => String(t.id) === String(id))) {
                 return alert('Этот цифровой ID уже занят! Нажмите «🎲 Авто», чтобы сгенерировать свободный ID.');
             }
 
             const existingTarget = saBindTargetTenantId ? tenants.find(t => String(t.id) === String(saBindTargetTenantId)) : null;
+            const pin = (document.getElementById('t_pin')?.value || '').trim().replace(/\D/g, '') ||
+                (existingTarget && existingTarget.pin) ||
+                String(Math.floor(1000 + Math.random() * 9000));
             const prevCatalogId = existingTarget ? String(existingTarget.catalogId || '') : '';
             const resolvedCatalogId = catalogId || ((!isNaN(customLat) && !isNaN(customLon)) ? String(id) : (existingTarget ? (existingTarget.catalogId || '') : ''));
+
+            let provResult = null;
+            let provisionedUid = '';
+            if (ownerEmail && ownerPassword.length >= 6 && window.appDB && window.appDB.provisionPartnerAuthAccount) {
+                try {
+                    provResult = await window.appDB.provisionPartnerAuthAccount(ownerEmail, ownerPassword);
+                    if (provResult && provResult.created) {
+                        _lastProvisionedPasswords[String(id)] = ownerPassword;
+                        provisionedUid = provResult.uid || '';
+                    }
+                } catch (provErr) {
+                    return alert((provErr && provErr.message) || 'Не удалось создать пароль в Firebase Auth.');
+                }
+            }
 
             if (existingTarget) {
                 const prevOwnerEmail = window.appDB ? window.appDB.normalizeEmail(existingTarget.ownerEmail) : String(existingTarget.ownerEmail || '').trim().toLowerCase();
@@ -736,7 +772,9 @@
                 existingTarget.shopName = name;
                 existingTarget.email = email || ownerEmail || existingTarget.email || '—';
                 existingTarget.ownerEmail = ownerEmail;
-                if (ownerEmail !== prevOwnerEmail) {
+                if (provisionedUid) {
+                    existingTarget.ownerUid = provisionedUid;
+                } else if (ownerEmail !== prevOwnerEmail) {
                     existingTarget.ownerUid = '';
                 }
                 existingTarget.catalogId = resolvedCatalogId;
@@ -751,7 +789,7 @@
                     role: role,
                     shopName: name,
                     ownerEmail: ownerEmail,
-                    ownerUid: '',
+                    ownerUid: provisionedUid || '',
                     email: email || ownerEmail || '—',
                     catalogId: resolvedCatalogId,
                     createdAt: new Date().toLocaleDateString('ru-RU')
@@ -833,12 +871,32 @@
             
             const ownerEmailClearEl = document.getElementById('t_owner_email');
             if (ownerEmailClearEl) ownerEmailClearEl.value = '';
+            const ownerPassClearEl = document.getElementById('t_owner_password');
+            if (ownerPassClearEl) ownerPassClearEl.value = '';
             document.getElementById('t_email').value = '';
             document.getElementById('t_pin').value = '';
             document.getElementById('t_id').value = '';
             document.getElementById('t_name').value = '';
             
             closeModal('add');
+
+            if (provResult) {
+                const baseUrl = window.location.origin + window.location.pathname.replace('super_admin.html', '') + 'app?partner=1';
+                if (provResult.created) {
+                    const msg = `✂️ BarberMap — Доступ открыт!\n🏢 ${name} (ID: ${id})\n\n📧 Email: ${ownerEmail}\n🔑 Пароль: ${ownerPassword}\n🌐 Вход: ${baseUrl}\n\nМожно войти по Email и паролю или кнопкой «Войти через Google».`;
+                    try { await navigator.clipboard.writeText(msg); } catch (_) {}
+                    alert('✅ Аккаунт создан в Firebase Auth!\n\nEmail: ' + ownerEmail + '\nПароль: ' + ownerPassword + '\n\nДанные скопированы в буфер обмена — можно сразу входить по Email и паролю или через Google.');
+                } else if (provResult.alreadyExists) {
+                    if (confirm('ℹ️ Почта ' + ownerEmail + ' привязана к кабинету, но у неё УЖЕ был свой пароль/Google в Firebase.\n\nКлиент может сразу войти кнопкой «Войти через Google».\nОтправить ему письмо для смены пароля на ' + ownerEmail + '?')) {
+                        try {
+                            await window.appDB.sendResetPassword(ownerEmail);
+                            alert('✉️ Письмо отправлено на ' + ownerEmail);
+                        } catch (resetErr) {
+                            alert((resetErr && resetErr.message) || 'Не удалось отправить письмо для сброса пароля.');
+                        }
+                    }
+                }
+            }
         }
 
         async function deleteTenant(id) {
@@ -852,12 +910,23 @@
             if (typeof window.renderSAMarkers === 'function') window.renderSAMarkers(false);
         }
 
-        function copyCredentialsForClient(id, pin, name, role) {
-            const roleTitle = role === 'master' ? 'Личный кабинет Мастера (Соло)' : 'Админ-панель Владельца Барбершопа';
-            const baseUrl = window.location.origin + window.location.pathname.replace('super_admin.html', '') + 'app.html';
-            const text = `✂️ BarberMap KG — Доступ открыт!\n🏢 ${name} (${roleTitle})\n\n🔢 Ваш цифровой ID: ${id}\n🔑 Ваш 4-значный PIN: ${pin}\n🌐 Вход в систему: ${baseUrl}`;
+        function copyCredentialsForClient(id) {
+            const t = tenants.find(x => String(x.id) === String(id));
+            if (!t) return;
+            if (!t.ownerEmail || !String(t.ownerEmail).includes('@')) {
+                alert('Сначала привяжите Email (Gmail) клиента через кнопку «Карта / Email»!');
+                openBindTenantToMapModal(id);
+                return;
+            }
+            const roleTitle = t.role === 'master' ? 'Личный кабинет Мастера (Соло)' : 'Админ-панель Владельца Барбершопа';
+            const name = t.shopName || t.name || `Кабинет #${t.id}`;
+            const baseUrl = window.location.origin + window.location.pathname.replace('super_admin.html', '') + 'app?partner=1';
+            const passLine = _lastProvisionedPasswords[String(t.id)]
+                ? `\n🔑 Пароль: ${_lastProvisionedPasswords[String(t.id)]}`
+                : '\n🔑 Вход: кнопка «Войти через Google» (или ваш пароль от аккаунта)';
+            const text = `✂️ BarberMap — Доступ открыт!\n🏢 ${name} (${roleTitle}, ID: ${t.id})\n\n📧 Email: ${t.ownerEmail}${passLine}\n🌐 Вход в кабинет: ${baseUrl}`;
             navigator.clipboard.writeText(text).then(() => {
-                alert(`✅ Данные доступа для «${name}» (ID: ${id}, PIN: ${pin}) скопированы!\n\nОтправьте их клиенту в Instagram Direct @tu1anow или в WhatsApp.`);
+                alert(`✅ Инструкция входа для «${name}» скопирована!\n\nEmail: ${t.ownerEmail}\nОтправьте клиенту в WhatsApp или Instagram.`);
             });
         }
 
