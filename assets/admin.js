@@ -287,76 +287,63 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             }
 
             let activeTenantId = String(window.appDB.tenantId || '');
-            const tenants = await getVerifiedGlobalTenants();
-            let tenantRecord = tenants.find(t => String(t.id) === activeTenantId && (t.role || 'owner') === 'owner');
 
-            if (!tenantRecord && authUser && window.appDB && window.appDB.resolvePartnerTenant) {
-                const resolvedByEmail = window.appDB.resolvePartnerTenant(authUser, tenants, 'owner', urlTenantId);
-                if (resolvedByEmail) {
-                    tenantRecord = resolvedByEmail;
-                    activeTenantId = String(resolvedByEmail.id);
+            let tenants = [];
+            if (authUser) {
+                tenants = await getVerifiedGlobalTenants();
+            }
+
+            let tenantRecord = null;
+            let isSaImpersonating = false;
+            if (window.BarberAuthCore && window.BarberAuthCore.verifyCabinetAccess) {
+                const access = await window.BarberAuthCore.verifyCabinetAccess({
+                    role: 'owner',
+                    tenantId: activeTenantId,
+                    tenants,
+                    timeoutMs: 2200
+                });
+                tenantRecord = access.tenant;
+                isSaImpersonating = access.isSaImpersonation;
+                if (tenantRecord) {
+                    activeTenantId = String(tenantRecord.id);
                     localStorage.setItem('tenant_id', activeTenantId);
                     window.appDB.tenantId = activeTenantId;
                 }
-            }
+                const isAuthedForThisTenant = Boolean(access.allowed && tenantRecord && /^\d+$/.test(activeTenantId));
 
-            const matchedByFirebaseAuth = Boolean(
-                authUser && tenantRecord && window.appDB && window.appDB.matchTenantOwner &&
-                window.appDB.matchTenantOwner(tenantRecord, authUser)
-            );
-
-            // STRICT TENANT ISOLATION (Stage 1 supports BOTH Firebase Email/UID & legacy PIN session):
-            const isAuthedForThisTenant = Boolean(
-                tenantRecord &&
-                /^\d+$/.test(activeTenantId) &&
-                (
-                    matchedByFirebaseAuth ||
-                    (sessionStorage.getItem('adminAuth') === 'true' && sessionStorage.getItem('adminAuthTenantId') === activeTenantId) ||
-                    (savedSession && savedSession.role === 'owner' && String(savedSession.tenantId) === activeTenantId)
-                )
-            );
-
-            const navBack = document.getElementById('nav-back-to-booking');
-            if (navBack && window.appDB && window.appDB.tenantId) {
-                navBack.href = `index.html?id=${encodeURIComponent(window.appDB.tenantId)}`;
-            }
-
-            if (!isAuthedForThisTenant) {
-                sessionStorage.removeItem('adminAuth');
-                sessionStorage.removeItem('adminAuthTenantId');
-                document.body.classList.add('auth-locked');
-                document.getElementById('auth-overlay').style.display = 'flex';
-                if (urlTenantId && /^\d+$/.test(urlTenantId)) {
-                    const emIn = document.getElementById('email-input');
-                    if (emIn && !emIn.value) emIn.value = urlTenantId;
+                const navBack = document.getElementById('nav-back-to-booking');
+                if (navBack && window.appDB && window.appDB.tenantId) {
+                    navBack.href = `index.html?id=${encodeURIComponent(window.appDB.tenantId)}`;
                 }
-                const savedEmail = localStorage.getItem('last_partner_email') || '';
-                const emailLoginIn = document.getElementById('admin-email-login-input');
-                if (emailLoginIn && savedEmail && !emailLoginIn.value) emailLoginIn.value = savedEmail;
-                if (tenantRecord && (!tenantRecord.ownerEmail || !String(tenantRecord.ownerEmail).includes('@'))) {
-                    switchAdminOverlayMode('pin');
+
+                if (!isAuthedForThisTenant) {
+                    sessionStorage.removeItem('adminAuth');
+                    sessionStorage.removeItem('adminAuthTenantId');
+                    document.body.classList.add('auth-locked');
+                    document.getElementById('auth-overlay').style.display = 'flex';
+                    const savedEmail = localStorage.getItem('last_partner_email') || '';
+                    const emailLoginIn = document.getElementById('admin-email-login-input');
+                    if (emailLoginIn && savedEmail && !emailLoginIn.value) emailLoginIn.value = savedEmail;
+                    return;
                 }
-                return;
-            } else {
+
                 sessionStorage.setItem('adminAuth', 'true');
                 sessionStorage.setItem('adminAuthTenantId', activeTenantId);
-                if (matchedByFirebaseAuth && window.appDB.canAutoBackfillOwnerUid && window.appDB.canAutoBackfillOwnerUid(tenantRecord, authUser) && window.appDB.bindEmailToTenant) {
-                    try { tenantRecord = await window.appDB.bindEmailToTenant(tenantRecord.id, authUser, { onlyIfSameEmail: true }); } catch (_) {}
-                }
                 document.body.classList.remove('auth-locked');
                 document.getElementById('auth-overlay').style.display = 'none';
-                const isSuperAdminInspectingOther = Boolean(
-                    authUser &&
-                    window.appDB.isSuperAdminEmail && window.appDB.isSuperAdminEmail(authUser.email) &&
-                    window.appDB.isDirectTenantOwner && !window.appDB.isDirectTenantOwner(tenantRecord, authUser)
-                );
-                if (!isSuperAdminInspectingOther && window.BarberMobileBridge && window.BarberMobileBridge.mountPartnerEmailBindBanner) {
+                if (!isSaImpersonating && window.BarberMobileBridge && window.BarberMobileBridge.mountPartnerEmailBindBanner) {
                     window.BarberMobileBridge.mountPartnerEmailBindBanner({
                         tenantRecord: tenantRecord,
                         role: 'owner',
                         mountTargetSelector: 'main.admin-container'
                     });
                 }
+            } else {
+                document.body.classList.add('auth-locked');
+                document.getElementById('auth-overlay').style.display = 'flex';
+                return;
+            }
+            {
                 let set = await window.appDB.getSettings();
                 Object.assign(store.settings, set);
                 if (window.BarberCurrency) {
@@ -408,25 +395,8 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             fetchAndRender();
         }
 
-        function switchAdminOverlayMode(mode) {
-            const isPin = mode === 'pin';
-            const emailPane = document.getElementById('admin-email-pane');
-            const pinPane = document.getElementById('admin-pin-pane');
-            const tabEmail = document.getElementById('admin-tab-email');
-            const tabPin = document.getElementById('admin-tab-pin');
+        function switchAdminOverlayMode() {
             const errEl = document.getElementById('pin-error');
-            if (emailPane) emailPane.style.display = isPin ? 'none' : 'block';
-            if (pinPane) pinPane.style.display = isPin ? 'block' : 'none';
-            if (tabEmail) {
-                tabEmail.style.background = isPin ? 'transparent' : '#0c192c';
-                tabEmail.style.color = isPin ? '#475569' : '#ffffff';
-                tabEmail.style.fontWeight = isPin ? '700' : '800';
-            }
-            if (tabPin) {
-                tabPin.style.background = isPin ? '#0c192c' : 'transparent';
-                tabPin.style.color = isPin ? '#ffffff' : '#475569';
-                tabPin.style.fontWeight = isPin ? '800' : '700';
-            }
             if (errEl) errEl.style.display = 'none';
         }
 
@@ -435,20 +405,11 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
             sessionStorage.setItem('adminAuth', 'true');
             sessionStorage.setItem('adminAuthTenantId', String(t.id));
             if (user && user.email) localStorage.setItem('last_partner_email', user.email);
-            const isSuperAdminInspectingOther = Boolean(
-                user &&
-                window.appDB &&
-                window.appDB.isSuperAdminEmail && window.appDB.isSuperAdminEmail(user.email) &&
-                window.appDB.isDirectTenantOwner && !window.appDB.isDirectTenantOwner(t, user)
-            );
-            if (window.BarberMobileBridge && !isSuperAdminInspectingOther) {
-                await window.BarberMobileBridge.saveSession({
-                    role: 'owner',
-                    tenantId: String(t.id),
-                    shopName: t.shopName || `Салон #${t.id}`,
-                    ownerEmail: (user && user.email) || t.ownerEmail || '',
-                    ownerUid: (user && user.uid) || t.ownerUid || ''
-                });
+            if (window.BarberAuthCore && window.BarberAuthCore.savePartnerSession) {
+                const saved = await window.BarberAuthCore.savePartnerSession(t, user, 'owner');
+                if (!saved && window.BarberAuthCore.startSaImpersonation) {
+                    window.BarberAuthCore.startSaImpersonation(t.id, 'owner');
+                }
             }
             window.location.href = `admin.html?id=${encodeURIComponent(t.id)}`;
         }
@@ -530,27 +491,9 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         }
 
         async function checkPin() {
-            const rawId = document.getElementById('email-input').value.replace(/\D/g, '').trim();
-            const pin = document.getElementById('pin-input').value.replace(/\D/g, '').trim();
             const errEl = document.getElementById('pin-error');
-
-            if (!/^\d+$/.test(rawId) || !/^\d{4}$/.test(pin)) {
-                errEl.textContent = 'Введите цифровой ID салона (только цифры) и 4-значный пароль!';
-                errEl.style.display = 'block';
-                return;
-            }
-
-            const tenants = await getVerifiedGlobalTenants();
-            const t = tenants.find(x =>
-                String(x.id) === rawId &&
-                String(x.pin) === pin &&
-                (x.role || 'owner') === 'owner'
-            );
-
-            if (t) {
-                await completeAdminOverlayLogin(t, null);
-            } else {
-                errEl.textContent = 'Доступ запрещён: неверный цифровой ID или 4-значный пароль. Обратитесь к главному администратору.';
+            if (errEl) {
+                errEl.textContent = 'Вход по 4-значному PIN отключён для безопасности. Войдите через Google или Email.';
                 errEl.style.display = 'block';
             }
         }
@@ -1497,15 +1440,19 @@ const DB_DISABLED_DATES = 'barber_disabled_dates';
         };
 
         window.logoutOwnerAccount = async function () {
-            sessionStorage.removeItem('adminAuth');
-            sessionStorage.removeItem('adminAuthTenantId');
-            if (window.appDB && window.appDB.signOutAuth) {
-                try { await window.appDB.signOutAuth(); } catch (_) {}
-            }
-            if (window.BarberMobileBridge) {
-                await window.BarberMobileBridge.logout();
+            if (window.BarberAuthCore && window.BarberAuthCore.logout) {
+                await window.BarberAuthCore.logout();
             } else {
-                window.location.href = 'app.html?switch_role=1';
+                sessionStorage.removeItem('adminAuth');
+                sessionStorage.removeItem('adminAuthTenantId');
+                if (window.appDB && window.appDB.signOutAuth) {
+                    try { await window.appDB.signOutAuth(); } catch (_) {}
+                }
+                if (window.BarberMobileBridge) {
+                    await window.BarberMobileBridge.logout();
+                } else {
+                    window.location.href = 'app.html?switch_role=1';
+                }
             }
         };
 

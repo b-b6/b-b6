@@ -10,8 +10,9 @@
     <link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/pwa-icon-192.png">
     <title>BarberMap — Super Admin</title>
-    <script src="assets/db.js?v=29"></script>
-    <script src="assets/mobile-bridge.js?v=23"></script>
+    <script src="assets/db.js?v=30"></script>
+    <script src="assets/mobile-bridge.js?v=25"></script>
+    <script src="assets/auth-core.js?v=1"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
     <script src="barbershops_kz.js?v=16" defer></script>
@@ -138,6 +139,7 @@
                     <div class="ftab active" onclick="setStatusFilter('all', this)">Все</div>
                     <div class="ftab" onclick="setStatusFilter('owner', this)">Салоны</div>
                     <div class="ftab" onclick="setStatusFilter('master', this)">Мастера (Соло)</div>
+                    <div class="ftab" id="ftab-no-email" onclick="setStatusFilter('no_email', this)">Без Email</div>
                 </div>
             </div>
 
@@ -657,7 +659,7 @@
         </div>
     </div>
 
-    <script src="assets/super_admin.js?v=21"></script>
+    <script src="assets/super_admin.js?v=22"></script>
     <script>
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {

@@ -206,6 +206,9 @@
                     await window.appDB.saveGlobalTenants(tenants);
                 }
                 window.tenants = tenants;
+                if (window.appDB && window.appDB.syncPublicCatalog) {
+                    window.appDB.syncPublicCatalog(tenants).catch(() => {});
+                }
                 if (window.BarberMobileBridge && window.BarberMobileBridge.syncRemoteLocationsToMap) {
                     await window.BarberMobileBridge.syncRemoteLocationsToMap();
                 }
@@ -246,6 +249,11 @@
                 const readyCount = tenants.filter(t => t.ownerEmail && String(t.ownerEmail).includes('@')).length;
                 readyEl.innerText = `${readyCount} / ${tenants.length}`;
                 readyEl.style.color = (tenants.length > 0 && readyCount === tenants.length) ? '#00873d' : '';
+            }
+            const noEmailTab = document.getElementById('ftab-no-email');
+            if (noEmailTab) {
+                const missingCount = tenants.filter(t => !t.ownerEmail || !String(t.ownerEmail).includes('@')).length;
+                noEmailTab.textContent = missingCount > 0 ? `Без Email (${missingCount})` : 'Без Email (0)';
             }
         }
 
@@ -629,7 +637,7 @@
                     : '';
                 
                 list.innerHTML += `
-                <tr data-role="${isMaster ? 'master' : 'owner'}">
+                <tr data-role="${isMaster ? 'master' : 'owner'}" data-has-email="${hasBoundEmail ? '1' : '0'}">
                     <td>
                         <div class="t-user">
                             <div class="t-avatar">${initial}<div class="status-dot dot-on"></div></div>
@@ -688,7 +696,10 @@
                 let text = tr.innerText.toLowerCase();
                 let matchesSearch = text.includes(val);
                 let rowRole = tr.getAttribute('data-role') || 'owner';
-                let matchesStatus = activeStatusFilter === 'all' || activeStatusFilter === rowRole;
+                let hasEmail = tr.getAttribute('data-has-email') === '1';
+                let matchesStatus = activeStatusFilter === 'all'
+                    || activeStatusFilter === rowRole
+                    || (activeStatusFilter === 'no_email' && !hasEmail);
                 tr.style.display = (matchesSearch && matchesStatus) ? '' : 'none';
             });
         }
@@ -867,14 +878,13 @@
         }
 
         function loginAsTenantFromSA(id, name, role) {
+            if (window.BarberAuthCore && window.BarberAuthCore.startSaImpersonation) {
+                window.BarberAuthCore.startSaImpersonation(id, role);
+            }
             if (role === 'master') {
-                sessionStorage.setItem('barberSoloAuth', 'true');
-                sessionStorage.setItem('barberSoloAuthTenantId', String(id));
-                window.open(`barber.html?id=${encodeURIComponent(id)}`, '_blank');
+                window.open(`barber.html?id=${encodeURIComponent(id)}&sa_view=1`, '_blank');
             } else {
-                sessionStorage.setItem('adminAuth', 'true');
-                sessionStorage.setItem('adminAuthTenantId', String(id));
-                window.open(`admin.html?id=${encodeURIComponent(id)}`, '_blank');
+                window.open(`admin.html?id=${encodeURIComponent(id)}&sa_view=1`, '_blank');
             }
         }
 

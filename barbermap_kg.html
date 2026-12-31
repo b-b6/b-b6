@@ -547,9 +547,9 @@ body.dragging .map-ctrls{transition:opacity .2s}
 <script src="barbershops_uz.js?v=18"></script>
 <script src="barbershops_kz.js?v=16"></script>
 <script src="assets/catalog-loader.js?v=9"></script>
-<script src="assets/db.js?v=29"></script>
+<script src="assets/db.js?v=30"></script>
 <script src="assets/i18n-map.js?v=1"></script>
-<script src="assets/mobile-bridge.js?v=23"></script>
+<script src="assets/mobile-bridge.js?v=25"></script>
 
 <script>
 (() => {
@@ -2537,7 +2537,11 @@ body.dragging .map-ctrls{transition:opacity .2s}
     try {
       if (window.appDB) {
         await window.appDB.initPromise;
-        await window.appDB.getGlobalTenants();
+        if (window.appDB.getPublicCatalog) {
+          await window.appDB.getPublicCatalog();
+        } else {
+          await window.appDB.getGlobalTenants();
+        }
         if (window.appDB.syncClientFavorites) {
           await window.appDB.syncClientFavorites();
           updateFavChipCount();

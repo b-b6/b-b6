@@ -211,7 +211,6 @@
                 masterName: sessionData.masterName || sessionData.shopName || 'Мастер',
                 ownerEmail: sessionData.ownerEmail || '',
                 ownerUid: sessionData.ownerUid || '',
-                token: sessionData.token || ('tok_' + Date.now() + '_' + Math.random().toString(36).slice(2)),
                 savedAt: new Date().toISOString()
             };
             try {
@@ -1449,7 +1448,12 @@
                         <button type="button" id="pb-close-btn" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#475569;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
                         <div style="width:46px;height:46px;border-radius:14px;background:#fef3c7;color:#92400e;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;">🔐</div>
                         <h3 style="margin:0 0 6px;font-size:18px;font-weight:800;color:#0c192c;">Защита кабинета по Email</h3>
-                        <p style="margin:0 0 14px;font-size:13px;color:#475569;line-height:1.45;">Укажите ваш рабочий <b>Gmail</b> и придумайте пароль (минимум 6 символов). Сразу после сохранения вы сможете входить по ним.</p>
+                        <p style="margin:0 0 14px;font-size:13px;color:#475569;line-height:1.45;">Привяжите ваш <b>Google-аккаунт</b> в 1 клик или укажите Gmail и пароль (минимум 6 символов). Сразу после сохранения вы сможете входить без PIN.</p>
+                        <button type="button" id="pb-google-btn" style="width:100%;height:44px;border-radius:12px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:13.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;">
+                            <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                            <span>Привязать через Google</span>
+                        </button>
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;color:#94a3b8;font-size:11.5px;font-weight:700;"><span style="flex:1;height:1px;background:#e2e8f0;"></span><span>или</span><span style="flex:1;height:1px;background:#e2e8f0;"></span></div>
                         <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">Ваш Email (Gmail)</label>
                         <input type="email" id="pb-email-input" placeholder="barber@gmail.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:11px 13px;border-radius:11px;border:1.5px solid #cbd5e1;font-size:14px;margin-bottom:10px;outline:none;">
                         <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">Пароль (мин. 6 знаков)</label>
@@ -1469,6 +1473,43 @@
             const passEl = modal.querySelector('#pb-pass-input');
             const errEl = modal.querySelector('#pb-err');
             const submitBtn = modal.querySelector('#pb-submit-btn');
+            const googleBtn = modal.querySelector('#pb-google-btn');
+
+            if (googleBtn) {
+                googleBtn.onclick = async () => {
+                    errEl.style.display = 'none';
+                    if (!window.appDB || !window.appDB.signInPartnerWithGoogle) {
+                        errEl.textContent = 'Модуль авторизации ещё загружается. Повторите через 2 секунды.';
+                        errEl.style.display = 'block';
+                        return;
+                    }
+                    googleBtn.disabled = true;
+                    const oldHtml = googleBtn.innerHTML;
+                    googleBtn.textContent = '⏳ Подключаем Google...';
+                    try {
+                        const user = await window.appDB.signInPartnerWithGoogle();
+                        if (!user) return;
+                        const updated = await window.appDB.bindEmailToTenant(tenant.id, user);
+                        await this.saveSession({
+                            role: cfg.role || tenant.role || 'owner',
+                            tenantId: String(tenant.id),
+                            shopName: updated.shopName || tenant.shopName || '',
+                            ownerEmail: updated.ownerEmail,
+                            ownerUid: updated.ownerUid
+                        });
+                        modal.style.display = 'none';
+                        banner.remove();
+                        if (typeof cfg.onBound === 'function') cfg.onBound(updated);
+                        alert(`✅ Google-аккаунт ${updated.ownerEmail} привязан к кабинету #${tenant.id}!`);
+                    } catch (err) {
+                        errEl.textContent = (err && err.message) ? err.message : 'Не удалось привязать Google-аккаунт.';
+                        errEl.style.display = 'block';
+                    } finally {
+                        googleBtn.disabled = false;
+                        googleBtn.innerHTML = oldHtml;
+                    }
+                };
+            }
 
             openBtn.addEventListener('click', () => {
                 errEl.style.display = 'none';

@@ -451,6 +451,73 @@ class BarberDB {
     async saveReviews(data) { return this._save(this.collections.reviews, data); }
 
     // --- SaaS GLOBAL ARCHITECTURE ---
+    toPublicTenantProjection(t) {
+        if (!t || !t.id) return null;
+        const proj = {
+            id: String(t.id),
+            role: t.role === 'master' ? 'master' : 'owner',
+            shopName: String(t.shopName || t.name || '').slice(0, 120),
+            name: String(t.name || t.shopName || '').slice(0, 120),
+            catalogId: String(t.catalogId || '').slice(0, 120),
+            city: String(t.city || '').slice(0, 80),
+            address: String(t.address || '').slice(0, 240),
+            isSoloMaster: Boolean(t.isSoloMaster || t.role === 'master'),
+            status: String(t.status || 'active').slice(0, 32),
+            workFormat: String(t.workFormat || '').slice(0, 60),
+            instagram: String(t.instagram || '').slice(0, 100)
+        };
+        if (typeof t.customLat === 'number' && Number.isFinite(t.customLat)) proj.customLat = t.customLat;
+        if (typeof t.customLon === 'number' && Number.isFinite(t.customLon)) proj.customLon = t.customLon;
+        return proj;
+    }
+
+    async getPublicCatalog() {
+        await this.initPromise;
+        let localList = [];
+        try {
+            localList = JSON.parse(localStorage.getItem('global_public_catalog') || '[]');
+        } catch (_) {}
+        if (!this.useFirebase) return localList;
+        try {
+            const docRef = this.fsTools.doc(this.fs, 'global/public_catalog');
+            const snap = await Promise.race([
+                this.fsTools.getDoc(docRef),
+                new Promise((_, rej) => setTimeout(() => rej(new Error('Public catalog read timeout')), 5000))
+            ]);
+            if (snap.exists()) {
+                const remoteList = snap.data().tenants || [];
+                if (Array.isArray(remoteList) && remoteList.length > 0) {
+                    try { localStorage.setItem('global_public_catalog', JSON.stringify(remoteList)); } catch (_) {}
+                    return remoteList;
+                }
+            }
+            return localList;
+        } catch (e) {
+            console.warn('⚠️ getPublicCatalog failed:', e.message);
+            return localList;
+        }
+    }
+
+    async syncPublicCatalog(tenantsList) {
+        await this.initPromise;
+        if (!this.useFirebase) return false;
+        const projected = (Array.isArray(tenantsList) ? tenantsList : [])
+            .map(t => this.toPublicTenantProjection(t))
+            .filter(Boolean);
+        try { localStorage.setItem('global_public_catalog', JSON.stringify(projected)); } catch (_) {}
+        try {
+            const docRef = this.fsTools.doc(this.fs, 'global/public_catalog');
+            await Promise.race([
+                this.fsTools.setDoc(docRef, { tenants: projected }),
+                new Promise((_, rej) => setTimeout(() => rej(new Error('Public catalog sync timeout')), 5000))
+            ]);
+            return true;
+        } catch (e) {
+            // Non-fatal for non-super-admin partners (Firestore rules restrict write to super admin)
+            return false;
+        }
+    }
+
     async getGlobalTenants() {
         await this.initPromise;
         let localList = [];
@@ -491,6 +558,8 @@ class BarberDB {
                 this.fsTools.setDoc(docRef, { tenants: safeTenants }),
                 new Promise((_, rej) => setTimeout(() => rej(new Error('Global tenants save timeout')), 5000))
             ]);
+            // Keep PII-free public map catalog synchronized (non-fatal if caller is not super admin)
+            this.syncPublicCatalog(safeTenants).catch(() => {});
             return true;
         } catch(e) {
             this._lastGlobalTenantsSaveError = e.message || String(e);

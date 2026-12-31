@@ -20,10 +20,26 @@ rules_version = '2';
 //          ownerEmail, ownerUid, phone, city, address, catalogId,
 //          instagram, workFormat, isSoloMaster, status, createdAt, emailBoundAt
 //    Access:
-//      - Read: public (needed by unauthenticated catalog/URL resolution & _worker.js)
+//      - Read: authenticated users only (contains partner pin, ownerEmail,
+//        email, phone; unauthenticated catalog lookups use global/public_catalog)
 //      - Create / Delete: super admin only
 //      - Update: super admin, OR authenticated partner appending 1 self-owned
 //        tenant or updating in-place without shrinking the registry.
+//
+// 1b. global/public_catalog
+//    Fields:
+//      - tenants: list<map> (required, max 5000)
+//        Each PII-free projection entry (allowed keys only):
+//          id, role, shopName, name, catalogId, customLat, customLon,
+//          city, address, isSoloMaster, status, workFormat, instagram
+//        Forbidden PII keys: pin, email, ownerEmail, ownerUid, phone
+//        Note: CEL cannot iterate arbitrary-length lists, so rules validate
+//        top-level shape plus boundary entries (first/last); full per-item
+//        stripping must be enforced by the super-admin writer.
+//    Access:
+//      - Read: public (unauthenticated catalog / map / URL resolution)
+//      - Create / Update: super admin only, validated by isValidPublicCatalog()
+//      - Delete: super admin only
 //
 // 2. global/settings
 //    Fields:
@@ -145,11 +161,14 @@ rules_version = '2';
 //    Custom Tokens on a backend endpoint (_worker.js).
 //
 // 2. Single-document array/map limitations (CEL has no loops):
-//    - global/saas: Stores all tenants (including legacy `pin`) in one publicly
-//      readable array. Firestore rules cannot enforce per-tenant isolation on
-//      in-place array updates or hide `pin` from public reads. Migrate each
-//      tenant to `tenants/{tenantId}` (with `ownerUid`/`ownerEmail`) and move
-//      PIN hashes to server-side KV or a super-admin-only doc.
+//    - global/saas: Stores all tenants (including legacy `pin`) in one doc.
+//      Read now requires `isAuthenticated()` (blocking unauthenticated scrapers),
+//      while public catalog lookups read PII-free `global/public_catalog`.
+//      However, any authenticated user can still read all entries (including
+//      `pin`/PII) and Firestore rules cannot enforce per-tenant isolation on
+//      in-place array updates. Migrate each tenant to `tenants/{tenantId}` (with
+//      `ownerUid`/`ownerEmail`) and move PIN hashes to server-side KV or a
+//      super-admin-only doc.
 //    - global/data_locations: Single map document limits partner isolation to
 //      `affectedKeys().size() <= 1`. Migrate to `locations/{pointId}` docs.
 //    - global/access_requests: Read is locked to super admin to protect PII.
@@ -278,6 +297,48 @@ service cloud.firestore {
              validOptionalStringIn(t, 'pin', 0, 16) &&
              validOptionalStringIn(t, 'status', 0, 32) &&
              validOptionalStringIn(t, 'createdAt', 0, 60);
+    }
+
+    // --- global/public_catalog ---
+    function isValidPublicCatalogEntry(t) {
+      return t is map &&
+             t.keys().hasOnly([
+               'id', 'role', 'shopName', 'name', 'catalogId',
+               'customLat', 'customLon', 'city', 'address',
+               'isSoloMaster', 'status', 'workFormat', 'instagram'
+             ]) &&
+             !('pin' in t) &&
+             !('email' in t) &&
+             !('ownerEmail' in t) &&
+             !('ownerUid' in t) &&
+             !('phone' in t) &&
+             ('id' in t) && validStringValue(string(t.id), 1, 64) &&
+             validOptionalStringIn(t, 'role', 0, 20) &&
+             validOptionalStringIn(t, 'shopName', 0, 120) &&
+             validOptionalStringIn(t, 'name', 0, 120) &&
+             validOptionalStringIn(t, 'catalogId', 0, 120) &&
+             validOptionalNumberIn(t, 'customLat', -90, 90) &&
+             validOptionalNumberIn(t, 'customLon', -180, 180) &&
+             validOptionalStringIn(t, 'city', 0, 80) &&
+             validOptionalStringIn(t, 'address', 0, 240) &&
+             (!('isSoloMaster' in t) || t.isSoloMaster == null || t.isSoloMaster is bool) &&
+             validOptionalStringIn(t, 'status', 0, 32) &&
+             validOptionalStringIn(t, 'workFormat', 0, 60) &&
+             validOptionalStringIn(t, 'instagram', 0, 100);
+    }
+
+    function isValidPublicCatalog(data) {
+      return data.keys().hasOnly(['tenants']) &&
+             data.keys().hasAll(['tenants']) &&
+             data.tenants is list &&
+             data.tenants.size() <= 5000 &&
+             (
+               data.tenants.size() == 0 ||
+               (
+                 isValidPublicCatalogEntry(data.tenants[0]) &&
+                 (data.tenants.size() == 1 || isValidPublicCatalogEntry(data.tenants[data.tenants.size() - 1]))
+               )
+             );
     }
 
     // --- global/settings ---
@@ -482,9 +543,9 @@ service cloud.firestore {
     // Global SaaS Documents (/global/*)
     // ===============================================================
 
-    // Global tenant registry (public read for catalog ID resolution & _worker.js)
+    // Global tenant registry (authenticated read only; public lookups use global/public_catalog)
     match /global/saas {
-      allow read: if true;
+      allow read: if isAuthenticated();
       allow create: if isSuperAdmin() && isValidGlobalSaas(request.resource.data);
       allow update: if isValidGlobalSaas(request.resource.data) && (
         isSuperAdmin() ||
@@ -500,6 +561,13 @@ service cloud.firestore {
           )
         )
       );
+      allow delete: if isSuperAdmin();
+    }
+
+    // Public PII-free tenant catalog (safe for unauthenticated catalog/map lookups)
+    match /global/public_catalog {
+      allow read: if true;
+      allow create, update: if isSuperAdmin() && isValidPublicCatalog(request.resource.data);
       allow delete: if isSuperAdmin();
     }
 

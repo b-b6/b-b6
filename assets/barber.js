@@ -123,53 +123,37 @@ window.addEventListener('DOMContentLoaded', async () => {
             }
         }
 
-        const authUser = (window.appDB && window.appDB.getCurrentAuthUser)
-            ? await window.appDB.getCurrentAuthUser(1800)
-            : null;
+        const authUser = (window.BarberAuthCore && window.BarberAuthCore.getAuthUser)
+            ? await window.BarberAuthCore.getAuthUser(2200)
+            : ((window.appDB && window.appDB.getCurrentAuthUser) ? await window.appDB.getCurrentAuthUser(2200) : null);
 
-        masterRecord = tenants.find(t => String(t.id) === tenantId && t.role === 'master');
-        if (!masterRecord && authUser && window.appDB && window.appDB.resolvePartnerTenant) {
-            const resolvedMaster = window.appDB.resolvePartnerTenant(authUser, tenants, 'master', tenantId);
-            if (resolvedMaster && String(resolvedMaster.id) !== tenantId) {
-                window.location.replace(`barber.html?id=${encodeURIComponent(resolvedMaster.id)}`);
+        if (window.BarberAuthCore && window.BarberAuthCore.verifyCabinetAccess) {
+            const access = await window.BarberAuthCore.verifyCabinetAccess({
+                role: 'master',
+                tenantId,
+                tenants,
+                timeoutMs: 2200
+            });
+            masterRecord = access.tenant;
+            isSuperAdminInspectingOther = access.isSaImpersonation;
+            if (masterRecord && String(masterRecord.id) !== tenantId && !isSuperAdminInspectingOther) {
+                window.location.replace(`barber.html?id=${encodeURIComponent(masterRecord.id)}`);
                 return;
             }
-            masterRecord = resolvedMaster;
-        }
-
-        const matchedMasterAuth = Boolean(
-            authUser && masterRecord && window.appDB && window.appDB.matchTenantOwner &&
-            window.appDB.matchTenantOwner(masterRecord, authUser)
-        );
-
-        const isAuthedForThisMaster = Boolean(
-            masterRecord &&
-            /^\d+$/.test(tenantId) &&
-            (
-                matchedMasterAuth ||
-                (sessionStorage.getItem('barberSoloAuth') === 'true' && sessionStorage.getItem('barberSoloAuthTenantId') === tenantId) ||
-                (savedSession && savedSession.role === 'master' && String(savedSession.tenantId) === tenantId)
-            )
-        );
-
-        if (!isAuthedForThisMaster) {
+            if (!access.allowed || !masterRecord || !/^\d+$/.test(String(masterRecord.id))) {
+                sessionStorage.removeItem('barberSoloAuth');
+                sessionStorage.removeItem('barberSoloAuthTenantId');
+                window.location.replace('app.html?switch_role=1');
+                return;
+            }
+            sessionStorage.setItem('barberSoloAuth', 'true');
+            sessionStorage.setItem('barberSoloAuthTenantId', tenantId);
+            document.body.classList.remove('auth-pending');
+        } else {
             sessionStorage.removeItem('barberSoloAuth');
             sessionStorage.removeItem('barberSoloAuthTenantId');
             window.location.replace('app.html?switch_role=1');
             return;
-        }
-
-        sessionStorage.setItem('barberSoloAuth', 'true');
-        sessionStorage.setItem('barberSoloAuthTenantId', tenantId);
-        document.body.classList.remove('auth-pending');
-        isSuperAdminInspectingOther = Boolean(
-            authUser &&
-            window.appDB &&
-            window.appDB.isSuperAdminEmail && window.appDB.isSuperAdminEmail(authUser.email) &&
-            window.appDB.isDirectTenantOwner && !window.appDB.isDirectTenantOwner(masterRecord, authUser)
-        );
-        if (matchedMasterAuth && window.appDB.canAutoBackfillOwnerUid && window.appDB.canAutoBackfillOwnerUid(masterRecord, authUser) && window.appDB.bindEmailToTenant) {
-            try { masterRecord = await window.appDB.bindEmailToTenant(masterRecord.id, authUser, { onlyIfSameEmail: true }); } catch (_) {}
         }
     }
 
@@ -1519,15 +1503,19 @@ window.switchSoloTab = function (tabId, btnEl) {
 };
 
 window.logoutMasterSession = async function () {
-    sessionStorage.removeItem('barberSoloAuth');
-    sessionStorage.removeItem('barberSoloAuthTenantId');
-    if (window.appDB && window.appDB.signOutAuth) {
-        try { await window.appDB.signOutAuth(); } catch (_) {}
-    }
-    if (window.BarberMobileBridge) {
-        await window.BarberMobileBridge.logout();
+    if (window.BarberAuthCore && window.BarberAuthCore.logout) {
+        await window.BarberAuthCore.logout();
     } else {
-        window.location.href = 'app.html?switch_role=1';
+        sessionStorage.removeItem('barberSoloAuth');
+        sessionStorage.removeItem('barberSoloAuthTenantId');
+        if (window.appDB && window.appDB.signOutAuth) {
+            try { await window.appDB.signOutAuth(); } catch (_) {}
+        }
+        if (window.BarberMobileBridge) {
+            await window.BarberMobileBridge.logout();
+        } else {
+            window.location.href = 'app.html?switch_role=1';
+        }
     }
 };
 

@@ -36,9 +36,10 @@
         gtag('js', new Date());
         gtag('config', 'G-ZW0TBKREBH');
     </script>
-    <script src="assets/db.js?v=29"></script>
+    <script src="assets/db.js?v=30"></script>
+    <script src="assets/auth-core.js?v=1"></script>
     <script src="assets/i18n-app.js?v=1"></script>
-    <script src="assets/mobile-bridge.js?v=23"></script>
+    <script src="assets/mobile-bridge.js?v=25"></script>
     <script src="barbershops_kg.js?v=20" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
     <script src="barbershops_kz.js?v=16" defer></script>
@@ -1742,11 +1743,6 @@
                 <button type="button" class="close-btn" onclick="closeRoleModals()"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
             </div>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#f1f5f9; padding:4px; border-radius:12px; margin-bottom:16px;">
-                <button type="button" id="owner-tab-email" onclick="switchPartnerLoginMode('owner','email')" style="border:none; border-radius:9px; padding:9px 8px; font-size:13px; font-weight:800; cursor:pointer; background:#0c192c; color:#ffffff;">Email и пароль</button>
-                <button type="button" id="owner-tab-pin" onclick="switchPartnerLoginMode('owner','pin')" style="border:none; border-radius:9px; padding:9px 8px; font-size:13px; font-weight:700; cursor:pointer; background:transparent; color:#475569;">ID и PIN</button>
-            </div>
-
             <!-- Блок входа по Email и паролю -->
             <div id="owner-email-pane">
                 <div class="form-group">
@@ -1768,29 +1764,10 @@
                     <span>Войти</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
                 </button>
 
+                <p style="color:var(--muted); font-size:11.5px; margin:10px 0 0; text-align:center; line-height:1.35;">Вход по старому 4-значному PIN отключён. Если ваш кабинет ещё не привязан к Gmail — напишите администратору.</p>
+
                 <div class="entry-foot-link">
                     Нет кабинета? <button type="button" onclick="openPartnerRolePickerModal()">Создать</button>
-                </div>
-            </div>
-
-            <!-- Блок входа по ID и PIN -->
-            <div id="owner-pin-pane" style="display:none;">
-                <div class="form-group">
-                    <label data-i18n="owner_id_lbl">Цифровой ID</label>
-                    <input type="text" id="owner-id-input" class="inp" inputmode="numeric" pattern="[0-9]*" placeholder="Например: 1001 или 2001" oninput="this.value=this.value.replace(/\D/g,'')">
-                </div>
-
-                <div class="form-group">
-                    <label data-i18n="owner_pin_lbl">4-значный PIN</label>
-                    <input type="password" id="owner-pin-input" class="inp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" onkeydown="if(event.key==='Enter')submitOwnerLogin()">
-                </div>
-
-                <button type="button" class="btn-gold" onclick="submitOwnerLogin()">
-                    <span data-i18n="owner_login_btn">Войти</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
-                </button>
-
-                <div class="entry-foot-link">
-                    Нет ID? <button type="button" onclick="openPartnerRolePickerModal()">Создать кабинет</button>
                 </div>
             </div>
 
@@ -1804,11 +1781,6 @@
             <div class="modal-top">
                 <h2><i data-lucide="scissors" style="width:20px;height:20px;"></i> <span data-i18n="master_modal_title">Вход для Мастера</span></h2>
                 <button type="button" class="close-btn" onclick="closeRoleModals()"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
-            </div>
-
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#f1f5f9; padding:4px; border-radius:12px; margin-bottom:16px;">
-                <button type="button" id="master-tab-email" onclick="switchPartnerLoginMode('master','email')" style="border:none; border-radius:9px; padding:9px 8px; font-size:13px; font-weight:800; cursor:pointer; background:#0c192c; color:#ffffff;">Email и пароль</button>
-                <button type="button" id="master-tab-pin" onclick="switchPartnerLoginMode('master','pin')" style="border:none; border-radius:9px; padding:9px 8px; font-size:13px; font-weight:700; cursor:pointer; background:transparent; color:#475569;">ID и PIN</button>
             </div>
 
             <!-- Блок входа по Email и паролю -->
@@ -1832,29 +1804,10 @@
                     <span>Войти</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
                 </button>
 
+                <p style="color:var(--muted); font-size:11.5px; margin:10px 0 0; text-align:center; line-height:1.35;">Вход по старому 4-значному PIN отключён. Если ваш кабинет ещё не привязан к Gmail — напишите администратору.</p>
+
                 <div class="entry-foot-link">
                     Нет кабинета? <button type="button" onclick="openRequestAccessModal('master')">Создать аккаунт мастера</button>
-                </div>
-            </div>
-
-            <!-- Блок входа по ID и PIN -->
-            <div id="master-pin-pane" style="display:none;">
-                <div class="form-group">
-                    <label data-i18n="master_id_lbl">Цифровой ID мастера</label>
-                    <input type="text" id="solo-id-input" class="inp" inputmode="numeric" pattern="[0-9]*" placeholder="Например: 2001" oninput="this.value=this.value.replace(/\D/g,'')">
-                </div>
-
-                <div class="form-group">
-                    <label data-i18n="owner_pin_lbl">4-значный PIN</label>
-                    <input type="password" id="solo-pin-input" class="inp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" onkeydown="if(event.key==='Enter')submitMasterLogin()">
-                </div>
-
-                <button type="button" class="btn-gold" onclick="submitMasterLogin()">
-                    <span data-i18n="master_login_btn">Войти</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
-                </button>
-
-                <div class="entry-foot-link">
-                    Нет ID? <button type="button" onclick="openRequestAccessModal('master')">Создать аккаунт мастера</button>
                 </div>
             </div>
 
@@ -3386,29 +3339,16 @@
             localStorage.setItem('tenant_id', tid);
             if (ownerEmail) localStorage.setItem('last_partner_email', ownerEmail);
 
+            if (window.BarberAuthCore && window.BarberAuthCore.savePartnerSession) {
+                await window.BarberAuthCore.savePartnerSession(matchedTenant, authUser, r);
+            }
             if (r === 'master') {
                 sessionStorage.setItem('barberSoloAuth', 'true');
                 sessionStorage.setItem('barberSoloAuthTenantId', tid);
-                await window.BarberMobileBridge.saveSession({
-                    role: 'master',
-                    tenantId: tid,
-                    masterId: tid,
-                    masterName: shopName,
-                    shopName: shopName,
-                    ownerEmail,
-                    ownerUid
-                });
                 window.location.href = `barber.html?id=${encodeURIComponent(tid)}`;
             } else {
                 sessionStorage.setItem('adminAuth', 'true');
                 sessionStorage.setItem('adminAuthTenantId', tid);
-                await window.BarberMobileBridge.saveSession({
-                    role: 'owner',
-                    tenantId: tid,
-                    shopName: shopName,
-                    ownerEmail,
-                    ownerUid
-                });
                 window.location.href = `admin.html?id=${encodeURIComponent(tid)}`;
             }
         }
@@ -4124,41 +4064,11 @@
 
         async function submitPartnerPinLogin(role) {
             const isMaster = role === 'master';
-            const idInput = document.getElementById(isMaster ? 'solo-id-input' : 'owner-id-input');
-            const pinInput = document.getElementById(isMaster ? 'solo-pin-input' : 'owner-pin-input');
             const errEl = document.getElementById(isMaster ? 'solo-err' : 'owner-err');
-            const rawId = (idInput ? idInput.value : '').replace(/\D/g, '').trim();
-            const pin = (pinInput ? pinInput.value : '').replace(/\D/g, '').trim();
-
-            if (!/^\d+$/.test(rawId) || !/^\d{4}$/.test(pin)) {
-                errEl.textContent = isMaster
-                    ? 'Введите цифровой ID мастера (только цифры) и 4-значный пароль!'
-                    : 'Введите цифровой ID (только цифры) и 4-значный пароль!';
+            if (errEl) {
+                errEl.textContent = 'Вход по 4-значному PIN отключён для безопасности. Войдите через Google или Email (если почта ещё не привязана — напишите администратору).';
                 errEl.style.display = 'block';
-                return;
             }
-
-            const tenants = await getVerifiedTenantsList();
-            let matched = tenants.find(t =>
-                String(t.id) === rawId &&
-                String(t.pin) === pin &&
-                (unifiedPartnerLoginActive || (t.role || 'owner') === (isMaster ? 'master' : 'owner'))
-            );
-            // If user entered a valid ID+PIN belonging to the other role, route cleanly to their real cabinet
-            if (!matched) {
-                matched = tenants.find(t => String(t.id) === rawId && String(t.pin) === pin);
-            }
-
-            if (!matched) {
-                errEl.textContent = isMaster
-                    ? 'Доступ запрещён: неверный цифровой ID мастера или 4-значный пароль. Обратитесь к главному администратору.'
-                    : 'Доступ запрещён: неверный цифровой ID или 4-значный пароль. Обратитесь к главному администратору.';
-                errEl.style.display = 'block';
-                return;
-            }
-
-            const finalRole = matched.role === 'master' ? 'master' : 'owner';
-            await enterPartnerCabinet(finalRole, matched, null);
         }
 
         function submitOwnerLogin() { return submitPartnerPinLogin('owner'); }

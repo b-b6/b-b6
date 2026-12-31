@@ -148,7 +148,8 @@ async function verifyFirebaseIdToken(request, env) {
     return {
         user: {
             uid: payload.sub,
-            email: String(payload.email || '').trim().toLowerCase()
+            email: String(payload.email || '').trim().toLowerCase(),
+            idToken: token
         }
     };
 }
@@ -168,7 +169,8 @@ async function assertTenantAuthorized(user, tenantId, env) {
     const projectId = env.FIREBASE_PROJECT_ID || 'barberuz-1a897';
     try {
         const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/global/saas`;
-        const resp = await fetch(url);
+        const fsHeaders = user.idToken ? { 'Authorization': `Bearer ${user.idToken}` } : {};
+        const resp = await fetch(url, { headers: fsHeaders });
         if (!resp.ok) {
             return { ok: false, status: 502, error: 'Failed to verify tenant ownership' };
         }

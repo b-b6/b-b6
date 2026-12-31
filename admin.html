@@ -26,9 +26,10 @@
         gtag('config', 'G-ZW0TBKREBH');
     </script>
     <!-- Import DB Layer & Mobile Bridge (2.1MB country catalogs deferred!) -->
-    <script src="assets/db.js?v=29"></script>
+    <script src="assets/db.js?v=30"></script>
     <script src="assets/i18n-admin.js?v=1"></script>
-    <script src="assets/mobile-bridge.js?v=24"></script>
+    <script src="assets/mobile-bridge.js?v=25"></script>
+    <script src="assets/auth-core.js?v=1"></script>
     <script src="barbershops_kg.js?v=17" defer></script>
     <script src="barbershops_uz.js?v=16" defer></script>
     <script src="barbershops_kz.js?v=16" defer></script>
@@ -117,21 +118,11 @@
                 <span style="flex:1; height:1px; background:#e5eaf2;"></span>
             </div>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#f1f5f9; padding:4px; border-radius:11px; margin:4px 0 12px;">
-                <button type="button" id="admin-tab-email" onclick="switchAdminOverlayMode('email')" style="border:none; border-radius:8px; padding:8px 6px; font-size:0.78rem; font-weight:800; cursor:pointer; background:#0f172a; color:#ffffff; white-space:nowrap;">Email и пароль</button>
-                <button type="button" id="admin-tab-pin" onclick="switchAdminOverlayMode('pin')" style="border:none; border-radius:8px; padding:8px 6px; font-size:0.78rem; font-weight:700; cursor:pointer; background:transparent; color:#475569; white-space:nowrap;">ID и PIN</button>
-            </div>
-
             <div id="admin-email-pane">
                 <input type="email" id="admin-email-login-input" class="form-control" placeholder="salon@gmail.com" autocomplete="email" style="margin-bottom:10px;">
                 <input type="password" id="admin-pass-login-input" class="form-control" data-i18n-placeholder="ph_password" placeholder="Пароль" autocomplete="current-password" onkeydown="if(event.key==='Enter')checkAdminEmailLogin()" style="margin-bottom:12px;">
                 <button type="button" id="admin-email-login-btn" class="btn" style="width:100%" onclick="checkAdminEmailLogin()" data-i18n="btn_enter">Войти →</button>
-            </div>
-
-            <div id="admin-pin-pane" style="display:none;">
-                <input type="text" id="email-input" class="form-control" inputmode="numeric" pattern="[0-9]*" placeholder="Цифровой ID (напр. 1001)" oninput="this.value=this.value.replace(/\D/g,'')" style="margin-bottom:10px;">
-                <input type="password" id="pin-input" class="form-control" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="4-значный PIN" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" onkeydown="if(event.key==='Enter')checkPin()" style="margin-bottom:12px;">
-                <button type="button" class="btn" style="width:100%" onclick="checkPin()" data-i18n="btn_enter">Войти →</button>
+                <p style="color:var(--text-muted); font-size:0.76rem; margin:10px 0 0; line-height:1.35;">Вход по старому 4-значному PIN отключён для безопасности. Если ваш кабинет ещё не привязан к Gmail — напишите администратору.</p>
             </div>
 
             <p id="pin-error" style="color:var(--danger); margin-top:12px; display:none; font-size:0.85rem; font-weight:600;" data-i18n="auth_error">Доступ запрещён: проверьте данные</p>
@@ -1079,7 +1070,7 @@
         </div>
     </div>
 
-    <script src="assets/admin.js?v=29"></script>
+    <script src="assets/admin.js?v=30"></script>
     <script src="assets/glisse-sidebar.js?v=1"></script>
     <script src="assets/glisse-dialog.js?v=1"></script>
     <script src="assets/qr-poster.js?v=2"></script>
